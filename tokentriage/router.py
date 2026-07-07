@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+from time import perf_counter
+
 from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
-from tokentriage.config import Settings
+from tokentriage.config import RunMode, Settings
 from tokentriage.features import classify_task
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.models import LocalLLMSolver
 from tokentriage.providers import FireworksProvider, RemoteUnavailable
+from tokentriage.route_policy import accepts_candidate, policy_for
 from tokentriage.schemas import CandidateAnswer, Result, Task
-from tokentriage.verifier import accepted, verify_candidate
+from tokentriage.verifier import verify_candidate
 
 
 class TokenEfficientRouter:
@@ -28,7 +31,19 @@ class TokenEfficientRouter:
         )
         self.remote_provider = remote_provider or FireworksProvider(settings)
 
-    def solve_task(self, task: Task) -> Result:
+    def solve_task(self, task: Task, mode: RunMode | None = None) -> Result:
+        started = perf_counter()
+        active_mode = mode or self.settings.run_mode
+        if active_mode == "local_only":
+            result = self.solve_task_local_only(task)
+        elif active_mode == "remote_all":
+            result = self.solve_task_remote_all(task)
+        else:
+            result = self.solve_task_router(task)
+        result.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
+        return result
+
+    def solve_task_router(self, task: Task) -> Result:
         task.task_type = classify_task(task)
         route_metadata: dict[str, object] = {"task_type": task.task_type, "attempts": []}
 
@@ -59,34 +74,38 @@ class TokenEfficientRouter:
             if result:
                 return result
 
-        try:
-            remote = self.remote_provider.solve(task)
-            self.usage.record_remote_call(task.prompt, remote.answer)
-            candidates.append(remote)
-            verification = verify_candidate(task, remote)
-            accepted_answer = CandidateAnswer(
-                answer=remote.answer,
-                confidence=verification.score,
-                source=remote.source,
-                rationale=remote.rationale,
-                metadata=remote.metadata,
-            )
-            self.cache.set(task, accepted_answer)
-            return Result(
-                id=task.id,
-                answer=remote.answer,
-                route=remote.source,
-                confidence=verification.score,
-                metadata={
-                    **route_metadata,
-                    "verification_reasons": verification.reasons,
-                    "remote_usage": remote.metadata.get("usage", {}),
-                },
-            )
-        except RemoteUnavailable as exc:
-            route_metadata["remote_unavailable"] = str(exc)
-        except Exception as exc:  # noqa: BLE001 - one failed remote call should not kill entire batch
-            route_metadata["remote_error"] = type(exc).__name__
+        if policy_for(self.settings.route_policy, task.task_type).allow_remote_fallback:
+            try:
+                remote = self.remote_provider.solve(task)
+                self.usage.record_remote_call(task.prompt, remote.answer)
+                candidates.append(remote)
+                verification = verify_candidate(task, remote)
+                accepted_answer = CandidateAnswer(
+                    answer=remote.answer,
+                    confidence=verification.score,
+                    source=remote.source,
+                    rationale=remote.rationale,
+                    metadata=remote.metadata,
+                )
+                self.cache.set(task, accepted_answer)
+                return Result(
+                    id=task.id,
+                    answer=remote.answer,
+                    route=remote.source,
+                    confidence=verification.score,
+                    metadata={
+                        **route_metadata,
+                        "verification_reasons": verification.reasons,
+                        "remote_usage": remote.metadata.get("usage", {}),
+                        "model": remote.metadata.get("model", ""),
+                    },
+                )
+            except RemoteUnavailable as exc:
+                route_metadata["remote_unavailable"] = str(exc)
+            except Exception as exc:  # noqa: BLE001 - one failed remote call should not kill entire batch
+                route_metadata["remote_error"] = type(exc).__name__
+        else:
+            route_metadata["remote_skipped"] = "route_policy_disallowed"
 
         best = self._best_candidate(candidates)
         if best:
@@ -107,6 +126,103 @@ class TokenEfficientRouter:
             metadata={**route_metadata, "verification_reasons": ["no_candidate_and_remote_failed"]},
         )
 
+    def solve_task_local_only(self, task: Task) -> Result:
+        task.task_type = classify_task(task)
+        route_metadata: dict[str, object] = {"task_type": task.task_type, "attempts": [], "mode": "local_only"}
+
+        cached = self.cache.get(task)
+        if cached:
+            verification = verify_candidate(task, cached)
+            return Result(
+                id=task.id,
+                answer=cached.answer,
+                route="cache",
+                confidence=verification.score,
+                metadata={**route_metadata, "verification_reasons": verification.reasons},
+            )
+
+        candidates: list[CandidateAnswer] = []
+        deterministic = solve_deterministic(task)
+        if deterministic:
+            candidates.append(deterministic)
+            result = self._maybe_accept(task, deterministic, route_metadata)
+            if result:
+                return result
+
+        local = self.local_llm.solve(task)
+        if local:
+            candidates.append(local)
+            result = self._maybe_accept(task, local, route_metadata)
+            if result:
+                return result
+
+        best = self._best_candidate(candidates)
+        if best:
+            verification = verify_candidate(task, best)
+            return Result(
+                id=task.id,
+                answer=best.answer,
+                route=f"fallback_best_local:{best.source}",
+                confidence=verification.score,
+                metadata={**route_metadata, "verification_reasons": verification.reasons},
+            )
+
+        return Result(
+            id=task.id,
+            answer="",
+            route="no_answer",
+            confidence=0.0,
+            metadata={**route_metadata, "verification_reasons": ["no_local_candidate"]},
+        )
+
+    def solve_task_remote_all(self, task: Task) -> Result:
+        task.task_type = classify_task(task)
+        route_metadata: dict[str, object] = {"task_type": task.task_type, "attempts": [], "mode": "remote_all"}
+
+        try:
+            remote = self.remote_provider.solve(task)
+        except RemoteUnavailable as exc:
+            return Result(
+                id=task.id,
+                answer="",
+                route="remote_unavailable",
+                confidence=0.0,
+                metadata={**route_metadata, "remote_unavailable": str(exc)},
+            )
+        except Exception as exc:  # noqa: BLE001 - keep batch eval alive on one remote failure
+            return Result(
+                id=task.id,
+                answer="",
+                route="remote_error",
+                confidence=0.0,
+                metadata={**route_metadata, "remote_error": type(exc).__name__},
+            )
+
+        self.usage.record_remote_call(task.prompt, remote.answer)
+        verification = verify_candidate(task, remote)
+        self.cache.set(
+            task,
+            CandidateAnswer(
+                answer=remote.answer,
+                confidence=verification.score,
+                source=remote.source,
+                rationale=remote.rationale,
+                metadata=remote.metadata,
+            ),
+        )
+        return Result(
+            id=task.id,
+            answer=remote.answer,
+            route=remote.source,
+            confidence=verification.score,
+            metadata={
+                **route_metadata,
+                "verification_reasons": verification.reasons,
+                "remote_usage": remote.metadata.get("usage", {}),
+                "model": remote.metadata.get("model", ""),
+            },
+        )
+
     def _maybe_accept(
         self,
         task: Task,
@@ -123,7 +239,7 @@ class TokenEfficientRouter:
                     "reasons": verification.reasons,
                 }
             )
-        if accepted(task, verification, self.settings.thresholds):
+        if accepts_candidate(task.task_type, candidate, verification, self.settings.route_policy):
             self.cache.set(task, candidate)
             return Result(
                 id=task.id,

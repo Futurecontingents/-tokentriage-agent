@@ -41,8 +41,63 @@ emit `task_id`.
 ## Run eval
 
 ```bash
-python -m tokentriage.eval.run_eval --input examples/tasks.json
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode local_only
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
 ```
+
+With metrics and decision logs:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode router \
+  --metrics-output output/router_metrics.json \
+  --decision-log-output output/router_decisions.jsonl \
+  --failure-report-output output/router_failures.json \
+  --calibration-output output/router_calibration.json
+
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode local_only \
+  --metrics-output output/local_only_metrics.json \
+  --decision-log-output output/local_only_decisions.jsonl \
+  --failure-report-output output/local_only_failures.json \
+  --calibration-output output/local_only_calibration.json
+
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode remote_all \
+  --metrics-output output/remote_all_metrics.json \
+  --decision-log-output output/remote_all_decisions.jsonl \
+  --failure-report-output output/remote_all_failures.json \
+  --calibration-output output/remote_all_calibration.json
+```
+
+Modes:
+
+- `router`: default local-first cascade with Fireworks fallback only when needed.
+- `local_only`: deterministic/local tiers only; never calls Fireworks.
+- `remote_all`: sends every task directly to Fireworks for the cost/quality upper-bound baseline.
+
+Without `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and `ALLOWED_MODELS` or
+`FIREWORKS_MODEL`, `remote_all` returns `remote_unavailable` dry-run results and
+does not call the network. Do not treat those dry-run metrics as a real remote baseline.
+Dry-run records keep `remote_total_tokens=0` while still recording estimated input
+tokens for comparison.
+
+Optional route policy override:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode router \
+  --route-policy config/route_policy.json \
+  --calibration-output output/router_calibration.json
+```
+
+The policy file is JSON. It may contain either top-level task-type entries or a
+`task_types` object.
 
 ## Docker
 
@@ -60,9 +115,11 @@ cat output/results.json
 ## Fireworks setup
 
 1. Set `FIREWORKS_API_KEY` in `.env` or runner secrets.
-2. Set `ALLOWED_MODELS` if the hackathon runner provides it.
-3. Keep `ALLOW_REMOTE=true` for scoring.
-4. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
+2. Set `FIREWORKS_BASE_URL` from the runner environment.
+3. Set `ALLOWED_MODELS` if the hackathon runner provides it.
+4. Optionally set `FIREWORKS_MODEL` to override the default first allowed model.
+5. Keep `ALLOW_REMOTE=true` for scoring.
+6. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
 
 ## Troubleshooting
 

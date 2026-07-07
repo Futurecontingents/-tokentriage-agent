@@ -5,6 +5,7 @@ import json
 from typing import Any
 
 from tokentriage.schemas import CandidateAnswer, Task
+from tokentriage.token_accounting import estimate_tokens
 
 
 class ExactAnswerCache:
@@ -40,8 +41,3 @@ class TokenUsageTracker:
         self.remote_calls += 1
         self.remote_input_tokens_est += estimate_tokens(prompt)
         self.remote_output_tokens_est += estimate_tokens(str(answer))
-
-
-def estimate_tokens(text: str) -> int:
-    # Cheap approximation: English text is often ~4 chars/token; keep minimum 1.
-    return max(1, int(len(text) / 4))

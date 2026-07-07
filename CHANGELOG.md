@@ -4,6 +4,12 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added centralized route policy defaults with optional JSON override.
+- Added failure analysis and calibration eval reports.
+- Added optional eval metrics JSON and per-task decision JSONL outputs.
+- Added deterministic token accounting with provider usage parsing when remote usage is available.
+- Added `router`, `local_only`, and `remote_all` runtime/eval modes.
+- Hardened Fireworks provider configuration, model selection, JSON-only prompting, and missing-env errors.
 - Aligned public Track 1 result JSON with the official `task_id`/`answer` output contract.
 - Updated example tasks to use official `task_id` identifiers while preserving legacy input aliases for local fixtures.
 

@@ -73,11 +73,13 @@
 | `tokentriage/verifier.py` | Score candidate answers and produce gate reasons. |
 | `tokentriage/providers/fireworks.py` | Remote OpenAI-compatible Fireworks client. |
 | `tokentriage/cache.py` | Exact in-memory cache for repeated normalized prompts. |
+| `tokentriage/token_accounting.py` | Lightweight deterministic token estimates and provider usage parsing. |
+| `tokentriage/decision_log.py` | Structured per-task route decision records and JSONL writer. |
 | `tokentriage/eval/run_eval.py` | Local evaluation and routing/token proxy metrics. |
 
 ## Routing policy
 
-The router evaluates candidates in this order:
+The default `router` mode evaluates candidates in this order:
 
 1. Exact cache.
 2. Deterministic solver matching the task type.
@@ -93,6 +95,14 @@ candidate is valid AND verifier.score >= threshold[task_type]
 
 Thresholds are conservative by default. Lower them only after evaluation.
 
+Additional eval/runtime modes:
+
+- `local_only`: runs cache, deterministic solvers, and local heuristic/model tier only;
+  it never invokes the remote provider.
+- `remote_all`: classifies task type, skips cache/local tiers, and routes every task
+  directly through `tokentriage/providers/fireworks.py`. Missing Fireworks env vars
+  produce controlled `remote_unavailable` dry-run results without network calls.
+
 ## Task type thresholds
 
 | Task type | Default threshold | Reason |
@@ -106,6 +116,27 @@ Thresholds are conservative by default. Lower them only after evaluation.
 | sentiment | 0.70 | Keyword and lightweight heuristics often work. |
 | formatting | 0.78 | Schema validation is usually strong. |
 | unknown | 0.90 | Unknown tasks should route conservatively. |
+
+## Route Policy And Calibration
+
+Route thresholds live in `tokentriage/route_policy.py` as `RoutePolicyEntry` records.
+Each task type can define:
+
+- `min_confidence`
+- `min_verifier_score`
+- `allow_deterministic`
+- `allow_local_llm`
+- `allow_remote_fallback`
+- `max_estimated_remote_tokens`
+
+The router accepts local candidates through this centralized policy instead of
+scattered threshold checks. Eval and runtime can load JSON overrides with
+`--route-policy`; YAML is intentionally not supported yet to avoid a dependency.
+
+Calibration reports are opt-in eval artifacts. They summarize per-task-type, per-route,
+and per-solver accuracy, estimated tokens per correct answer, unavailable rate, and
+suggested next actions. These suggestions are heuristic and should not be treated as
+proof of remote quality unless a real Fireworks-backed run was performed.
 
 ## Why deterministic solvers first
 
@@ -142,8 +173,10 @@ Remote calls are centralized in `tokentriage/providers/fireworks.py`.
 
 Rules:
 
-- read API key and model ids from env;
+- read API key, base URL, and model ids from env;
 - never call remote from solvers;
+- use `ALLOWED_MODELS[0]` by default unless `FIREWORKS_MODEL` explicitly overrides it;
+- use `temperature=0` and task-type-aware `max_tokens`;
 - keep prompts short;
 - request JSON-only output;
 - track approximate token usage;
@@ -168,3 +201,20 @@ If local answer fails and remote is unavailable:
 3. never crash the whole batch because one task is hard.
 
 For final hackathon scoring, ensure `ALLOW_REMOTE=true` and Fireworks credentials/model ids are configured.
+
+## Route Decision Logging
+
+Public `/output/results.json` stays minimal by default: `task_id` and `answer`.
+Eval diagnostics are written only when requested through `--metrics-output` and
+`--decision-log-output`.
+
+Each route decision captures:
+
+- `task_id`, `mode`, `task_type`, selected route, solver, reason, and confidence;
+- whether remote was used and which remote model answered;
+- estimated input/output token counts from the local heuristic;
+- provider-reported remote input/output/total tokens when Fireworks returns usage;
+- controlled unavailable/error fields and latency.
+
+Dry-run `remote_unavailable` decisions record zero remote tokens but keep estimated
+input tokens so local comparisons can still estimate prompt volume.

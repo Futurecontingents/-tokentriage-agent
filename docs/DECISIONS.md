@@ -89,3 +89,74 @@ multiple identifier keys are present.
 - The scaffold matches the judging harness contract.
 - Existing local fixtures that used `id` still load.
 - Downstream consumers should read `task_id` from public result files.
+
+## ADR-006 — Add `remote_all` as explicit baseline mode
+
+**Status:** accepted  
+**Date:** 2026-07-07
+
+### Context
+
+Router improvements need a quality and token-cost comparison point. A direct
+Fireworks baseline provides the expected upper-bound cost and a useful quality target.
+
+### Decision
+
+Add three runtime/eval modes: `router`, `local_only`, and `remote_all`. `router` remains
+the default local-first cascade. `local_only` disables remote calls. `remote_all` bypasses
+cache/local tiers and routes every task through the centralized Fireworks provider.
+When Fireworks credentials or model configuration are missing, `remote_all` returns
+controlled `remote_unavailable` dry-run results without network calls.
+
+### Consequences
+
+- Eval reports can compare routed behavior against remote-all once credentials are available.
+- Local development can safely exercise the mode without accidental Fireworks calls.
+- Dry-run remote metrics must not be reported as real accuracy or token-cost baselines.
+
+## ADR-007 — Separate public results from metrics and route logs
+
+**Status:** accepted  
+**Date:** 2026-07-07
+
+### Context
+
+Track 1 scoring expects compact public answers, but router development needs per-task
+evidence for route choice, fallback reasons, and token cost.
+
+### Decision
+
+Keep public result files minimal (`task_id`, `answer`) unless debug mode is explicitly
+enabled. Add opt-in eval artifacts: `--metrics-output` for aggregate JSON and
+`--decision-log-output` for per-task JSONL records. Token accounting uses a deterministic
+local estimator by default and Fireworks provider usage fields when present.
+
+### Consequences
+
+- Benchmark output stays schema-safe by default.
+- Eval runs can compare route quality, availability failures, and token usage by mode.
+- Estimated token counts remain approximate until a credentialed Fireworks run provides usage.
+
+## ADR-008 — Centralize route policy before tuning thresholds
+
+**Status:** accepted  
+**Date:** 2026-07-07
+
+### Context
+
+Threshold tuning should be measurable and reversible. Scattered numeric checks make it
+hard to compare candidate routes and understand when local answers should escalate.
+
+### Decision
+
+Define route policy in `tokentriage/route_policy.py` with per-task-type entries for
+minimum confidence, verifier score, local tier permissions, and remote fallback
+permission. Keep defaults in code and support optional JSON overrides through
+`--route-policy`.
+
+### Consequences
+
+- Router acceptance decisions use a single policy surface.
+- Eval calibration can recommend threshold or fallback changes without immediately
+  changing defaults.
+- Policy overrides are explicit artifacts, not hidden code edits.

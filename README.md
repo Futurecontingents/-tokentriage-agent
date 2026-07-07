@@ -81,7 +81,65 @@ cp .env.example .env
 | `ALLOWED_MODELS` | Список разрешённых моделей через запятую. Router берёт первую, если `FIREWORKS_MODEL` не задан. |
 | `FIREWORKS_MODEL` | Явная remote-модель. |
 | `ALLOW_REMOTE` | `true/false`: разрешать ли remote fallback. |
+| `RUN_MODE` | `router`, `local_only`, или `remote_all`. По умолчанию `router`. |
 | `INCLUDE_DEBUG_METADATA` | Добавлять ли route/debug metadata в output. Для финального сабмита обычно `false`. |
+
+## Режимы запуска
+
+По умолчанию агент работает в режиме `router`: сначала локальные deterministic/local
+tiers, затем Fireworks fallback только при недостаточной уверенности.
+
+```bash
+python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode router
+```
+
+`local_only` запрещает Fireworks и удобен для проверки zero-token поведения:
+
+```bash
+python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode local_only
+```
+
+`remote_all` отправляет каждую задачу напрямую в Fireworks через centralized provider.
+Это cost/quality upper-bound baseline для сравнения с маршрутизатором, а не режим
+для экономии токенов. Если credentials/model env vars отсутствуют, локальный eval
+возвращает controlled `remote_unavailable` dry-run results и не делает network calls.
+
+```bash
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
+```
+
+Eval can also write structured metrics and per-task route decisions without changing
+the official results JSON:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode router \
+  --metrics-output output/router_metrics.json \
+  --decision-log-output output/router_decisions.jsonl
+```
+
+`--metrics-output` writes aggregate accuracy, route, availability, and token counters
+as JSON. `--decision-log-output` writes one JSONL record per task with the selected
+route, reason, solver, token estimates, remote usage when available, and latency.
+
+Failure and calibration reports are also opt-in:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode router \
+  --metrics-output output/router_metrics.json \
+  --decision-log-output output/router_decisions.jsonl \
+  --failure-report-output output/router_failures.json \
+  --calibration-output output/router_calibration.json
+```
+
+`--failure-report-output` writes incorrect/unavailable task IDs and breakdowns by
+task type, route, and solver. `--calibration-output` writes per-type/per-route
+accuracy, estimated tokens per correct answer, unavailable rate, and suggested next
+actions. `--route-policy path/to/route_policy.json` can override the default route
+policy thresholds for eval or runtime.
 
 ## Формат входа
 
@@ -156,6 +214,11 @@ IO adapter нормализует поля `prompt`, `query`, `question`, `input
 make test
 make lint
 make eval
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode local_only
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl --failure-report-output output/router_failures.json --calibration-output output/router_calibration.json
 make docker-build
 make docker-smoke
 ```

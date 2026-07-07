@@ -3,6 +3,12 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
+
+from tokentriage.route_policy import RoutePolicy, route_policy_from_thresholds
+
+RunMode = Literal["router", "local_only", "remote_all"]
+RUN_MODES: tuple[RunMode, ...] = ("router", "local_only", "remote_all")
 
 
 def env_bool(name: str, default: bool) -> bool:
@@ -26,6 +32,13 @@ def parse_allowed_models(raw: str) -> tuple[str, ...]:
     return tuple(item.strip() for item in raw.split(",") if item.strip())
 
 
+def parse_run_mode(raw: str) -> RunMode:
+    value = raw.strip().lower()
+    if value in RUN_MODES:
+        return value  # type: ignore[return-value]
+    return "router"
+
+
 def load_thresholds() -> dict[str, float]:
     return {
         "math": env_float("THRESHOLD_MATH", 0.92),
@@ -46,6 +59,7 @@ class Settings:
     input_path: Path = field(default_factory=lambda: Path(os.getenv("INPUT_PATH", "/input/tasks.json")))
     output_path: Path = field(default_factory=lambda: Path(os.getenv("OUTPUT_PATH", "/output/results.json")))
     include_debug_metadata: bool = field(default_factory=lambda: env_bool("INCLUDE_DEBUG_METADATA", False))
+    run_mode: RunMode = field(default_factory=lambda: parse_run_mode(os.getenv("RUN_MODE", "router")))
     allow_remote: bool = field(default_factory=lambda: env_bool("ALLOW_REMOTE", True))
     fireworks_api_key: str = field(default_factory=lambda: os.getenv("FIREWORKS_API_KEY", ""))
     fireworks_base_url: str = field(
@@ -56,6 +70,7 @@ class Settings:
     local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))
     local_model_path: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PATH", ""))
     thresholds: dict[str, float] = field(default_factory=load_thresholds)
+    route_policy: RoutePolicy = field(default_factory=lambda: route_policy_from_thresholds(load_thresholds()))
 
     @property
     def remote_model_name(self) -> str:
@@ -67,4 +82,9 @@ class Settings:
 
     @property
     def remote_enabled(self) -> bool:
-        return self.allow_remote and bool(self.fireworks_api_key) and bool(self.remote_model_name)
+        return (
+            self.allow_remote
+            and bool(self.fireworks_api_key)
+            and bool(self.fireworks_base_url)
+            and bool(self.remote_model_name)
+        )

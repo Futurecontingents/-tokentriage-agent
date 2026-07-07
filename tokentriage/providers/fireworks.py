@@ -20,17 +20,16 @@ class FireworksProvider:
         self.timeout_seconds = timeout_seconds
 
     def solve(self, task: Task) -> CandidateAnswer:
-        if not self.settings.remote_enabled:
-            raise RemoteUnavailable("Fireworks remote is disabled or missing FIREWORKS_API_KEY/model")
+        self._ensure_configured()
 
         model = self.settings.remote_model_name
         url = self.settings.fireworks_base_url.rstrip("/") + "/chat/completions"
         system = (
             "You are a concise benchmark solver. "
-            "Return only valid JSON matching this schema: {\"answer\": <final answer>} . "
-            "Do not include explanations unless the task explicitly asks for them."
+            "Return only JSON matching: {\"answer\": <final answer>}. "
+            "Do not include extra keys or explanations."
         )
-        user = f"Task type: {task.task_type}\nTask:\n{task.prompt}"
+        user = f"Task type: {task.task_type}\nTask: {task.prompt}"
 
         payload: dict[str, Any] = {
             "model": model,
@@ -40,16 +39,23 @@ class FireworksProvider:
             ],
             "temperature": 0,
             "max_tokens": self.max_tokens_for(task.task_type),
+            "response_format": {"type": "json_object"},
         }
         headers = {
             "Authorization": f"Bearer {self.settings.fireworks_api_key}",
             "Content-Type": "application/json",
         }
 
-        response = requests.post(url, headers=headers, json=payload, timeout=self.timeout_seconds)
-        response.raise_for_status()
-        data = response.json()
-        content = data["choices"][0]["message"]["content"]
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=self.timeout_seconds)
+            response.raise_for_status()
+            data = response.json()
+            content = data["choices"][0]["message"]["content"]
+        except requests.RequestException as exc:
+            raise RemoteUnavailable(f"Fireworks request failed: {type(exc).__name__}") from exc
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            raise RemoteUnavailable("Fireworks response did not match expected chat schema") from exc
+
         answer = parse_answer(content)
         return CandidateAnswer(
             answer=answer,
@@ -61,13 +67,28 @@ class FireworksProvider:
 
     @staticmethod
     def max_tokens_for(task_type: str) -> int:
-        if task_type in {"sentiment", "math", "ner", "formatting"}:
+        if task_type in {"sentiment", "math"}:
+            return 64
+        if task_type in {"ner", "formatting"}:
             return 128
         if task_type in {"summarization", "factual_qa", "logic"}:
-            return 384
+            return 256
         if task_type in {"code_debug", "code_generation"}:
-            return 768
-        return 384
+            return 512
+        return 256
+
+    def _ensure_configured(self) -> None:
+        if not self.settings.allow_remote:
+            raise RemoteUnavailable("Fireworks remote is disabled by ALLOW_REMOTE=false")
+        missing: list[str] = []
+        if not self.settings.fireworks_api_key:
+            missing.append("FIREWORKS_API_KEY")
+        if not self.settings.fireworks_base_url:
+            missing.append("FIREWORKS_BASE_URL")
+        if not self.settings.remote_model_name:
+            missing.append("ALLOWED_MODELS or FIREWORKS_MODEL")
+        if missing:
+            raise RemoteUnavailable("Fireworks remote is not configured: missing " + ", ".join(missing))
 
 
 def parse_answer(content: str) -> Any:

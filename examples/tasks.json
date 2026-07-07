@@ -1,0 +1,38 @@
+[
+  {
+    "task_id": "math-1",
+    "type": "math",
+    "prompt": "What is 12 + 30 / 3?",
+    "expected": "22"
+  },
+  {
+    "task_id": "sentiment-1",
+    "type": "sentiment",
+    "prompt": "Classify the sentiment as positive, negative, or neutral: I love this excellent model.",
+    "expected": "positive"
+  },
+  {
+    "task_id": "ner-1",
+    "type": "ner",
+    "prompt": "Extract named entities: Ada Lovelace worked with Charles Babbage in London.",
+    "expected": ["Ada Lovelace", "Charles Babbage", "London"]
+  },
+  {
+    "task_id": "summary-1",
+    "type": "summarization",
+    "prompt": "Summarize: The router first tries deterministic solvers. Then it uses a local model. If verification fails, it calls Fireworks. This reduces paid token usage.",
+    "expected": "The router first tries deterministic solvers. Then it uses a local model."
+  },
+  {
+    "task_id": "format-1",
+    "type": "formatting",
+    "prompt": "Return this JSON object as valid JSON: {\"answer\": 42}",
+    "expected": {"answer": 42}
+  },
+  {
+    "task_id": "qa-1",
+    "type": "factual_qa",
+    "prompt": "Who wrote Pride and Prejudice?",
+    "expected": "Jane Austen"
+  }
+]

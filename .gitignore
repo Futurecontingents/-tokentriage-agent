@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual envs
+.venv/
+venv/
+
+# Secrets
+.env
+*.key
+*.pem
+
+# Runtime IO
+output/
+/input/
+/output/
+*.log
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local model artifacts
+models/
+*.gguf
+*.safetensors
+*.pt
+*.bin

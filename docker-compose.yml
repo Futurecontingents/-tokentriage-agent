@@ -1,0 +1,8 @@
+services:
+  tokentriage:
+    build: .
+    env_file:
+      - .env.example
+    volumes:
+      - ./examples:/input:ro
+      - ./output:/output

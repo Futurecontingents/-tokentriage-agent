@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
+from pathlib import Path
 
+from tokentriage.eval.metrics import summarize_results
 from tokentriage.io_contract import load_tasks, write_results
 from tokentriage.schemas import Result
 
@@ -45,3 +48,39 @@ def test_write_results_debug_keeps_official_task_id_key(tmp_path):
     assert payload[0]["task_id"] == "1"
     assert "id" not in payload[0]
     assert payload[0]["route"] == "test"
+
+
+def test_extended_fixture_loads_and_covers_required_task_types():
+    tasks = load_tasks(Path("examples/tasks_extended.json"))
+    raw_distribution = Counter(task.raw["task_type"] for task in tasks)
+
+    assert len(tasks) == 45
+    assert all("expected_answer" in task.raw for task in tasks)
+    for task_type in (
+        "math",
+        "formatting",
+        "sentiment",
+        "ner",
+        "factual_qa",
+        "summarization",
+        "code_debug",
+        "logic",
+        "unknown",
+    ):
+        assert raw_distribution[task_type] > 0
+
+
+def test_eval_scoring_accepts_expected_answer_fixture_key():
+    summary = summarize_results(
+        [],
+        [],
+    )
+    assert summary["scored"] == 0
+
+    tasks = load_tasks(Path("examples/tasks_extended.json"))
+    result = Result(id=tasks[0].id, answer=tasks[0].raw["expected_answer"], route="deterministic_test", confidence=1.0)
+
+    scored = summarize_results([tasks[0]], [result])
+
+    assert scored["scored"] == 1
+    assert scored["correct"] == 1

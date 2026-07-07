@@ -74,6 +74,42 @@ python -m tokentriage.eval.run_eval \
   --calibration-output output/remote_all_calibration.json
 ```
 
+Extended synthetic fixture eval:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode router \
+  --metrics-output output/router_extended_metrics.json \
+  --decision-log-output output/router_extended_decisions.jsonl \
+  --failure-report-output output/router_extended_failures.json \
+  --calibration-output output/router_extended_calibration.json
+
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode local_only \
+  --metrics-output output/local_only_extended_metrics.json \
+  --decision-log-output output/local_only_extended_decisions.jsonl \
+  --failure-report-output output/local_only_extended_failures.json \
+  --calibration-output output/local_only_extended_calibration.json
+
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode remote_all \
+  --metrics-output output/remote_all_extended_metrics.json \
+  --decision-log-output output/remote_all_extended_decisions.jsonl \
+  --failure-report-output output/remote_all_extended_failures.json \
+  --calibration-output output/remote_all_extended_calibration.json
+```
+
+For local dry-runs that must not call Fireworks, blank provider env vars for the
+command:
+
+```bash
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
+python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode remote_all
+```
+
 Modes:
 
 - `router`: default local-first cascade with Fireworks fallback only when needed.

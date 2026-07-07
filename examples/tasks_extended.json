@@ -1,0 +1,272 @@
+[
+  {
+    "task_id": "ext-math-001",
+    "task_type": "math",
+    "prompt": "Calculate 8 * (3 + 2).",
+    "expected_answer": "40"
+  },
+  {
+    "task_id": "ext-math-002",
+    "task_type": "math",
+    "prompt": "What is 15% of 200?",
+    "expected_answer": "30"
+  },
+  {
+    "task_id": "ext-math-003",
+    "task_type": "math",
+    "prompt": "What is 80 increased by 25%?",
+    "expected_answer": "100"
+  },
+  {
+    "task_id": "ext-math-004",
+    "task_type": "math",
+    "prompt": "20 is what percent of 80?",
+    "expected_answer": "25%"
+  },
+  {
+    "task_id": "ext-math-005",
+    "task_type": "math",
+    "prompt": "Calculate 4 km + 3 km.",
+    "expected_answer": "7 km"
+  },
+  {
+    "task_id": "ext-math-006",
+    "task_type": "math",
+    "prompt": "Mia has 7 apples and buys 5 more. How many apples does Mia have?",
+    "expected_answer": "12 apples"
+  },
+  {
+    "task_id": "ext-math-007",
+    "task_type": "math",
+    "prompt": "A box has 12 pens and gives away 4. How many pens remain?",
+    "expected_answer": "8 pens"
+  },
+  {
+    "task_id": "ext-math-008",
+    "task_type": "math",
+    "prompt": "What is 144 / 12 + 6?",
+    "expected_answer": "18"
+  },
+  {
+    "task_id": "ext-format-001",
+    "task_type": "formatting",
+    "prompt": "Return this JSON object as valid JSON: {\"status\": \"ok\", \"count\": 3}",
+    "expected_answer": {"count": 3, "status": "ok"}
+  },
+  {
+    "task_id": "ext-format-002",
+    "task_type": "formatting",
+    "prompt": "Convert to lowercase: Mixed CASE Text",
+    "expected_answer": "mixed case text"
+  },
+  {
+    "task_id": "ext-format-003",
+    "task_type": "formatting",
+    "prompt": "Convert to uppercase: route log",
+    "expected_answer": "ROUTE LOG"
+  },
+  {
+    "task_id": "ext-format-004",
+    "task_type": "formatting",
+    "prompt": "Convert to title case: local router baseline",
+    "expected_answer": "Local Router Baseline"
+  },
+  {
+    "task_id": "ext-format-005",
+    "task_type": "formatting",
+    "prompt": "Extract comma-separated items: red, blue, green",
+    "expected_answer": ["red", "blue", "green"]
+  },
+  {
+    "task_id": "ext-format-006",
+    "task_type": "formatting",
+    "prompt": "Extract field name from JSON: {\"name\": \"Ada\", \"role\": \"analyst\"}",
+    "expected_answer": "Ada"
+  },
+  {
+    "task_id": "ext-sentiment-001",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The interface is delightful and smooth.",
+    "expected_answer": "positive"
+  },
+  {
+    "task_id": "ext-sentiment-002",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The run was broken and frustrating.",
+    "expected_answer": "negative"
+  },
+  {
+    "task_id": "ext-sentiment-003",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is okay and average.",
+    "expected_answer": "neutral"
+  },
+  {
+    "task_id": "ext-sentiment-004",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment: The result is not good.",
+    "expected_answer": "negative"
+  },
+  {
+    "task_id": "ext-sentiment-005",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment: The patch is not bad.",
+    "expected_answer": "positive"
+  },
+  {
+    "task_id": "ext-ner-001",
+    "task_type": "ner",
+    "prompt": "Extract named entities: Ada Lovelace met Grace Hopper in Paris.",
+    "expected_answer": ["Ada Lovelace", "Grace Hopper", "Paris"]
+  },
+  {
+    "task_id": "ext-ner-002",
+    "task_type": "ner",
+    "prompt": "Extract emails: Contact ana@example.com for the schedule.",
+    "expected_answer": ["ana@example.com"]
+  },
+  {
+    "task_id": "ext-ner-003",
+    "task_type": "ner",
+    "prompt": "Extract URLs: Visit https://example.com/status for updates.",
+    "expected_answer": ["https://example.com/status"]
+  },
+  {
+    "task_id": "ext-ner-004",
+    "task_type": "ner",
+    "prompt": "Extract named entities: The review happened on June 4, 2026.",
+    "expected_answer": ["June 4, 2026"]
+  },
+  {
+    "task_id": "ext-ner-005",
+    "task_type": "ner",
+    "prompt": "Extract named entities: OpenAI opened an office in London.",
+    "expected_answer": ["OpenAI", "London"]
+  },
+  {
+    "task_id": "ext-factual-001",
+    "task_type": "factual_qa",
+    "prompt": "What is the capital of France?",
+    "expected_answer": "Paris"
+  },
+  {
+    "task_id": "ext-factual-002",
+    "task_type": "factual_qa",
+    "prompt": "Who wrote Pride and Prejudice?",
+    "expected_answer": "Jane Austen"
+  },
+  {
+    "task_id": "ext-factual-003",
+    "task_type": "factual_qa",
+    "prompt": "What planet is known as the Red Planet?",
+    "expected_answer": "Mars"
+  },
+  {
+    "task_id": "ext-factual-004",
+    "task_type": "factual_qa",
+    "prompt": "The answer is Nimbus. What is the project codename?",
+    "expected_answer": "Nimbus"
+  },
+  {
+    "task_id": "ext-factual-005",
+    "task_type": "factual_qa",
+    "prompt": "The release city is called Seoul. What city is the release city?",
+    "expected_answer": "Seoul"
+  },
+  {
+    "task_id": "ext-summary-001",
+    "task_type": "summarization",
+    "prompt": "Summarize in one sentence: The router checks local solvers first. Remote fallback is reserved for low confidence.",
+    "expected_answer": "The router checks local solvers first."
+  },
+  {
+    "task_id": "ext-summary-002",
+    "task_type": "summarization",
+    "prompt": "Summarize: Metrics show which route answered. Decision logs explain why. Calibration groups failures by type.",
+    "expected_answer": "Metrics show which route answered. Decision logs explain why."
+  },
+  {
+    "task_id": "ext-summary-003",
+    "task_type": "summarization",
+    "prompt": "Summarize the key point: Logs expose route choices. They also help tuning. Therefore failures should be grouped by type.",
+    "expected_answer": "Therefore failures should be grouped by type."
+  },
+  {
+    "task_id": "ext-summary-004",
+    "task_type": "summarization",
+    "prompt": "TL;DR: Tests pass. Docs updated.",
+    "expected_answer": "Tests pass."
+  },
+  {
+    "task_id": "ext-code-001",
+    "task_type": "code_debug",
+    "prompt": "Debug this Python syntax error: ```python\nif x > 3\n    print(x)\n```",
+    "expected_answer": "SyntaxError: missing colon"
+  },
+  {
+    "task_id": "ext-code-002",
+    "task_type": "code_debug",
+    "prompt": "Debug this Python code: ```python\nprint((2 + 3)\n```",
+    "expected_answer": "SyntaxError: unclosed bracket"
+  },
+  {
+    "task_id": "ext-code-003",
+    "task_type": "code_debug",
+    "prompt": "What is the output of this Python code: print(2 + 3 * 4)",
+    "expected_answer": "14"
+  },
+  {
+    "task_id": "ext-code-004",
+    "task_type": "code_debug",
+    "prompt": "Debug this Python code: ```python\ndef broken(\n    return 1\n```",
+    "expected_answer": "SyntaxError: unclosed bracket"
+  },
+  {
+    "task_id": "ext-logic-001",
+    "task_type": "logic",
+    "prompt": "Logic: All cats are mammals. All mammals are animals. Are all cats animals?",
+    "expected_answer": "yes"
+  },
+  {
+    "task_id": "ext-logic-002",
+    "task_type": "logic",
+    "prompt": "Logic: If rain then wet. rain is true. Is wet true?",
+    "expected_answer": "yes"
+  },
+  {
+    "task_id": "ext-logic-003",
+    "task_type": "logic",
+    "prompt": "Logic: If switch on then light glows. not switch on. Can we conclude light glows?",
+    "expected_answer": "no"
+  },
+  {
+    "task_id": "ext-logic-004",
+    "task_type": "logic",
+    "prompt": "Logic: Either alpha or beta. not alpha. Is beta true?",
+    "expected_answer": "yes"
+  },
+  {
+    "task_id": "ext-mixed-001",
+    "task_type": "unknown",
+    "prompt": "What is 5 + 5?",
+    "expected_answer": "10"
+  },
+  {
+    "task_id": "ext-mixed-002",
+    "task_type": "unknown",
+    "prompt": "Convert to uppercase: route log",
+    "expected_answer": "ROUTE LOG"
+  },
+  {
+    "task_id": "ext-mixed-003",
+    "task_type": "unknown",
+    "prompt": "Extract named entities: Ravi Patel visited Madrid.",
+    "expected_answer": ["Ravi Patel", "Madrid"]
+  },
+  {
+    "task_id": "ext-mixed-004",
+    "task_type": "unknown",
+    "prompt": "This benchmark item needs external judgment that is not present locally.",
+    "expected_answer": "requires_remote"
+  }
+]

@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from tokentriage.decision_log import RouteDecision
-from tokentriage.eval.metrics import answer_matches
+from tokentriage.eval.metrics import answer_matches, expected_answer
 from tokentriage.schemas import Result, Task
 
 
@@ -23,7 +23,7 @@ def build_failure_report(tasks: list[Task], results: list[Result], decisions: li
     for task in tasks:
         result = by_id.get(task.id)
         decision = decision_by_id.get(task.id)
-        expected = task.raw.get("expected") or task.raw.get("answer")
+        expected = expected_answer(task)
         is_correct = bool(result and expected is not None and answer_matches(result.answer, expected))
         if is_correct:
             correct += 1

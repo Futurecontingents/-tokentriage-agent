@@ -11,16 +11,17 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-003 | done | P0 | Codex | Add `remote_all` baseline mode | `--mode` supports `router`, `local_only`, `remote_all`; mocked tests cover provider behavior; eval report records dry-run baseline status. |
 | TASK-004 | done | P0 | Codex | Add token accounting and route decision logs | `--metrics-output` and `--decision-log-output` write aggregate JSON and per-task JSONL; tests cover estimator, dry-run remote tokens, provider usage, and public output contract. |
 | TASK-005 | done | P0 | Codex | Route threshold calibration | Central route policy exists; eval can write failure and calibration reports; examples report current dry-run suggestions without claiming real remote quality. |
-| TASK-006 | todo | P0 | Codex | Deterministic solver improvements | Improve math/word-problem and other high-confidence local solvers with regression tests. |
+| TASK-006 | done | P0 | Codex | Deterministic solver improvements | `examples/tasks_extended.json` has 45 synthetic tasks; deterministic solvers improved for math, formatting, sentiment, NER, factual QA, summarization, code_debug, and logic; tests/evals pass. |
 | TASK-007 | todo | P0 | Codex | Real Fireworks credentialed eval | Run `router` and `remote_all` with harness-style Fireworks env vars and record actual provider token usage. |
 | TASK-008 | todo | P0 | Codex | Local LLM backend adapter | Add selectable local model backend without hard dependency unless documented. |
-| TASK-009 | todo | P1 | Codex | Add schema-constrained Fireworks response parser | Invalid JSON retry strategy documented and tested with mocked provider. |
+| TASK-009 | todo | P1 | Codex | Threshold tuning using real `remote_all` baseline | Compare credentialed `router` vs `remote_all`, then tune route policy thresholds from real quality/cost data. |
 | TASK-010 | done | P1 | Codex | Add route log export | Completed via TASK-004 decision JSONL output. |
 | TASK-011 | todo | P2 | Codex | Train lightweight router classifier | Uses eval logs; disabled by default until it beats heuristic baseline. |
 | TASK-012 | todo | P2 | Codex | Add semantic cache experiment | Must prove no accuracy regression before enabling. |
 | TASK-013 | done | P1 | Codex | Add provider token accounting from Fireworks usage | Completed via TASK-004 metrics and decision records. |
 | TASK-014 | done | P1 | Codex | Add structured route decision logs | Completed via TASK-004 decision JSONL output. |
 | TASK-015 | todo | P1 | Codex | Add code task sandbox verifier | Syntax compile, optional tests, forbidden import checks. |
+| TASK-016 | todo | P1 | Codex | Add schema-constrained Fireworks response parser | Invalid JSON retry strategy documented and tested with mocked provider. |
 
 ## Backlog notes
 

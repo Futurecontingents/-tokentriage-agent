@@ -45,7 +45,7 @@ def test_router_returns_empty_when_no_local_and_no_remote(tmp_path):
     settings.output_path = tmp_path / "results.json"
     router = TokenEfficientRouter(settings)
 
-    result = router.solve_task(Task(id="qa", prompt="Who wrote Pride and Prejudice?", task_type="factual_qa"))
+    result = router.solve_task(Task(id="qa", prompt="Who wrote Emma?", task_type="factual_qa"))
 
     assert result.route == "no_answer"
 
@@ -100,4 +100,25 @@ def test_local_only_never_calls_remote_provider(tmp_path):
 
     result = router.solve_task(Task(id="qa", prompt="Who wrote Pride and Prejudice?"), mode="local_only")
 
-    assert result.route == "no_answer"
+    assert result.route == "deterministic_factual"
+
+
+def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path):
+    settings = Settings()
+    settings.output_path = tmp_path / "results.json"
+    router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
+    tasks = [
+        Task(id="percent", prompt="What is 15% of 200?", task_type="math"),
+        Task(id="case", prompt="Convert to uppercase: route log", task_type="formatting"),
+        Task(id="code", prompt="What is the output of this Python code: print(2 + 3 * 4)", task_type="code_debug"),
+        Task(
+            id="logic",
+            prompt="Logic: All cats are mammals. All mammals are animals. Are all cats animals?",
+            task_type="logic",
+        ),
+    ]
+
+    results = [router.solve_task(task, mode="local_only") for task in tasks]
+
+    assert [result.answer for result in results] == ["30", "ROUTE LOG", "14", "yes"]
+    assert all(result.route.startswith("deterministic_") for result in results)

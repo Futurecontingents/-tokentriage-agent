@@ -141,6 +141,20 @@ accuracy, estimated tokens per correct answer, unavailable rate, and suggested n
 actions. `--route-policy path/to/route_policy.json` can override the default route
 policy thresholds for eval or runtime.
 
+The larger synthetic local benchmark is `examples/tasks_extended.json`. It uses
+`expected_answer` for eval scoring and covers math, formatting, sentiment, NER,
+factual QA, summarization, code debugging, logic, and unknown/mixed tasks:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode router \
+  --metrics-output output/router_extended_metrics.json \
+  --decision-log-output output/router_extended_decisions.jsonl \
+  --failure-report-output output/router_extended_failures.json \
+  --calibration-output output/router_extended_calibration.json
+```
+
 ## Формат входа
 
 Official Track 1 harness shape:
@@ -219,6 +233,7 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json --mode local_onl
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl --failure-report-output output/router_failures.json --calibration-output output/router_calibration.json
+python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_extended_metrics.json --decision-log-output output/router_extended_decisions.jsonl --failure-report-output output/router_extended_failures.json --calibration-output output/router_extended_calibration.json
 make docker-build
 make docker-smoke
 ```
@@ -227,7 +242,6 @@ make docker-smoke
 
 1. Проверить настоящий participant guide и точный IO contract.
 2. Подключить разрешённую локальную модель Gemma/ROCm или quantized CPU fallback.
-3. Прогнать `remote_all` baseline.
-4. Добавить hidden-like локальный eval dataset.
-5. Настроить thresholds per task type.
-6. Обучить lightweight router на логах `local_correct / remote_needed`.
+3. Прогнать credentialed `remote_all` baseline.
+4. Настроить thresholds per task type по реальному remote baseline.
+5. Обучить lightweight router на логах `local_correct / remote_needed`.

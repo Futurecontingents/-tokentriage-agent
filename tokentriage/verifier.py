@@ -21,6 +21,9 @@ def verify_candidate(task: Task, candidate: CandidateAnswer | None) -> Verificat
         if looks_numeric(answer):
             score = max(score, 0.96)
             reasons.append("numeric_answer")
+        elif looks_numeric_with_unit(answer):
+            score = max(score, 0.94)
+            reasons.append("numeric_answer_with_unit")
         else:
             score = min(score, 0.40)
             reasons.append("math_answer_not_numeric")
@@ -56,12 +59,18 @@ def verify_candidate(task: Task, candidate: CandidateAnswer | None) -> Verificat
         if is_json_like(answer):
             score = max(score, 0.86)
             reasons.append("json_like")
+        elif candidate.metadata.get("formatting_kind") in {"case_transform", "json_field_extract"}:
+            score = max(score, candidate.confidence)
+            reasons.append(str(candidate.metadata["formatting_kind"]))
         else:
             score = min(score, 0.50)
             reasons.append("format_not_json_like")
 
     elif task.task_type in {"code_debug", "code_generation"}:
-        if "```" in str(answer) or "def " in str(answer) or "return" in str(answer):
+        if candidate.metadata.get("code_kind") in {"syntax_error", "python_output"}:
+            score = max(score, candidate.confidence)
+            reasons.append(str(candidate.metadata["code_kind"]))
+        elif "```" in str(answer) or "def " in str(answer) or "return" in str(answer):
             reasons.append("code_like")
         else:
             score = min(score, 0.55)
@@ -81,6 +90,10 @@ def accepted(task: Task, verification: VerificationResult, thresholds: dict[str,
 
 def looks_numeric(value: Any) -> bool:
     return bool(re.fullmatch(r"[-+]?\d+(?:\.\d+)?", str(value).strip()))
+
+
+def looks_numeric_with_unit(value: Any) -> bool:
+    return bool(re.fullmatch(r"[-+]?\d+(?:\.\d+)?\s*(?:%|[A-Za-z]+)", str(value).strip()))
 
 
 def is_json_like(value: Any) -> bool:

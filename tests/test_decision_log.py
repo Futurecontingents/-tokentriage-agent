@@ -50,7 +50,13 @@ def test_mocked_fireworks_usage_is_parsed_into_remote_token_counts():
 
 def test_decision_log_writes_jsonl(tmp_path):
     task = Task(id="math", prompt="What is 2 + 2?", task_type="math")
-    result = Result(id="math", answer="4", route="deterministic_math", confidence=0.98, metadata={"task_type": "math"})
+    result = Result(
+        id="math",
+        answer="4",
+        route="deterministic_math",
+        confidence=0.98,
+        metadata={"task_type": "math", "verification_reasons": ["deterministic_math", "numeric_answer"]},
+    )
     decision = build_route_decision(task, result, "local_only")
     path = tmp_path / "decisions.jsonl"
 
@@ -59,3 +65,5 @@ def test_decision_log_writes_jsonl(tmp_path):
     payload = json.loads(path.read_text(encoding="utf-8"))
     assert payload["task_id"] == "math"
     assert payload["route"] == "deterministic"
+    assert payload["solver"] == "deterministic_math"
+    assert "deterministic_math" in payload["reason"]

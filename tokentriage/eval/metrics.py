@@ -7,10 +7,20 @@ from tokentriage.decision_log import RouteDecision
 from tokentriage.schemas import Result, Task
 
 
+EXPECTED_KEYS = ("expected_answer", "expected", "answer")
+
+
 def normalize_answer(value: Any) -> str:
     if isinstance(value, (dict, list)):
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
     return " ".join(str(value).strip().lower().split())
+
+
+def expected_answer(task: Task) -> Any:
+    for key in EXPECTED_KEYS:
+        if key in task.raw:
+            return task.raw[key]
+    return None
 
 
 def answer_matches(actual: Any, expected: Any) -> bool:
@@ -30,7 +40,7 @@ def summarize_results(
     routes_breakdown: dict[str, int] = {}
 
     for task in tasks:
-        expected = task.raw.get("expected") or task.raw.get("answer")
+        expected = expected_answer(task)
         result = by_id.get(task.id)
         if result is None:
             continue

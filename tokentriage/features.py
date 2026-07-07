@@ -24,13 +24,40 @@ def extract_features(prompt: str) -> TaskFeatures:
     lower = prompt.lower()
     return TaskFeatures(
         length_chars=len(prompt),
-        has_code="```" in prompt or bool(re.search(r"\b(def|class|import|return|console\.log|function)\b", lower)),
+        has_code="```" in prompt
+        or bool(re.search(r"\b(def|class|import|return|console\.log|function|print\()\b", lower)),
         has_numbers=bool(re.search(r"\d", prompt)),
         has_equation_operator=bool(re.search(r"[+\-*/=]", prompt)),
         asks_for_summary=any(word in lower for word in ("summarize", "summary", "tl;dr", "резюм", "кратко")),
         asks_for_sentiment=any(word in lower for word in ("sentiment", "positive", "negative", "тональность", "настроение")),
-        asks_for_entities=any(word in lower for word in ("ner", "entities", "entity", "extract names", "named entities", "сущност")),
-        asks_for_json=any(word in lower for word in ("json", "schema", "format", "convert", "валидный json")),
+        asks_for_entities=any(
+            word in lower
+            for word in (
+                "ner",
+                "entities",
+                "entity",
+                "extract names",
+                "extract emails",
+                "extract urls",
+                "named entities",
+                "сущност",
+            )
+        ),
+        asks_for_json=any(
+            word in lower
+            for word in (
+                "json",
+                "schema",
+                "format",
+                "convert",
+                "lowercase",
+                "uppercase",
+                "title case",
+                "comma-separated",
+                "comma separated",
+                "валидный json",
+            )
+        ),
         asks_for_logic=any(word in lower for word in ("logic", "logical", "if and only if", "truth", "deduce", "логик")),
         asks_for_generation=any(word in lower for word in ("write code", "generate code", "implement", "напиши код", "реализуй")),
     )
@@ -45,7 +72,7 @@ def classify_task(task: Task) -> str:
     lower = prompt.lower()
     features = extract_features(prompt)
 
-    if features.has_code and any(word in lower for word in ("bug", "debug", "fix", "traceback", "error", "исправ")):
+    if features.has_code and any(word in lower for word in ("bug", "debug", "fix", "traceback", "error", "syntax", "output", "исправ")):
         return "code_debug"
     if features.has_code or features.asks_for_generation:
         return "code_generation"

@@ -148,6 +148,22 @@ Deterministic solvers have three advantages:
 
 They should stay small and task-specific. Do not turn a deterministic solver into a hidden model client.
 
+Current deterministic coverage:
+
+- math: safe arithmetic expressions, percentages, same-unit addition/subtraction,
+  and short addition/subtraction word problems;
+- formatting: JSON normalization/field extraction, case conversion, and
+  comma-separated list extraction;
+- sentiment: small positive/negative/neutral lexicon with simple negation;
+- NER: source-grounded emails, URLs, dates, and conservative title/mixed-case spans;
+- summarization: extractive first-sentence, first-two-sentence, or explicit key-sentence summaries;
+- code_debug: constrained Python syntax diagnostics and simple `print(<arithmetic>)` output;
+- factual_qa: answers explicitly stated in the prompt plus a tiny local known-facts map;
+- logic: simple transitive syllogism, modus ponens, and small either-or patterns.
+
+These solvers must never key behavior by `task_id`; fixtures are used to test
+prompt-feature generalization only.
+
 ## Local model extension point
 
 `tokentriage/models/local_llm.py` currently contains a heuristic placeholder. Replace it with a real local model backend when the target hardware/runtime is confirmed. Keep the public interface unchanged:

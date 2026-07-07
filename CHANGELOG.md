@@ -4,6 +4,9 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added `examples/tasks_extended.json` with 45 synthetic local eval tasks.
+- Expanded deterministic solver coverage for percentages, same-unit math, simple word problems, formatting transforms, sentiment negation, NER spans, extractive summaries, constrained Python diagnostics/output, tiny known-fact QA, and simple logic patterns.
+- Added eval support for `expected_answer` fixture labels.
 - Added centralized route policy defaults with optional JSON override.
 - Added failure analysis and calibration eval reports.
 - Added optional eval metrics JSON and per-task decision JSONL outputs.

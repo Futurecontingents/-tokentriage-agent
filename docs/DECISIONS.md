@@ -2,7 +2,7 @@
 
 ## ADR-001 — Use local-first cascade
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Context
@@ -160,3 +160,29 @@ permission. Keep defaults in code and support optional JSON overrides through
 - Eval calibration can recommend threshold or fallback changes without immediately
   changing defaults.
 - Policy overrides are explicit artifacts, not hidden code edits.
+
+## ADR-009 — Build extended synthetic local fixtures before real remote eval
+
+**Status:** accepted
+**Date:** 2026-07-07
+
+### Context
+
+The original six-task fixture was too small for route calibration. Running a
+credentialed Fireworks baseline before expanding local fixtures would make it
+hard to separate weak local coverage from remote quality and token-cost behavior.
+
+### Decision
+
+Add `examples/tasks_extended.json` with synthetic, safe, labeled tasks across
+math, formatting, sentiment, NER, factual QA, summarization, code debugging,
+logic, and unknown/mixed prompts. Improve only deterministic solvers that can be
+verified locally and leave risky unknown tasks for remote fallback.
+
+### Consequences
+
+- Local calibration has enough examples to surface task-type gaps before paid eval.
+- `expected_answer` is supported as an eval-only fixture key.
+- Synthetic accuracy must not be treated as hidden benchmark accuracy.
+- TASK-007 should run real `remote_all` once credentials are available, and TASK-009
+  should tune thresholds against that baseline.

@@ -4,6 +4,14 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added a harder local model benchmark suite with 80 validator-based tasks,
+  deterministic 16/32 smoke subsets, and a summary CLI for comparing benchmark
+  outputs.
+- Added local GGUF prompt controls for answer-only output, stop-sequence
+  overrides, and lightweight postprocessing for numeric, JSON, code, label,
+  and summary answers.
+- Added a quick-suite shell script plus `LOCAL_MODEL_POLICY`/policy example
+  placeholders for future GGUF selection experiments.
 - Added a validator-based local model benchmark with 121 synthetic tasks and a model-strategy tournament CLI.
 - Added an optional GGUF local model adapter that is disabled by default and fails gracefully when models or dependencies are absent.
 - Added a Gemma-via-Fireworks judge/repair/arbitration layer for uncertain medium-risk answers, using only Gemma model IDs from `ALLOWED_MODELS`.

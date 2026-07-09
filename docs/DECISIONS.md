@@ -26,7 +26,7 @@ Use a cascade:
 
 ## ADR-002 — Keep remote provider centralized
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Decision
@@ -41,7 +41,7 @@ Only `tokentriage/providers/fireworks.py` may make Fireworks requests. Solvers m
 
 ## ADR-003 — Debug metadata disabled by default
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Decision
@@ -55,7 +55,7 @@ Final output includes only `task_id` and `answer` unless debug mode is enabled.
 
 ## ADR-004 — No heavy local model dependency in scaffold
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Decision
@@ -71,7 +71,7 @@ The initial ZIP includes an interface for local LLM backends but not a bundled m
 
 ## ADR-005 — Use official Track 1 `task_id` output contract
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Context
@@ -94,7 +94,7 @@ multiple identifier keys are present.
 
 ## ADR-006 — Add `remote_all` as explicit baseline mode
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Context
@@ -118,7 +118,7 @@ controlled `remote_unavailable` dry-run results without network calls.
 
 ## ADR-007 — Separate public results from metrics and route logs
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Context
@@ -141,7 +141,7 @@ local estimator by default and Fireworks provider usage fields when present.
 
 ## ADR-008 — Centralize route policy before tuning thresholds
 
-**Status:** accepted  
+**Status:** accepted
 **Date:** 2026-07-07
 
 ### Context
@@ -281,3 +281,32 @@ answers, selecting only Gemma model IDs from `ALLOWED_MODELS`.
   must be calibrated because it spends Fireworks tokens.
 - Validators are synthetic benchmark tooling and must not be reported as hidden
   leaderboard results.
+
+## ADR-013 — Add hard local benchmark suite and answer-only GGUF controls
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+The original validator benchmark was useful but still relatively soft. Local GGUF
+iteration also needed clearer terminal progress, stop-sequence control, and a
+single place to compare multiple benchmark outputs without re-running the world.
+
+### Decision
+
+Add a harder validator suite at `benchmarks/hard_model_benchmark_tasks.json`
+with deterministic `16` and `32` prefix subsets for quick smoke checks. Keep the
+local GGUF prompt answer-only, allow stop sequences from `LOCAL_GGUF_STOP_SEQUENCES`,
+and postprocess numeric, label, JSON, code, and summary outputs before validation.
+Add `scripts/summarize_benchmark_results.py` plus a small quick-suite shell
+wrapper for reproducible local benchmarking. Reserve `LOCAL_MODEL_POLICY` as a
+documented placeholder for future policy-driven GGUF selection.
+
+### Consequences
+
+- Local GGUF benchmarking is easier to inspect while it runs.
+- Format instability becomes visible in aggregate metrics instead of being hidden
+  inside raw model text.
+- The hard benchmark remains calibration infrastructure, not hidden leaderboard
+  evidence.

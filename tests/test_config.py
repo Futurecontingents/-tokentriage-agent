@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from tokentriage.config import Settings, parse_stop_sequences
+
+
+def test_parse_stop_sequences_supports_json_and_delimited_inputs():
+    assert parse_stop_sequences('["<stop-1>", "<stop-2>"]') == ("<stop-1>", "<stop-2>")
+    assert parse_stop_sequences("<stop-1>||<stop-2>,<stop-3>\n<stop-4>") == (
+        "<stop-1>",
+        "<stop-2>",
+        "<stop-3>",
+        "<stop-4>",
+    )
+
+
+def test_settings_reads_local_model_policy_and_stop_sequences(monkeypatch):
+    monkeypatch.setenv("LOCAL_MODEL_POLICY", "auto")
+    monkeypatch.setenv("LOCAL_GGUF_STOP_SEQUENCES", '["END", "STOP"]')
+
+    settings = Settings()
+
+    assert settings.local_model_policy == "auto"
+    assert settings.local_gguf_stop_sequences == ("END", "STOP")

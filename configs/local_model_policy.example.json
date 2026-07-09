@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "purpose": "Example placeholder for local model policy selection.",
+  "default_policy": "disabled",
+  "policies": {
+    "disabled": {
+      "enabled": false,
+      "preferred_model_path": "",
+      "benchmark_strategy": "deterministic_only",
+      "notes": "Keep GGUF off unless you are explicitly benchmarking locally."
+    },
+    "auto": {
+      "enabled": true,
+      "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "generic_one_shot",
+      "notes": "Use a single local GGUF candidate when one is available."
+    },
+    "qwen3_balanced": {
+      "enabled": true,
+      "preferred_model_path": "models/Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "qwen3_one_shot",
+      "notes": "Balanced local candidate for harder structured tasks."
+    },
+    "phi_strong": {
+      "enabled": true,
+      "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "phi_one_shot",
+      "notes": "Fast local baseline for quick smoke runs."
+    }
+  }
+}

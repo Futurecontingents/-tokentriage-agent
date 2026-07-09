@@ -35,6 +35,29 @@ validator types:
 - `regex_match`
 - `any_of`
 
+## Hard Benchmark Suite
+
+`benchmarks/hard_model_benchmark_tasks.json` is a harder validator-driven suite
+with 80 tasks across eight categories:
+
+- multi-step word problems;
+- logic puzzles;
+- code generation;
+- code debugging;
+- summarization with strict constraints;
+- structured NER;
+- formatting / JSON;
+- unknown / mixed.
+
+Two deterministic prefix subsets are checked in with the repository:
+
+- `benchmarks/hard_model_benchmark_tasks_16.json`
+- `benchmarks/hard_model_benchmark_tasks_32.json`
+
+These subsets keep the category mix balanced for quick smoke checks while still
+exercising the prompt and postprocessing path. They are calibration fixtures, not
+hidden leaderboard claims.
+
 ## Local Strategy Tournament
 
 Run deterministic-only first:
@@ -79,6 +102,26 @@ Long runs should usually start with `--limit` and `--progress-every 1` (the
 default) so you can see whether the model is loading, generating, or timing out.
 Add `--verbose` for raw candidate details, and use `--no-continue-on-error`
 only when you want a hard stop on the first model failure.
+
+The runner also accepts `--stop-sequence` overrides. It feeds the local GGUF
+adapter an answer-only prompt and postprocesses selected answers to trim numeric,
+label, JSON, code, and summary outputs into the expected benchmark shape.
+
+Use the quick-suite wrapper for a compact local smoke run:
+
+```bash
+MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+scripts/run_local_model_quick_suite.sh
+```
+
+To compare several benchmark runs, summarize the generated JSON outputs:
+
+```bash
+python scripts/summarize_benchmark_results.py \
+  output/local_model_quick_suite/deterministic_only_16.json \
+  output/local_model_quick_suite/generic_one_shot_16.json \
+  output/local_model_quick_suite/generic_majority_3_32.json
+```
 
 ## Docker Benchmark Mode
 
@@ -138,7 +181,9 @@ The benchmark script writes per-task records and aggregate metrics:
 - timeout/error flags;
 - disagreement flag for multi-sample strategies;
 - accuracy by category;
+- hard-category score for the eight-category hard benchmark;
+- format failure rate and disagreement rate for format-sensitive runs;
 - valid output rate;
 - p50/p95 latency;
 - estimated max tasks in 10 minutes;
-- recommendation: `viable`, `risky`, `too_slow`, or `too_inaccurate`.
+- recommendation: `viable`, `risky`, `too_slow`, `too_inaccurate`, or `format_unstable`.

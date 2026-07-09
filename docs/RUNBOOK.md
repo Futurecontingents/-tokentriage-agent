@@ -229,6 +229,24 @@ For long benchmark sessions, use `--limit` to sanity-check a small slice first,
 error. Progress and load messages print with `flush=True`, so Ctrl+C leaves a
 partial report behind whenever the process can catch it cleanly.
 
+The hard benchmark suite uses the 80-task master file plus deterministic 16 and
+32 task subsets. A compact smoke run is available through the quick-suite shell
+wrapper:
+
+```bash
+MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+scripts/run_local_model_quick_suite.sh
+```
+
+You can also summarize multiple outputs after a manual benchmark session:
+
+```bash
+python scripts/summarize_benchmark_results.py \
+  output/local_model_quick_suite/deterministic_only_16.json \
+  output/local_model_quick_suite/generic_one_shot_16.json \
+  output/local_model_quick_suite/generic_majority_3_32.json
+```
+
 Docker benchmark with a volume-mounted model:
 
 ```bash

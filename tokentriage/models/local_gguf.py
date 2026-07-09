@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from tokentriage.config import Settings
+from tokentriage.config import DEFAULT_LOCAL_GGUF_STOP_SEQUENCES, Settings
+from tokentriage.local_postprocess import postprocess_answer
 from tokentriage.schemas import CandidateAnswer, Task
 
 
@@ -18,6 +19,7 @@ class LocalGGUFConfig:
     max_tokens: int = 96
     timeout_s: float = 18.0
     temperature: float = 0.0
+    stop_sequences: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES
 
     @classmethod
     def from_settings(cls, settings: Settings) -> LocalGGUFConfig:
@@ -29,6 +31,7 @@ class LocalGGUFConfig:
             max_tokens=settings.local_gguf_max_tokens,
             timeout_s=settings.local_gguf_timeout_s,
             temperature=settings.local_gguf_temperature,
+            stop_sequences=settings.local_gguf_stop_sequences,
         )
 
 
@@ -54,7 +57,7 @@ class LocalGGUFSolver:
                     build_local_prompt(task),
                     max_tokens=self.config.max_tokens,
                     temperature=self.config.temperature,
-                    stop=["</s>", "\n\n\n"],
+                    stop=list(self.config.stop_sequences),
                 )
         except TimeoutError:
             self.last_error = "local_gguf_timeout"
@@ -67,6 +70,7 @@ class LocalGGUFSolver:
             return None
 
         answer = extract_llama_text(output)
+        answer = postprocess_answer(answer, task_type=task.task_type)
         if not answer:
             self.last_error = "local_gguf_empty_output"
             return None
@@ -79,6 +83,7 @@ class LocalGGUFSolver:
                 "model_path": Path(self.config.model_path).name,
                 "max_tokens": self.config.max_tokens,
                 "temperature": self.config.temperature,
+                "stop_sequences": list(self.config.stop_sequences),
             },
         )
 
@@ -130,16 +135,31 @@ class LocalGGUFSolver:
 
 def build_local_prompt(task: Task) -> str:
     task_type = task.task_type or "unknown"
-    instruction = "Answer directly. Keep the output short."
-    if task_type == "code_generation":
-        instruction = "Return code only. Do not use markdown."
-    elif task_type in {"formatting", "ner"}:
-        instruction = "Obey the requested format. Return JSON only if JSON is requested."
-    elif task_type == "math":
-        instruction = "Return only the final value unless a unit is requested."
-    elif task_type == "summarization":
-        instruction = "Obey the requested length and format. Do not add extra detail."
-    return f"{instruction}\nTask type: {task_type}\nTask: {task.prompt}\nAnswer:"
+    lines = [
+        "You are a strict answer-only engine.",
+        "Return only the final answer to the current task.",
+        "Do not create new tasks.",
+        "Do not include examples.",
+        "Do not explain unless the user explicitly asks.",
+    ]
+    if task_type in {"code_generation", "code_debug", "code_debugging"}:
+        lines.append("If the task asks for code, return only code.")
+    if task_type in {"formatting", "formatting_json", "structured_ner", "ner"}:
+        lines.append("If the task asks for JSON, return only compact valid JSON.")
+    if task_type in {"math", "multi_step_word_problem"}:
+        lines.append("Return only the number.")
+    if task_type in {"sentiment", "logic", "logic_puzzle"}:
+        lines.append("Return only one label.")
+    if task_type in {"summarization", "summarization_constraints"}:
+        lines.append("Obey the requested word/sentence limit exactly.")
+    lines.extend(
+        [
+            f"Task type: {task_type}",
+            f"Task: {task.prompt}",
+            "Final answer:",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def extract_llama_text(output: Any) -> str:

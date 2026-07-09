@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tokentriage.config import DEFAULT_LOCAL_GGUF_STOP_SEQUENCES, parse_stop_sequences
 from tokentriage.benchmark_validators import normalize_text, validate_answer
+from tokentriage.local_postprocess import has_continuation_artifact, postprocess_answer
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.models.local_gguf import LocalGGUFConfig, LocalGGUFSolver
 from tokentriage.schemas import CandidateAnswer, Task
@@ -29,6 +31,25 @@ STRATEGIES: dict[str, tuple[int, tuple[float, ...]]] = {
     "generic_majority_3": (3, (0.0, 0.4, 0.8)),
 }
 
+HARD_BENCHMARK_CATEGORIES: tuple[str, ...] = (
+    "multi_step_word_problem",
+    "logic_puzzle",
+    "code_generation",
+    "code_debugging",
+    "summarization_constraints",
+    "structured_ner",
+    "formatting_json",
+    "unknown_mixed",
+)
+
+FORMAT_SENSITIVE_CATEGORIES: tuple[str, ...] = (
+    "code_generation",
+    "code_debugging",
+    "summarization_constraints",
+    "structured_ner",
+    "formatting_json",
+)
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Benchmark local model strategies against validator tasks")
@@ -40,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--category", default="")
     parser.add_argument("--progress-every", type=positive_int, default=1)
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--stop-sequence", action="append", default=[])
     parser.add_argument(
         "--continue-on-error",
         action=argparse.BooleanOptionalAction,
@@ -58,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         limit=args.limit,
         category=args.category,
     )
+    stop_sequences = resolve_stop_sequences(args.stop_sequence)
     records, interrupted = run_strategy(
         tasks=tasks,
         strategy=args.strategy,
@@ -66,12 +89,18 @@ def main(argv: list[str] | None = None) -> int:
         threads=args.threads,
         max_tokens=args.max_tokens,
         timeout_s=args.timeout_s,
+        stop_sequences=stop_sequences,
         progress_every=args.progress_every,
         verbose=args.verbose,
         continue_on_error=args.continue_on_error,
         output_path=args.output,
     )
     payload = {
+        "strategy": args.strategy,
+        "model_path": str(args.model_path) if str(args.model_path) else "",
+        "limit": args.limit,
+        "category": args.category,
+        "stop_sequences": list(stop_sequences),
         "tasks": records,
         "aggregate": aggregate_records(records),
         "interrupted": interrupted,
@@ -108,6 +137,7 @@ def run_strategy(
     threads: int,
     max_tokens: int,
     timeout_s: float,
+    stop_sequences: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES,
     progress_every: int = 1,
     verbose: bool = False,
     continue_on_error: bool = True,
@@ -127,6 +157,7 @@ def run_strategy(
                 max_tokens=max_tokens,
                 timeout_s=timeout_s,
                 temperature=0.0,
+                stop_sequences=stop_sequences,
             )
         )
         print(
@@ -153,6 +184,19 @@ def run_strategy(
     records: list[dict[str, Any]] = []
     first_generation_announced = False
 
+    def announce_first_generation(task: Task) -> None:
+        nonlocal first_generation_announced
+        if first_generation_announced:
+            return
+        model_name = model_path.name if str(model_path) else ""
+        print(
+            f"[0/{total}] before first generation category={task.task_type} "
+            f"task_id={task.id} strategy={strategy} model={model_name}",
+            file=sys.stderr,
+            flush=True,
+        )
+        first_generation_announced = True
+
     try:
         for index, raw in enumerate(tasks, start=1):
             task = Task(
@@ -170,18 +214,9 @@ def run_strategy(
                 samples,
                 temperatures,
                 solver,
-                announce_first_generation=make_generation_announcer(
-                    index,
-                    total,
-                    task,
-                    strategy,
-                    model_path,
-                    verbose,
-                    first_generation_announced,
-                ),
+                announce_first_generation=announce_first_generation,
                 continue_on_error=continue_on_error,
             )
-            first_generation_announced = first_generation_announced or bool(record["raw_candidate_answers"])
             records.append(record)
             print(format_task_result(record), file=sys.stderr, flush=True)
             if verbose:
@@ -191,6 +226,8 @@ def run_strategy(
     except KeyboardInterrupt:
         interrupted = True
         print("Interrupted; writing partial report.", file=sys.stderr, flush=True)
+        if output_path is not None:
+            write_report(output_path, {"tasks": records, "aggregate": aggregate_records(records), "interrupted": True})
     return records, interrupted
 
 
@@ -201,7 +238,7 @@ def run_task(
     samples: int,
     temperatures: tuple[float, ...],
     solver: LocalGGUFSolver | None,
-    announce_first_generation: Callable[[], None] | None = None,
+    announce_first_generation: Callable[[Task], None] | None = None,
     continue_on_error: bool = True,
 ) -> dict[str, Any]:
     task = Task(
@@ -213,6 +250,10 @@ def run_task(
     started = perf_counter()
     raw_answers: list[str] = []
     error_flags: list[str] = []
+    validator = raw.get("validator", {})
+    if not isinstance(validator, dict):
+        validator = {}
+    validator_type = str(validator.get("type", "")).strip()
 
     if strategy == "deterministic_only":
         try:
@@ -230,7 +271,7 @@ def run_task(
         original_temp = solver.config.temperature
         for temperature in temperatures[:samples]:
             if announce_first_generation is not None:
-                announce_first_generation()
+                announce_first_generation(task)
                 announce_first_generation = None
             solver.config.temperature = temperature
             try:
@@ -255,11 +296,14 @@ def run_task(
                     raise RuntimeError(model_error)
             else:
                 raw_answers.append(str(candidate.answer))
-    else:
-        error_flags.append("no_solver_available")
+        else:
+            error_flags.append("no_solver_available")
 
-    selected = select_answer(raw_answers, raw.get("validator", {}))
-    validation = validate_answer(selected, raw.get("validator", {}))
+    selected = select_answer(raw_answers, validator)
+    raw_continuation_artifact = any(has_continuation_artifact(answer) for answer in raw_answers)
+    selected_continuation_artifact = has_continuation_artifact(selected)
+    selected = postprocess_answer(selected, task_type=task.task_type, validator=validator)
+    validation = validate_answer(selected, validator)
     latency = round(perf_counter() - started, 4)
     normalized_non_empty = [normalize_text(answer) for answer in raw_answers if str(answer).strip()]
     disagreement = len(set(normalized_non_empty)) > 1
@@ -275,10 +319,13 @@ def run_task(
         "selected_answer": selected,
         "validator_passed": validation.passed,
         "validator_reasons": validation.reasons,
+        "validator_type": validator_type,
         "latency_seconds": latency,
         "timeout": timeout,
         "error_flags": error_flags,
         "disagreement": disagreement,
+        "raw_continuation_artifact": raw_continuation_artifact,
+        "selected_continuation_artifact": selected_continuation_artifact,
     }
 
 
@@ -294,35 +341,6 @@ def format_task_start(index: int, total: int, task: Task, strategy: str, model_p
         f"[{index}/{total}] category={task.task_type} task_id={task.id} "
         f"strategy={strategy} model={model_name}"
     )
-
-
-def make_generation_announcer(
-    index: int,
-    total: int,
-    task: Task,
-    strategy: str,
-    model_path: Path,
-    verbose: bool,
-    announced: bool,
-) -> Callable[[], None] | None:
-    if announced:
-        return None
-
-    def announce() -> None:
-        nonlocal announced
-        if announced:
-            return
-        model_name = model_path.name if str(model_path) else ""
-        message = (
-            f"[{index}/{total}] before first generation "
-            f"category={task.task_type} task_id={task.id} strategy={strategy} model={model_name}"
-        )
-        print(message, file=sys.stderr, flush=True)
-        announced = True
-
-    if verbose:
-        return announce
-    return announce
 
 
 def format_task_result(record: dict[str, Any]) -> str:
@@ -392,6 +410,9 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     by_category: dict[str, dict[str, int]] = {}
     failures_by_category: dict[str, int] = {}
     timeouts = sum(1 for record in records if record["timeout"])
+    disagreement_count = sum(1 for record in records if record["disagreement"])
+    format_sensitive_total = 0
+    format_sensitive_failures = 0
 
     for record in records:
         category = str(record["category"])
@@ -401,6 +422,20 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             stats["correct"] += 1
         else:
             failures_by_category[category] = failures_by_category.get(category, 0) + 1
+        if category in FORMAT_SENSITIVE_CATEGORIES or str(record.get("validator_type", "")).strip() in {
+            "json_contains",
+            "summary_constraints",
+            "code_output_exact",
+            "python_function_tests",
+            "regex_match",
+        }:
+            format_sensitive_total += 1
+            if (
+                not record["validator_passed"]
+                or bool(record.get("raw_continuation_artifact"))
+                or bool(record.get("selected_continuation_artifact"))
+            ):
+                format_sensitive_failures += 1
 
     accuracy_by_category = {
         category: {
@@ -414,10 +449,21 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     p95_latency = percentile(latencies, 95)
     accuracy = passed / total if total else 0.0
     timeout_rate = timeouts / total if total else 0.0
+    hard_categories_present = [category for category in HARD_BENCHMARK_CATEGORIES if category in accuracy_by_category]
+    hard_category_score = (
+        sum(accuracy_by_category[category]["accuracy"] for category in hard_categories_present) / len(hard_categories_present)
+        if hard_categories_present
+        else accuracy
+    )
+    format_failure_rate = format_sensitive_failures / format_sensitive_total if format_sensitive_total else 0.0
+    disagreement_rate = disagreement_count / total if total else 0.0
     estimated_max_tasks = int(600 / avg_latency) if avg_latency > 0 else 0
     return {
         "total_tasks": total,
         "total_accuracy": accuracy,
+        "hard_category_score": hard_category_score,
+        "format_failure_rate": format_failure_rate,
+        "disagreement_rate": disagreement_rate,
         "accuracy_by_category": accuracy_by_category,
         "valid_output_rate": valid_outputs / total if total else 0.0,
         "avg_latency": avg_latency,
@@ -427,7 +473,7 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
         "failures_by_category": failures_by_category,
         "estimated_max_tasks_in_10_minutes": estimated_max_tasks,
         "accuracy_per_second": accuracy / avg_latency if avg_latency > 0 else 0.0,
-        "recommendation": recommendation(accuracy, timeout_rate, p95_latency),
+        "recommendation": recommendation(accuracy, timeout_rate, p95_latency, format_failure_rate, disagreement_rate),
     }
 
 
@@ -444,14 +490,32 @@ def percentile(values: list[float], pct: int) -> float:
     return sorted_values[lower] * (1 - weight) + sorted_values[upper] * weight
 
 
-def recommendation(accuracy: float, timeout_rate: float, p95_latency: float) -> str:
+def recommendation(
+    accuracy: float,
+    timeout_rate: float,
+    p95_latency: float,
+    format_failure_rate: float = 0.0,
+    disagreement_rate: float = 0.0,
+) -> str:
     if timeout_rate > 0.10 or p95_latency > 18:
         return "too_slow"
-    if accuracy >= 0.85:
+    if format_failure_rate >= 0.20 or disagreement_rate >= 0.50:
+        return "format_unstable"
+    if accuracy >= 0.85 and format_failure_rate < 0.10 and disagreement_rate < 0.35:
         return "viable"
     if accuracy >= 0.65:
         return "risky"
     return "too_inaccurate"
+
+
+def resolve_stop_sequences(cli_values: list[str]) -> tuple[str, ...]:
+    combined = list(DEFAULT_LOCAL_GGUF_STOP_SEQUENCES)
+    for value in cli_values:
+        parsed = parse_stop_sequences(value, default=(value,))
+        for item in parsed:
+            if item not in combined:
+                combined.append(item)
+    return tuple(combined)
 
 
 if __name__ == "__main__":

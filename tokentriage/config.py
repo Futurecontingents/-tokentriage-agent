@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
@@ -11,6 +13,23 @@ RunMode = Literal["router", "local_only", "remote_all"]
 RUN_MODES: tuple[RunMode, ...] = ("router", "local_only", "remote_all")
 RouterStrategy = Literal["accuracy_first", "token_first"]
 ROUTER_STRATEGIES: tuple[RouterStrategy, ...] = ("accuracy_first", "token_first")
+LocalModelPolicy = Literal["disabled", "qwen15_fast", "qwen3_balanced", "phi_strong", "auto"]
+LOCAL_MODEL_POLICIES: tuple[LocalModelPolicy, ...] = (
+    "disabled",
+    "qwen15_fast",
+    "qwen3_balanced",
+    "phi_strong",
+    "auto",
+)
+
+DEFAULT_LOCAL_GGUF_STOP_SEQUENCES: tuple[str, ...] = (
+    "\n\nTask type:",
+    "\nTask:",
+    "\nAnswer:",
+    "<|end|>",
+    "<|endoftext|>",
+    "<|im_end|>",
+)
 
 
 def env_bool(name: str, default: bool) -> bool:
@@ -42,6 +61,23 @@ def env_int(name: str, default: int) -> int:
 
 def parse_allowed_models(raw: str) -> tuple[str, ...]:
     return tuple(item.strip() for item in raw.split(",") if item.strip())
+
+
+def parse_stop_sequences(raw: str, default: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES) -> tuple[str, ...]:
+    text = raw.strip()
+    if not text:
+        return default
+    if text.startswith("["):
+        try:
+            payload = json.loads(text)
+        except json.JSONDecodeError:
+            payload = None
+        if isinstance(payload, list):
+            values = tuple(str(item) for item in payload if str(item).strip())
+            if values:
+                return values
+    parts = [item.strip() for item in re.split(r"(?:\|\||\n|,)", text) if item.strip()]
+    return tuple(parts) if parts else default
 
 
 def parse_run_mode(raw: str) -> RunMode:
@@ -89,12 +125,16 @@ class Settings:
     allowed_models: tuple[str, ...] = field(default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", "")))
     local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))
     local_model_path: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PATH", ""))
+    local_model_policy: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_POLICY", "disabled"))
     enable_local_gguf: bool = field(default_factory=lambda: env_bool("ENABLE_LOCAL_GGUF", False))
     local_gguf_n_ctx: int = field(default_factory=lambda: env_int("LOCAL_GGUF_N_CTX", 2048))
     local_gguf_threads: int = field(default_factory=lambda: env_int("LOCAL_GGUF_THREADS", 2))
     local_gguf_max_tokens: int = field(default_factory=lambda: env_int("LOCAL_GGUF_MAX_TOKENS", 96))
     local_gguf_timeout_s: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 18.0))
     local_gguf_temperature: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TEMPERATURE", 0.0))
+    local_gguf_stop_sequences: tuple[str, ...] = field(
+        default_factory=lambda: parse_stop_sequences(os.getenv("LOCAL_GGUF_STOP_SEQUENCES", ""))
+    )
     gemma_judge_enabled: bool = field(default_factory=lambda: env_bool("GEMMA_JUDGE_ENABLED", True))
     thresholds: dict[str, float] = field(default_factory=load_thresholds)
     route_policy: RoutePolicy = field(default_factory=lambda: route_policy_from_thresholds(load_thresholds()))

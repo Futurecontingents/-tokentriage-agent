@@ -37,6 +37,13 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json
 - ...
 
 ### Result
+Completed. Added the hard validator benchmark suite with 16/32 deterministic
+subsets, answer-only GGUF prompt controls, local answer postprocessing, stop
+sequence overrides, a compact benchmark summary CLI, and a quick-suite shell
+wrapper. Updated docs, config placeholders, and task tracking to match the new
+workflow. Validation: `.venv/bin/python -m pytest` passed with 96 tests; `git
+diff --check` passed; Docker build succeeded; no-model Docker smoke on
+`examples:/input` and `output:/output` exited 0 and wrote `output/results.json`.
 Fill in after completion.
 ```
 
@@ -168,6 +175,57 @@ IDs. Validation: `.venv/bin/python -m pytest` passed with 82 tests;
 zero remote calls; deterministic-only local benchmark was 44/121 validator
 passes with recommendation `too_inaccurate`; linux/amd64 Docker build and run
 exited 0 and produced 6 public rows containing only `task_id` and `answer`.
+
+## EP-20260710-hard-benchmark-local-ux
+
+### Goal
+Add a harder category-balanced benchmark suite, compact local prompt/output
+cleanup, stop-sequence controls, and a strategy-summary workflow so local GGUF
+benchmarking is observable and comparable across candidate models.
+
+### Constraints
+- Preserve the official `/input/tasks.json` to `/output/results.json` harness.
+- Keep normal pytest independent of real GGUF files.
+- Do not download model weights during tests or Docker builds.
+- Do not enable local GGUF in the router by default.
+- Keep Fireworks usage behind the existing provider and allowed-model guard.
+
+### Files to inspect first
+- `scripts/benchmark_model_strategies.py`
+- `tokentriage/models/local_gguf.py`
+- `tokentriage/config.py`
+- `tokentriage/router.py`
+- `docs/ARCHITECTURE.md`
+- `docs/LOCAL_MODEL_BENCHMARKING.md`
+- `docs/LOCAL_LLM_CANDIDATES.md`
+
+### Steps
+1. Add hard benchmark datasets and deterministic subsets.
+2. Add local answer postprocessing and stop-sequence controls.
+3. Add progress-aware benchmark summary tooling and a quick-suite shell script.
+4. Add strategy metrics and recommendation labels for hard-category runs.
+5. Update docs, config placeholders, tasks, decisions, changelog, and eval notes.
+6. Run tests, diff check, and a no-model Docker smoke.
+7. Optionally run a deterministic-only hard benchmark if it helps document the new baseline.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+docker build --platform linux/amd64 -t tokentriage-agent:test .
+docker run --rm --platform linux/amd64 -v "$PWD/input:/input:ro" -v "$PWD/output:/output" tokentriage-agent:test
+python -m json.tool output/results.json
+```
+
+### Risks
+- Hard benchmark files can drift unless the subset generation rule stays deterministic.
+- Prompt cleanup can accidentally over-normalize valid structured answers if the
+  heuristics are too aggressive.
+- Strategy recommendations are useful for ranking, but they still need real
+  model runs before they become policy.
+
+### Result
+Pending.
 
 ## EP-20260707-initial-router-hardening
 

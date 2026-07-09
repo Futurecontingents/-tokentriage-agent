@@ -221,9 +221,12 @@ Any backend change must update `docs/DECISIONS.md`, `Dockerfile`, `README.md`, a
 use is disabled unless `ENABLE_LOCAL_GGUF=1` and `LOCAL_MODEL_PROVIDER=gguf` or
 equivalent settings are provided. It reads `LOCAL_MODEL_PATH`,
 `LOCAL_GGUF_N_CTX`, `LOCAL_GGUF_THREADS`, `LOCAL_GGUF_MAX_TOKENS`,
-`LOCAL_GGUF_TIMEOUT_S`, and `LOCAL_GGUF_TEMPERATURE`. Missing model files,
-missing `llama-cpp-python`, OOM, timeout, and generation failures return no
-candidate instead of crashing a batch.
+`LOCAL_GGUF_TIMEOUT_S`, `LOCAL_GGUF_TEMPERATURE`, and stop sequences from
+`LOCAL_GGUF_STOP_SEQUENCES`. The prompt is answer-only and the selected answer
+is postprocessed for numeric, label, JSON, code, and summary outputs. Missing
+model files, missing `llama-cpp-python`, OOM, timeout, and generation failures
+return no candidate instead of crashing a batch. `LOCAL_MODEL_POLICY` is a
+documented placeholder for future policy-driven model selection.
 
 ## Gemma judge layer
 
@@ -268,11 +271,16 @@ so all remote calls continue to use `FIREWORKS_BASE_URL` and `ALLOWED_MODELS`.
 The local strategy benchmark lives outside the public harness:
 
 - `benchmarks/local_model_benchmark_tasks.json`: 121 validator-based synthetic tasks;
+- `benchmarks/hard_model_benchmark_tasks.json`: 80 validator-based hard tasks
+  across eight categories, with deterministic `16` and `32` prefix subsets for
+  smoke benchmarking;
 - `tokentriage/benchmark_validators.py`: exact, numeric, JSON, summary, regex,
   any-of, and constrained Python-function validators;
 - `scripts/benchmark_model_strategies.py`: deterministic and GGUF strategy
-  tournament with latency, timeout, disagreement, category accuracy, and
-  recommendation metrics.
+  tournament with latency, timeout, disagreement, category accuracy, hard
+  category score, format-failure rate, and recommendation metrics;
+- `scripts/summarize_benchmark_results.py`: compare multiple benchmark outputs
+  side by side.
 
 Normal tests do not require real GGUF models, Fireworks credentials, or network.
 

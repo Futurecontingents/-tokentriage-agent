@@ -89,7 +89,15 @@ python scripts/benchmark_model_strategies.py \
 
 For longer runs, add `--limit`, `--category`, `--progress-every`, `--verbose`,
 or `--no-continue-on-error` to keep the terminal responsive while you are
-tuning a GGUF model.
+tuning a GGUF model. The runner also accepts `--stop-sequence` overrides, and
+the local prompt is intentionally answer-only with postprocessing for numeric,
+JSON, code, and label outputs.
+
+The hard benchmark suite lives in `benchmarks/hard_model_benchmark_tasks.json`
+with deterministic `16` and `32` task subsets for fast smoke checks. A quick
+wrapper is available at `scripts/run_local_model_quick_suite.sh`, and
+`scripts/summarize_benchmark_results.py` can compare multiple benchmark outputs
+side by side.
 
 See `docs/LOCAL_MODEL_BENCHMARKING.md` and `docs/LOCAL_LLM_CANDIDATES.md`.
 
@@ -121,6 +129,8 @@ Variables for credentialed Fireworks runs:
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
 | `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
+| `LOCAL_MODEL_POLICY` | `disabled` |
+| `LOCAL_GGUF_STOP_SEQUENCES` | Optional JSON array or delimiter-separated list. |
 
 For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
 and `ALLOWED_MODELS` is set, TokenTriage picks a task-appropriate allowed model:
@@ -128,7 +138,8 @@ Kimi/code-reasoning style names for math, logic, and code tasks when present;
 Minimax/Gemma style names for factual, summarization, sentiment, and NER when
 present; otherwise the first allowed model. If remote env vars are absent, the
 router still runs locally and returns controlled unavailable results for tasks
-that need remote fallback.
+that need remote fallback. Local-only and zero-Fireworks development remain
+valid.
 
 ## Quick Start
 

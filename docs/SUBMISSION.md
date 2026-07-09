@@ -89,6 +89,8 @@ docker run --rm \
 The container reads `/input/tasks.json`, writes `/output/results.json`, and exits
 0 on success. The submitted image does not require `.env`; Fireworks credentials,
 base URL, and allowed models are read from environment variables when provided.
+The image also remains valid in local-only / zero-Fireworks mode when those
+variables are absent.
 
 Run the Fireworks `remote_all` baseline when credentials are available:
 
@@ -118,6 +120,19 @@ Default router strategy:
 
 - `ROUTER_STRATEGY=accuracy_first` for the submitted image.
 - `ROUTER_STRATEGY=token_first` only for local token-thrift experiments.
+
+## Track 1 Compliance Notes
+
+- `/input/tasks.json` is read on startup and `/output/results.json` is written on success.
+- Public output stays exactly `[{\"task_id\": \"...\", \"answer\": \"...\"}]`.
+- The container exits `0` on success.
+- No `.env` file is required in the submission image.
+- Fireworks credentials are read only from environment variables.
+- All remote calls use `FIREWORKS_BASE_URL`.
+- Allowed models are read from `ALLOWED_MODELS`, and no hardcoded final-scoring model is required.
+- There is no hardcoded task-answer or `task_id` branch.
+- The runtime is intended to fit the 10-minute / 4GB RAM / 2 vCPU envelope.
+- Local-only operation remains valid when Fireworks is unavailable.
 
 ## Evaluation Summary
 

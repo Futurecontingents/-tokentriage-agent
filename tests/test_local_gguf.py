@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 
-from tokentriage.models.local_gguf import LocalGGUFConfig, LocalGGUFSolver
+from tokentriage.models.local_gguf import LocalGGUFConfig, LocalGGUFSolver, build_local_prompt
 from tokentriage.schemas import Task
 
 
@@ -50,3 +50,20 @@ def test_local_gguf_timeout_path(tmp_path):
 
     assert solver.solve(Task(id="t", prompt="Question?", task_type="unknown")) is None
     assert solver.last_error == "local_gguf_timeout"
+
+
+def test_local_gguf_prompt_is_answer_only():
+    prompt = build_local_prompt(
+        Task(
+            id="t",
+            prompt="What is 2 + 2?",
+            task_type="math",
+        )
+    )
+
+    assert prompt.startswith("You are a strict answer-only engine.")
+    assert prompt.count("Task type:") == 1
+    assert prompt.count("Task:") == 1
+    assert prompt.count("Final answer:") == 1
+    assert "few-shot" not in prompt.lower()
+    assert "Example 1:" not in prompt

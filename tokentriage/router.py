@@ -234,6 +234,7 @@ class TokenEfficientRouter:
             "attempts": [],
             "mode": mode,
             "router_strategy": self.settings.router_strategy,
+            "local_model_policy": self.settings.local_model_policy,
             "risk_level": risk.level,
             "risk_reasons": risk.reasons,
             "risk_prefer_remote": risk.prefer_remote,

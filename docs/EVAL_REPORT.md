@@ -53,6 +53,23 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-10 | TASK-019 hidden-style dry-run | `examples/tasks_hidden_style.json` | 0.5833 | 0.0000 | 0 | 21/36 correct with Fireworks env blanked and `--allow-remote`; routes: deterministic=21, remote_unavailable=15. This is a risk-routing calibration run, not a hidden leaderboard estimate. |
 | 2026-07-10 | TASK-023 deterministic benchmark | `benchmarks/local_model_benchmark_tasks.json` | 0.3636 validator accuracy | 0.0000 | 0 | Deterministic-only benchmark: 44/121 validator passes, valid output rate 0.4959, p95 latency 0.0001s, recommendation `too_inaccurate`. |
 
+## Hard Local Benchmark Suite
+
+`benchmarks/hard_model_benchmark_tasks.json` adds a harder validator-based suite
+with 80 tasks across eight categories. `benchmarks/hard_model_benchmark_tasks_16.json`
+and `benchmarks/hard_model_benchmark_tasks_32.json` are deterministic prefix
+subsets for quick smoke checks and progress verification.
+
+The benchmark runner now records:
+
+- `hard_category_score` for the hard eight-category mix;
+- `format_failure_rate` for format-sensitive tasks;
+- `disagreement_rate` for multi-sample strategy spread;
+- `recommendation=format_unstable` when format-heavy runs degrade.
+
+No real GGUF benchmark has been recorded for this hard suite yet; it is calibration
+infrastructure for future local-model runs, not a hidden leaderboard claim.
+
 ## Remote-all baseline
 
 `remote_all` is the cost/quality comparison mode. It routes every task directly

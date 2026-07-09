@@ -35,6 +35,10 @@ def test_aggregate_records_computes_rates_and_recommendation():
             "selected_answer": "4",
             "latency_seconds": 1.0,
             "timeout": False,
+            "disagreement": False,
+            "raw_continuation_artifact": False,
+            "selected_continuation_artifact": False,
+            "validator_type": "numeric_exact",
         },
         {
             "category": "math",
@@ -42,6 +46,10 @@ def test_aggregate_records_computes_rates_and_recommendation():
             "selected_answer": "",
             "latency_seconds": 3.0,
             "timeout": True,
+            "disagreement": False,
+            "raw_continuation_artifact": False,
+            "selected_continuation_artifact": False,
+            "validator_type": "numeric_exact",
         },
         {
             "category": "logic",
@@ -49,6 +57,10 @@ def test_aggregate_records_computes_rates_and_recommendation():
             "selected_answer": "yes",
             "latency_seconds": 2.0,
             "timeout": False,
+            "disagreement": True,
+            "raw_continuation_artifact": False,
+            "selected_continuation_artifact": False,
+            "validator_type": "label_exact",
         },
     ]
 
@@ -60,10 +72,17 @@ def test_aggregate_records_computes_rates_and_recommendation():
     assert aggregate["accuracy_by_category"]["math"]["accuracy"] == 0.5
     assert aggregate["failures_by_category"] == {"math": 1}
     assert aggregate["recommendation"] == "too_slow"
+    assert aggregate["hard_category_score"] == 2 / 3
+    assert aggregate["format_failure_rate"] == 0.0
+    assert aggregate["disagreement_rate"] == 1 / 3
 
 
 def test_recommendation_labels_too_inaccurate():
     assert recommendation(0.2, 0.0, 1.0) == "too_inaccurate"
+
+
+def test_recommendation_labels_format_unstable():
+    assert recommendation(0.9, 0.0, 1.0, format_failure_rate=0.2, disagreement_rate=0.1) == "format_unstable"
 
 
 def test_main_limit_writes_only_first_n_tasks(tmp_path, monkeypatch):

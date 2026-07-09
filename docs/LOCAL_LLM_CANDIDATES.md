@@ -49,16 +49,27 @@ Runtime GGUF use is opt-in:
 ENABLE_LOCAL_GGUF=1
 LOCAL_MODEL_PROVIDER=gguf
 LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf
+LOCAL_MODEL_POLICY=phi_strong
 LOCAL_GGUF_N_CTX=2048
 LOCAL_GGUF_THREADS=2
 LOCAL_GGUF_MAX_TOKENS=96
 LOCAL_GGUF_TIMEOUT_S=18
 LOCAL_GGUF_TEMPERATURE=0
+LOCAL_GGUF_STOP_SEQUENCES='["\\n\\nTask type:", "\\nTask:", "\\nAnswer:"]'
 ```
 
 Normal tests and Docker builds do not require `llama-cpp-python` or any model
 file. If the dependency, model file, memory, or timeout fails, the local GGUF tier
 returns no candidate and the router continues.
+
+`LOCAL_MODEL_POLICY` is a placeholder selector for future policy-driven GGUF
+experiments. The repository includes an example policy file at
+`configs/local_model_policy.example.json`. It is documentation only until a
+dedicated loader is wired in.
+
+The GGUF prompt is intentionally answer-only, with no few-shot examples. The
+local postprocessor then trims numeric, label, JSON, code, and summary outputs
+back to the expected benchmark shape when the model over-generates.
 
 ## Gemma Judge
 

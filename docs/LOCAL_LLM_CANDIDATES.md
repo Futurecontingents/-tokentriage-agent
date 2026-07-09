@@ -20,10 +20,13 @@ Target envelope:
 | Qwen2.5 3B Instruct Q4_K_M | `Qwen2.5-3B-Instruct-Q4_K_M.gguf` | Stronger local candidate if RAM/time allows. | May exceed stress budget. |
 | SmolLM2 1.7B Instruct Q4_K_M | `SmolLM2-1.7B-Instruct-Q4_K_M.gguf` | Lightweight fallback candidate. | Needs validation on structured tasks. |
 
-Known local model already downloaded by the user:
+Known local models used during TASK-025 calibration:
 
 ```text
 models/Phi-3.5-mini-instruct-Q4_K_M.gguf
+models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
+models/Qwen2.5-3B-Instruct-Q4_K_M.gguf
+models/SmolLM2-1.7B-Instruct-Q4_K_M.gguf
 ```
 
 ## Download Helpers
@@ -66,6 +69,11 @@ returns no candidate and the router continues.
 experiments. The repository includes an example policy file at
 `configs/local_model_policy.example.json`. It is documentation only until a
 dedicated loader is wired in.
+
+TASK-025 benchmark signal: Phi-3.5 Mini `phi_one_shot` is the preliminary
+candidate because it tied Phi self-consistency on hard-32 accuracy, 21/32, while
+remaining faster. Keep it disabled by default and accept local answers only when
+a task-type verifier can prove the output shape and content.
 
 The GGUF prompt is intentionally answer-only, with no few-shot examples. The
 local postprocessor then trims numeric, label, JSON, code, and summary outputs

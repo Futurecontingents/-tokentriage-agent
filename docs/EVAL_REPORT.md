@@ -52,6 +52,10 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct; routes: deterministic=44, cache=1, local_unavailable=1; high-risk local fallback success 2/3 because remote was not enabled for this local run. |
 | 2026-07-10 | TASK-019 hidden-style dry-run | `examples/tasks_hidden_style.json` | 0.5833 | 0.0000 | 0 | 21/36 correct with Fireworks env blanked and `--allow-remote`; routes: deterministic=21, remote_unavailable=15. This is a risk-routing calibration run, not a hidden leaderboard estimate. |
 | 2026-07-10 | TASK-023 deterministic benchmark | `benchmarks/local_model_benchmark_tasks.json` | 0.3636 validator accuracy | 0.0000 | 0 | Deterministic-only benchmark: 44/121 validator passes, valid output rate 0.4959, p95 latency 0.0001s, recommendation `too_inaccurate`. |
+| 2026-07-10 | TASK-025 old-agent proxy | `benchmarks/hard_model_benchmark_tasks.json` | 0.0000 validator accuracy | 0.0000 | 0 | Deterministic-only proxy scored 0/80; hard suite is too strict to mirror the 21.1% failed-score reference and should be treated as a stress benchmark. |
+| 2026-07-10 | TASK-025 hidden-style proxy | `examples/tasks_hidden_style.json` | 0.5000 validator accuracy | 0.0000 | 0 | Deterministic-only proxy scored 18/36; useful risk-routing fixture but easier than the hard stress suite. |
+| 2026-07-10 | TASK-025 local GGUF hard-16 | `benchmarks/hard_model_benchmark_tasks_16.json` | 0.6250 validator accuracy | 0.0000 | 0 | Best strategies were Phi one-shot and Phi self-consistency at 10/16; Qwen3 self-consistency reached 9/16. |
+| 2026-07-10 | TASK-025 local GGUF hard-32 | `benchmarks/hard_model_benchmark_tasks_32.json` | 0.6562 validator accuracy | 0.0000 | 0 | Phi one-shot and Phi self-consistency both scored 21/32; one-shot had lower p95 latency, 5.48s vs 9.69s. |
 
 ## Hard Local Benchmark Suite
 
@@ -67,8 +71,44 @@ The benchmark runner now records:
 - `disagreement_rate` for multi-sample strategy spread;
 - `recommendation=format_unstable` when format-heavy runs degrade.
 
-No real GGUF benchmark has been recorded for this hard suite yet; it is calibration
-infrastructure for future local-model runs, not a hidden leaderboard claim.
+TASK-025 recorded real local GGUF runs on macOS with no Fireworks calls. The
+hard suite is still calibration infrastructure, not a hidden leaderboard claim.
+
+Old-agent proxy calibration:
+
+| Dataset | Strategy | Correct | Accuracy | Valid output rate | Interpretation |
+|---|---|---:|---:|---:|---|
+| `hard_model_benchmark_tasks_16.json` | `deterministic_only` | 0/16 | 0.0000 | 0.4375 | Too strict for old-agent score proxy. |
+| `hard_model_benchmark_tasks_32.json` | `deterministic_only` | 0/32 | 0.0000 | 0.2812 | Too strict for old-agent score proxy. |
+| `hard_model_benchmark_tasks.json` | `deterministic_only` | 0/80 | 0.0000 | 0.2750 | Keep as stress benchmark. |
+| `examples/tasks_hidden_style.json` | `deterministic_only` | 18/36 | 0.5000 | 0.7778 | Useful risk fixture, not hidden score proxy. |
+
+The hard-suite proxy is below the 10% warning threshold and far below the
+21.1% failed-score reference. Do not add harder tasks now; add calibration
+anchor tasks separately if a hidden-score proxy is needed.
+
+Local GGUF hard-16 quick-suite results:
+
+| Strategy | Model | Correct | Accuracy | Valid output rate | Timeout rate | p95 latency |
+|---|---|---:|---:|---:|---:|---:|
+| `phi_one_shot` | Phi-3.5 Mini | 10/16 | 0.6250 | 1.0000 | 0.0000 | 5.76s |
+| `phi_self_consistency_2` | Phi-3.5 Mini | 10/16 | 0.6250 | 1.0000 | 0.0000 | 9.45s |
+| `qwen3_self_consistency_2` | Qwen2.5 3B | 9/16 | 0.5625 | 1.0000 | 0.0000 | 7.59s |
+| `qwen15_majority_3` | Qwen2.5 1.5B | 8/16 | 0.5000 | 1.0000 | 0.0000 | 3.51s |
+| `qwen3_one_shot` | Qwen2.5 3B | 8/16 | 0.5000 | 1.0000 | 0.0000 | 4.03s |
+| `qwen15_one_shot` | Qwen2.5 1.5B | 6/16 | 0.3750 | 1.0000 | 0.0000 | 1.81s |
+
+Hard-32 top-two follow-up:
+
+| Strategy | Correct | Accuracy | Valid output rate | Timeout rate | Avg latency | p95 latency | Estimated tasks / 10 min |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `phi_one_shot` | 21/32 | 0.6562 | 1.0000 | 0.0000 | 3.48s | 5.48s | 172 |
+| `phi_self_consistency_2` | 21/32 | 0.6562 | 1.0000 | 0.0000 | 5.88s | 9.69s | 101 |
+
+Preliminary policy signal: prefer Phi one-shot for validated logic,
+summarization, formatting/JSON, and simple extractive unknown/mixed tasks. Keep
+multi-step word problems and structured NER on deterministic-or-remote paths
+until stronger local verification or repair exists.
 
 ## Remote-all baseline
 

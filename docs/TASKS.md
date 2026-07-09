@@ -30,8 +30,10 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-022 | todo | P1 | Codex | Strengthen verifier for risky numeric and code outputs | Add semantic checks for multi-step word problems and unsupported code-generation templates so wrong-but-shaped local answers do not look high-confidence. |
 | TASK-023 | done | P0 | Codex | Add local model benchmark and Gemma judge framework | Validator-based benchmark dataset exists; local GGUF backend is optional/off by default; Gemma judge uses only allowed Fireworks models; tests require no real GGUF or network; Docker harness smoke passes. |
 | TASK-024 | done | P0 | Codex | Add hard local benchmark and output controls | Hard benchmark datasets cover 8 categories with 16/32 subsets; benchmark progress, stop sequences, postprocessing, summary tooling, docs, and tests are updated. |
-| TASK-025 | todo | P1 | Codex | Benchmark candidate GGUF models on the hard suite | Run one or more real GGUF candidates against the hard 16/32 subsets and record summary metrics in the eval report. |
+| TASK-025 | done | P1 | Codex | Benchmark candidate GGUF models on the hard suite | Qwen 1.5B, Qwen 3B, and Phi hard-16 results plus Phi top-two hard-32 results are recorded in the eval report and local strategy report. |
 | TASK-026 | todo | P1 | Codex | Wire local model policy selection into GGUF benchmarking | Use `LOCAL_MODEL_POLICY` plus the example policy file to choose candidate models and benchmark presets. |
+| TASK-027 | todo | P1 | Codex | Add hidden-failure calibration anchors | Add a small benchmark fixture whose deterministic-only proxy is closer to the 21.1% failed-score reference without weakening the hard stress suite. |
+| TASK-028 | todo | P1 | Codex | Docker stress-test selected Phi local policy | Run `phi_one_shot` under linux/amd64 Docker with 4GB RAM and 2 vCPU before enabling any bundled local-model image variant. |
 
 ## Backlog notes
 

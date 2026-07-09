@@ -4,6 +4,11 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added TASK-025 benchmark reports for hard-suite realism and local model
+  strategy selection, including Qwen/Phi hard-16 results and Phi hard-32
+  confirmation metrics.
+- Updated the local model policy example with a disabled-by-default Phi one-shot
+  candidate and category-level acceptance guidance.
 - Added a harder local model benchmark suite with 80 validator-based tasks,
   deterministic 16/32 smoke subsets, and a summary CLI for comparing benchmark
   outputs.

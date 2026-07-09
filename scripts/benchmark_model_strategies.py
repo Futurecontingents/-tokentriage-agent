@@ -123,7 +123,7 @@ def filter_benchmark_tasks(
     limit: int | None = None,
     category: str = "",
 ) -> list[dict[str, Any]]:
-    filtered = [task for task in tasks if not category or str(task.get("category", "")) == category]
+    filtered = [task for task in tasks if not category or task_category(task) == category]
     if limit is None:
         return filtered
     return filtered[: max(0, limit)]
@@ -202,7 +202,7 @@ def run_strategy(
             task = Task(
                 id=str(raw["task_id"]),
                 prompt=str(raw["prompt"]),
-                task_type=str(raw.get("category", "unknown")),
+                task_type=task_category(raw),
                 raw=raw,
             )
             if should_print_progress(index, total, progress_every, verbose):
@@ -244,15 +244,13 @@ def run_task(
     task = Task(
         id=str(raw["task_id"]),
         prompt=str(raw["prompt"]),
-        task_type=str(raw.get("category", "unknown")),
+        task_type=task_category(raw),
         raw=raw,
     )
     started = perf_counter()
     raw_answers: list[str] = []
     error_flags: list[str] = []
-    validator = raw.get("validator", {})
-    if not isinstance(validator, dict):
-        validator = {}
+    validator = task_validator(raw)
     validator_type = str(validator.get("type", "")).strip()
 
     if strategy == "deterministic_only":
@@ -379,6 +377,20 @@ def positive_int(raw: str) -> int:
     if value <= 0:
         raise argparse.ArgumentTypeError("value must be > 0")
     return value
+
+
+def task_category(raw: dict[str, Any]) -> str:
+    return str(raw.get("category") or raw.get("task_type") or "unknown")
+
+
+def task_validator(raw: dict[str, Any]) -> dict[str, Any]:
+    validator = raw.get("validator", {})
+    if isinstance(validator, dict) and validator:
+        return validator
+    for key in ("expected_answer", "expected", "answer"):
+        if key in raw:
+            return {"type": "exact_string_normalized", "expected": raw[key]}
+    return {}
 
 
 def select_answer(raw_answers: list[str], validator: dict[str, Any]) -> str:

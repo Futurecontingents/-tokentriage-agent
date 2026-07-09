@@ -310,3 +310,32 @@ documented placeholder for future policy-driven GGUF selection.
   inside raw model text.
 - The hard benchmark remains calibration infrastructure, not hidden leaderboard
   evidence.
+
+## ADR-014 — Treat Phi one-shot as the preliminary local GGUF candidate
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+TASK-025 compared Qwen2.5 1.5B, Qwen2.5 3B, and Phi-3.5 Mini on the hard-16
+subset, then ran the top two strategies on hard-32. The deterministic-only
+old-agent proxy scored 0/80 on the hard suite, so the hard suite is stricter
+than the 21.1% failed-score reference and should be treated as stress testing.
+
+### Decision
+
+Use Phi-3.5 Mini `phi_one_shot` as the preliminary GGUF candidate for future
+policy experiments. Keep runtime GGUF disabled by default. Only consider local
+answers in categories with strict validators, and keep multi-step word problems
+and structured NER on deterministic-or-remote paths until better local
+verification or repair exists.
+
+### Consequences
+
+- Self-consistency is not enabled by default because it tied one-shot accuracy
+  on hard-32 while increasing p95 latency.
+- `configs/local_model_policy.example.json` records the preliminary category
+  policy as documentation only until TASK-026 wires a loader.
+- A Docker stress run under 4GB RAM and 2 vCPU remains required before bundling
+  any local model into a submission image.

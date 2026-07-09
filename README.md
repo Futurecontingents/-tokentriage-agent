@@ -94,10 +94,16 @@ the local prompt is intentionally answer-only with postprocessing for numeric,
 JSON, code, and label outputs.
 
 The hard benchmark suite lives in `benchmarks/hard_model_benchmark_tasks.json`
-with deterministic `16` and `32` task subsets for fast smoke checks. A quick
-wrapper is available at `scripts/run_local_model_quick_suite.sh`, and
-`scripts/summarize_benchmark_results.py` can compare multiple benchmark outputs
-side by side.
+with deterministic `16` and `32` task subsets for fast smoke checks. A multi-model
+quick wrapper is available at `scripts/run_local_model_quick_suite.sh`; it checks
+Qwen 1.5B, Qwen 3B, and Phi model paths, skips missing files, and can include
+SmolLM2 with `INCLUDE_SMOLLM2=1`. `scripts/summarize_benchmark_results.py` can
+compare multiple benchmark outputs side by side.
+
+TASK-025 calibration selected Phi-3.5 Mini `phi_one_shot` as the preliminary
+local GGUF candidate: it reached 21/32 on the hard-32 subset with 100% valid
+selected outputs and lower p95 latency than Phi self-consistency. This is a local
+stress-benchmark signal, not a hidden leaderboard claim.
 
 See `docs/LOCAL_MODEL_BENCHMARKING.md` and `docs/LOCAL_LLM_CANDIDATES.md`.
 

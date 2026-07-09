@@ -230,12 +230,33 @@ error. Progress and load messages print with `flush=True`, so Ctrl+C leaves a
 partial report behind whenever the process can catch it cleanly.
 
 The hard benchmark suite uses the 80-task master file plus deterministic 16 and
-32 task subsets. A compact smoke run is available through the quick-suite shell
-wrapper:
+32 task subsets. A compact multi-model smoke run is available through the
+quick-suite shell wrapper:
 
 ```bash
-MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
 scripts/run_local_model_quick_suite.sh
+```
+
+The wrapper defaults to Qwen 1.5B, Qwen 3B, and Phi model paths under `models/`
+and skips any missing file. Set `INCLUDE_SMOLLM2=1` to add SmolLM2, or override
+`QWEN15_MODEL_PATH`, `QWEN3_MODEL_PATH`, `PHI_MODEL_PATH`,
+`SMOLLM2_MODEL_PATH`, `BENCHMARK_TASKS`, `OUTDIR`, `N_CTX`, `THREADS`,
+`MAX_TOKENS`, and per-model timeout env vars.
+
+TASK-025 selected Phi `phi_one_shot` as the preliminary local candidate. To
+re-run the hard-32 confirmation:
+
+```bash
+python scripts/benchmark_model_strategies.py \
+  --tasks benchmarks/hard_model_benchmark_tasks_32.json \
+  --strategy phi_one_shot \
+  --model-path models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+  --output output/local_model_top2_hard32/phi_phi_one_shot_hard32.json \
+  --n-ctx 1024 \
+  --threads 2 \
+  --max-tokens 64 \
+  --timeout-s 20 \
+  --progress-every 1
 ```
 
 You can also summarize multiple outputs after a manual benchmark session:

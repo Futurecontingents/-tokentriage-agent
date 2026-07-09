@@ -37,13 +37,6 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json
 - ...
 
 ### Result
-Completed. Added the hard validator benchmark suite with 16/32 deterministic
-subsets, answer-only GGUF prompt controls, local answer postprocessing, stop
-sequence overrides, a compact benchmark summary CLI, and a quick-suite shell
-wrapper. Updated docs, config placeholders, and task tracking to match the new
-workflow. Validation: `.venv/bin/python -m pytest` passed with 96 tests; `git
-diff --check` passed; Docker build succeeded; no-model Docker smoke on
-`examples:/input` and `output:/output` exited 0 and wrote `output/results.json`.
 Fill in after completion.
 ```
 
@@ -225,7 +218,76 @@ python -m json.tool output/results.json
   model runs before they become policy.
 
 ### Result
-Pending.
+Completed. Added the hard validator benchmark suite with 16/32 deterministic
+subsets, answer-only GGUF prompt controls, local answer postprocessing, stop
+sequence overrides, a compact benchmark summary CLI, and a quick-suite shell
+wrapper. Updated docs, config placeholders, and task tracking to match the new
+workflow. Validation: `.venv/bin/python -m pytest` passed with 96 tests; `git
+diff --check` passed; Docker build succeeded; no-model Docker smoke on
+`examples:/input` and `output:/output` exited 0 and wrote `output/results.json`.
+
+## EP-20260710-hard-benchmark-calibration
+
+### Goal
+Calibrate the hard benchmark against the failed official hidden score, run the
+first local GGUF strategy comparison on hard tasks, and record a preliminary
+local-model policy recommendation without enabling it by default.
+
+### Constraints
+- Preserve `/input/tasks.json` to `/output/results.json` and public
+  `task_id`/`answer` output.
+- Do not run Fireworks or network calls.
+- Keep normal tests independent of real GGUF files.
+- Do not commit `.env`, `output/`, caches, `models/`, or `*.gguf`.
+- Treat Mac benchmark results as proxy data, not linux/amd64 final evidence.
+
+### Files to inspect first
+- `scripts/run_local_model_quick_suite.sh`
+- `scripts/benchmark_model_strategies.py`
+- `scripts/summarize_benchmark_results.py`
+- `benchmarks/hard_model_benchmark_tasks*.json`
+- `configs/local_model_policy.example.json`
+- `docs/EVAL_REPORT.md`
+- `docs/TASKS.md`
+
+### Steps
+1. Update the quick-suite script to run Qwen 1.5B, Qwen 3B, and Phi strategies
+   on the hard-16 subset while skipping missing model files.
+2. Run deterministic-only old-agent proxy benchmarks on hard-16, hard-32, full
+   hard, and hidden-style fixtures.
+3. Decide if the hard benchmark is plausible or needs harder tasks.
+4. Run the local model quick suite on hard-16, summarize results, and inspect
+   failures for continuation or formatting issues.
+5. Select the top two strategies and run hard-32 only for those.
+6. Write benchmark realism and local strategy recommendation reports.
+7. Update config/docs/tasks/changelog, then run tests, diff check, and no-model
+   Docker smoke before committing.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+docker build --platform linux/amd64 -t tokentriage-agent:test .
+docker run --rm --platform linux/amd64 -v "$PWD/input:/input:ro" -v "$PWD/output:/output" tokentriage-agent:test
+python -m json.tool output/results.json
+```
+
+### Risks
+- The hard benchmark may still overstate or understate hidden accuracy.
+- Local GGUF performance on macOS may not match linux/amd64 Docker behavior.
+- Strategy rankings from 16 or 32 tasks can be noisy.
+
+### Result
+Completed TASK-025. Old-agent proxy calibration showed the hard suite is a stress
+benchmark, not a realistic hidden-score proxy: deterministic-only scored 0/80 on
+the hard suite and 18/36 on the hidden-style fixture. The multi-model hard-16
+quick suite selected Phi-3.5 Mini as the top candidate, and the hard-32 follow-up
+showed `phi_one_shot` and `phi_self_consistency_2` both at 21/32, with one-shot
+faster. Added benchmark reports, a disabled-by-default preliminary policy config,
+docs, and tests. Validation: `.venv/bin/python -m pytest` passed with 101 tests;
+`git diff --check` passed; linux/amd64 Docker build succeeded; no-model Docker
+smoke using `examples:/input` and `output:/output` exited 0 and wrote 6 public
+rows with only `task_id` and `answer`.
 
 ## EP-20260707-initial-router-hardening
 

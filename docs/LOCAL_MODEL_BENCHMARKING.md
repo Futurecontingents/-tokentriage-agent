@@ -107,12 +107,23 @@ The runner also accepts `--stop-sequence` overrides. It feeds the local GGUF
 adapter an answer-only prompt and postprocesses selected answers to trim numeric,
 label, JSON, code, and summary outputs into the expected benchmark shape.
 
-Use the quick-suite wrapper for a compact local smoke run:
+Use the quick-suite wrapper for a compact multi-model hard-16 smoke run:
 
 ```bash
-MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
 scripts/run_local_model_quick_suite.sh
 ```
+
+The wrapper checks these model paths and skips missing files without failing:
+
+- `QWEN15_MODEL_PATH`, default `models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf`;
+- `QWEN3_MODEL_PATH`, default `models/Qwen2.5-3B-Instruct-Q4_K_M.gguf`;
+- `PHI_MODEL_PATH`, default `models/Phi-3.5-mini-instruct-Q4_K_M.gguf`;
+- `SMOLLM2_MODEL_PATH`, default `models/SmolLM2-1.7B-Instruct-Q4_K_M.gguf`.
+
+Set `INCLUDE_SMOLLM2=1` to include SmolLM2. Other useful knobs are
+`BENCHMARK_TASKS`, `OUTDIR`, `N_CTX`, `THREADS`, `MAX_TOKENS`,
+`QWEN15_TIMEOUT_S`, `QWEN3_TIMEOUT_S`, `PHI_TIMEOUT_S`, and
+`SMOLLM2_TIMEOUT_S`.
 
 To compare several benchmark runs, summarize the generated JSON outputs:
 
@@ -187,3 +198,15 @@ The benchmark script writes per-task records and aggregate metrics:
 - p50/p95 latency;
 - estimated max tasks in 10 minutes;
 - recommendation: `viable`, `risky`, `too_slow`, `too_inaccurate`, or `format_unstable`.
+
+## TASK-025 Calibration Summary
+
+The first hard-suite calibration found that the deterministic-only old-agent
+proxy scored 0/80 on the hard suite, while the hidden-style fixture scored 18/36.
+This means the hard suite is a stress benchmark rather than a hidden-score proxy.
+
+The local GGUF quick suite selected Phi-3.5 Mini as the current best candidate.
+On hard-32, `phi_one_shot` and `phi_self_consistency_2` both scored 21/32, but
+one-shot had lower p95 latency, 5.48s versus 9.69s. Keep GGUF disabled in the
+runtime default until policy loading, route verification, and Docker stress
+testing are complete.

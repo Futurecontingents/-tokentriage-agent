@@ -6,7 +6,7 @@ from pathlib import Path
 from tokentriage.schemas import CandidateAnswer
 
 import scripts.benchmark_model_strategies as benchmark
-from scripts.benchmark_model_strategies import aggregate_records, recommendation, select_answer
+from scripts.benchmark_model_strategies import aggregate_records, recommendation, select_answer, task_category, task_validator
 
 
 def test_select_answer_uses_majority_before_shortest():
@@ -25,6 +25,18 @@ def test_select_answer_uses_first_validator_passing_without_majority():
     )
 
     assert selected == "42"
+
+
+def test_eval_style_task_fields_are_supported():
+    raw = {
+        "task_id": "hidden-math-001",
+        "task_type": "math",
+        "prompt": "What is 2+2?",
+        "expected_answer": "4",
+    }
+
+    assert task_category(raw) == "math"
+    assert task_validator(raw) == {"type": "exact_string_normalized", "expected": "4"}
 
 
 def test_aggregate_records_computes_rates_and_recommendation():

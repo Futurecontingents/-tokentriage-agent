@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "purpose": "Example placeholder for local model policy selection.",
+  "version": 2,
+  "purpose": "Example placeholder for local model policy selection. This file is documentation-only until TASK-026 wires a loader into runtime routing.",
   "default_policy": "disabled",
   "policies": {
     "disabled": {
@@ -10,22 +10,76 @@
       "notes": "Keep GGUF off unless you are explicitly benchmarking locally."
     },
     "auto": {
-      "enabled": true,
-      "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
-      "benchmark_strategy": "generic_one_shot",
-      "notes": "Use a single local GGUF candidate when one is available."
-    },
-    "qwen3_balanced": {
-      "enabled": true,
-      "preferred_model_path": "models/Qwen2.5-3B-Instruct-Q4_K_M.gguf",
-      "benchmark_strategy": "qwen3_one_shot",
-      "notes": "Balanced local candidate for harder structured tasks."
-    },
-    "phi_strong": {
-      "enabled": true,
+      "enabled": false,
       "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
       "benchmark_strategy": "phi_one_shot",
-      "notes": "Fast local baseline for quick smoke runs."
+      "n_ctx": 1024,
+      "threads": 2,
+      "max_tokens": 64,
+      "timeout_s": 20,
+      "notes": "Preliminary TASK-025 candidate only. Enable manually after Docker stress testing and strict route verification."
+    },
+    "qwen3_balanced": {
+      "enabled": false,
+      "preferred_model_path": "models/Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "qwen3_one_shot",
+      "n_ctx": 1024,
+      "threads": 2,
+      "max_tokens": 64,
+      "timeout_s": 16,
+      "notes": "Hard-16 accuracy was 8/16 one-shot and 9/16 with self-consistency; keep as a comparison candidate."
+    },
+    "phi_strong": {
+      "enabled": false,
+      "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "phi_one_shot",
+      "n_ctx": 1024,
+      "threads": 2,
+      "max_tokens": 64,
+      "timeout_s": 20,
+      "notes": "Best TASK-025 hard-32 tradeoff: 21/32 accuracy, 100% valid selected outputs, p95 latency about 5.48s."
+    }
+  },
+  "preliminary_routes": {
+    "logic_puzzle": {
+      "local_policy": "phi_strong",
+      "acceptance": "Accept only with exact validator pass; otherwise use Fireworks when available.",
+      "task025_evidence": "Phi one-shot hard-32: 4/4."
+    },
+    "summarization_constraints": {
+      "local_policy": "phi_strong",
+      "acceptance": "Accept only after summary constraint validation; use Gemma or Fireworks for uncertain outputs.",
+      "task025_evidence": "Phi one-shot hard-32: 4/4."
+    },
+    "formatting_json": {
+      "local_policy": "phi_strong",
+      "acceptance": "Accept only after JSON parse and required-field validation.",
+      "task025_evidence": "Phi one-shot hard-32: 4/4."
+    },
+    "unknown_mixed": {
+      "local_policy": "phi_strong",
+      "acceptance": "Use only for regex/extractive tasks with a strict validator; otherwise route remote.",
+      "task025_evidence": "Phi one-shot hard-32: 4/4 on synthetic hard subset."
+    },
+    "code_debugging": {
+      "local_policy": "phi_strong",
+      "acceptance": "Accept only with deterministic output or sandbox-style verifier; otherwise route remote.",
+      "task025_evidence": "Phi one-shot hard-32: 3/4."
+    },
+    "code_generation": {
+      "local_policy": "phi_strong",
+      "acceptance": "Accept only with executable tests; exact string validation is too brittle.",
+      "task025_evidence": "Phi one-shot hard-32: 2/4."
+    },
+    "multi_step_word_problem": {
+      "local_policy": "disabled",
+      "acceptance": "Prefer deterministic arithmetic solver or Fireworks; do not trust GGUF local guesses.",
+      "task025_evidence": "Phi one-shot hard-32: 0/4."
+    },
+    "structured_ner": {
+      "local_policy": "disabled",
+      "acceptance": "Prefer deterministic extractor, schema repair plus validation, or Fireworks.",
+      "task025_evidence": "Phi one-shot hard-32: 0/4."
     }
   }
 }

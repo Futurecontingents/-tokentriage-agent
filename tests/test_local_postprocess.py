@@ -36,3 +36,33 @@ def test_postprocess_label_prefers_expected_label():
     )
 
     assert answer == "positive"
+
+
+def test_postprocess_strips_inline_continuation_marker():
+    answer = postprocess_answer(
+        "Cora. Task type: logic_puzzle\nTask: Who is in the middle?",
+        task_type="logic_puzzle",
+        validator={"type": "label_exact", "expected": "Ben"},
+    )
+
+    assert answer == "Cora."
+
+
+def test_postprocess_code_output_uses_first_line():
+    answer = postprocess_answer(
+        "4\nThe code will print `4` because alias points to the same list.",
+        task_type="code_debugging",
+        validator={"type": "code_output_exact", "expected": "4"},
+    )
+
+    assert answer == "4"
+
+
+def test_postprocess_regex_uses_first_line():
+    answer = postprocess_answer(
+        "ABC-12\nThe final answer is ABC-12.",
+        task_type="unknown_mixed",
+        validator={"type": "regex_match", "pattern": "^[A-Z]{3}-\\d{2}$"},
+    )
+
+    assert answer == "ABC-12"

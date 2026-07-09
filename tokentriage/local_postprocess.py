@@ -9,6 +9,7 @@ from typing import Any
 from tokentriage.benchmark_validators import normalize_text
 
 CONTINUATION_MARKER_RE = re.compile(r"^\s*(task type|task|answer)\s*:\s*", re.IGNORECASE | re.MULTILINE)
+INLINE_CONTINUATION_MARKER_RE = re.compile(r"\s+(task type|task|answer)\s*:\s*", re.IGNORECASE)
 NUMERIC_RE = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?")
 FENCE_RE = re.compile(r"```(?:json|python|py|text)?\s*(.*?)```", re.IGNORECASE | re.DOTALL)
 
@@ -27,7 +28,11 @@ def postprocess_answer(answer: Any, task_type: str = "", validator: Mapping[str,
         return postprocess_label(text, validator)
     if validator_type == "json_contains" or normalized_task in {"structured_ner", "formatting_json", "ner"}:
         return postprocess_json(text)
-    if validator_type in {"code_output_exact", "python_function_tests"} or normalized_task in {
+    if validator_type == "code_output_exact":
+        return postprocess_code_output(text)
+    if validator_type == "regex_match":
+        return postprocess_regex(text)
+    if validator_type == "python_function_tests" or normalized_task in {
         "code_generation",
         "code_debugging",
     }:
@@ -47,6 +52,7 @@ def strip_continuation_artifacts(text: str) -> str:
         lines.append(line)
     cleaned = "\n".join(lines).strip()
     cleaned = re.split(r"\n\s*(?:task type|task|answer)\s*:\s*", cleaned, maxsplit=1, flags=re.IGNORECASE)[0]
+    cleaned = INLINE_CONTINUATION_MARKER_RE.split(cleaned, maxsplit=1)[0]
     return cleaned.strip()
 
 
@@ -179,6 +185,21 @@ def postprocess_code(text: str) -> str:
     return textwrap.dedent(cleaned).strip()
 
 
+def postprocess_code_output(text: str) -> str:
+    cleaned = strip_continuation_artifacts(text).strip()
+    if not cleaned:
+        return cleaned
+    first_line = next((line.strip() for line in cleaned.splitlines() if line.strip()), cleaned)
+    return first_line.strip("`'\" ")
+
+
+def postprocess_regex(text: str) -> str:
+    cleaned = strip_continuation_artifacts(text).strip()
+    if not cleaned:
+        return cleaned
+    return next((line.strip() for line in cleaned.splitlines() if line.strip()), cleaned)
+
+
 def postprocess_summary(text: str, validator: Mapping[str, Any] | None = None) -> str:
     cleaned = strip_continuation_artifacts(text).strip()
     if not cleaned:
@@ -198,4 +219,5 @@ def postprocess_summary(text: str, validator: Mapping[str, Any] | None = None) -
 
 
 def has_continuation_artifact(text: Any) -> bool:
-    return bool(CONTINUATION_MARKER_RE.search(str(text or "")))
+    raw = str(text or "")
+    return bool(CONTINUATION_MARKER_RE.search(raw) or INLINE_CONTINUATION_MARKER_RE.search(raw))

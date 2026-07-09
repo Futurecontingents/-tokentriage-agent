@@ -208,7 +208,7 @@ parsing and output-format alignment need more work before threshold tuning.
 
 ### Consequences
 
-- The router's 44/45 extended-fixture result remains a local fixture result, not a
+- The router's extended-fixture result remains a local fixture result, not a
   hidden leaderboard claim.
 - TASK-009 threshold tuning should use the credentialed baseline plus any platform
   evaluator feedback.

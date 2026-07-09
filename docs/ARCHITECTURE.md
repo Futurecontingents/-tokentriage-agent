@@ -158,6 +158,7 @@ Current deterministic coverage:
 - NER: source-grounded emails, URLs, dates, and conservative title/mixed-case spans;
 - summarization: extractive first-sentence, first-two-sentence, or explicit key-sentence summaries;
 - code_debug: constrained Python syntax diagnostics and simple `print(<arithmetic>)` output;
+- code_generation: small deterministic Python function templates for constrained specs, otherwise remote fallback;
 - factual_qa: answers explicitly stated in the prompt plus a tiny local known-facts map;
 - logic: simple transitive syllogism, modus ponens, and small either-or patterns.
 
@@ -192,6 +193,7 @@ Rules:
 - read API key, base URL, and model ids from env;
 - never call remote from solvers;
 - use `ALLOWED_MODELS[0]` by default unless `FIREWORKS_MODEL` explicitly overrides it;
+- require `FIREWORKS_BASE_URL` before making any remote request;
 - use `temperature=0` and task-type-aware `max_tokens`;
 - keep prompts short;
 - request JSON-only output;
@@ -202,7 +204,7 @@ Rules:
 
 Local fixture results are regression and calibration signals, not hidden
 leaderboard claims. On `examples/tasks_extended.json`, the router currently solves
-44/45 tasks with deterministic local modules and records no successful remote calls
+45/46 tasks with deterministic local modules and records no successful remote calls
 because the fixture is mostly structured and locally solvable under the current
 route policy. This should be described as routing avoiding unnecessary remote
 inference for locally solvable tasks, not as deterministic solvers being generally

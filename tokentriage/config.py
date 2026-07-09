@@ -62,9 +62,7 @@ class Settings:
     run_mode: RunMode = field(default_factory=lambda: parse_run_mode(os.getenv("RUN_MODE", "router")))
     allow_remote: bool = field(default_factory=lambda: env_bool("ALLOW_REMOTE", True))
     fireworks_api_key: str = field(default_factory=lambda: os.getenv("FIREWORKS_API_KEY", ""))
-    fireworks_base_url: str = field(
-        default_factory=lambda: os.getenv("FIREWORKS_BASE_URL", "https://api.fireworks.ai/inference/v1")
-    )
+    fireworks_base_url: str = field(default_factory=lambda: os.getenv("FIREWORKS_BASE_URL", ""))
     fireworks_model: str = field(default_factory=lambda: os.getenv("FIREWORKS_MODEL", ""))
     allowed_models: tuple[str, ...] = field(default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", "")))
     local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))

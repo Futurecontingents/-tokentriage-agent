@@ -119,6 +119,19 @@ def test_code_solver_detects_syntax_and_simple_output():
     assert output.answer == "14"
 
 
+def test_code_solver_generates_simple_python_function():
+    answer = try_code(
+        Task(
+            id="cg",
+            prompt="Write a Python function square(x) that returns x squared.",
+            task_type="code_generation",
+        )
+    )
+
+    assert answer is not None
+    assert answer.answer == "def square(x):\n    return x * x"
+
+
 def test_factual_solver_uses_known_facts_and_explicit_prompt_answers():
     fact = try_factual(Task(id="f1", prompt="What is the capital of France?", task_type="factual_qa"))
     explicit = try_factual(Task(id="f2", prompt="The answer is Nimbus. What is the codename?", task_type="factual_qa"))

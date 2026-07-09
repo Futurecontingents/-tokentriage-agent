@@ -175,10 +175,14 @@ mkdir -p output
 docker run --rm \
   -v "$PWD/examples:/input:ro" \
   -v "$PWD/output:/output" \
-  --env-file .env.example \
   tokentriage-agent
 cat output/results.json
 ```
+
+This matches the Track 1 harness shape: read `/input/tasks.json`, write
+`/output/results.json`, and exit 0 on success. No `.env` file is required for
+local-only/router operation. The image build context excludes `.env`, `.venv`,
+cache directories, tests, and ignored output artifacts through `.dockerignore`.
 
 ## Submission Output
 
@@ -209,9 +213,9 @@ competition explicitly requires the artifact to be committed.
 
 ## Fireworks setup
 
-1. Set `FIREWORKS_API_KEY` in `.env` or runner secrets.
+1. Set `FIREWORKS_API_KEY` in runner secrets or the local shell.
 2. Set `FIREWORKS_BASE_URL` from the runner environment.
-3. Set `ALLOWED_MODELS` if the hackathon runner provides it.
+3. Set `ALLOWED_MODELS` from the runner environment.
 4. Optionally set `FIREWORKS_MODEL` to override the default first allowed model.
 5. Keep `ALLOW_REMOTE=true` for scoring.
 6. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
@@ -220,11 +224,23 @@ Recommended Fireworks values for the recorded baseline:
 
 ```bash
 FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1
-FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6
 ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6
 ```
 
-Never commit `.env`.
+For final scoring, no hardcoded model is required; if `FIREWORKS_MODEL` is empty,
+TokenTriage uses the first model from `ALLOWED_MODELS`. Never commit `.env`.
+
+Credentialed Docker run example:
+
+```bash
+docker run --rm \
+  -v "$PWD/examples:/input:ro" \
+  -v "$PWD/output:/output" \
+  -e FIREWORKS_API_KEY \
+  -e FIREWORKS_BASE_URL \
+  -e ALLOWED_MODELS \
+  tokentriage-agent
+```
 
 ## Troubleshooting
 

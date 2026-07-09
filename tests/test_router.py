@@ -111,6 +111,7 @@ def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path)
         Task(id="percent", prompt="What is 15% of 200?", task_type="math"),
         Task(id="case", prompt="Convert to uppercase: audit log", task_type="formatting"),
         Task(id="code", prompt="What is the output of this Python code: print(2 + 3 * 4)", task_type="code_debug"),
+        Task(id="codegen", prompt="Write a Python function square(x) that returns x squared.", task_type="code_generation"),
         Task(
             id="logic",
             prompt="Logic: All cats are mammals. All mammals are animals. Are all cats animals?",
@@ -120,5 +121,11 @@ def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path)
 
     results = [router.solve_task(task, mode="local_only") for task in tasks]
 
-    assert [result.answer for result in results] == ["30", "AUDIT LOG", "14", "yes"]
+    assert [result.answer for result in results] == [
+        "30",
+        "AUDIT LOG",
+        "14",
+        "def square(x):\n    return x * x",
+        "yes",
+    ]
     assert all(result.route.startswith("deterministic_") for result in results)

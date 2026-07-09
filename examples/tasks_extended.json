@@ -222,6 +222,12 @@
     "expected_answer": "SyntaxError: unclosed bracket"
   },
   {
+    "task_id": "ext-codegen-001",
+    "task_type": "code_generation",
+    "prompt": "Write a Python function square(x) that returns x squared.",
+    "expected_answer": "def square(x):\n    return x * x"
+  },
+  {
     "task_id": "ext-logic-001",
     "task_type": "logic",
     "prompt": "Logic: All cats are mammals. All mammals are animals. Are all cats animals?",

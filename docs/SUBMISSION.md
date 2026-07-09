@@ -74,6 +74,21 @@ Generate a public submission-shaped JSON file:
   --mode router
 ```
 
+Build and run the final Docker harness:
+
+```bash
+docker build -t tokentriage-agent .
+mkdir -p output
+docker run --rm \
+  -v "$PWD/examples:/input:ro" \
+  -v "$PWD/output:/output" \
+  tokentriage-agent
+```
+
+The container reads `/input/tasks.json`, writes `/output/results.json`, and exits
+0 on success. The submitted image does not require `.env`; Fireworks credentials,
+base URL, and allowed models are read from environment variables when provided.
+
 Run the Fireworks `remote_all` baseline when credentials are available:
 
 ```bash
@@ -90,18 +105,30 @@ Required Fireworks environment variables:
 
 - `FIREWORKS_API_KEY`
 - `FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1`
-- `FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6`
-- `ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6`
+- `ALLOWED_MODELS`
+- optional `FIREWORKS_MODEL`
 
-Do not commit `.env`.
+For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty,
+the first model from `ALLOWED_MODELS` is used. Do not commit `.env`.
 
 ## Evaluation Summary
 
 Local fixture results:
 
 - `examples/tasks.json`, `router`/`local_only`: 6/6 exact-match accuracy, 0 remote calls.
-- `examples/tasks_extended.json`, `router`: 44/45 exact-match accuracy, 0 successful remote calls.
+- `examples/tasks_extended.json`, `router`: 45/46 exact-match accuracy, 0 successful remote calls.
 - The unresolved extended fixture item is an intentionally unknown/mixed task that lacks enough local information.
+
+Capability coverage:
+
+1. factual knowledge;
+2. math reasoning;
+3. sentiment classification;
+4. summarization;
+5. named entity recognition;
+6. code debugging;
+7. logical reasoning;
+8. code generation.
 
 Credentialed Fireworks baseline:
 

@@ -69,16 +69,19 @@ Create a local `.env` if needed, but do not commit it.
 cp .env.example .env
 ```
 
-Required variables for credentialed Fireworks runs:
+Variables for credentialed Fireworks runs:
 
 | Variable | Example |
 |---|---|
 | `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
-| `FIREWORKS_MODEL` | `accounts/fireworks/models/kimi-k2p6` |
-| `ALLOWED_MODELS` | `accounts/fireworks/models/kimi-k2p6` |
+| `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
+| `FIREWORKS_MODEL` | Optional explicit override, for example `accounts/fireworks/models/kimi-k2p6`. |
 
-`FIREWORKS_MODEL` explicitly selects the model. If it is empty and `ALLOWED_MODELS` is set, TokenTriage uses the first allowed model.
+For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
+and `ALLOWED_MODELS` is set, TokenTriage uses the first allowed model. If remote
+env vars are absent, the router still runs locally and returns controlled
+unavailable results for tasks that need remote fallback.
 
 ## Quick Start
 
@@ -129,14 +132,14 @@ These are local fixture results, not hidden leaderboard results. Official accura
 | Dataset | Mode | Accuracy | Remote calls | Notes |
 |---|---|---:|---:|---|
 | `examples/tasks.json` | `router` / `local_only` | 6/6 = 100.00% | 0 | Small synthetic fixture, all tasks locally solvable after TASK-006. |
-| `examples/tasks_extended.json` | `router` | 44/45 = 97.78% | 0 successful calls | Extended synthetic fixture; one unknown/mixed task remained unresolved when remote inference was unavailable. |
+| `examples/tasks_extended.json` | `router` | 45/46 = 97.83% | 0 successful calls | Extended synthetic fixture; one unknown/mixed task remained unresolved when remote inference was unavailable. |
 | `examples/tasks.json` | `remote_all` with Fireworks | 1/6 = 16.67% | 6 | Real baseline with `accounts/fireworks/models/kimi-k2p6`; provider-reported total tokens: 1115. |
 
 The `remote_all` exact-match score should be interpreted carefully. The low local exact-match accuracy in this small fixture is largely an output-contract and formatting mismatch signal, not proof that the remote model is weak. The router's result shows that structured tasks can often avoid unnecessary remote inference when local deterministic answers are safe and verifiable.
 
 Correct positioning:
 
-> On our synthetic/extended fixture suite, the router solved 44/45 tasks with deterministic local modules and did not need remote inference for locally solvable tasks.
+> On our synthetic/extended fixture suite, the router solved 45/46 tasks with deterministic local modules and did not need remote inference for locally solvable tasks.
 
 TokenTriage is not claiming that deterministic solvers are generally stronger than LLMs. The project demonstrates that routing can avoid unnecessary remote inference for structured tasks while preserving accuracy on the provided fixture suite.
 
@@ -154,16 +157,51 @@ The `output/` directory is ignored by git. Generated eval artifacts and submissi
 
 ## Docker
 
+Final harness behavior:
+
+- the container reads `/input/tasks.json` on startup;
+- the container writes `/output/results.json`;
+- the output schema is exactly a JSON array of `{"task_id": "...", "answer": "..."}` objects by default;
+- success exits with code 0;
+- no `.env` file is required in the submitted image;
+- Fireworks credentials and model lists are read only from environment variables;
+- local-only / zero-Fireworks-call operation remains valid when credentials are absent.
+
 ```bash
 docker build -t tokentriage-agent .
+mkdir -p output
 docker run --rm \
   -v "$PWD/examples:/input:ro" \
   -v "$PWD/output:/output" \
-  --env-file .env.example \
   tokentriage-agent
 ```
 
 By default, the container reads `/input/tasks.json` and writes `/output/results.json`.
+
+To run with Fireworks in an environment that provides credentials:
+
+```bash
+docker run --rm \
+  -v "$PWD/examples:/input:ro" \
+  -v "$PWD/output:/output" \
+  -e FIREWORKS_API_KEY \
+  -e FIREWORKS_BASE_URL \
+  -e ALLOWED_MODELS \
+  tokentriage-agent
+```
+
+## Capability Coverage
+
+The repository includes local/router coverage for the eight Track 1 categories:
+
+1. factual knowledge;
+2. math reasoning;
+3. sentiment classification;
+4. summarization;
+5. named entity recognition;
+6. code debugging;
+7. logical reasoning;
+8. code generation.
 
 ## Development Workflow
 

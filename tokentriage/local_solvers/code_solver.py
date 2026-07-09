@@ -10,8 +10,31 @@ from tokentriage.schemas import CandidateAnswer, Task
 
 def try_code(task: Task) -> CandidateAnswer | None:
     lower = task.prompt.lower()
-    if not any(word in lower for word in ("python", "code", "debug", "traceback", "syntax", "output", "print(")):
+    if not any(
+        word in lower
+        for word in (
+            "python",
+            "code",
+            "debug",
+            "traceback",
+            "syntax",
+            "output",
+            "print(",
+            "function",
+            "implement",
+        )
+    ):
         return None
+
+    generated = simple_python_function(task.prompt)
+    if generated is not None:
+        return CandidateAnswer(
+            answer=generated,
+            confidence=0.94,
+            source="deterministic_code",
+            rationale="simple Python function generated from constrained spec",
+            metadata={"code_kind": "python_function_generation"},
+        )
 
     code = extract_code(task.prompt)
     if not code:
@@ -38,6 +61,75 @@ def try_code(task: Task) -> CandidateAnswer | None:
         )
 
     return None
+
+
+def simple_python_function(prompt: str) -> str | None:
+    lower = " ".join(prompt.lower().split())
+    if not any(word in lower for word in ("write", "generate", "implement")):
+        return None
+    if "python" not in lower and "function" not in lower:
+        return None
+
+    signature = extract_function_signature(prompt)
+    name, params = signature if signature else ("", "")
+
+    if not name and "square" in lower:
+        name, params = "square", "x"
+    if not name and "is_even" in lower:
+        name, params = "is_even", "n"
+    if not name and ("add" in lower or "sum" in lower):
+        name, params = "add", "a, b"
+
+    if not name:
+        return None
+
+    params = params or default_params_for(name, lower)
+    expr = expression_for_function(name, params, lower)
+    if not expr:
+        return None
+
+    return f"def {name}({params}):\n    return {expr}"
+
+
+def extract_function_signature(prompt: str) -> tuple[str, str] | None:
+    match = re.search(r"\b([a-zA-Z_]\w*)\s*\(([^)]*)\)", prompt)
+    if match:
+        name = match.group(1)
+        params = ", ".join(param.strip() for param in match.group(2).split(",") if param.strip())
+        return name, params
+
+    named = re.search(r"(?:function|named|called)\s+([a-zA-Z_]\w*)", prompt, flags=re.IGNORECASE)
+    if named:
+        return named.group(1), ""
+    return None
+
+
+def default_params_for(name: str, lower: str) -> str:
+    if name == "is_even":
+        return "n"
+    if name == "square":
+        return "x"
+    if "two" in lower or name in {"add", "sum_numbers"}:
+        return "a, b"
+    return "x"
+
+
+def expression_for_function(name: str, params: str, lower: str) -> str:
+    param_names = [param.split("=")[0].strip() for param in params.split(",") if param.strip()]
+    first = param_names[0] if param_names else "x"
+    second = param_names[1] if len(param_names) > 1 else "b"
+
+    if "square" in lower or name == "square":
+        return f"{first} * {first}"
+    if "even" in lower or name == "is_even":
+        return f"{first} % 2 == 0"
+    if "sum" in lower or "add" in lower or name in {"add", "sum_numbers"}:
+        return f"{first} + {second}"
+    if "uppercase" in lower or "upper case" in lower:
+        return f"{first}.upper()"
+    if "lowercase" in lower or "lower case" in lower:
+        return f"{first}.lower()"
+    return ""
 
 
 def extract_code(prompt: str) -> str:

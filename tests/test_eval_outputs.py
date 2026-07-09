@@ -131,7 +131,7 @@ def test_extended_fixture_writes_calibration_reports_without_public_output_pollu
     first_decision = json.loads(decisions_path.read_text(encoding="utf-8").splitlines()[0])
     failures = json.loads(failures_path.read_text(encoding="utf-8"))
 
-    assert metrics["total_tasks"] == 45
+    assert metrics["total_tasks"] == 46
     assert metrics["remote_calls"] == 0
     assert metrics["accuracy"] >= 0.95
     assert "math" in calibration["per_task_type_accuracy"]

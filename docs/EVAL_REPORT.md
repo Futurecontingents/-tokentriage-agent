@@ -43,6 +43,7 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-07 | TASK-006 `local_only` extended calibration | `examples/tasks_extended.json` | 0.9778 | 0.0000 | 0 | 44/45 correct; routes: deterministic=43, cache=1, local_unavailable=1. |
 | 2026-07-07 | TASK-006 `remote_all` extended dry-run | `examples/tasks_extended.json` | 0.0000 | 0.0000 | 0 | Fireworks env intentionally blank; 45/45 controlled `remote_unavailable`; no network call. |
 | 2026-07-09 | TASK-007 credentialed `remote_all` | `examples/tasks.json` | 0.1667 | 1.0000 | 1115 provider tokens | Real Fireworks baseline with `accounts/fireworks/models/kimi-k2p6`; 6/6 remote calls; 1/6 exact-match correct. Low exact-match score is treated as a baseline/output-format signal, not a general model-quality conclusion. |
+| 2026-07-09 | Track 1 compliance `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct after adding lightweight code-generation coverage; routes: deterministic=44, cache=1, remote_unavailable=1. |
 
 ## Remote-all baseline
 
@@ -91,7 +92,7 @@ python -m tokentriage.main --input examples/tasks.json --output /tmp/results.jso
 ## Submission Interpretation
 
 TokenTriage is not claiming that deterministic solvers are generally stronger
-than LLMs. On the synthetic/extended fixture suite, the router solved 44/45 tasks
+than LLMs. On the synthetic/extended fixture suite, the router solved 45/46 tasks
 with deterministic local modules and did not need remote inference for locally
 solvable tasks. This is evidence that routing can avoid unnecessary remote calls
 for structured tasks under the current route policy, not a universal result.
@@ -100,7 +101,7 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 
 ## Extended fixture distribution
 
-`examples/tasks_extended.json` contains 45 synthetic tasks:
+`examples/tasks_extended.json` contains 46 synthetic tasks:
 
 - math: 8
 - formatting: 6
@@ -109,5 +110,6 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 - factual_qa: 5
 - summarization: 4
 - code_debug: 4
+- code_generation: 1
 - logic: 4
 - unknown/mixed: 4

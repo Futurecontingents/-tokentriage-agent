@@ -54,7 +54,7 @@ def test_extended_fixture_loads_and_covers_required_task_types():
     tasks = load_tasks(Path("examples/tasks_extended.json"))
     raw_distribution = Counter(task.raw["task_type"] for task in tasks)
 
-    assert len(tasks) == 45
+    assert len(tasks) == 46
     assert all("expected_answer" in task.raw for task in tasks)
     for task_type in (
         "math",
@@ -64,6 +64,7 @@ def test_extended_fixture_loads_and_covers_required_task_types():
         "factual_qa",
         "summarization",
         "code_debug",
+        "code_generation",
         "logic",
         "unknown",
     ):

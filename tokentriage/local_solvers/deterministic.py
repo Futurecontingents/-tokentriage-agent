@@ -14,6 +14,7 @@ SOLVER_BY_TYPE = {
     "math": try_math,
     "logic": try_logic,
     "code_debug": try_code,
+    "code_generation": try_code,
     "sentiment": try_sentiment,
     "ner": try_ner,
     "summarization": try_summarize,

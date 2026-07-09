@@ -70,10 +70,67 @@ was added; the credentialed Fireworks small-fixture baseline is documented as
 6 remote calls, 1115 provider tokens, and 1/6 exact-match accuracy; and local
 fixture claims were reframed as fixture evidence rather than hidden leaderboard
 performance. Generated `output/submission_router_extended.json` locally and
-validated that it contains 45 public rows with only `task_id` and `answer`.
-Validation: `.venv/bin/python -m pytest` passed with 48 tests, `git diff --check`
-passed, and final router eval on `examples/tasks_extended.json` remained 44/45
-with route breakdown `deterministic=43`, `cache=1`, `remote_unavailable=1`.
+validated that it contains public rows with only `task_id` and `answer`.
+Validation: `.venv/bin/python -m pytest` passed, `git diff --check`
+passed, and final router eval on `examples/tasks_extended.json` preserved one
+intentional unknown/mixed unresolved task.
+
+## EP-20260709-track1-docker-compliance
+
+### Goal
+Verify final Track 1 Docker harness compliance, confirm env-only Fireworks
+configuration, keep local-only operation valid, and cover all eight requested
+capability categories including code generation.
+
+### Constraints
+- Do not read or commit `.env`.
+- Do not commit ignored output artifacts.
+- Preserve `/input/tasks.json` to `/output/results.json`.
+- Preserve public output as `task_id` and `answer` only.
+- Keep runtime lightweight for 10 minutes, 4GB RAM, and 2 vCPU.
+
+### Files to inspect first
+- `Dockerfile`
+- `.dockerignore`
+- `tokentriage/config.py`
+- `tokentriage/providers/fireworks.py`
+- `tokentriage/main.py`
+- `tokentriage/io_contract.py`
+- `tokentriage/local_solvers/*`
+- `README.md`
+- `docs/SUBMISSION.md`
+
+### Steps
+1. Verify Docker entrypoint and default input/output paths.
+2. Add minimal code-generation coverage if missing.
+3. Ensure Fireworks base URL, credentials, and allowed models come from env.
+4. Run pytest, diff check, Docker build, and Docker harness smoke run.
+5. Update README, runbook, submission docs, tasks, eval report, and changelog.
+6. Commit the compliance pass.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+docker build -t tokentriage-agent .
+docker run --rm -v "$PWD/examples:/input:ro" -v "$PWD/output:/output" tokentriage-agent
+```
+
+### Risks
+- Hidden benchmark code-generation tasks may require remote fallback or a real
+  code-generation model beyond the tiny deterministic templates.
+
+### Result
+Completed code and documentation compliance updates. Added `.dockerignore`,
+required `FIREWORKS_BASE_URL` from env before remote calls, added deterministic
+coverage for simple Python code-generation prompts, and updated README/runbook/
+submission/eval/task docs with Track 1 harness notes. Validation:
+`.venv/bin/python -m pytest` passed with 49 tests, `git diff --check` passed,
+local harness-equivalent `INPUT_PATH=/tmp/.../tasks.json OUTPUT_PATH=/tmp/.../results.json`
+smoke produced public `task_id`/`answer` rows, and final router eval on
+`examples/tasks_extended.json` was 45/46 with route breakdown
+`deterministic=44`, `cache=1`, `remote_unavailable=1`. Docker build/run could
+not be executed in this environment because the `docker` CLI was not installed.
 
 ## EP-20260707-extended-local-eval
 
@@ -115,7 +172,7 @@ Complete TASK-006 by adding an extended synthetic fixture set and improving reli
 - Dry-run `remote_all` remains a credential/config check, not a remote quality baseline.
 
 ### Result
-Completed TASK-006. Added `examples/tasks_extended.json` with 45 synthetic tasks;
+Completed TASK-006. Added `examples/tasks_extended.json` with an extended synthetic fixture;
 expanded deterministic solvers for math, formatting, sentiment, NER, factual QA,
 summarization, code_debug, and logic; added regression tests; updated docs and eval
 reports. Validation: `.venv/bin/python -m pytest` passed with 48 tests; dry-run evals

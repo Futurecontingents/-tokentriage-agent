@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "purpose": "Example placeholder for local model policy selection. This file is documentation-only until TASK-026 wires a loader into runtime routing.",
+  "purpose": "Guarded local model policy selection. Runtime loading is disabled unless ENABLE_LOCAL_GGUF=1 and LOCAL_MODEL_POLICY is not disabled.",
   "default_policy": "disabled",
   "policies": {
     "disabled": {
@@ -10,9 +10,10 @@
       "notes": "Keep GGUF off unless you are explicitly benchmarking locally."
     },
     "auto": {
-      "enabled": false,
+      "enabled": true,
       "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
       "benchmark_strategy": "phi_one_shot",
+      "allowed_task_types": ["logic", "summarization", "formatting", "code_debug", "code_generation", "unknown"],
       "n_ctx": 1024,
       "threads": 2,
       "max_tokens": 64,
@@ -20,19 +21,32 @@
       "notes": "Preliminary TASK-025 candidate only. Enable manually after Docker stress testing and strict route verification."
     },
     "qwen3_balanced": {
-      "enabled": false,
+      "enabled": true,
       "preferred_model_path": "models/Qwen2.5-3B-Instruct-Q4_K_M.gguf",
       "benchmark_strategy": "qwen3_one_shot",
+      "allowed_task_types": ["logic", "summarization", "formatting", "code_debug", "code_generation", "unknown"],
       "n_ctx": 1024,
       "threads": 2,
       "max_tokens": 64,
       "timeout_s": 16,
       "notes": "Hard-16 accuracy was 8/16 one-shot and 9/16 with self-consistency; keep as a comparison candidate."
     },
+    "qwen15_fast": {
+      "enabled": true,
+      "preferred_model_path": "models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "benchmark_strategy": "qwen15_one_shot",
+      "allowed_task_types": ["summarization", "formatting", "code_debug"],
+      "n_ctx": 1024,
+      "threads": 2,
+      "max_tokens": 64,
+      "timeout_s": 12,
+      "notes": "Fastest small-model fallback candidate; use only with strict verifier gates."
+    },
     "phi_strong": {
-      "enabled": false,
+      "enabled": true,
       "preferred_model_path": "models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
       "benchmark_strategy": "phi_one_shot",
+      "allowed_task_types": ["logic", "summarization", "formatting", "code_debug", "code_generation", "unknown"],
       "n_ctx": 1024,
       "threads": 2,
       "max_tokens": 64,

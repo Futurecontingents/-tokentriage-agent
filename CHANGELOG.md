@@ -4,6 +4,18 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added MIT licensing and v2 submission workflow docs, including checklist,
+  security workflow, leaderboard baseline, Docker local-model image guide, Gemma
+  ablation plan, and research draft.
+- Wired guarded local GGUF policy loading behind `ENABLE_LOCAL_GGUF=1`,
+  `LOCAL_MODEL_POLICY`, and `LOCAL_POLICY_CONFIG`; default behavior remains
+  no-GGUF.
+- Added a budget-gated Fireworks tiny benchmark script with dry-run, limit,
+  category, remote-call, token, cost, confirmation, and budget-stop controls.
+- Added `Dockerfile.localmodel` and `scripts/build_local_model_image.sh` to build
+  a one-GGUF v2 local-model image without sending all models in the Docker context.
+- Recorded Docker mounted-model stress results showing the normal no-model image
+  cannot run GGUF inference because it lacks `llama-cpp-python`.
 - Added TASK-025 benchmark reports for hard-suite realism and local model
   strategy selection, including Qwen/Phi hard-16 results and Phi hard-32
   confirmation metrics.

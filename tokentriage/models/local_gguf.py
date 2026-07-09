@@ -14,10 +14,10 @@ from tokentriage.schemas import CandidateAnswer, Task
 class LocalGGUFConfig:
     enabled: bool
     model_path: str
-    n_ctx: int = 2048
+    n_ctx: int = 1024
     threads: int = 2
-    max_tokens: int = 96
-    timeout_s: float = 18.0
+    max_tokens: int = 64
+    timeout_s: float = 20.0
     temperature: float = 0.0
     stop_sequences: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES
 

@@ -11,6 +11,8 @@ tests
 .codex
 /models
 benchmarks/tmp/
+.docker_build_localmodel_tmp/
+.docker_*_tmp/
 *.gguf
 *.safetensors
 *.pt

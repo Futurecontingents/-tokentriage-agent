@@ -56,6 +56,8 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-10 | TASK-025 hidden-style proxy | `examples/tasks_hidden_style.json` | 0.5000 validator accuracy | 0.0000 | 0 | Deterministic-only proxy scored 18/36; useful risk-routing fixture but easier than the hard stress suite. |
 | 2026-07-10 | TASK-025 local GGUF hard-16 | `benchmarks/hard_model_benchmark_tasks_16.json` | 0.6250 validator accuracy | 0.0000 | 0 | Best strategies were Phi one-shot and Phi self-consistency at 10/16; Qwen3 self-consistency reached 9/16. |
 | 2026-07-10 | TASK-025 local GGUF hard-32 | `benchmarks/hard_model_benchmark_tasks_32.json` | 0.6562 validator accuracy | 0.0000 | 0 | Phi one-shot and Phi self-consistency both scored 21/32; one-shot had lower p95 latency, 5.48s vs 9.69s. |
+| 2026-07-10 | TASK-026 guarded local policy | `examples/tasks.json` | no default behavior change | 0.0000 | 0 | GGUF policy loader is wired but disabled unless `ENABLE_LOCAL_GGUF=1`; tests cover disabled default and missing model graceful fallback. |
+| 2026-07-10 | TASK-028 Docker mounted-model stress | `benchmarks/hard_model_benchmark_tasks_32.json` | 0.0000 validator accuracy | 0.0000 | 0 | Normal no-model Docker image failed before inference for Phi, Qwen3, and Qwen1.5B due missing `llama-cpp-python`; use dedicated local-model image for real stress. |
 
 ## Hard Local Benchmark Suite
 
@@ -109,6 +111,15 @@ Preliminary policy signal: prefer Phi one-shot for validated logic,
 summarization, formatting/JSON, and simple extractive unknown/mixed tasks. Keep
 multi-step word problems and structured NER on deterministic-or-remote paths
 until stronger local verification or repair exists.
+
+TASK-026 wired this policy behind `ENABLE_LOCAL_GGUF=1` and
+`LOCAL_MODEL_POLICY`. The default remains `disabled`, and `LOCAL_MODEL_PROVIDER=gguf`
+does not load a model unless the explicit enable flag is set.
+
+TASK-028 Docker stress result: the normal no-model image could not load GGUF
+models because `llama-cpp-python` is intentionally absent. Phi, Qwen3, and
+Qwen1.5B all produced 0/32 with empty selected outputs. This is an image-runtime
+finding, not a local model quality finding.
 
 ## Remote-all baseline
 

@@ -289,6 +289,85 @@ docs, and tests. Validation: `.venv/bin/python -m pytest` passed with 101 tests;
 smoke using `examples:/input` and `output:/output` exited 0 and wrote 6 public
 rows with only `task_id` and `answer`.
 
+## EP-20260710-v2-submission-policy
+
+### Goal
+Prepare a competition-ready v2 submission candidate by adding MIT licensing,
+submission/security checklists, a guarded local GGUF policy loader, safe
+Fireworks micro-benchmark tooling, Gemma ablation planning, Docker local-model
+image workflow, and reports that turn the 21.1% failed-score signal into an
+accuracy-first v2 plan without overclaiming hidden performance.
+
+### Constraints
+- Preserve the official `/input/tasks.json` to `/output/results.json` harness
+  and public `task_id`/`answer` output.
+- Do not run real Fireworks calls unless `RUN_REAL_FIREWORKS_BENCH=1` and budget
+  env/config checks pass.
+- Do not commit `.env`, `output/`, caches, `models/`, `*.gguf`, or temporary
+  Docker build contexts.
+- Keep normal pytest independent of real GGUF files, Fireworks credentials,
+  network, and Hugging Face access.
+- Keep GGUF disabled by default and use it only behind explicit env and
+  category/verifier gates.
+
+### Files to inspect first
+- `tokentriage/config.py`
+- `tokentriage/router.py`
+- `tokentriage/models/local_gguf.py`
+- `tokentriage/gemma_judge.py`
+- `tokentriage/providers/fireworks.py`
+- `scripts/benchmark_model_strategies.py`
+- `Dockerfile`
+- `.dockerignore`
+- `docs/SUBMISSION.md`
+- `reports/LOCAL_MODEL_STRATEGY_RECOMMENDATION.md`
+
+### Steps
+1. Add MIT `LICENSE`, submission checklist, security workflow, leaderboard
+   baseline, Fireworks benchmark plan/summary, Gemma ablation plan, Docker v2
+   local-model image docs, and research draft.
+2. Add guarded local model policy parsing/loading and wire it into router GGUF
+   construction and category gating without changing default behavior.
+3. Add safe Fireworks tiny benchmark script with dry-run and budget guards.
+4. Add local-model image build script that copies exactly one selected GGUF into
+   a temporary build context and refuses unsafe inputs.
+5. Run/summarize existing hard-suite outputs, run Docker local-model stress when
+   available, and record only committed markdown summaries.
+6. Add tests for license/docs/policy loader/build script/Fireworks dry-run/output
+   schema requirements.
+7. Run pytest, diff check, Docker no-model smoke, and commit intended tracked
+   files only.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+docker build --platform linux/amd64 -t tokentriage-agent:test .
+docker run --rm --platform linux/amd64 -v "$PWD/input:/input:ro" -v "$PWD/output:/output" tokentriage-agent:test
+python -m json.tool output/results.json
+```
+
+### Risks
+- Docker local-model stress may fail if the no-model image lacks
+  `llama-cpp-python`; that should be documented rather than hidden.
+- The leaderboard task-count inference is plausible but not proven.
+- Local GGUF benchmark results remain proxy evidence until linux/amd64 stress and
+  hidden leaderboard scoring confirm them.
+
+### Result
+Completed code and documentation preparation for v2. Added MIT license,
+submission checklist/security workflow, leaderboard baseline, guarded local GGUF
+policy loader, safe Fireworks tiny benchmark script, one-GGUF local-model image
+workflow, Gemma ablation plan, Docker stress report, and research draft. Fresh
+hard-16 local benchmark confirmed Phi one-shot at 10/16 and faster than Phi
+self-consistency. Mounted-model stress in the normal Docker image failed before
+inference for Phi, Qwen3, and Qwen1.5B because `llama-cpp-python` is absent,
+confirming a dedicated local-model image is needed. Validation:
+`.venv/bin/python -m pytest` passed with 111 tests; `git diff --check` passed;
+linux/amd64 no-model Docker build and smoke run passed and wrote 6 public rows
+with only `task_id` and `answer`. Real Fireworks benchmark was not run because
+`RUN_REAL_FIREWORKS_BENCH=1` was not enabled.
+
 ## EP-20260707-initial-router-hardening
 
 ### Goal

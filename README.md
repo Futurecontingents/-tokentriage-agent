@@ -4,6 +4,8 @@ A router-first AI agent that solves structured tasks locally and escalates to Fi
 
 TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
 
+License: MIT. See `LICENSE`.
+
 ## Problem
 
 Remote LLM calls are powerful, but they can be unnecessary, slow, and costly for structured tasks such as arithmetic, formatting, entity extraction, sentiment labels, and small schema-bound outputs. A benchmark runner that sends every task to a remote model can spend tokens on work that local deterministic modules can already solve safely.
@@ -135,7 +137,10 @@ Variables for credentialed Fireworks runs:
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
 | `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
+| `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |
+| `LOCAL_MODEL_PATH` | Path to the one selected GGUF when local model use is enabled. |
 | `LOCAL_MODEL_POLICY` | `disabled` |
+| `LOCAL_POLICY_CONFIG` | `configs/local_model_policy.example.json` |
 | `LOCAL_GGUF_STOP_SEQUENCES` | Optional JSON array or delimiter-separated list. |
 
 For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
@@ -290,19 +295,35 @@ exercise risk-aware routing, not to estimate hidden leaderboard performance.
 
 ## Local LLM Extension Point
 
-The current Docker image does not bundle local model weights. Optional GGUF
-inference is available behind explicit opt-in env:
+The default Docker image does not bundle local model weights. Optional GGUF
+inference is available behind explicit opt-in env and a guarded policy loader:
 
 ```bash
 ENABLE_LOCAL_GGUF=1
 LOCAL_MODEL_PROVIDER=gguf
 LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf
+LOCAL_MODEL_POLICY=phi_strong
+LOCAL_POLICY_CONFIG=configs/local_model_policy.example.json
 ```
 
-Defaults are `LOCAL_GGUF_N_CTX=2048`, `LOCAL_GGUF_THREADS=2`,
-`LOCAL_GGUF_MAX_TOKENS=96`, `LOCAL_GGUF_TIMEOUT_S=18`, and
+Supported policies are `disabled`, `phi_strong`, `qwen3_balanced`,
+`qwen15_fast`, and `auto`. Defaults are `LOCAL_GGUF_N_CTX=1024`,
+`LOCAL_GGUF_THREADS=2`, `LOCAL_GGUF_MAX_TOKENS=64`,
+`LOCAL_GGUF_TIMEOUT_S=20`, and
 `LOCAL_GGUF_TEMPERATURE=0`. Tests and Docker builds do not download weights and
 do not require `llama-cpp-python`.
+
+The normal Docker image is still no-model. To build a v2 local-model candidate
+with exactly one GGUF:
+
+```bash
+SELECTED_LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+IMAGE_TAG=futurecontingents/tokentriage-agent:v2-localmodel \
+scripts/build_local_model_image.sh
+```
+
+Do not commit model weights or generated `output/` artifacts. Local benchmark
+results are proxy evidence, not hidden leaderboard claims.
 
 Gemma-via-Fireworks is used as an optional judge/repair/arbitration layer for
 uncertain medium-risk local answers. It uses only Gemma model IDs present in
@@ -332,3 +353,22 @@ make eval
 ## Submission Notes
 
 The hidden leaderboard is the authoritative measurement. Local fixtures are useful for regression testing and route calibration, but they should not be presented as hidden benchmark performance.
+
+Useful submission docs:
+
+- `docs/SUBMISSION.md`
+- `docs/SUBMISSION_CHECKLIST.md`
+- `docs/SUBMISSION_SECURITY_WORKFLOW.md`
+- `docs/DOCKER_V2_LOCAL_MODEL_IMAGE.md`
+
+Use explicit release tags:
+
+```bash
+git tag submission-v2
+docker tag tokentriage-agent:test futurecontingents/tokentriage-agent:v2
+docker push futurecontingents/tokentriage-agent:v2
+```
+
+For lablab, update the GitHub repository URL, exact Docker image tag, title,
+short description, long description, video, cover image, pitch deck, license,
+and any post-score notes with accuracy and token count.

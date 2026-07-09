@@ -4,9 +4,13 @@
 
 TokenTriage Agent: Router-First Token-Efficient Task Solving
 
+License: MIT.
+
 ## Short Description
 
-TokenTriage Agent is a router-first AI agent that solves structured tasks locally and escalates to Fireworks when remote inference is needed to protect accuracy.
+TokenTriage Agent is a router-first AI agent that solves structured tasks locally
+when safe and escalates to Fireworks when remote inference is needed to protect
+accuracy.
 
 ## Long Description
 
@@ -78,12 +82,13 @@ Generate a public submission-shaped JSON file:
 Build and run the final Docker harness:
 
 ```bash
-docker build -t tokentriage-agent .
+docker build --platform linux/amd64 -t futurecontingents/tokentriage-agent:v2 .
 mkdir -p output
 docker run --rm \
+  --platform linux/amd64 \
   -v "$PWD/examples:/input:ro" \
   -v "$PWD/output:/output" \
-  tokentriage-agent
+  futurecontingents/tokentriage-agent:v2
 ```
 
 The container reads `/input/tasks.json`, writes `/output/results.json`, and exits
@@ -121,6 +126,17 @@ Default router strategy:
 - `ROUTER_STRATEGY=accuracy_first` for the submitted image.
 - `ROUTER_STRATEGY=token_first` only for local token-thrift experiments.
 
+Optional local GGUF env for a dedicated local-model image:
+
+- `ENABLE_LOCAL_GGUF=1`
+- `LOCAL_MODEL_PROVIDER=gguf`
+- `LOCAL_MODEL_POLICY=phi_strong`
+- `LOCAL_MODEL_PATH=/app/models/Phi-3.5-mini-instruct-Q4_K_M.gguf`
+- `LOCAL_POLICY_CONFIG=/app/configs/local_model_policy.example.json`
+
+The normal no-model image remains the safer baseline. The local-model image must
+be built with exactly one selected GGUF using `scripts/build_local_model_image.sh`.
+
 ## Track 1 Compliance Notes
 
 - `/input/tasks.json` is read on startup and `/output/results.json` is written on success.
@@ -133,6 +149,51 @@ Default router strategy:
 - There is no hardcoded task-answer or `task_id` branch.
 - The runtime is intended to fit the 10-minute / 4GB RAM / 2 vCPU envelope.
 - Local-only operation remains valid when Fireworks is unavailable.
+- Model weights, `.env`, generated outputs, and caches are not committed.
+- Local benchmark reports are proxy benchmarks, not hidden leaderboard claims.
+
+## Docker Tags
+
+Use explicit tags:
+
+```bash
+git tag submission-v2
+docker build --platform linux/amd64 -t futurecontingents/tokentriage-agent:v2 .
+docker push futurecontingents/tokentriage-agent:v2
+```
+
+For the local-model candidate:
+
+```bash
+SELECTED_LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+IMAGE_TAG=futurecontingents/tokentriage-agent:v2-localmodel \
+scripts/build_local_model_image.sh
+docker push futurecontingents/tokentriage-agent:v2-localmodel
+```
+
+Do not submit or push `latest` without also recording the immutable tag used for
+that scoring attempt.
+
+## Gemma Judge Story
+
+Gemma-via-Fireworks is used only as an optional judge/repair/arbitration layer
+when an allowed Gemma model is present in `ALLOWED_MODELS`. It can verify a local
+candidate, repair compact output format, or arbitrate multiple local candidates.
+If Gemma is unavailable or malformed, the router skips it and continues to the
+regular Fireworks fallback path.
+
+## lablab Fields To Update
+
+- GitHub repository URL.
+- Exact Docker image tag.
+- Project title.
+- Short description.
+- Long description.
+- License: MIT.
+- Video demo.
+- Cover image.
+- Pitch deck if required.
+- Post-score notes: accuracy, token count, Docker tag, and git tag.
 
 ## Evaluation Summary
 
@@ -179,7 +240,8 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 ## Future Work
 
 - Add schema-constrained Fireworks response parsing and retry logic.
-- Benchmark real local GGUF models and enable at most one proven model in a dedicated final image variant.
+- Benchmark the dedicated local-model Docker image and enable at most one proven
+  model in a final image variant.
 - Calibrate the optional Gemma judge/repair layer against credentialed eval runs.
 - Tune route policy thresholds using the credentialed `remote_all` baseline and platform feedback.
 - Add more hidden-like synthetic and adversarial fixtures.

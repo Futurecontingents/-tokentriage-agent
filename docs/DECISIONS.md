@@ -336,6 +336,60 @@ verification or repair exists.
 - Self-consistency is not enabled by default because it tied one-shot accuracy
   on hard-32 while increasing p95 latency.
 - `configs/local_model_policy.example.json` records the preliminary category
-  policy as documentation only until TASK-026 wires a loader.
+  policy and is now read by the guarded local policy loader when explicitly
+  enabled.
 - A Docker stress run under 4GB RAM and 2 vCPU remains required before bundling
   any local model into a submission image.
+
+## ADR-015 — Gate v2 local GGUF behind explicit policy and separate image
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+The previous submission failed the hidden accuracy gate at 21.1%, while visible
+passing leaderboard entries are near 84.2% accuracy with several thousand
+Fireworks tokens. V2 should not chase zero tokens at the expense of accuracy.
+Local GGUF can still help medium-risk tasks, but only if the image includes the
+runtime and exactly one validated model.
+
+### Decision
+
+Wire `LOCAL_MODEL_POLICY` as a real guarded loader, but keep it disabled by
+default. Require `ENABLE_LOCAL_GGUF=1` before any GGUF solver is built. Allow
+GGUF only for configured medium-risk categories, then verify before accepting.
+Keep the normal Docker image no-model. Use `Dockerfile.localmodel` and
+`scripts/build_local_model_image.sh` for a separate one-GGUF v2 image candidate.
+
+### Consequences
+
+- Default tests and Docker harness remain lightweight and credential-free.
+- `LOCAL_MODEL_PROVIDER=gguf` alone no longer loads a model.
+- The normal no-model image cannot perform mounted-model GGUF stress because it
+  lacks `llama-cpp-python`; that is expected and documented.
+- A real local-model submission requires a separate build and hard-32 stress run.
+
+## ADR-016 — Add budget-gated Fireworks tiny benchmark
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+The user has a small Fireworks budget, so model comparisons must be tiny,
+explicit, and impossible to run accidentally.
+
+### Decision
+
+Add `scripts/benchmark_fireworks_models.py` with dry-run support, category and
+limit controls, max remote calls, max estimated tokens, max estimated cost,
+confirmation, and optional fail-on-budget-stop. Real calls require
+`RUN_REAL_FIREWORKS_BENCH=1` plus Fireworks env vars.
+
+### Consequences
+
+- Unit tests can exercise the dry-run path without network.
+- Real Fireworks comparisons are repeatable and budget-bounded.
+- Benchmark raw JSON remains ignored under `output/`; committed docs record only
+  plans or summaries.

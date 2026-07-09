@@ -218,15 +218,24 @@ Possible backends:
 Any backend change must update `docs/DECISIONS.md`, `Dockerfile`, `README.md`, and eval notes.
 
 `tokentriage/models/local_gguf.py` is the current optional GGUF adapter. Runtime
-use is disabled unless `ENABLE_LOCAL_GGUF=1` and `LOCAL_MODEL_PROVIDER=gguf` or
-equivalent settings are provided. It reads `LOCAL_MODEL_PATH`,
-`LOCAL_GGUF_N_CTX`, `LOCAL_GGUF_THREADS`, `LOCAL_GGUF_MAX_TOKENS`,
-`LOCAL_GGUF_TIMEOUT_S`, `LOCAL_GGUF_TEMPERATURE`, and stop sequences from
-`LOCAL_GGUF_STOP_SEQUENCES`. The prompt is answer-only and the selected answer
-is postprocessed for numeric, label, JSON, code, and summary outputs. Missing
-model files, missing `llama-cpp-python`, OOM, timeout, and generation failures
-return no candidate instead of crashing a batch. `LOCAL_MODEL_POLICY` is a
-documented placeholder for future policy-driven model selection.
+use is disabled unless `ENABLE_LOCAL_GGUF=1` and `LOCAL_MODEL_POLICY` resolves to
+an enabled policy. `LOCAL_MODEL_PROVIDER=gguf` alone is not enough to load a
+model. Policy resolution lives in `tokentriage/local_model_policy.py` and reads
+`LOCAL_POLICY_CONFIG`, defaulting to `configs/local_model_policy.example.json`.
+
+Supported policy names are `disabled`, `phi_strong`, `qwen3_balanced`,
+`qwen15_fast`, and `auto`. The loader chooses a single model path, benchmark
+strategy, allowed task types, and GGUF runtime parameters. GGUF candidates are
+attempted only on allowed medium-risk task types. High-risk tasks prefer
+Fireworks unless a deterministic proof-like answer has already passed
+verification.
+
+The GGUF adapter reads `LOCAL_MODEL_PATH`, `LOCAL_GGUF_N_CTX`,
+`LOCAL_GGUF_THREADS`, `LOCAL_GGUF_MAX_TOKENS`, `LOCAL_GGUF_TIMEOUT_S`,
+`LOCAL_GGUF_TEMPERATURE`, and stop sequences from `LOCAL_GGUF_STOP_SEQUENCES`.
+The v2 defaults are `n_ctx=1024`, `threads=2`, `max_tokens=64`, and
+`timeout_s=20`. Missing model files, missing `llama-cpp-python`, OOM, timeout,
+and generation failures return no candidate instead of crashing a batch.
 
 ## Gemma judge layer
 

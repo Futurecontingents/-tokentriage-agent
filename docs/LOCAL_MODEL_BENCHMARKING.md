@@ -208,5 +208,7 @@ This means the hard suite is a stress benchmark rather than a hidden-score proxy
 The local GGUF quick suite selected Phi-3.5 Mini as the current best candidate.
 On hard-32, `phi_one_shot` and `phi_self_consistency_2` both scored 21/32, but
 one-shot had lower p95 latency, 5.48s versus 9.69s. Keep GGUF disabled in the
-runtime default until policy loading, route verification, and Docker stress
-testing are complete.
+runtime default unless `ENABLE_LOCAL_GGUF=1` and a guarded policy are explicitly
+set. The normal no-model Docker image failed mounted-model stress before
+inference because it lacks `llama-cpp-python`; use `Dockerfile.localmodel` for
+real Docker GGUF stress.

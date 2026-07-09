@@ -6,6 +6,7 @@ from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
 from tokentriage.config import RunMode, Settings
 from tokentriage.features import classify_task
 from tokentriage.gemma_judge import GemmaDecision, GemmaJudge
+from tokentriage.local_model_policy import LocalModelPolicySelection, resolve_local_model_policy
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
 from tokentriage.providers import FireworksProvider, RemoteUnavailable
@@ -28,14 +29,18 @@ class TokenEfficientRouter:
         self.settings = settings
         self.cache = cache or ExactAnswerCache()
         self.usage = usage or TokenUsageTracker()
-        self.local_llm = local_llm or self._build_local_solver(settings)
+        self.local_model_policy = resolve_local_model_policy(settings)
+        self.local_llm = local_llm or self._build_local_solver(settings, self.local_model_policy)
         self.remote_provider = remote_provider or FireworksProvider(settings)
         self.gemma_judge = gemma_judge or GemmaJudge(settings, provider=self.remote_provider)
 
     @staticmethod
-    def _build_local_solver(settings: Settings) -> LocalGGUFSolver | LocalLLMSolver:
-        if settings.enable_local_gguf or settings.local_model_provider == "gguf":
-            return LocalGGUFSolver.from_settings(settings)
+    def _build_local_solver(
+        settings: Settings,
+        local_model_policy: LocalModelPolicySelection,
+    ) -> LocalGGUFSolver | LocalLLMSolver:
+        if local_model_policy.enabled:
+            return LocalGGUFSolver(local_model_policy.to_gguf_config())
         return LocalLLMSolver(
             provider=settings.local_model_provider,
             model_path=settings.local_model_path,
@@ -82,15 +87,16 @@ class TokenEfficientRouter:
                 route_metadata["deterministic_acceptance_deferred"] = "high_risk_prefer_remote"
                 self._record_attempt(task, deterministic, route_metadata)
 
-        if risk.allow_local_llm:
+        if risk.allow_local_llm and self._local_solver_allowed(task, risk, route_metadata):
             local = self.local_llm.solve(task)
             if local:
                 candidates.append(local)
                 result = self._maybe_accept(task, local, route_metadata)
                 if result:
                     return result
+            self._record_local_solver_failure(route_metadata)
         else:
-            route_metadata["local_llm_skipped"] = "risk_disallowed"
+            route_metadata.setdefault("local_llm_skipped", "risk_disallowed")
 
         gemma_result = self._try_gemma_judge(task, risk, candidates, route_metadata)
         if gemma_result:
@@ -150,15 +156,16 @@ class TokenEfficientRouter:
                 route_metadata["deterministic_acceptance_deferred"] = "high_risk_local_only"
                 self._record_attempt(task, deterministic, route_metadata)
 
-        if risk.allow_local_llm:
+        if risk.allow_local_llm and self._local_solver_allowed(task, risk, route_metadata):
             local = self.local_llm.solve(task)
             if local:
                 candidates.append(local)
                 result = self._maybe_accept(task, local, route_metadata)
                 if result:
                     return result
+            self._record_local_solver_failure(route_metadata)
         else:
-            route_metadata["local_llm_skipped"] = "risk_disallowed"
+            route_metadata.setdefault("local_llm_skipped", "risk_disallowed")
 
         best = self._best_candidate(candidates)
         if best:
@@ -235,10 +242,28 @@ class TokenEfficientRouter:
             "mode": mode,
             "router_strategy": self.settings.router_strategy,
             "local_model_policy": self.settings.local_model_policy,
+            "local_model_policy_enabled": self.local_model_policy.enabled,
             "risk_level": risk.level,
             "risk_reasons": risk.reasons,
             "risk_prefer_remote": risk.prefer_remote,
         }
+
+    def _local_solver_allowed(
+        self,
+        task: Task,
+        risk: RiskAssessment,
+        route_metadata: dict[str, object],
+    ) -> bool:
+        if not isinstance(self.local_llm, LocalGGUFSolver):
+            return True
+        allowed, reason = self.local_model_policy.allows_task(task.task_type, risk.level)
+        if not allowed:
+            route_metadata["local_llm_skipped"] = reason
+        return allowed
+
+    def _record_local_solver_failure(self, route_metadata: dict[str, object]) -> None:
+        if isinstance(self.local_llm, LocalGGUFSolver) and self.local_llm.last_error:
+            route_metadata["local_gguf_error"] = self.local_llm.last_error
 
     def _remote_fallback_reason(
         self,

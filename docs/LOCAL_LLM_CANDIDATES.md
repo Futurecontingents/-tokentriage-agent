@@ -65,15 +65,18 @@ Normal tests and Docker builds do not require `llama-cpp-python` or any model
 file. If the dependency, model file, memory, or timeout fails, the local GGUF tier
 returns no candidate and the router continues.
 
-`LOCAL_MODEL_POLICY` is a placeholder selector for future policy-driven GGUF
-experiments. The repository includes an example policy file at
-`configs/local_model_policy.example.json`. It is documentation only until a
-dedicated loader is wired in.
+`LOCAL_MODEL_POLICY` is now a guarded runtime selector. It remains disabled by
+default and requires `ENABLE_LOCAL_GGUF=1`. The repository includes an example
+policy file at `configs/local_model_policy.example.json`, selected by
+`LOCAL_POLICY_CONFIG`.
 
 TASK-025 benchmark signal: Phi-3.5 Mini `phi_one_shot` is the preliminary
 candidate because it tied Phi self-consistency on hard-32 accuracy, 21/32, while
 remaining faster. Keep it disabled by default and accept local answers only when
 a task-type verifier can prove the output shape and content.
+
+The normal Docker image does not include the GGUF runtime. The v2 local-model
+image must be built separately with `scripts/build_local_model_image.sh`.
 
 The GGUF prompt is intentionally answer-only, with no few-shot examples. The
 local postprocessor then trims numeric, label, JSON, code, and summary outputs

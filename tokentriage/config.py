@@ -126,11 +126,14 @@ class Settings:
     local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))
     local_model_path: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PATH", ""))
     local_model_policy: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_POLICY", "disabled"))
+    local_policy_config: str = field(
+        default_factory=lambda: os.getenv("LOCAL_POLICY_CONFIG", "configs/local_model_policy.example.json")
+    )
     enable_local_gguf: bool = field(default_factory=lambda: env_bool("ENABLE_LOCAL_GGUF", False))
-    local_gguf_n_ctx: int = field(default_factory=lambda: env_int("LOCAL_GGUF_N_CTX", 2048))
+    local_gguf_n_ctx: int = field(default_factory=lambda: env_int("LOCAL_GGUF_N_CTX", 1024))
     local_gguf_threads: int = field(default_factory=lambda: env_int("LOCAL_GGUF_THREADS", 2))
-    local_gguf_max_tokens: int = field(default_factory=lambda: env_int("LOCAL_GGUF_MAX_TOKENS", 96))
-    local_gguf_timeout_s: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 18.0))
+    local_gguf_max_tokens: int = field(default_factory=lambda: env_int("LOCAL_GGUF_MAX_TOKENS", 64))
+    local_gguf_timeout_s: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 20.0))
     local_gguf_temperature: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TEMPERATURE", 0.0))
     local_gguf_stop_sequences: tuple[str, ...] = field(
         default_factory=lambda: parse_stop_sequences(os.getenv("LOCAL_GGUF_STOP_SEQUENCES", ""))

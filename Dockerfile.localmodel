@@ -1,0 +1,36 @@
+FROM python:3.11-slim
+
+ARG LOCAL_MODEL_FILE
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    INPUT_PATH=/input/tasks.json \
+    OUTPUT_PATH=/output/results.json \
+    ENABLE_LOCAL_GGUF=1 \
+    LOCAL_MODEL_PROVIDER=gguf \
+    LOCAL_MODEL_POLICY=phi_strong \
+    LOCAL_POLICY_CONFIG=/app/configs/local_model_policy.example.json \
+    LOCAL_GGUF_N_CTX=1024 \
+    LOCAL_GGUF_THREADS=2 \
+    LOCAL_GGUF_MAX_TOKENS=64 \
+    LOCAL_GGUF_TIMEOUT_S=20
+
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir "llama-cpp-python>=0.2.90"
+
+COPY tokentriage ./tokentriage
+COPY scripts ./scripts
+COPY benchmarks ./benchmarks
+COPY configs ./configs
+COPY README.md AGENTS.md CHANGELOG.md ./
+COPY docs ./docs
+COPY models/${LOCAL_MODEL_FILE} /app/models/${LOCAL_MODEL_FILE}
+
+ENV LOCAL_MODEL_PATH=/app/models/${LOCAL_MODEL_FILE}
+
+RUN mkdir -p /input /output
+
+CMD ["python", "-m", "tokentriage.main"]

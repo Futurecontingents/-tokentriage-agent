@@ -291,6 +291,44 @@ docker run --rm \
     --timeout-s 18
 ```
 
+The normal Docker image does not include `llama-cpp-python`, so mounted-model
+stress runs are expected to fail before inference. Build the dedicated v2 local
+model image when you want real GGUF inference:
+
+```bash
+SELECTED_LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+IMAGE_TAG=futurecontingents/tokentriage-agent:v2-localmodel \
+scripts/build_local_model_image.sh
+```
+
+Safe Fireworks tiny benchmark dry-run:
+
+```bash
+.venv/bin/python scripts/benchmark_fireworks_models.py \
+  --dry-run \
+  --tasks benchmarks/hard_model_benchmark_tasks_16.json \
+  --limit 8 \
+  --max-remote-calls 24 \
+  --max-total-tokens 5000 \
+  --max-estimated-cost-usd 1 \
+  --output output/fireworks_tiny_benchmark_dry_run.json
+```
+
+Real Fireworks tiny benchmark is gated:
+
+```bash
+RUN_REAL_FIREWORKS_BENCH=1 \
+.venv/bin/python scripts/benchmark_fireworks_models.py \
+  --tasks benchmarks/hard_model_benchmark_tasks_16.json \
+  --limit 8 \
+  --max-remote-calls 24 \
+  --max-total-tokens 5000 \
+  --max-estimated-cost-usd 1 \
+  --require-confirmation \
+  --fail-on-budget-stop \
+  --output output/fireworks_tiny_benchmark.json
+```
+
 ## Docker
 
 ```bash

@@ -31,9 +31,12 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-023 | done | P0 | Codex | Add local model benchmark and Gemma judge framework | Validator-based benchmark dataset exists; local GGUF backend is optional/off by default; Gemma judge uses only allowed Fireworks models; tests require no real GGUF or network; Docker harness smoke passes. |
 | TASK-024 | done | P0 | Codex | Add hard local benchmark and output controls | Hard benchmark datasets cover 8 categories with 16/32 subsets; benchmark progress, stop sequences, postprocessing, summary tooling, docs, and tests are updated. |
 | TASK-025 | done | P1 | Codex | Benchmark candidate GGUF models on the hard suite | Qwen 1.5B, Qwen 3B, and Phi hard-16 results plus Phi top-two hard-32 results are recorded in the eval report and local strategy report. |
-| TASK-026 | todo | P1 | Codex | Wire local model policy selection into GGUF benchmarking | Use `LOCAL_MODEL_POLICY` plus the example policy file to choose candidate models and benchmark presets. |
+| TASK-026 | done | P1 | Codex | Wire local model policy selection into GGUF benchmarking | `LOCAL_MODEL_POLICY` resolves through `LOCAL_POLICY_CONFIG`; GGUF remains disabled by default and only runs behind `ENABLE_LOCAL_GGUF=1`, allowed medium-risk categories, and verifier gates. |
 | TASK-027 | todo | P1 | Codex | Add hidden-failure calibration anchors | Add a small benchmark fixture whose deterministic-only proxy is closer to the 21.1% failed-score reference without weakening the hard stress suite. |
-| TASK-028 | todo | P1 | Codex | Docker stress-test selected Phi local policy | Run `phi_one_shot` under linux/amd64 Docker with 4GB RAM and 2 vCPU before enabling any bundled local-model image variant. |
+| TASK-028 | done | P1 | Codex | Docker stress-test selected Phi local policy | Normal no-model Docker image stress was run for Phi, Qwen3, and Qwen1.5B; all failed before inference due missing `llama-cpp-python`, so a dedicated local-model image is required. |
+| TASK-029 | done | P0 | Codex | Prepare v2 submission workflow and guarded benchmark scripts | MIT license, submission checklist/security workflow, leaderboard baseline, Fireworks tiny benchmark dry-run script, Gemma ablation plan, Docker local-model image workflow, and v2 research draft exist. |
+| TASK-030 | todo | P0 | Codex | Build and stress v2 local-model Docker image | Build `futurecontingents/tokentriage-agent:v2-localmodel` with exactly one Phi GGUF, run hard-32 under 4GB/2 vCPU, and record image size plus accuracy/latency. |
+| TASK-031 | todo | P0 | Codex | Run budget-guarded Fireworks tiny benchmark | With `RUN_REAL_FIREWORKS_BENCH=1`, benchmark allowed Gemma/strong/first models on hard-16 with max 24 calls, 5000 tokens, and 1 USD estimated budget. |
 
 ## Backlog notes
 

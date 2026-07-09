@@ -4,6 +4,9 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Rewrote submission-facing documentation in English and added `docs/SUBMISSION.md`.
+- Documented the credentialed Fireworks `remote_all` baseline on `examples/tasks.json`: model `accounts/fireworks/models/kimi-k2p6`, 6 remote calls, 1115 provider tokens, 1/6 exact-match accuracy.
+- Clarified that local fixture results are not hidden leaderboard results and should not be used to claim deterministic solvers are generally stronger than LLMs.
 - Added `examples/tasks_extended.json` with 45 synthetic local eval tasks.
 - Expanded deterministic solver coverage for percentages, same-unit math, simple word problems, formatting transforms, sentiment negation, NER spans, extractive summaries, constrained Python diagnostics/output, tiny known-fact QA, and simple logic patterns.
 - Added eval support for `expected_answer` fixture labels.

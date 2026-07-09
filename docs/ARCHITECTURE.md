@@ -198,6 +198,22 @@ Rules:
 - track approximate token usage;
 - fail gracefully when credentials are missing.
 
+## Evaluation Interpretation
+
+Local fixture results are regression and calibration signals, not hidden
+leaderboard claims. On `examples/tasks_extended.json`, the router currently solves
+44/45 tasks with deterministic local modules and records no successful remote calls
+because the fixture is mostly structured and locally solvable under the current
+route policy. This should be described as routing avoiding unnecessary remote
+inference for locally solvable tasks, not as deterministic solvers being generally
+stronger than LLMs.
+
+The credentialed `remote_all` small-fixture baseline with
+`accounts/fireworks/models/kimi-k2p6` recorded 6 remote calls, 1115 provider tokens,
+and 1/6 exact-match accuracy. This is a useful baseline and output-contract signal,
+not a final conclusion about model quality. Official accuracy must be measured by
+the platform's hidden evaluator.
+
 ## Cache
 
 The cache is intentionally exact and conservative:

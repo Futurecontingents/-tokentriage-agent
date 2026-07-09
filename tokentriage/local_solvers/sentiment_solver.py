@@ -18,11 +18,6 @@ POSITIVE = {
     "fantastic",
     "best",
     "positive",
-    "нравится",
-    "отлично",
-    "класс",
-    "супер",
-    "хорош",
 }
 NEGATIVE = {
     "hate",
@@ -36,10 +31,6 @@ NEGATIVE = {
     "poor",
     "sad",
     "negative",
-    "ужас",
-    "плохо",
-    "ненавиж",
-    "отстой",
 }
 NEUTRAL = {
     "average",
@@ -54,11 +45,11 @@ NEGATIONS = {"not", "never", "no", "isn't", "isnt", "wasn't", "wasnt", "don't", 
 
 def try_sentiment(task: Task) -> CandidateAnswer | None:
     lower = task.prompt.lower()
-    if not any(word in lower for word in ("sentiment", "тональность", "positive", "negative", "настроение")):
+    if not any(word in lower for word in ("sentiment", "positive", "negative", "neutral")):
         return None
 
     text = sentiment_text(task.prompt)
-    tokens = re.findall(r"[\w'а-яё]+", text.lower(), flags=re.IGNORECASE)
+    tokens = re.findall(r"[\w']+", text.lower(), flags=re.IGNORECASE)
     positive_hits, negative_hits, neutral_hits = polarity_counts(tokens)
 
     if positive_hits == 0 and negative_hits == 0:

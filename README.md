@@ -1,55 +1,158 @@
-# TokenTriage — Hybrid Token-Efficient Routing Agent
+# TokenTriage Agent
 
-Проект-шаблон для **Track 1: Hybrid Token-Efficient Routing Agent** в AMD Developer Hackathon: ACT II.
-Главная цель: решать задачи автономно, сначала локально и бесплатно, а удалённую Fireworks-модель вызывать только тогда, когда локальный ответ не проходит проверку уверенности.
+A router-first AI agent that solves structured tasks locally and escalates to Fireworks only when remote inference is needed.
 
-## Идея
+TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. It is designed as a routing architecture, not as a claim that deterministic local solvers are generally stronger than remote LLMs.
 
-TokenTriage — это local-first каскад:
+## Problem
+
+Remote LLM calls are powerful, but they can be unnecessary, slow, and costly for structured tasks such as arithmetic, formatting, entity extraction, sentiment labels, and small schema-bound outputs. A benchmark runner that sends every task to a remote model can spend tokens on work that local deterministic modules can already solve safely.
+
+## Solution
+
+TokenTriage adds a routing layer in front of remote inference:
 
 ```text
-/input/tasks.json
-  -> IO adapter
-  -> task classifier
-  -> deterministic solvers
-  -> local LLM / local heuristics
-  -> verifier + confidence gate
-  -> Fireworks fallback only when needed
-  -> /output/results.json
+user task
+  -> IO normalization
+  -> feature extraction and task classification
+  -> route policy
+  -> exact cache, deterministic solver, or Fireworks fallback
+  -> final answer
 ```
 
-Локальные токены считаются бесплатными для скоринга, поэтому архитектура оптимизирована под три вещи:
+The intended default is local-first:
 
-1. **Не провалить accuracy threshold.**
-2. **Минимизировать remote_call_rate.**
-3. **Минимизировать remote input/output tokens при fallback.**
+1. Normalize the task and infer task type.
+2. Check the exact cache.
+3. Try deterministic local solvers when the task is structured and verifiable.
+4. Verify the candidate answer with task-type-specific checks.
+5. Escalate to Fireworks only when local confidence is too low or no safe local answer exists.
 
-## Что уже есть в ZIP
+## Modes
 
-- Рабочий Python skeleton агента.
-- Official Track 1 `/input/tasks.json` -> `/output/results.json` contract с override через env.
-- Heuristic task classifier.
-- Deterministic solvers для math, sentiment, NER, summarization, formatting.
-- Verifier/confidence gate.
-- Fireworks OpenAI-compatible provider.
-- Cache layer.
-- Local eval runner.
-- Dockerfile и docker-compose.
-- `AGENTS.md` с правилами для Codex.
-- Документы для AI-first разработки: architecture, tasks, decisions, eval report, runbook, prompts.
+`router` is the normal local-first cascade. It uses cache and deterministic solvers first, then falls back to Fireworks when remote inference is enabled and needed.
 
-## Быстрый старт локально
+```bash
+python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode router
+```
+
+`local_only` disables Fireworks and is useful for zero-remote-token development checks.
+
+```bash
+python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode local_only
+```
+
+`remote_all` sends every task directly to Fireworks through the centralized provider. This is a cost and quality baseline for comparison with the router, not a token-saving mode.
+
+```bash
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
+```
+
+## Official Output Contract
+
+Public output JSON contains only `task_id` and `answer` unless debug/report outputs are explicitly requested:
+
+```json
+[
+  {"task_id": "t1", "answer": "4"}
+]
+```
+
+Debug metadata is opt-in with `--debug` or `INCLUDE_DEBUG_METADATA=true`. Eval diagnostics are written to separate requested files such as metrics JSON, decision JSONL, failure reports, and calibration reports.
+
+## Fireworks Setup
+
+Create a local `.env` if needed, but do not commit it.
+
+```bash
+cp .env.example .env
+```
+
+Required variables for credentialed Fireworks runs:
+
+| Variable | Example |
+|---|---|
+| `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
+| `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
+| `FIREWORKS_MODEL` | `accounts/fireworks/models/kimi-k2p6` |
+| `ALLOWED_MODELS` | `accounts/fireworks/models/kimi-k2p6` |
+
+`FIREWORKS_MODEL` explicitly selects the model. If it is empty and `ALLOWED_MODELS` is set, TokenTriage uses the first allowed model.
+
+## Quick Start
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
-cat /tmp/results.json
+.venv/bin/python -m pytest
 ```
 
-## Запуск через Docker
+Run the router locally:
+
+```bash
+.venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode router \
+  --metrics-output output/router_final_metrics.json \
+  --decision-log-output output/router_final_decisions.jsonl \
+  --failure-report-output output/router_final_failures.json \
+  --calibration-output output/router_final_calibration.json
+```
+
+Run the Fireworks `remote_all` baseline when credentials are available:
+
+```bash
+.venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode remote_all \
+  --metrics-output output/remote_all_real_metrics.json \
+  --decision-log-output output/remote_all_real_decisions.jsonl \
+  --failure-report-output output/remote_all_real_failures.json \
+  --calibration-output output/remote_all_real_calibration.json
+```
+
+Generate a public submission-shaped output file from the extended fixture:
+
+```bash
+.venv/bin/python -m tokentriage.main \
+  --input examples/tasks_extended.json \
+  --output output/submission_router_extended.json \
+  --mode router
+```
+
+## Results
+
+These are local fixture results, not hidden leaderboard results. Official accuracy must be measured by the platform evaluator.
+
+| Dataset | Mode | Accuracy | Remote calls | Notes |
+|---|---|---:|---:|---|
+| `examples/tasks.json` | `router` / `local_only` | 6/6 = 100.00% | 0 | Small synthetic fixture, all tasks locally solvable after TASK-006. |
+| `examples/tasks_extended.json` | `router` | 44/45 = 97.78% | 0 successful calls | Extended synthetic fixture; one unknown/mixed task remained unresolved when remote inference was unavailable. |
+| `examples/tasks.json` | `remote_all` with Fireworks | 1/6 = 16.67% | 6 | Real baseline with `accounts/fireworks/models/kimi-k2p6`; provider-reported total tokens: 1115. |
+
+The `remote_all` exact-match score should be interpreted carefully. The low local exact-match accuracy in this small fixture is largely an output-contract and formatting mismatch signal, not proof that the remote model is weak. The router's result shows that structured tasks can often avoid unnecessary remote inference when local deterministic answers are safe and verifiable.
+
+Correct positioning:
+
+> On our synthetic/extended fixture suite, the router solved 44/45 tasks with deterministic local modules and did not need remote inference for locally solvable tasks.
+
+TokenTriage is not claiming that deterministic solvers are generally stronger than LLMs. The project demonstrates that routing can avoid unnecessary remote inference for structured tasks while preserving accuracy on the provided fixture suite.
+
+## Repository Artifacts
+
+Eval runs can produce:
+
+- aggregate metrics JSON with accuracy, routes, and token counters;
+- route decision JSONL records with solver, route, model, and token usage fields;
+- failure analysis JSON with incorrect and unavailable task IDs;
+- calibration JSON with task-type and route-level summaries;
+- public result JSON with only `task_id` and `answer`.
+
+The `output/` directory is ignored by git. Generated eval artifacts and submission-shaped JSON files should be regenerated from commands instead of committed unless the competition explicitly asks for them.
+
+## Docker
 
 ```bash
 docker build -t tokentriage-agent .
@@ -60,152 +163,11 @@ docker run --rm \
   tokentriage-agent
 ```
 
-По умолчанию контейнер читает `/input/tasks.json` и пишет `/output/results.json`.
+By default, the container reads `/input/tasks.json` and writes `/output/results.json`.
 
-## Переменные окружения
+## Development Workflow
 
-Скопируй `.env.example` в `.env` и заполни при необходимости.
-
-```bash
-cp .env.example .env
-```
-
-Ключевые переменные:
-
-| Variable | Purpose |
-|---|---|
-| `INPUT_PATH` | Путь к входному JSON. По умолчанию `/input/tasks.json`. |
-| `OUTPUT_PATH` | Путь к выходному JSON. По умолчанию `/output/results.json`. |
-| `FIREWORKS_API_KEY` | Ключ Fireworks. Без него агент работает local-only. |
-| `FIREWORKS_BASE_URL` | OpenAI-compatible endpoint Fireworks. |
-| `ALLOWED_MODELS` | Список разрешённых моделей через запятую. Router берёт первую, если `FIREWORKS_MODEL` не задан. |
-| `FIREWORKS_MODEL` | Явная remote-модель. |
-| `ALLOW_REMOTE` | `true/false`: разрешать ли remote fallback. |
-| `RUN_MODE` | `router`, `local_only`, или `remote_all`. По умолчанию `router`. |
-| `INCLUDE_DEBUG_METADATA` | Добавлять ли route/debug metadata в output. Для финального сабмита обычно `false`. |
-
-## Режимы запуска
-
-По умолчанию агент работает в режиме `router`: сначала локальные deterministic/local
-tiers, затем Fireworks fallback только при недостаточной уверенности.
-
-```bash
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode router
-```
-
-`local_only` запрещает Fireworks и удобен для проверки zero-token поведения:
-
-```bash
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode local_only
-```
-
-`remote_all` отправляет каждую задачу напрямую в Fireworks через centralized provider.
-Это cost/quality upper-bound baseline для сравнения с маршрутизатором, а не режим
-для экономии токенов. Если credentials/model env vars отсутствуют, локальный eval
-возвращает controlled `remote_unavailable` dry-run results и не делает network calls.
-
-```bash
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
-```
-
-Eval can also write structured metrics and per-task route decisions without changing
-the official results JSON:
-
-```bash
-python -m tokentriage.eval.run_eval \
-  --input examples/tasks.json \
-  --mode router \
-  --metrics-output output/router_metrics.json \
-  --decision-log-output output/router_decisions.jsonl
-```
-
-`--metrics-output` writes aggregate accuracy, route, availability, and token counters
-as JSON. `--decision-log-output` writes one JSONL record per task with the selected
-route, reason, solver, token estimates, remote usage when available, and latency.
-
-Failure and calibration reports are also opt-in:
-
-```bash
-python -m tokentriage.eval.run_eval \
-  --input examples/tasks.json \
-  --mode router \
-  --metrics-output output/router_metrics.json \
-  --decision-log-output output/router_decisions.jsonl \
-  --failure-report-output output/router_failures.json \
-  --calibration-output output/router_calibration.json
-```
-
-`--failure-report-output` writes incorrect/unavailable task IDs and breakdowns by
-task type, route, and solver. `--calibration-output` writes per-type/per-route
-accuracy, estimated tokens per correct answer, unavailable rate, and suggested next
-actions. `--route-policy path/to/route_policy.json` can override the default route
-policy thresholds for eval or runtime.
-
-The larger synthetic local benchmark is `examples/tasks_extended.json`. It uses
-`expected_answer` for eval scoring and covers math, formatting, sentiment, NER,
-factual QA, summarization, code debugging, logic, and unknown/mixed tasks:
-
-```bash
-python -m tokentriage.eval.run_eval \
-  --input examples/tasks_extended.json \
-  --mode router \
-  --metrics-output output/router_extended_metrics.json \
-  --decision-log-output output/router_extended_decisions.jsonl \
-  --failure-report-output output/router_extended_failures.json \
-  --calibration-output output/router_extended_calibration.json
-```
-
-## Формат входа
-
-Official Track 1 harness shape:
-
-```json
-[
-  {"task_id": "t1", "prompt": "What is 2 + 2?"}
-]
-```
-
-Для локальной разработки адаптер также принимает wrapper-объекты:
-
-```json
-{
-  "tasks": [
-    {"task_id": "t1", "question": "What is 2 + 2?", "task_type": "math"}
-  ]
-}
-```
-
-IO adapter нормализует поля `prompt`, `query`, `question`, `input`, `instruction`, `text`.
-Для идентификаторов официальный `task_id` имеет приоритет; legacy `id`, `uid`, `name`
-остаются поддержанными только для локальных fixtures.
-
-## Формат выхода
-
-По умолчанию минимальный:
-
-```json
-[
-  {"task_id": "t1", "answer": "4"}
-]
-```
-
-С `--debug` или `INCLUDE_DEBUG_METADATA=true`:
-
-```json
-[
-  {
-    "task_id": "t1",
-    "answer": "4",
-    "route": "deterministic_math",
-    "confidence": 0.98,
-    "metadata": {"task_type": "math", "verification_reasons": ["numeric_answer"]}
-  }
-]
-```
-
-## AI-first workflow для Codex
-
-Перед работой Codex должен прочитать:
+Before meaningful code or behavior changes, read:
 
 1. `AGENTS.md`
 2. `docs/PROJECT_BRIEF.md`
@@ -214,34 +176,15 @@ IO adapter нормализует поля `prompt`, `query`, `question`, `input
 5. `docs/DECISIONS.md`
 6. `docs/EVAL_REPORT.md`
 
-Правило проекта: **любой meaningful code change должен обновлять минимум один документ**:
-
-- меняется поведение router/verifier -> `docs/ARCHITECTURE.md` + `docs/DECISIONS.md`;
-- меняется eval/метрика -> `docs/EVAL_REPORT.md`;
-- закрыта задача -> `docs/TASKS.md`;
-- меняется CLI/env/run command -> `README.md` + `docs/RUNBOOK.md`;
-- меняется публичное поведение -> `CHANGELOG.md`.
-
-## Основные команды
+Useful commands:
 
 ```bash
 make test
 make lint
 make eval
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode local_only
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl --failure-report-output output/router_failures.json --calibration-output output/router_calibration.json
-python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_extended_metrics.json --decision-log-output output/router_extended_decisions.jsonl --failure-report-output output/router_extended_failures.json --calibration-output output/router_extended_calibration.json
-make docker-build
-make docker-smoke
+.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
 ```
 
-## Следующие шаги
+## Submission Notes
 
-1. Проверить настоящий participant guide и точный IO contract.
-2. Подключить разрешённую локальную модель Gemma/ROCm или quantized CPU fallback.
-3. Прогнать credentialed `remote_all` baseline.
-4. Настроить thresholds per task type по реальному remote baseline.
-5. Обучить lightweight router на логах `local_correct / remote_needed`.
+The hidden leaderboard is the authoritative measurement. Local fixtures are useful for regression testing and route calibration, but they should not be presented as hidden benchmark performance.

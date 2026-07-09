@@ -109,7 +109,7 @@ def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path)
     router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
     tasks = [
         Task(id="percent", prompt="What is 15% of 200?", task_type="math"),
-        Task(id="case", prompt="Convert to uppercase: route log", task_type="formatting"),
+        Task(id="case", prompt="Convert to uppercase: audit log", task_type="formatting"),
         Task(id="code", prompt="What is the output of this Python code: print(2 + 3 * 4)", task_type="code_debug"),
         Task(
             id="logic",
@@ -120,5 +120,5 @@ def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path)
 
     results = [router.solve_task(task, mode="local_only") for task in tasks]
 
-    assert [result.answer for result in results] == ["30", "ROUTE LOG", "14", "yes"]
+    assert [result.answer for result in results] == ["30", "AUDIT LOG", "14", "yes"]
     assert all(result.route.startswith("deterministic_") for result in results)

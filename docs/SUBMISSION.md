@@ -1,0 +1,139 @@
+# TokenTriage Agent Submission
+
+## Title
+
+TokenTriage Agent: Router-First Token-Efficient Task Solving
+
+## Short Description
+
+TokenTriage Agent is a router-first AI agent that solves structured tasks locally and escalates to Fireworks only when remote inference is needed.
+
+## Long Description
+
+Remote LLMs are powerful, but many benchmark tasks are structured enough to solve locally with deterministic logic, exact caching, and validation. TokenTriage Agent places a routing layer in front of remote inference. The router classifies each task, tries safe local deterministic modules first, verifies candidate answers, and calls Fireworks only when the local path cannot produce a sufficiently reliable answer.
+
+TokenTriage is not claiming that deterministic solvers are generally stronger than LLMs. The project demonstrates that routing can avoid unnecessary remote inference for structured tasks while preserving accuracy on the provided fixture suite.
+
+## Architecture Summary
+
+```text
+Task JSON
+  -> IO normalization
+  -> feature extraction
+  -> task classification
+  -> route policy
+  -> exact cache / deterministic solver / Fireworks fallback
+  -> verifier
+  -> public result JSON
+```
+
+The public output contract stays minimal by default:
+
+```json
+[
+  {"task_id": "example", "answer": "final answer"}
+]
+```
+
+Metrics, route decisions, failure reports, and calibration reports are opt-in artifacts written separately from public result files.
+
+## How to Run
+
+Install dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+Run tests:
+
+```bash
+.venv/bin/python -m pytest
+```
+
+Run the router on the extended local fixture:
+
+```bash
+.venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks_extended.json \
+  --mode router \
+  --metrics-output output/router_final_metrics.json \
+  --decision-log-output output/router_final_decisions.jsonl \
+  --failure-report-output output/router_final_failures.json \
+  --calibration-output output/router_final_calibration.json
+```
+
+Generate a public submission-shaped JSON file:
+
+```bash
+.venv/bin/python -m tokentriage.main \
+  --input examples/tasks_extended.json \
+  --output output/submission_router_extended.json \
+  --mode router
+```
+
+Run the Fireworks `remote_all` baseline when credentials are available:
+
+```bash
+.venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode remote_all \
+  --metrics-output output/remote_all_real_metrics.json \
+  --decision-log-output output/remote_all_real_decisions.jsonl \
+  --failure-report-output output/remote_all_real_failures.json \
+  --calibration-output output/remote_all_real_calibration.json
+```
+
+Required Fireworks environment variables:
+
+- `FIREWORKS_API_KEY`
+- `FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1`
+- `FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6`
+- `ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6`
+
+Do not commit `.env`.
+
+## Evaluation Summary
+
+Local fixture results:
+
+- `examples/tasks.json`, `router`/`local_only`: 6/6 exact-match accuracy, 0 remote calls.
+- `examples/tasks_extended.json`, `router`: 44/45 exact-match accuracy, 0 successful remote calls.
+- The unresolved extended fixture item is an intentionally unknown/mixed task that lacks enough local information.
+
+Credentialed Fireworks baseline:
+
+- Dataset: `examples/tasks.json`
+- Mode: `remote_all`
+- Model: `accounts/fireworks/models/kimi-k2p6`
+- Remote calls: 6
+- Provider-reported total tokens: 1115
+- Exact-match accuracy: 1/6 = 16.67%
+
+The Fireworks exact-match baseline should be read as a cost and formatting baseline, not a final conclusion about model quality. Some remote answers can be semantically useful while still failing strict fixture exact-match checks.
+
+Official hidden leaderboard accuracy must be measured by the platform evaluator.
+
+## Honest Limitations
+
+- The local fixture suite is synthetic and not a substitute for hidden benchmark evaluation.
+- Deterministic solvers cover structured patterns; they are not general reasoning engines.
+- The current remote parser is intentionally compact and needs stronger schema-constrained retry behavior.
+- The local LLM backend is still a placeholder; the current local gains come mostly from deterministic modules.
+- Threshold tuning should wait for more credentialed and platform-evaluator evidence.
+
+## Future Work
+
+- Add schema-constrained Fireworks response parsing and retry logic.
+- Integrate a real local LLM backend behind the existing local model interface.
+- Tune route policy thresholds using the credentialed `remote_all` baseline and platform feedback.
+- Add more hidden-like synthetic and adversarial fixtures.
+- Train a lightweight router classifier from route decision logs.
+
+## Links
+
+- GitHub repo URL: TODO
+- Pitch deck: TODO
+- Video demo: TODO

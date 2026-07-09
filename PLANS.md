@@ -65,7 +65,15 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json
 ```
 
 ### Result
-Pending.
+Completed. README and submission-facing docs are English; `docs/SUBMISSION.md`
+was added; the credentialed Fireworks small-fixture baseline is documented as
+6 remote calls, 1115 provider tokens, and 1/6 exact-match accuracy; and local
+fixture claims were reframed as fixture evidence rather than hidden leaderboard
+performance. Generated `output/submission_router_extended.json` locally and
+validated that it contains 45 public rows with only `task_id` and `answer`.
+Validation: `.venv/bin/python -m pytest` passed with 48 tests, `git diff --check`
+passed, and final router eval on `examples/tasks_extended.json` remained 44/45
+with route breakdown `deterministic=43`, `cache=1`, `remote_unavailable=1`.
 
 ## EP-20260707-extended-local-eval
 
@@ -113,3 +121,52 @@ summarization, code_debug, and logic; added regression tests; updated docs and e
 reports. Validation: `.venv/bin/python -m pytest` passed with 48 tests; dry-run evals
 on `examples/tasks.json` and `examples/tasks_extended.json` made zero real Fireworks
 calls.
+
+## EP-20260709-submission-readiness
+
+### Goal
+Prepare TokenTriage Agent for hackathon submission by making repository-facing
+documentation English, correcting over-strong local-vs-remote claims, documenting
+the real Fireworks baseline honestly, and generating a public submission-shaped
+JSON artifact locally.
+
+### Constraints
+- Do not read, print, stage, or commit `.env` or secrets.
+- Do not commit ignored output artifacts unless explicitly required.
+- Preserve the public `task_id` and `answer` output contract.
+- Treat local fixture metrics as regression evidence, not hidden leaderboard results.
+
+### Files to inspect first
+- `README.md`
+- `docs/EVAL_REPORT.md`
+- `docs/RUNBOOK.md`
+- `docs/TASKS.md`
+- `docs/DECISIONS.md`
+- `docs/ARCHITECTURE.md`
+- `CHANGELOG.md`
+- `examples/tasks_extended.json`
+- `tokentriage/main.py`
+- `tokentriage/eval/run_eval.py`
+
+### Steps
+1. Search for Cyrillic text and remove or translate it.
+2. Rewrite README and add `docs/SUBMISSION.md`.
+3. Record the credentialed Fireworks baseline and honest interpretation.
+4. Generate and validate `output/submission_router_extended.json` without committing it.
+5. Run pytest, final router eval, and whitespace checks.
+6. Stage only intended tracked docs/code changes and commit.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_final_metrics.json --decision-log-output output/router_final_decisions.jsonl --failure-report-output output/router_final_failures.json --calibration-output output/router_final_calibration.json
+git diff --check
+```
+
+### Risks
+- Local fixtures can overstate hidden leaderboard performance.
+- The small Fireworks exact-match baseline may understate semantic remote quality
+  because fixture answers are strict and compact.
+
+### Result
+Pending.

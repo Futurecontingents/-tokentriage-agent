@@ -33,7 +33,6 @@ def try_ner(task: Task) -> CandidateAnswer | None:
             "extract names",
             "extract emails",
             "extract urls",
-            "сущност",
         )
     ):
         return None

@@ -42,20 +42,29 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-07 | TASK-006 `router` extended calibration | `examples/tasks_extended.json` | 0.9778 | 0.0000 | 0 | 44/45 correct; routes: deterministic=43, cache=1, remote_unavailable=1. Unknown mixed task remains remote candidate. |
 | 2026-07-07 | TASK-006 `local_only` extended calibration | `examples/tasks_extended.json` | 0.9778 | 0.0000 | 0 | 44/45 correct; routes: deterministic=43, cache=1, local_unavailable=1. |
 | 2026-07-07 | TASK-006 `remote_all` extended dry-run | `examples/tasks_extended.json` | 0.0000 | 0.0000 | 0 | Fireworks env intentionally blank; 45/45 controlled `remote_unavailable`; no network call. |
+| 2026-07-09 | TASK-007 credentialed `remote_all` | `examples/tasks.json` | 0.1667 | 1.0000 | 1115 provider tokens | Real Fireworks baseline with `accounts/fireworks/models/kimi-k2p6`; 6/6 remote calls; 1/6 exact-match correct. Low exact-match score is treated as a baseline/output-format signal, not a general model-quality conclusion. |
 
 ## Remote-all baseline
 
-`remote_all` is the cost/quality upper-bound comparison mode. It routes every task
-directly to Fireworks when `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and
-`ALLOWED_MODELS` or `FIREWORKS_MODEL` are configured. Without those env vars, local
-eval returns controlled `remote_unavailable` dry-run results and records zero real
-remote calls. Actual remote accuracy and token cost are pending a credentialed run.
+`remote_all` is the cost/quality comparison mode. It routes every task directly
+to Fireworks when `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and `ALLOWED_MODELS`
+or `FIREWORKS_MODEL` are configured. Without those env vars, local eval returns
+controlled `remote_unavailable` dry-run results and records zero real remote calls.
+
+The first credentialed small-fixture run used `accounts/fireworks/models/kimi-k2p6`
+and recorded 6 remote calls, 386 provider input tokens, 729 provider output tokens,
+1115 provider total tokens, and 1/6 exact-match accuracy. This should be preserved
+as a baseline. It should not be presented as proof that the remote model is weak:
+several mismatches are likely due to strict fixture output formats versus natural
+model answers. The hidden leaderboard remains the authoritative measurement.
 
 ## Failure examples
 
 | Date | Task ID | Type | Route | Expected | Actual | Diagnosis | Follow-up task |
 |---|---|---|---|---|---|---|---|
 | 2026-07-07 | ext-mixed-004 | unknown | remote_unavailable/local_unavailable | requires_remote | empty | Prompt intentionally lacks enough local information; should be handled by real remote fallback or left unavailable in local-only. | TASK-007 |
+| 2026-07-09 | math-1 | math | remote_all | 22 | non-exact remote answer | Credentialed Fireworks answered via remote path, but strict fixture exact-match expected a compact answer. Treat as output-format baseline issue. | TASK-016 |
+| 2026-07-09 | format-1 | formatting | remote_all | {"answer": 42} | non-exact remote answer | Credentialed Fireworks response did not match the exact structured fixture answer. Schema-constrained parsing/retry remains future work. | TASK-016 |
 
 ## Threshold changes
 
@@ -75,8 +84,19 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_extended_metrics.json --decision-log-output output/router_extended_decisions.jsonl --failure-report-output output/router_extended_failures.json --calibration-output output/router_extended_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode local_only --metrics-output output/local_only_extended_metrics.json --decision-log-output output/local_only_extended_decisions.jsonl --failure-report-output output/local_only_extended_failures.json --calibration-output output/local_only_extended_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode remote_all --metrics-output output/remote_all_extended_metrics.json --decision-log-output output/remote_all_extended_decisions.jsonl --failure-report-output output/remote_all_extended_failures.json --calibration-output output/remote_all_extended_calibration.json
+python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all --metrics-output output/remote_all_real_metrics.json --decision-log-output output/remote_all_real_decisions.jsonl --failure-report-output output/remote_all_real_failures.json --calibration-output output/remote_all_real_calibration.json
 python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
 ```
+
+## Submission Interpretation
+
+TokenTriage is not claiming that deterministic solvers are generally stronger
+than LLMs. On the synthetic/extended fixture suite, the router solved 44/45 tasks
+with deterministic local modules and did not need remote inference for locally
+solvable tasks. This is evidence that routing can avoid unnecessary remote calls
+for structured tasks under the current route policy, not a universal result.
+
+Official hidden leaderboard accuracy must be measured by the platform evaluator.
 
 ## Extended fixture distribution
 

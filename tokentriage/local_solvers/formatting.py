@@ -19,7 +19,6 @@ def try_formatting(task: Task) -> CandidateAnswer | None:
             "title case",
             "comma-separated",
             "comma separated",
-            "валидный json",
         )
     ):
         return None

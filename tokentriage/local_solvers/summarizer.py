@@ -7,7 +7,7 @@ from tokentriage.schemas import CandidateAnswer, Task
 
 def try_summarize(task: Task) -> CandidateAnswer | None:
     lower = task.prompt.lower()
-    if not any(word in lower for word in ("summarize", "summary", "tl;dr", "резюм", "кратко")):
+    if not any(word in lower for word in ("summarize", "summary", "tl;dr")):
         return None
 
     text = task.prompt

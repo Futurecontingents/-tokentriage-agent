@@ -62,8 +62,8 @@
   {
     "task_id": "ext-format-003",
     "task_type": "formatting",
-    "prompt": "Convert to uppercase: route log",
-    "expected_answer": "ROUTE LOG"
+    "prompt": "Convert to uppercase: audit log",
+    "expected_answer": "AUDIT LOG"
   },
   {
     "task_id": "ext-format-004",
@@ -254,8 +254,8 @@
   {
     "task_id": "ext-mixed-002",
     "task_type": "unknown",
-    "prompt": "Convert to uppercase: route log",
-    "expected_answer": "ROUTE LOG"
+    "prompt": "Convert to uppercase: audit log",
+    "expected_answer": "AUDIT LOG"
   },
   {
     "task_id": "ext-mixed-003",

@@ -122,6 +122,38 @@ does not call the network. Do not treat those dry-run metrics as a real remote b
 Dry-run records keep `remote_total_tokens=0` while still recording estimated input
 tokens for comparison.
 
+Credentialed Fireworks baseline:
+
+```bash
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json \
+  --mode remote_all \
+  --metrics-output output/remote_all_real_metrics.json \
+  --decision-log-output output/remote_all_real_decisions.jsonl \
+  --failure-report-output output/remote_all_real_failures.json \
+  --calibration-output output/remote_all_real_calibration.json
+```
+
+Before running it, confirm only presence, never values:
+
+```bash
+python - <<'PY'
+import os
+from tokentriage.config import Settings
+
+settings = Settings()
+for name in ("FIREWORKS_API_KEY", "FIREWORKS_BASE_URL", "ALLOWED_MODELS", "FIREWORKS_MODEL"):
+    print(f"{name} present: {bool(os.getenv(name))}")
+print(f"selected model: {settings.remote_model_name or '<none>'}")
+PY
+```
+
+The first credentialed small-fixture run used
+`accounts/fireworks/models/kimi-k2p6` and recorded 6 remote calls, 1115 provider
+tokens, and 1/6 exact-match accuracy. Keep this as a baseline. Do not present it
+as a broad model-quality conclusion; strict fixture formatting can make exact-match
+accuracy lower than semantic answer quality.
+
 Optional route policy override:
 
 ```bash
@@ -148,6 +180,33 @@ docker run --rm \
 cat output/results.json
 ```
 
+## Submission Output
+
+Generate a public JSON output file from the extended fixture:
+
+```bash
+python -m tokentriage.main \
+  --input examples/tasks_extended.json \
+  --output output/submission_router_extended.json \
+  --mode router
+```
+
+Validate that every row contains only `task_id` and `answer`:
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+
+payload = json.loads(Path("output/submission_router_extended.json").read_text())
+assert all(set(item) == {"task_id", "answer"} for item in payload)
+print(f"valid public rows: {len(payload)}")
+PY
+```
+
+`output/` is ignored by git. Do not force-add generated outputs unless the
+competition explicitly requires the artifact to be committed.
+
 ## Fireworks setup
 
 1. Set `FIREWORKS_API_KEY` in `.env` or runner secrets.
@@ -156,6 +215,16 @@ cat output/results.json
 4. Optionally set `FIREWORKS_MODEL` to override the default first allowed model.
 5. Keep `ALLOW_REMOTE=true` for scoring.
 6. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
+
+Recommended Fireworks values for the recorded baseline:
+
+```bash
+FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1
+FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6
+ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6
+```
+
+Never commit `.env`.
 
 ## Troubleshooting
 

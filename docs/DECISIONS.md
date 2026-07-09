@@ -186,3 +186,31 @@ verified locally and leave risky unknown tasks for remote fallback.
 - Synthetic accuracy must not be treated as hidden benchmark accuracy.
 - TASK-007 should run real `remote_all` once credentials are available, and TASK-009
   should tune thresholds against that baseline.
+
+## ADR-010 — Report credentialed remote baseline without over-claiming
+
+**Status:** accepted
+**Date:** 2026-07-09
+
+### Context
+
+The first credentialed `remote_all` run on `examples/tasks.json` used
+`accounts/fireworks/models/kimi-k2p6`. It made 6 successful remote calls and
+reported 1115 provider tokens, but only 1/6 answers matched the synthetic fixture
+exactly.
+
+### Decision
+
+Record the run as a real Fireworks cost and exact-match baseline. Do not frame the
+result as proof that deterministic solvers are generally stronger than the remote
+model. Treat the low exact-match score as evidence that schema-constrained response
+parsing and output-format alignment need more work before threshold tuning.
+
+### Consequences
+
+- The router's 44/45 extended-fixture result remains a local fixture result, not a
+  hidden leaderboard claim.
+- TASK-009 threshold tuning should use the credentialed baseline plus any platform
+  evaluator feedback.
+- TASK-016 schema-constrained parsing remains important before drawing broad remote
+  quality conclusions.

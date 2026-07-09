@@ -39,6 +39,18 @@ def test_math_solver_handles_simple_word_problem():
     assert answer.answer == "12 apples"
 
 
+def test_math_solver_declines_relative_percent_word_problem():
+    answer = try_math(
+        Task(
+            id="w2",
+            prompt="A store has 240 items. It sells 15% on Monday and 60 more on Tuesday. How many items remain?",
+            task_type="math",
+        )
+    )
+
+    assert answer is None
+
+
 def test_sentiment_solver_positive():
     answer = try_sentiment(
         Task(id="s", prompt="Classify sentiment: I love this excellent model.", task_type="sentiment")

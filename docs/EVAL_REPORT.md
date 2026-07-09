@@ -16,6 +16,8 @@ Use this file to record every meaningful router/verifier change.
 | `remote_total_tokens` | Provider-reported remote tokens when available; zero for dry-run unavailable tasks. |
 | `controlled_unavailable_count` | Tasks that returned a controlled unavailable result instead of crashing. |
 | `routes_breakdown` | Count of selected route categories from decision logs. |
+| `risk_breakdown` | Count/correct/remote summaries by `safe`, `medium`, and `high` risk assessment. |
+| `high_risk_success` | Aggregate success summary for tasks assessed as high risk. |
 | `calibration.suggested_next_actions` | Heuristic next action per task type; not proof of remote quality. |
 
 Eval fixtures may use `expected_answer`, `expected`, or `answer` as local-only
@@ -44,6 +46,9 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-07 | TASK-006 `remote_all` extended dry-run | `examples/tasks_extended.json` | 0.0000 | 0.0000 | 0 | Fireworks env intentionally blank; 45/45 controlled `remote_unavailable`; no network call. |
 | 2026-07-09 | TASK-007 credentialed `remote_all` | `examples/tasks.json` | 0.1667 | 1.0000 | 1115 provider tokens | Real Fireworks baseline with `accounts/fireworks/models/kimi-k2p6`; 6/6 remote calls; 1/6 exact-match correct. Low exact-match score is treated as a baseline/output-format signal, not a general model-quality conclusion. |
 | 2026-07-09 | Track 1 compliance `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct after adding lightweight code-generation coverage; routes: deterministic=44, cache=1, remote_unavailable=1. |
+| 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks.json` | 1.0000 | 0.0000 | 0 | 6/6 correct; routes: deterministic=6; risk breakdown safe=4, medium=2, high=0. |
+| 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct; routes: deterministic=44, cache=1, local_unavailable=1; high-risk local fallback success 2/3 because remote was not enabled for this local run. |
+| 2026-07-10 | TASK-019 hidden-style dry-run | `examples/tasks_hidden_style.json` | 0.5833 | 0.0000 | 0 | 21/36 correct with Fireworks env blanked and `--allow-remote`; routes: deterministic=21, remote_unavailable=15. This is a risk-routing calibration run, not a hidden leaderboard estimate. |
 
 ## Remote-all baseline
 
@@ -66,6 +71,8 @@ model answers. The hidden leaderboard remains the authoritative measurement.
 | 2026-07-07 | ext-mixed-004 | unknown | remote_unavailable/local_unavailable | requires_remote | empty | Prompt intentionally lacks enough local information; should be handled by real remote fallback or left unavailable in local-only. | TASK-007 |
 | 2026-07-09 | math-1 | math | remote_all | 22 | non-exact remote answer | Credentialed Fireworks answered via remote path, but strict fixture exact-match expected a compact answer. Treat as output-format baseline issue. | TASK-016 |
 | 2026-07-09 | format-1 | formatting | remote_all | {"answer": 42} | non-exact remote answer | Credentialed Fireworks response did not match the exact structured fixture answer. Schema-constrained parsing/retry remains future work. | TASK-016 |
+| 2026-07-10 | hidden-mixed-002 | unknown | remote_unavailable | requires_remote | local fallback unavailable | Hidden-style task intentionally lacks local evidence; accuracy-first selected remote fallback, which was unavailable with blank credentials. | TASK-020 |
+| 2026-07-10 | hidden-codegen-003 | code_generation | remote_unavailable | fibonacci implementation | local fallback not trusted before remote | Unsupported code-generation template is high risk and should use Fireworks when credentials are present. | TASK-020 |
 
 ## Threshold changes
 
@@ -85,6 +92,7 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_extended_metrics.json --decision-log-output output/router_extended_decisions.jsonl --failure-report-output output/router_extended_failures.json --calibration-output output/router_extended_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode local_only --metrics-output output/local_only_extended_metrics.json --decision-log-output output/local_only_extended_decisions.jsonl --failure-report-output output/local_only_extended_failures.json --calibration-output output/local_only_extended_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode remote_all --metrics-output output/remote_all_extended_metrics.json --decision-log-output output/remote_all_extended_decisions.jsonl --failure-report-output output/remote_all_extended_failures.json --calibration-output output/remote_all_extended_calibration.json
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= python -m tokentriage.eval.run_eval --input examples/tasks_hidden_style.json --mode router --allow-remote --metrics-output output/router_hidden_style_remote_dry_metrics.json --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl --failure-report-output output/router_hidden_style_remote_dry_failures.json --calibration-output output/router_hidden_style_remote_dry_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all --metrics-output output/remote_all_real_metrics.json --decision-log-output output/remote_all_real_decisions.jsonl --failure-report-output output/remote_all_real_failures.json --calibration-output output/remote_all_real_calibration.json
 python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
 ```
@@ -113,3 +121,22 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 - code_generation: 1
 - logic: 4
 - unknown/mixed: 4
+
+## Hidden-style fixture distribution
+
+`examples/tasks_hidden_style.json` contains 36 synthetic calibration tasks:
+
+- factual_qa: 4
+- math: 6
+- sentiment: 4
+- summarization: 4
+- NER: 4
+- code_debug: 4
+- code_generation: 4
+- logic: 4
+- unknown/mixed: 2
+
+The companion `examples/expected_hidden_style.json` is an answer key for local
+comparison. This fixture intentionally includes tasks that should prefer remote
+fallback under `accuracy_first`; blank-credential dry-runs should therefore show
+controlled `remote_unavailable` decisions.

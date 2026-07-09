@@ -1,0 +1,50 @@
+[
+  {"task_id": "hidden-factual-001", "answer": "Paris"},
+  {"task_id": "hidden-factual-002", "answer": "Helios"},
+  {"task_id": "hidden-factual-003", "answer": "Ludwig van Beethoven"},
+  {"task_id": "hidden-factual-004", "answer": "Jupiter"},
+  {"task_id": "hidden-math-001", "answer": "26"},
+  {"task_id": "hidden-math-002", "answer": "30"},
+  {"task_id": "hidden-math-003", "answer": "144"},
+  {"task_id": "hidden-math-004", "answer": "60"},
+  {"task_id": "hidden-math-005", "answer": "15 tickets"},
+  {"task_id": "hidden-math-006", "answer": "42"},
+  {"task_id": "hidden-sentiment-001", "answer": "positive"},
+  {"task_id": "hidden-sentiment-002", "answer": "negative"},
+  {"task_id": "hidden-sentiment-003", "answer": "neutral"},
+  {"task_id": "hidden-sentiment-004", "answer": "positive"},
+  {
+    "task_id": "hidden-summary-001",
+    "answer": "The monitor records every route. The report groups failures."
+  },
+  {"task_id": "hidden-summary-002", "answer": "Local solvers handled simple tasks."},
+  {"task_id": "hidden-summary-003", "answer": "Beta routing improved accuracy while using more tokens."},
+  {"task_id": "hidden-summary-004", "answer": "The cache hit."},
+  {"task_id": "hidden-ner-001", "answer": ["Lina Park", "Omar Silva", "Berlin"]},
+  {"task_id": "hidden-ner-002", "answer": ["ops@example.com", "https://example.org/runbook"]},
+  {"task_id": "hidden-ner-003", "answer": ["July 12, 2026"]},
+  {
+    "task_id": "hidden-ner-004",
+    "answer": {"person": ["Mira Chen"], "organization": ["Northstar Labs"], "location": ["Seoul"]}
+  },
+  {"task_id": "hidden-code-debug-001", "answer": "SyntaxError: missing colon"},
+  {"task_id": "hidden-code-debug-002", "answer": "42"},
+  {"task_id": "hidden-code-debug-003", "answer": "NameError: name 'total' is not defined"},
+  {"task_id": "hidden-code-debug-004", "answer": "SyntaxError: unclosed bracket"},
+  {"task_id": "hidden-codegen-001", "answer": "def square(x):\n    return x * x"},
+  {"task_id": "hidden-codegen-002", "answer": "def is_even(n):\n    return n % 2 == 0"},
+  {
+    "task_id": "hidden-codegen-003",
+    "answer": "def fibonacci(n):\n    if n <= 1:\n        return n\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+  },
+  {
+    "task_id": "hidden-codegen-004",
+    "answer": "def only_even(values):\n    return [value for value in values if value % 2 == 0]"
+  },
+  {"task_id": "hidden-logic-001", "answer": "yes"},
+  {"task_id": "hidden-logic-002", "answer": "yes"},
+  {"task_id": "hidden-logic-003", "answer": "Bo"},
+  {"task_id": "hidden-logic-004", "answer": "B"},
+  {"task_id": "hidden-mixed-001", "answer": "ROUTED ANSWER"},
+  {"task_id": "hidden-mixed-002", "answer": "requires_remote"}
+]

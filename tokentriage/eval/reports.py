@@ -13,6 +13,7 @@ def build_failure_report(tasks: list[Task], results: list[Result], decisions: li
     by_id = {result.id: result for result in results}
     decision_by_id = {decision.task_id: decision for decision in decisions}
     task_type_breakdown: dict[str, dict[str, int]] = {}
+    risk_breakdown: dict[str, dict[str, int]] = {}
     route_breakdown: dict[str, dict[str, int]] = {}
     solver_breakdown: dict[str, dict[str, int]] = {}
     incorrect_task_ids: list[str] = []
@@ -33,6 +34,7 @@ def build_failure_report(tasks: list[Task], results: list[Result], decisions: li
         route = decision.route if decision else (result.route if result else "missing_result")
         solver = decision.solver if decision else route
         task_type = decision.task_type if decision else task.task_type
+        risk_level = decision.risk_level if decision else str(result.metadata.get("risk_level") if result else "")
         unavailable = route in {"local_unavailable", "remote_unavailable", "remote_error"}
         if unavailable:
             unavailable_task_ids.append(task.id)
@@ -40,6 +42,8 @@ def build_failure_report(tasks: list[Task], results: list[Result], decisions: li
             candidates_for_remote_fallback.append(task.id)
 
         update_breakdown(task_type_breakdown, task_type, is_correct, unavailable)
+        if risk_level:
+            update_breakdown(risk_breakdown, risk_level, is_correct, unavailable)
         update_breakdown(route_breakdown, route, is_correct, unavailable)
         update_breakdown(solver_breakdown, solver, is_correct, unavailable)
 
@@ -48,6 +52,7 @@ def build_failure_report(tasks: list[Task], results: list[Result], decisions: li
         "correct": correct,
         "incorrect": len(tasks) - correct,
         "task_type_breakdown": task_type_breakdown,
+        "risk_breakdown": risk_breakdown,
         "route_breakdown": route_breakdown,
         "solver_breakdown": solver_breakdown,
         "incorrect_task_ids": incorrect_task_ids,
@@ -64,6 +69,7 @@ def build_calibration_report(tasks: list[Task], results: list[Result], decisions
     estimated_total = sum(decision.input_tokens_estimated + decision.output_tokens_estimated for decision in decisions)
     unavailable_count = int(failure_report["controlled_unavailable_count"])
     per_type = accuracy_summary(failure_report["task_type_breakdown"])
+    per_risk = accuracy_summary(failure_report["risk_breakdown"])
     per_route = accuracy_summary(failure_report["route_breakdown"])
     per_solver = accuracy_summary(failure_report["solver_breakdown"])
     mode = common_mode(decisions)
@@ -73,6 +79,8 @@ def build_calibration_report(tasks: list[Task], results: list[Result], decisions
         "mode": mode,
         "accuracy": correct / len(tasks) if tasks else None,
         "per_task_type_accuracy": per_type,
+        "per_risk_accuracy": per_risk,
+        "high_risk_task_success": per_risk.get("high", {"total": 0, "correct": 0, "accuracy": 0.0}),
         "per_route_accuracy": per_route,
         "per_solver_accuracy": per_solver,
         "estimated_tokens_per_correct_answer": estimated_total / correct if correct else None,

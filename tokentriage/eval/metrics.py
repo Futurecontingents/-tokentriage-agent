@@ -37,13 +37,16 @@ def summarize_results(
     correct = 0
     remote_calls = 0
     by_type: dict[str, dict[str, int]] = {}
+    by_risk: dict[str, dict[str, int]] = {}
     routes_breakdown: dict[str, int] = {}
+    decision_by_id = {decision.task_id: decision for decision in decisions or []}
 
     for task in tasks:
         expected = expected_answer(task)
         result = by_id.get(task.id)
         if result is None:
             continue
+        decision = decision_by_id.get(task.id)
         if is_remote_call(result.route):
             remote_calls += 1
         routes_breakdown[result.route] = routes_breakdown.get(result.route, 0) + 1
@@ -51,13 +54,22 @@ def summarize_results(
         stats["total"] += 1
         if is_remote_call(result.route):
             stats["remote"] += 1
+        risk_level = decision.risk_level if decision and decision.risk_level else str(result.metadata.get("risk_level") or "")
+        risk_stats = by_risk.setdefault(risk_level, {"total": 0, "correct": 0, "remote": 0}) if risk_level else None
+        if risk_stats is not None:
+            risk_stats["total"] += 1
+            if is_remote_call(result.route):
+                risk_stats["remote"] += 1
         if expected is not None:
             scored += 1
             if answer_matches(result.answer, expected):
                 correct += 1
                 stats["correct"] += 1
+                if risk_stats is not None:
+                    risk_stats["correct"] += 1
 
     token_metrics = summarize_decision_tokens(decisions or [])
+    high_risk = by_risk.get("high", {"total": 0, "correct": 0, "remote": 0})
     return {
         "total_tasks": len(tasks),
         "total": len(tasks),
@@ -70,6 +82,8 @@ def summarize_results(
         "routes_breakdown": route_breakdown_from_decisions(decisions) if decisions else routes_breakdown,
         "task_type_breakdown": by_type,
         "by_type": by_type,
+        "risk_breakdown": by_risk,
+        "high_risk_success": high_risk,
         **token_metrics,
     }
 

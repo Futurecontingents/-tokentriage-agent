@@ -6,11 +6,11 @@ TokenTriage Agent: Router-First Token-Efficient Task Solving
 
 ## Short Description
 
-TokenTriage Agent is a router-first AI agent that solves structured tasks locally and escalates to Fireworks only when remote inference is needed.
+TokenTriage Agent is a router-first AI agent that solves structured tasks locally and escalates to Fireworks when remote inference is needed to protect accuracy.
 
 ## Long Description
 
-Remote LLMs are powerful, but many benchmark tasks are structured enough to solve locally with deterministic logic, exact caching, and validation. TokenTriage Agent places a routing layer in front of remote inference. The router classifies each task, tries safe local deterministic modules first, verifies candidate answers, and calls Fireworks only when the local path cannot produce a sufficiently reliable answer.
+Remote LLMs are powerful, but many benchmark tasks are structured enough to solve locally with deterministic logic, exact caching, and validation. TokenTriage Agent places a routing layer in front of remote inference. The router classifies each task, assesses risk, tries safe local deterministic modules first, verifies candidate answers, and calls Fireworks when the local path cannot produce a sufficiently reliable answer.
 
 TokenTriage is not claiming that deterministic solvers are generally stronger than LLMs. The project demonstrates that routing can avoid unnecessary remote inference for structured tasks while preserving accuracy on the provided fixture suite.
 
@@ -21,6 +21,7 @@ Task JSON
   -> IO normalization
   -> feature extraction
   -> task classification
+  -> risk assessment
   -> route policy
   -> exact cache / deterministic solver / Fireworks fallback
   -> verifier
@@ -109,7 +110,14 @@ Required Fireworks environment variables:
 - optional `FIREWORKS_MODEL`
 
 For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty,
-the first model from `ALLOWED_MODELS` is used. Do not commit `.env`.
+the router chooses a task-appropriate model from `ALLOWED_MODELS` and falls back
+to the first allowed model. If `FIREWORKS_MODEL` is set while `ALLOWED_MODELS` is
+also set, the explicit model must appear in the allowed list. Do not commit `.env`.
+
+Default router strategy:
+
+- `ROUTER_STRATEGY=accuracy_first` for the submitted image.
+- `ROUTER_STRATEGY=token_first` only for local token-thrift experiments.
 
 ## Evaluation Summary
 
@@ -117,6 +125,7 @@ Local fixture results:
 
 - `examples/tasks.json`, `router`/`local_only`: 6/6 exact-match accuracy, 0 remote calls.
 - `examples/tasks_extended.json`, `router`: 45/46 exact-match accuracy, 0 successful remote calls.
+- `examples/tasks_hidden_style.json`, `router --allow-remote` with blank Fireworks env: 21/36 exact-match accuracy, 15 controlled `remote_unavailable` decisions.
 - The unresolved extended fixture item is an intentionally unknown/mixed task that lacks enough local information.
 
 Capability coverage:
@@ -150,6 +159,7 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 - The current remote parser is intentionally compact and needs stronger schema-constrained retry behavior.
 - The local LLM backend is still a placeholder; the current local gains come mostly from deterministic modules.
 - Threshold tuning should wait for more credentialed and platform-evaluator evidence.
+- Hidden-style local fixture results are calibration signals, not hidden leaderboard claims.
 
 ## Future Work
 

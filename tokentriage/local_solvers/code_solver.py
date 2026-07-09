@@ -121,7 +121,7 @@ def expression_for_function(name: str, params: str, lower: str) -> str:
 
     if "square" in lower or name == "square":
         return f"{first} * {first}"
-    if "even" in lower or name == "is_even":
+    if name == "is_even" or ("even" in lower and name in {"", "is_even"}):
         return f"{first} % 2 == 0"
     if "sum" in lower or "add" in lower or name in {"add", "sum_numbers"}:
         return f"{first} + {second}"

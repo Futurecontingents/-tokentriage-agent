@@ -4,6 +4,7 @@ import json
 
 from tokentriage.config import Settings
 from tokentriage.io_contract import write_results
+from tokentriage.providers.fireworks import RemoteUnavailable
 from tokentriage.router import TokenEfficientRouter
 from tokentriage.schemas import CandidateAnswer, Task
 
@@ -27,6 +28,11 @@ class FailingRemoteProvider:
         raise AssertionError(f"remote provider should not be called for {task.id}")
 
 
+class UnavailableRemoteProvider:
+    def solve(self, task: Task) -> CandidateAnswer:
+        raise RemoteUnavailable("mock Fireworks unavailable")
+
+
 def test_router_solves_math_without_remote(tmp_path):
     settings = Settings()
     settings.allow_remote = False
@@ -37,6 +43,7 @@ def test_router_solves_math_without_remote(tmp_path):
 
     assert result.answer == "4"
     assert result.route == "deterministic_math"
+    assert result.metadata["risk_level"] == "safe"
 
 
 def test_router_returns_empty_when_no_local_and_no_remote(tmp_path):
@@ -64,6 +71,104 @@ def test_remote_all_routes_every_task_to_remote_provider(tmp_path):
 
     assert remote.calls == ["math", "sentiment"]
     assert [result.route for result in results] == ["remote_fireworks", "remote_fireworks"]
+
+
+def test_accuracy_first_high_risk_logic_routes_to_remote_provider():
+    settings = Settings()
+    settings.allow_remote = True
+    settings.router_strategy = "accuracy_first"
+    remote = FakeRemoteProvider()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+
+    result = router.solve_task(
+        Task(
+            id="logic-risk",
+            prompt=(
+                "Logic puzzle: Alice, Ben, and Cora sit in different seats. "
+                "Exactly one person is left of Ben and Cora is before Alice. Who is in the middle?"
+            ),
+            task_type="logic",
+        ),
+        mode="router",
+    )
+
+    assert remote.calls == ["logic-risk"]
+    assert result.route == "remote_fireworks"
+    assert result.metadata["risk_level"] == "high"
+    assert result.metadata["remote_fallback_reason"] == "high_risk_prefer_remote"
+
+
+def test_accuracy_first_unknown_task_prefers_remote():
+    settings = Settings()
+    settings.allow_remote = True
+    settings.router_strategy = "accuracy_first"
+    remote = FakeRemoteProvider()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+
+    result = router.solve_task(
+        Task(id="unknown-risk", prompt="Resolve this custom benchmark item with an external rubric.", task_type="unknown"),
+        mode="router",
+    )
+
+    assert remote.calls == ["unknown-risk"]
+    assert result.route == "remote_fireworks"
+    assert result.metadata["risk_level"] == "high"
+
+
+def test_accuracy_first_multistep_math_prefers_remote_when_uncertain():
+    settings = Settings()
+    settings.allow_remote = True
+    settings.router_strategy = "accuracy_first"
+    remote = FakeRemoteProvider()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+
+    result = router.solve_task(
+        Task(
+            id="math-risk",
+            prompt="A store has 240 items. It sells 15% on Monday and 60 more on Tuesday. How many items remain?",
+            task_type="math",
+        ),
+        mode="router",
+    )
+
+    assert remote.calls == ["math-risk"]
+    assert result.route == "remote_fireworks"
+    assert result.metadata["risk_level"] == "high"
+
+
+def test_fireworks_unavailable_does_not_crash_router():
+    settings = Settings()
+    settings.allow_remote = True
+    settings.router_strategy = "accuracy_first"
+    router = TokenEfficientRouter(settings, remote_provider=UnavailableRemoteProvider())
+
+    result = router.solve_task(
+        Task(id="unknown-risk", prompt="Resolve this custom benchmark item with an external rubric.", task_type="unknown"),
+        mode="router",
+    )
+
+    assert result.route == "no_answer"
+    assert result.answer == ""
+    assert result.metadata["remote_unavailable"] == "mock Fireworks unavailable"
+
+
+def test_token_first_keeps_best_local_fallback_for_medium_risk():
+    settings = Settings()
+    settings.allow_remote = True
+    settings.router_strategy = "token_first"
+    router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
+
+    result = router.solve_task(
+        Task(
+            id="strict-summary",
+            prompt="Summarize: Alpha shipped. Beta waited. Gamma reviewed.",
+            task_type="summarization",
+        ),
+        mode="router",
+    )
+
+    assert result.route == "deterministic_summarizer"
+    assert result.metadata["risk_level"] == "medium"
 
 
 def test_remote_all_output_uses_task_id(tmp_path):

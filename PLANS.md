@@ -40,6 +40,72 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json
 Fill in after completion.
 ```
 
+## EP-20260710-risk-aware-routing
+
+### Goal
+Upgrade the router from a deterministic-heavy local baseline into an
+accuracy-first risk-aware cascade. Safe tasks should still finish locally, while
+uncertain high-risk prompts should prefer Fireworks fallback when runtime
+credentials and allowed models are available.
+
+### Constraints
+- Preserve the public `task_id` and `answer` output contract.
+- Keep Fireworks calls centralized in `tokentriage/providers/fireworks.py`.
+- Do not make live Fireworks calls in tests.
+- Do not hardcode task answers or task-id-specific behavior.
+- Keep Docker/local-only operation valid without `.env`.
+
+### Files to inspect first
+- `tokentriage/router.py`
+- `tokentriage/route_policy.py`
+- `tokentriage/config.py`
+- `tokentriage/providers/fireworks.py`
+- `tokentriage/features.py`
+- `tokentriage/local_solvers/*`
+- `tests/test_router.py`
+- `tests/test_fireworks_provider.py`
+- `docs/ARCHITECTURE.md`
+- `docs/EVAL_REPORT.md`
+
+### Steps
+1. Add a task-risk classifier with safe/medium/high assessments and reasons.
+2. Add `ROUTER_STRATEGY=accuracy_first|token_first` and wire it into router fallback behavior.
+3. Strengthen Fireworks allowed-model selection and bounded task-type prompts.
+4. Add mocked tests for high-risk remote fallback, safe deterministic routing, provider failure, model selection, and output contract.
+5. Add hidden-eval-style fixtures across all requested categories.
+6. Update README, architecture, project brief, eval report, tasks, decisions, and changelog.
+7. Run tests, evals, diff check, and Docker smoke if available; commit tracked changes.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks_hidden_style.json --mode router
+docker build --platform linux/amd64 -t tokentriage-agent:test .
+docker run --rm -v "$PWD/input:/input" -v "$PWD/output:/output" tokentriage-agent:test
+```
+
+### Risks
+- Synthetic hidden-style fixtures can guide route behavior but cannot prove
+  hidden leaderboard accuracy.
+- Accuracy-first remote fallback can increase Fireworks token use when
+  credentials are present.
+- Bounded prompts improve format control but do not replace a full schema retry
+  strategy.
+
+### Result
+Completed. Added `tokentriage/risk.py`, `ROUTER_STRATEGY=accuracy_first`,
+task-type-aware Fireworks model selection from `ALLOWED_MODELS`, bounded remote
+prompts, risk metrics, and hidden-style fixtures. High-risk deterministic
+candidates are kept as fallbacks but do not block remote fallback when remote is
+enabled. Validation: `.venv/bin/python -m pytest` passed with 63 tests;
+`git diff --check` passed; `examples/tasks.json` router eval was 6/6 with zero
+remote calls; `examples/tasks_extended.json` router eval was 45/46 with zero
+remote calls; blank-credential hidden-style router dry-run was 21/36 with 15
+controlled `remote_unavailable` decisions; Docker build and linux/amd64 run
+exited 0 and produced public `task_id`/`answer` rows.
+
 ## EP-20260707-initial-router-hardening
 
 ### Goal

@@ -2,7 +2,7 @@
 
 A router-first AI agent that solves structured tasks locally and escalates to Fireworks only when remote inference is needed.
 
-TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. It is designed as a routing architecture, not as a claim that deterministic local solvers are generally stronger than remote LLMs.
+TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
 
 ## Problem
 
@@ -16,6 +16,7 @@ TokenTriage adds a routing layer in front of remote inference:
 user task
   -> IO normalization
   -> feature extraction and task classification
+  -> risk assessment
   -> route policy
   -> exact cache, deterministic solver, or Fireworks fallback
   -> final answer
@@ -26,8 +27,9 @@ The intended default is local-first:
 1. Normalize the task and infer task type.
 2. Check the exact cache.
 3. Try deterministic local solvers when the task is structured and verifiable.
-4. Verify the candidate answer with task-type-specific checks.
-5. Escalate to Fireworks only when local confidence is too low or no safe local answer exists.
+4. Assess prompt risk (`safe`, `medium`, or `high`) using task type, prompt features, and solver coverage.
+5. Verify candidate answers with task-type-specific checks.
+6. Escalate to Fireworks when local confidence is too low, no safe local answer exists, or a high-risk task should not rely on a weak local guess.
 
 ## Modes
 
@@ -48,6 +50,12 @@ python -m tokentriage.main --input examples/tasks.json --output /tmp/results.jso
 ```bash
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
 ```
+
+## Router Strategy
+
+`ROUTER_STRATEGY=accuracy_first` is the default submission strategy. It keeps safe deterministic tasks local, defers uncertain high-risk local candidates until after remote fallback is attempted, and uses the best local fallback only when remote is unavailable or disabled.
+
+`ROUTER_STRATEGY=token_first` is available for more aggressive local fallback experiments. It can save remote tokens, but it is not the recommended default while the hidden accuracy gate is unknown.
 
 ## Official Output Contract
 
@@ -76,12 +84,15 @@ Variables for credentialed Fireworks runs:
 | `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
 | `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
-| `FIREWORKS_MODEL` | Optional explicit override, for example `accounts/fireworks/models/kimi-k2p6`. |
+| `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
 
 For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
-and `ALLOWED_MODELS` is set, TokenTriage uses the first allowed model. If remote
-env vars are absent, the router still runs locally and returns controlled
-unavailable results for tasks that need remote fallback.
+and `ALLOWED_MODELS` is set, TokenTriage picks a task-appropriate allowed model:
+Kimi/code-reasoning style names for math, logic, and code tasks when present;
+Minimax/Gemma style names for factual, summarization, sentiment, and NER when
+present; otherwise the first allowed model. If remote env vars are absent, the
+router still runs locally and returns controlled unavailable results for tasks
+that need remote fallback.
 
 ## Quick Start
 
@@ -116,6 +127,20 @@ Run the Fireworks `remote_all` baseline when credentials are available:
   --calibration-output output/remote_all_real_calibration.json
 ```
 
+Run the hidden-eval-style local calibration fixture without spending Fireworks credits:
+
+```bash
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
+.venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks_hidden_style.json \
+  --mode router \
+  --allow-remote \
+  --metrics-output output/router_hidden_style_remote_dry_metrics.json \
+  --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl \
+  --failure-report-output output/router_hidden_style_remote_dry_failures.json \
+  --calibration-output output/router_hidden_style_remote_dry_calibration.json
+```
+
 Generate a public submission-shaped output file from the extended fixture:
 
 ```bash
@@ -133,6 +158,7 @@ These are local fixture results, not hidden leaderboard results. Official accura
 |---|---|---:|---:|---|
 | `examples/tasks.json` | `router` / `local_only` | 6/6 = 100.00% | 0 | Small synthetic fixture, all tasks locally solvable after TASK-006. |
 | `examples/tasks_extended.json` | `router` | 45/46 = 97.83% | 0 successful calls | Extended synthetic fixture; one unknown/mixed task remained unresolved when remote inference was unavailable. |
+| `examples/tasks_hidden_style.json` | `router --allow-remote` with blank Fireworks env | 21/36 = 58.33% | 0 successful calls | Hidden-style calibration fixture; 15 tasks intentionally selected the remote path and returned controlled unavailable results without credentials. |
 | `examples/tasks.json` | `remote_all` with Fireworks | 1/6 = 16.67% | 6 | Real baseline with `accounts/fireworks/models/kimi-k2p6`; provider-reported total tokens: 1115. |
 
 The `remote_all` exact-match score should be interpreted carefully. The low local exact-match accuracy in this small fixture is largely an output-contract and formatting mismatch signal, not proof that the remote model is weak. The router's result shows that structured tasks can often avoid unnecessary remote inference when local deterministic answers are safe and verifiable.
@@ -148,6 +174,7 @@ TokenTriage is not claiming that deterministic solvers are generally stronger th
 Eval runs can produce:
 
 - aggregate metrics JSON with accuracy, routes, and token counters;
+- risk breakdowns, including high-risk task success;
 - route decision JSONL records with solver, route, model, and token usage fields;
 - failure analysis JSON with incorrect and unavailable task IDs;
 - calibration JSON with task-type and route-level summaries;
@@ -187,6 +214,7 @@ docker run --rm \
   -e FIREWORKS_API_KEY \
   -e FIREWORKS_BASE_URL \
   -e ALLOWED_MODELS \
+  -e ROUTER_STRATEGY=accuracy_first \
   tokentriage-agent
 ```
 
@@ -202,6 +230,18 @@ The repository includes local/router coverage for the eight Track 1 categories:
 6. code debugging;
 7. logical reasoning;
 8. code generation.
+
+`examples/tasks_hidden_style.json` adds a broader synthetic calibration set with
+36 tasks across those categories plus unknown/mixed prompts. It is designed to
+exercise risk-aware routing, not to estimate hidden leaderboard performance.
+
+## Local LLM Extension Point
+
+The current Docker image does not bundle local model weights. Future optional
+branches can add a GGUF backend behind explicit opt-in env such as
+`ENABLE_LOCAL_GGUF=1`, for example SmolLM2-1.7B-Instruct GGUF Q4_K_M or
+Qwen2.5-1.5B-Instruct GGUF Q4_K_M. Tests and Docker builds must not download
+weights unless that opt-in is set.
 
 ## Development Workflow
 

@@ -24,3 +24,21 @@ def test_expected_answer_key_is_scored():
 
     assert summary["scored"] == 1
     assert summary["correct"] == 1
+
+
+def test_metrics_include_high_risk_success_breakdown():
+    tasks = [Task(id="x", prompt="Resolve unknown rubric.", task_type="unknown", raw={"expected": "done"})]
+    results = [
+        Result(
+            id="x",
+            answer="done",
+            route="remote_fireworks",
+            confidence=0.96,
+            metadata={"risk_level": "high"},
+        )
+    ]
+
+    summary = summarize_results(tasks, results)
+
+    assert summary["risk_breakdown"]["high"]["total"] == 1
+    assert summary["high_risk_success"]["correct"] == 1

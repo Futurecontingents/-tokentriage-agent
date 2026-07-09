@@ -1,0 +1,218 @@
+[
+  {
+    "task_id": "hidden-factual-001",
+    "task_type": "factual_qa",
+    "prompt": "What is the capital of France?",
+    "expected_answer": "Paris"
+  },
+  {
+    "task_id": "hidden-factual-002",
+    "task_type": "factual_qa",
+    "prompt": "The answer is Helios. What is the satellite codename?",
+    "expected_answer": "Helios"
+  },
+  {
+    "task_id": "hidden-factual-003",
+    "task_type": "factual_qa",
+    "prompt": "Who composed the Moonlight Sonata?",
+    "expected_answer": "Ludwig van Beethoven"
+  },
+  {
+    "task_id": "hidden-factual-004",
+    "task_type": "factual_qa",
+    "prompt": "What is the largest planet in the solar system?",
+    "expected_answer": "Jupiter"
+  },
+  {
+    "task_id": "hidden-math-001",
+    "task_type": "math",
+    "prompt": "Calculate 18 + 24 / 3.",
+    "expected_answer": "26"
+  },
+  {
+    "task_id": "hidden-math-002",
+    "task_type": "math",
+    "prompt": "What is 12% of 250?",
+    "expected_answer": "30"
+  },
+  {
+    "task_id": "hidden-math-003",
+    "task_type": "math",
+    "prompt": "A store has 240 items. It sells 15% on Monday and 60 more on Tuesday. How many items remain?",
+    "expected_answer": "144"
+  },
+  {
+    "task_id": "hidden-math-004",
+    "task_type": "math",
+    "prompt": "A jacket costs 80 credits before a 25% discount. What is the sale price?",
+    "expected_answer": "60"
+  },
+  {
+    "task_id": "hidden-math-005",
+    "task_type": "math",
+    "prompt": "Nora has 9 tickets and buys 6 more. How many tickets does Nora have?",
+    "expected_answer": "15 tickets"
+  },
+  {
+    "task_id": "hidden-math-006",
+    "task_type": "math",
+    "prompt": "A tank is half full with 30 liters, then 12 liters are added. How many liters are in the tank?",
+    "expected_answer": "42"
+  },
+  {
+    "task_id": "hidden-sentiment-001",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The dashboard is fast and helpful.",
+    "expected_answer": "positive"
+  },
+  {
+    "task_id": "hidden-sentiment-002",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The upload failed and the message was confusing.",
+    "expected_answer": "negative"
+  },
+  {
+    "task_id": "hidden-sentiment-003",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The report is available.",
+    "expected_answer": "neutral"
+  },
+  {
+    "task_id": "hidden-sentiment-004",
+    "task_type": "sentiment",
+    "prompt": "Classify sentiment: The patch is not bad.",
+    "expected_answer": "positive"
+  },
+  {
+    "task_id": "hidden-summary-001",
+    "task_type": "summarization",
+    "prompt": "Summarize: The monitor records every route. The report groups failures. The team reviews risky prompts.",
+    "expected_answer": "The monitor records every route. The report groups failures."
+  },
+  {
+    "task_id": "hidden-summary-002",
+    "task_type": "summarization",
+    "prompt": "Summarize in one sentence: Local solvers handled simple tasks. Fireworks handled uncertain tasks.",
+    "expected_answer": "Local solvers handled simple tasks."
+  },
+  {
+    "task_id": "hidden-summary-003",
+    "task_type": "summarization",
+    "prompt": "Summarize exactly 8 words: The beta route improved accuracy but increased remote tokens.",
+    "expected_answer": "Beta routing improved accuracy while using more tokens."
+  },
+  {
+    "task_id": "hidden-summary-004",
+    "task_type": "summarization",
+    "prompt": "TL;DR: The cache hit. The solver skipped remote.",
+    "expected_answer": "The cache hit."
+  },
+  {
+    "task_id": "hidden-ner-001",
+    "task_type": "ner",
+    "prompt": "Extract named entities: Lina Park met Omar Silva in Berlin.",
+    "expected_answer": ["Lina Park", "Omar Silva", "Berlin"]
+  },
+  {
+    "task_id": "hidden-ner-002",
+    "task_type": "ner",
+    "prompt": "Extract emails and URLs: Email ops@example.com and visit https://example.org/runbook.",
+    "expected_answer": ["ops@example.com", "https://example.org/runbook"]
+  },
+  {
+    "task_id": "hidden-ner-003",
+    "task_type": "ner",
+    "prompt": "Extract dates: The review is scheduled for July 12, 2026.",
+    "expected_answer": ["July 12, 2026"]
+  },
+  {
+    "task_id": "hidden-ner-004",
+    "task_type": "ner",
+    "prompt": "Label each entity as person, organization, or location: Mira Chen joined Northstar Labs in Seoul.",
+    "expected_answer": {"person": ["Mira Chen"], "organization": ["Northstar Labs"], "location": ["Seoul"]}
+  },
+  {
+    "task_id": "hidden-code-debug-001",
+    "task_type": "code_debug",
+    "prompt": "Debug Python: ```python\nif value > 10\n    print(value)\n```",
+    "expected_answer": "SyntaxError: missing colon"
+  },
+  {
+    "task_id": "hidden-code-debug-002",
+    "task_type": "code_debug",
+    "prompt": "What is the output of this Python code: print(6 * 7)",
+    "expected_answer": "42"
+  },
+  {
+    "task_id": "hidden-code-debug-003",
+    "task_type": "code_debug",
+    "prompt": "Debug this Python code and name the error: ```python\ncount = total + 1\n```",
+    "expected_answer": "NameError: name 'total' is not defined"
+  },
+  {
+    "task_id": "hidden-code-debug-004",
+    "task_type": "code_debug",
+    "prompt": "Debug Python: ```python\nprint((3 + 4)\n```",
+    "expected_answer": "SyntaxError: unclosed bracket"
+  },
+  {
+    "task_id": "hidden-codegen-001",
+    "task_type": "code_generation",
+    "prompt": "Write a Python function square(x) that returns x squared.",
+    "expected_answer": "def square(x):\n    return x * x"
+  },
+  {
+    "task_id": "hidden-codegen-002",
+    "task_type": "code_generation",
+    "prompt": "Implement a Python function is_even(n) that returns True when n is even.",
+    "expected_answer": "def is_even(n):\n    return n % 2 == 0"
+  },
+  {
+    "task_id": "hidden-codegen-003",
+    "task_type": "code_generation",
+    "prompt": "Write a Python function fibonacci(n) that returns the nth Fibonacci number.",
+    "expected_answer": "def fibonacci(n):\n    if n <= 1:\n        return n\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+  },
+  {
+    "task_id": "hidden-codegen-004",
+    "task_type": "code_generation",
+    "prompt": "Write a Python function only_even(values) that returns a list containing only even integers.",
+    "expected_answer": "def only_even(values):\n    return [value for value in values if value % 2 == 0]"
+  },
+  {
+    "task_id": "hidden-logic-001",
+    "task_type": "logic",
+    "prompt": "Logic: All squares are rectangles. All rectangles are shapes. Are all squares shapes?",
+    "expected_answer": "yes"
+  },
+  {
+    "task_id": "hidden-logic-002",
+    "task_type": "logic",
+    "prompt": "Logic: If approved then launched. approved is true. Is launched true?",
+    "expected_answer": "yes"
+  },
+  {
+    "task_id": "hidden-logic-003",
+    "task_type": "logic",
+    "prompt": "Three people sit in a row. Ava is left of Bo. Cy is right of Bo. Who sits in the middle?",
+    "expected_answer": "Bo"
+  },
+  {
+    "task_id": "hidden-logic-004",
+    "task_type": "logic",
+    "prompt": "Exactly one of the statements is true: A says B is truthful. B says A is lying. Which person is truthful?",
+    "expected_answer": "B"
+  },
+  {
+    "task_id": "hidden-mixed-001",
+    "task_type": "unknown",
+    "prompt": "Convert to uppercase: routed answer",
+    "expected_answer": "ROUTED ANSWER"
+  },
+  {
+    "task_id": "hidden-mixed-002",
+    "task_type": "unknown",
+    "prompt": "This item needs an external rubric not present in the prompt.",
+    "expected_answer": "requires_remote"
+  }
+]

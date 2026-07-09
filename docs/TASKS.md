@@ -24,6 +24,10 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-016 | todo | P1 | Codex | Add schema-constrained Fireworks response parser | Invalid JSON retry strategy documented and tested with mocked provider. |
 | TASK-017 | done | P0 | Codex | Prepare English submission docs | README, runbook, eval report, ADRs, changelog, and `docs/SUBMISSION.md` use English and avoid over-strong local-vs-remote claims. |
 | TASK-018 | done | P0 | Codex | Verify Track 1 Docker harness compliance | Dockerfile reads `/input/tasks.json`, writes `/output/results.json`, excludes secrets from build context, and covers all 8 requested categories including code generation; local harness smoke passed. |
+| TASK-019 | done | P0 | Codex | Add risk-aware accuracy-first routing | Risk classifier exists; `ROUTER_STRATEGY=accuracy_first` prefers Fireworks for uncertain high-risk tasks; safe deterministic tasks remain zero-token; tests and hidden-style fixtures cover the behavior. |
+| TASK-020 | todo | P0 | Codex | Credentialed `accuracy_first` router calibration | Run router with Fireworks credentials on `examples/tasks_hidden_style.json` and compare high-risk accuracy/token use against dry-run and `remote_all`. |
+| TASK-021 | todo | P1 | Codex | Improve remote answer parsing and schema retry | Add schema-constrained Fireworks response parser/retry for JSON and compact final answers; mocked tests cover invalid JSON and no network calls. |
+| TASK-022 | todo | P1 | Codex | Strengthen verifier for risky numeric and code outputs | Add semantic checks for multi-step word problems and unsupported code-generation templates so wrong-but-shaped local answers do not look high-confidence. |
 
 ## Backlog notes
 

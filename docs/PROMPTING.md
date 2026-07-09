@@ -6,8 +6,15 @@ Remote prompts must be concise and schema-oriented:
 
 ```text
 System: You are a concise benchmark solver. Return only JSON matching {"answer": ...}.
-User: <task prompt>
+User: Task type, one short task-type instruction, and the task prompt.
 ```
+
+Task-type instructions are bounded. Examples:
+
+- math: final value only unless a unit is requested;
+- code generation: code only, no markdown;
+- NER: preserve requested schema or use a compact list/object;
+- summarization: obey requested length and format exactly.
 
 ## Why short prompts
 

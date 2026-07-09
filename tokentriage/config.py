@@ -9,6 +9,8 @@ from tokentriage.route_policy import RoutePolicy, route_policy_from_thresholds
 
 RunMode = Literal["router", "local_only", "remote_all"]
 RUN_MODES: tuple[RunMode, ...] = ("router", "local_only", "remote_all")
+RouterStrategy = Literal["accuracy_first", "token_first"]
+ROUTER_STRATEGIES: tuple[RouterStrategy, ...] = ("accuracy_first", "token_first")
 
 
 def env_bool(name: str, default: bool) -> bool:
@@ -39,6 +41,13 @@ def parse_run_mode(raw: str) -> RunMode:
     return "router"
 
 
+def parse_router_strategy(raw: str) -> RouterStrategy:
+    value = raw.strip().lower()
+    if value in ROUTER_STRATEGIES:
+        return value  # type: ignore[return-value]
+    return "accuracy_first"
+
+
 def load_thresholds() -> dict[str, float]:
     return {
         "math": env_float("THRESHOLD_MATH", 0.92),
@@ -60,6 +69,9 @@ class Settings:
     output_path: Path = field(default_factory=lambda: Path(os.getenv("OUTPUT_PATH", "/output/results.json")))
     include_debug_metadata: bool = field(default_factory=lambda: env_bool("INCLUDE_DEBUG_METADATA", False))
     run_mode: RunMode = field(default_factory=lambda: parse_run_mode(os.getenv("RUN_MODE", "router")))
+    router_strategy: RouterStrategy = field(
+        default_factory=lambda: parse_router_strategy(os.getenv("ROUTER_STRATEGY", "accuracy_first"))
+    )
     allow_remote: bool = field(default_factory=lambda: env_bool("ALLOW_REMOTE", True))
     fireworks_api_key: str = field(default_factory=lambda: os.getenv("FIREWORKS_API_KEY", ""))
     fireworks_base_url: str = field(default_factory=lambda: os.getenv("FIREWORKS_BASE_URL", ""))
@@ -73,6 +85,8 @@ class Settings:
     @property
     def remote_model_name(self) -> str:
         if self.fireworks_model:
+            if self.allowed_models and self.fireworks_model not in self.allowed_models:
+                return ""
             return self.fireworks_model
         if self.allowed_models:
             return self.allowed_models[0]

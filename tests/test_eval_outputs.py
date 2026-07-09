@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from tokentriage.eval.run_eval import main as eval_main
-from tokentriage.io_contract import write_results
+from tokentriage.io_contract import load_tasks, write_results
 from tokentriage.schemas import Result
 
 
@@ -140,3 +141,23 @@ def test_extended_fixture_writes_calibration_reports_without_public_output_pollu
     assert "solver" in first_decision
     assert "reason" in first_decision
     assert failures["incorrect_task_ids"] == ["ext-mixed-004"]
+
+
+def test_hidden_style_fixture_covers_required_categories():
+    tasks = load_tasks(Path("examples/tasks_hidden_style.json"))
+    expected = json.loads(Path("examples/expected_hidden_style.json").read_text(encoding="utf-8"))
+    categories = {task.task_type for task in tasks}
+
+    assert len(tasks) >= 32
+    assert len(expected) == len(tasks)
+    assert {
+        "factual_qa",
+        "math",
+        "sentiment",
+        "summarization",
+        "ner",
+        "code_debug",
+        "code_generation",
+        "logic",
+        "unknown",
+    }.issubset(categories)

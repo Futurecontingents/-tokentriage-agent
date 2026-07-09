@@ -214,3 +214,38 @@ parsing and output-format alignment need more work before threshold tuning.
   evaluator feedback.
 - TASK-016 schema-constrained parsing remains important before drawing broad remote
   quality conclusions.
+
+## ADR-011 — Default to accuracy-first risk-aware routing
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+Track 1 ranks token efficiency only after the submission clears an accuracy gate.
+The deterministic-heavy baseline is strong on synthetic structured fixtures, but
+hidden-eval-style tasks can include constraint logic, multi-step word problems,
+unseen facts, strict summaries, semantic NER, and nontrivial code requests where
+a locally plausible answer can be worse than spending Fireworks tokens.
+
+### Decision
+
+Add `tokentriage/risk.py` and default `ROUTER_STRATEGY=accuracy_first`. The router
+still accepts safe verified deterministic answers immediately. For high-risk
+tasks, local candidates can be kept as fallbacks, but they do not block a
+Fireworks attempt when remote is allowed and configured. `ROUTER_STRATEGY=token_first`
+remains available for experiments that prioritize token thrift after accuracy is
+known.
+
+Fireworks model selection must choose only from `ALLOWED_MODELS` when present,
+with task-type preferences and first-allowed fallback. Bounded prompts stay
+JSON-answer-only and task-type-specific.
+
+### Consequences
+
+- Hidden-eval accuracy should be protected better when credentials are present.
+- Fireworks token usage can increase moderately under `accuracy_first`.
+- Local dry-runs with blank credentials expose high-risk tasks as controlled
+  `remote_unavailable` rows instead of claiming they were solved.
+- Risk rules need future calibration against real leaderboard or credentialed
+  router eval feedback.

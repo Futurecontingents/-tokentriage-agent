@@ -26,6 +26,7 @@ def test_route_policy_defaults_cover_known_task_types():
         "code_debug",
         "code_generation",
         "factual_qa",
+        "logic",
         "sentiment",
         "ner",
         "summarization",

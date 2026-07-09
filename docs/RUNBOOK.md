@@ -116,6 +116,14 @@ Modes:
 - `local_only`: deterministic/local tiers only; never calls Fireworks.
 - `remote_all`: sends every task directly to Fireworks for the cost/quality upper-bound baseline.
 
+Router strategy:
+
+- `ROUTER_STRATEGY=accuracy_first`: default submission strategy; high-risk tasks
+  prefer Fireworks after local verification fails or when a deterministic answer
+  is not trusted enough to accept before remote fallback.
+- `ROUTER_STRATEGY=token_first`: experimental mode that keeps local fallbacks
+  more aggressively to save tokens.
+
 Without `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and `ALLOWED_MODELS` or
 `FIREWORKS_MODEL`, `remote_all` returns `remote_unavailable` dry-run results and
 does not call the network. Do not treat those dry-run metrics as a real remote baseline.
@@ -140,11 +148,16 @@ Before running it, confirm only presence, never values:
 python - <<'PY'
 import os
 from tokentriage.config import Settings
+from tokentriage.providers.fireworks import FireworksProvider, RemoteUnavailable
 
 settings = Settings()
 for name in ("FIREWORKS_API_KEY", "FIREWORKS_BASE_URL", "ALLOWED_MODELS", "FIREWORKS_MODEL"):
     print(f"{name} present: {bool(os.getenv(name))}")
-print(f"selected model: {settings.remote_model_name or '<none>'}")
+try:
+    print(f"selected factual model: {FireworksProvider(settings).select_model_for('factual_qa')}")
+    print(f"selected math/code model: {FireworksProvider(settings).select_model_for('math')}")
+except RemoteUnavailable as exc:
+    print(f"selected model unavailable: {exc}")
 PY
 ```
 
@@ -166,6 +179,24 @@ python -m tokentriage.eval.run_eval \
 
 The policy file is JSON. It may contain either top-level task-type entries or a
 `task_types` object.
+
+Hidden-style calibration fixture:
+
+```bash
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
+python -m tokentriage.eval.run_eval \
+  --input examples/tasks_hidden_style.json \
+  --mode router \
+  --allow-remote \
+  --metrics-output output/router_hidden_style_remote_dry_metrics.json \
+  --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl \
+  --failure-report-output output/router_hidden_style_remote_dry_failures.json \
+  --calibration-output output/router_hidden_style_remote_dry_calibration.json
+```
+
+This fixture is intentionally mixed. With blank Fireworks env it should show
+controlled `remote_unavailable` rows for prompts the risk classifier considers
+too risky for a confident local-only answer.
 
 ## Docker
 
@@ -216,9 +247,11 @@ competition explicitly requires the artifact to be committed.
 1. Set `FIREWORKS_API_KEY` in runner secrets or the local shell.
 2. Set `FIREWORKS_BASE_URL` from the runner environment.
 3. Set `ALLOWED_MODELS` from the runner environment.
-4. Optionally set `FIREWORKS_MODEL` to override the default first allowed model.
+4. Optionally set `FIREWORKS_MODEL` to override model selection. If
+   `ALLOWED_MODELS` is set, the override must appear in that list.
 5. Keep `ALLOW_REMOTE=true` for scoring.
-6. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
+6. Keep `ROUTER_STRATEGY=accuracy_first` for the accuracy-gated submission path.
+7. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
 
 Recommended Fireworks values for the recorded baseline:
 
@@ -228,7 +261,8 @@ ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6
 ```
 
 For final scoring, no hardcoded model is required; if `FIREWORKS_MODEL` is empty,
-TokenTriage uses the first model from `ALLOWED_MODELS`. Never commit `.env`.
+TokenTriage chooses from `ALLOWED_MODELS` by task type and falls back to the first
+allowed model. Never commit `.env`.
 
 Credentialed Docker run example:
 
@@ -267,3 +301,11 @@ Do not print the full API key.
 ### Accuracy dropped after threshold tuning
 
 Revert threshold changes, add failure examples to `docs/EVAL_REPORT.md`, and add verifier checks before trying lower thresholds again.
+
+### Local GGUF experiments
+
+The submitted image does not require local model weights. Future local LLM
+experiments should be opt-in, for example `ENABLE_LOCAL_GGUF=1`, and can test
+small GGUF models such as SmolLM2-1.7B-Instruct Q4_K_M or
+Qwen2.5-1.5B-Instruct Q4_K_M. Do not download weights during tests or Docker
+builds unless that opt-in is set.

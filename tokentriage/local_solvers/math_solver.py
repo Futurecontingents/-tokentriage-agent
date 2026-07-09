@@ -35,6 +35,9 @@ def try_math(task: Task) -> CandidateAnswer | None:
         if candidate:
             return candidate
 
+    if is_relative_or_percent_word_problem(task.prompt.lower()):
+        return None
+
     expression = extract_expression(task.prompt)
     if not expression:
         return None
@@ -138,6 +141,8 @@ def try_word_problem(prompt: str) -> CandidateAnswer | None:
     numbers = [Decimal(match) for match in re.findall(r"-?\d+(?:\.\d+)?", lower)]
     if len(numbers) < 2:
         return None
+    if is_relative_or_percent_word_problem(lower):
+        return None
 
     unit = first_unit_after_number(lower)
     addition_words = ("buy", "buys", "get", "gets", "add", "adds", "more", "receive", "receives", "gain", "gains")
@@ -158,6 +163,11 @@ def try_word_problem(prompt: str) -> CandidateAnswer | None:
         "simple word problem",
         {"operation": "word_problem", "unit": unit or ""},
     )
+
+
+def is_relative_or_percent_word_problem(lower: str) -> bool:
+    risky_terms = ("%", "percent", "discount", "twice", "half", "more than", "less than")
+    return any(term in lower for term in risky_terms)
 
 
 def first_unit_after_number(text: str) -> str:

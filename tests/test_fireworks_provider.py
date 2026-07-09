@@ -61,11 +61,12 @@ def test_fireworks_provider_uses_first_allowed_model_and_answer_only(monkeypatch
     assert captured["json"]["temperature"] == 0
     assert captured["json"]["max_tokens"] == 256
     assert captured["json"]["response_format"] == {"type": "json_object"}
+    assert "Answer directly" in captured["json"]["messages"][1]["content"]
 
 
-def test_fireworks_provider_explicit_model_overrides_allowed_models(monkeypatch):
+def test_fireworks_provider_explicit_model_overrides_when_allowed(monkeypatch):
     settings = configured_settings()
-    settings.fireworks_model = "explicit-model"
+    settings.fireworks_model = "second-model"
     captured: dict[str, Any] = {}
 
     def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int) -> FakeResponse:
@@ -77,8 +78,47 @@ def test_fireworks_provider_explicit_model_overrides_allowed_models(monkeypatch)
     result = FireworksProvider(settings).solve(Task(id="m", prompt="What is 2+2?", task_type="math"))
 
     assert result.answer == 4
-    assert captured["json"]["model"] == "explicit-model"
+    assert captured["json"]["model"] == "second-model"
     assert captured["json"]["max_tokens"] == 64
+    assert "final value" in captured["json"]["messages"][1]["content"]
+
+
+def test_fireworks_provider_rejects_explicit_model_not_in_allowed_models(monkeypatch):
+    settings = configured_settings()
+    settings.fireworks_model = "not-allowed-model"
+
+    def fail_post(*args: object, **kwargs: object) -> None:
+        raise AssertionError("network should not be called when model is not allowed")
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
+
+    with pytest.raises(RemoteUnavailable, match="ALLOWED_MODELS"):
+        FireworksProvider(settings).solve(Task(id="m", prompt="What is 2+2?", task_type="math"))
+
+
+def test_fireworks_provider_prefers_task_appropriate_allowed_model(monkeypatch):
+    settings = configured_settings()
+    settings.allowed_models = (
+        "accounts/fireworks/models/tiny-chat",
+        "accounts/fireworks/models/gemma-3",
+        "accounts/fireworks/models/kimi-k2p6",
+    )
+    captured_models: list[str] = []
+
+    def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int) -> FakeResponse:
+        captured_models.append(json["model"])
+        return FakeResponse({"choices": [{"message": {"content": "{\"answer\": \"ok\"}"}}]})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+
+    provider = FireworksProvider(settings)
+    provider.solve(Task(id="m", prompt="What is 8 * 7?", task_type="math"))
+    provider.solve(Task(id="q", prompt="Who wrote Emma?", task_type="factual_qa"))
+
+    assert captured_models == [
+        "accounts/fireworks/models/kimi-k2p6",
+        "accounts/fireworks/models/gemma-3",
+    ]
 
 
 def test_fireworks_provider_missing_api_key_raises_controlled_error_without_network(monkeypatch):

@@ -24,6 +24,11 @@
           │
           ▼
 ┌────────────────────┐
+│ Risk Classifier    │  safe/medium/high, remote preference, local permissions
+└─────────┬──────────┘
+          │
+          ▼
+┌────────────────────┐
 │ Exact Cache        │  normalized prompt + task type -> accepted answer
 └─────────┬──────────┘
           │ miss
@@ -67,6 +72,7 @@
 |---|---|
 | `tokentriage/io_contract.py` | Read official `task_id`/`prompt` tasks from JSON, normalize supported local aliases, write `task_id`/`answer` result JSON. |
 | `tokentriage/features.py` | Extract prompt features and infer task type. |
+| `tokentriage/risk.py` | Assign safe/medium/high risk, reasons, and local/remote preferences. |
 | `tokentriage/router.py` | Own all routing and escalation decisions. |
 | `tokentriage/local_solvers/*` | Return local candidate answers without remote calls. |
 | `tokentriage/models/local_llm.py` | Extension point for actual local model inference. Scaffold starts with a heuristic fallback. |
@@ -82,10 +88,12 @@
 The default `router` mode evaluates candidates in this order:
 
 1. Exact cache.
-2. Deterministic solver matching the task type.
-3. Generic deterministic solvers if task type is uncertain.
-4. Local LLM/heuristic tier.
-5. Fireworks fallback.
+2. Risk assessment for the classified task.
+3. Deterministic solver matching the task type.
+4. Generic deterministic solvers if task type is uncertain.
+5. Local LLM/heuristic tier when allowed by risk.
+6. Fireworks fallback when local verification fails, no safe local answer exists,
+   or the task is high risk under the active strategy.
 
 The router accepts a candidate only when:
 
@@ -94,6 +102,16 @@ candidate is valid AND verifier.score >= threshold[task_type]
 ```
 
 Thresholds are conservative by default. Lower them only after evaluation.
+
+`ROUTER_STRATEGY=accuracy_first` is the default runtime strategy. Safe tasks use
+deterministic/local tiers first. Medium-risk tasks use deterministic/local tiers
+first and escalate when verification fails. High-risk tasks defer weak local
+acceptance and prefer Fireworks when credentials and route policy allow it. If
+Fireworks is unavailable, the router returns the best local fallback or an empty
+controlled no-answer result without crashing the batch.
+
+`ROUTER_STRATEGY=token_first` keeps local fallbacks more aggressively and is
+intended for experiments after accuracy is known to be above the gate.
 
 Additional eval/runtime modes:
 
@@ -132,6 +150,13 @@ Each task type can define:
 The router accepts local candidates through this centralized policy instead of
 scattered threshold checks. Eval and runtime can load JSON overrides with
 `--route-policy`; YAML is intentionally not supported yet to avoid a dependency.
+
+Risk assessment is separate from threshold policy. `tokentriage/risk.py` marks
+unknown task types, constraint-heavy logic puzzles, relative multi-step math word
+problems, unsupported code generation, nontrivial debugging, ungrounded factual
+QA, strict-format summaries, and semantic-label NER as high risk. High-risk
+deterministic candidates can still be kept as fallbacks, but in
+`accuracy_first` they should not block a remote attempt when remote is available.
 
 Calibration reports are opt-in eval artifacts. They summarize per-task-type, per-route,
 and per-solver accuracy, estimated tokens per correct answer, unavailable rate, and
@@ -192,10 +217,14 @@ Rules:
 
 - read API key, base URL, and model ids from env;
 - never call remote from solvers;
-- use `ALLOWED_MODELS[0]` by default unless `FIREWORKS_MODEL` explicitly overrides it;
+- choose only from `ALLOWED_MODELS` when it is present;
+- allow `FIREWORKS_MODEL` only when it is present in `ALLOWED_MODELS`;
+- prefer Kimi/code-reasoning style allowed models for math, logic, and code tasks;
+- prefer Minimax/Gemma style allowed models for factual, summarization, sentiment, and NER tasks;
+- fall back to the first allowed model when no preference matches;
 - require `FIREWORKS_BASE_URL` before making any remote request;
 - use `temperature=0` and task-type-aware `max_tokens`;
-- keep prompts short;
+- keep prompts short and task-type bounded;
 - request JSON-only output;
 - track approximate token usage;
 - fail gracefully when credentials are missing.
@@ -252,3 +281,9 @@ Each route decision captures:
 
 Dry-run `remote_unavailable` decisions record zero remote tokens but keep estimated
 input tokens so local comparisons can still estimate prompt volume.
+
+Risk-aware metrics now include:
+
+- `risk_breakdown` in aggregate metrics;
+- `high_risk_success` in aggregate metrics;
+- `per_risk_accuracy` and `high_risk_task_success` in calibration reports.

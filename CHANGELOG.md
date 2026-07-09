@@ -4,6 +4,12 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added risk-aware `accuracy_first` routing with safe/medium/high task assessment and `ROUTER_STRATEGY=token_first` as an experimental fallback mode.
+- Added Fireworks allowed-model selection by task type while rejecting explicit `FIREWORKS_MODEL` values that are not in `ALLOWED_MODELS`.
+- Added bounded task-type-specific Fireworks prompts that still return JSON answer-only content.
+- Added risk breakdown and high-risk success fields to eval metrics and calibration reports.
+- Added `examples/tasks_hidden_style.json` and `examples/expected_hidden_style.json` for hidden-eval-style local calibration.
+- Hardened simple word-problem math so percent/discount/relative prompts are not guessed by the local fallback.
 - Added Track 1 Docker harness compliance notes: reads `/input/tasks.json`, writes `/output/results.json`, exits 0 on success, and keeps public output to `task_id`/`answer`.
 - Added `.dockerignore` to exclude `.env`, virtualenvs, caches, tests, and generated output from Docker build context.
 - Added lightweight deterministic code-generation coverage for simple Python function specs.

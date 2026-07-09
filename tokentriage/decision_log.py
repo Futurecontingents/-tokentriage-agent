@@ -15,6 +15,7 @@ class RouteDecision:
     task_id: str
     mode: str
     task_type: str
+    risk_level: str
     route: str
     solver: str
     used_remote: bool
@@ -56,6 +57,7 @@ def build_route_decision(task: Task, result: Result, mode: RunMode) -> RouteDeci
         task_id=task.id,
         mode=active_mode,
         task_type=task_type,
+        risk_level=str(metadata.get("risk_level") or ""),
         route=canonical_route(result.route, metadata, active_mode),
         solver=solver_name(result.route),
         used_remote=used_remote,

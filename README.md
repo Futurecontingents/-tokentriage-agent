@@ -87,6 +87,10 @@ python scripts/benchmark_model_strategies.py \
   --timeout-s 18
 ```
 
+For longer runs, add `--limit`, `--category`, `--progress-every`, `--verbose`,
+or `--no-continue-on-error` to keep the terminal responsive while you are
+tuning a GGUF model.
+
 See `docs/LOCAL_MODEL_BENCHMARKING.md` and `docs/LOCAL_LLM_CANDIDATES.md`.
 
 ## Official Output Contract

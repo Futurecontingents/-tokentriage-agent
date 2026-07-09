@@ -10,6 +10,7 @@ output
 tests
 .codex
 /models
+benchmarks/tmp/
 *.gguf
 *.safetensors
 *.pt

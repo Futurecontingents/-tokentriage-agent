@@ -44,18 +44,11 @@ class LocalGGUFSolver:
 
     def solve(self, task: Task) -> CandidateAnswer | None:
         self.last_error = ""
-        if not self.config.enabled:
-            self.last_error = "local_gguf_disabled"
-            return None
-        if not self.config.model_path:
-            self.last_error = "local_gguf_missing_model_path"
-            return None
-        if not Path(self.config.model_path).exists():
-            self.last_error = "local_gguf_model_not_found"
+        llm = self.load_model()
+        if llm is None:
             return None
 
         try:
-            llm = self._load_model()
             with time_limit(self.config.timeout_s):
                 output = llm(
                     build_local_prompt(task),
@@ -88,6 +81,36 @@ class LocalGGUFSolver:
                 "temperature": self.config.temperature,
             },
         )
+
+    def load_model(self) -> Any | None:
+        if self._llm is not None:
+            return self._llm
+
+        self.last_error = ""
+        if not self.config.enabled:
+            self.last_error = "local_gguf_disabled"
+            return None
+        if not self.config.model_path:
+            self.last_error = "local_gguf_missing_model_path"
+            return None
+        if not Path(self.config.model_path).exists():
+            self.last_error = "local_gguf_model_not_found"
+            return None
+
+        try:
+            with time_limit(self.config.timeout_s):
+                self._llm = self._load_model()
+        except TimeoutError:
+            self.last_error = "local_gguf_timeout"
+            return None
+        except MemoryError:
+            self.last_error = "local_gguf_oom"
+            return None
+        except Exception as exc:  # noqa: BLE001 - optional dependency and runtime failures should be graceful
+            self.last_error = f"local_gguf_error:{type(exc).__name__}"
+            return None
+
+        return self._llm
 
     def _load_model(self) -> Any:
         if self._llm is not None:

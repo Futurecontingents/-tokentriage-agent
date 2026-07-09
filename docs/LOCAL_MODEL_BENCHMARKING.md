@@ -75,6 +75,11 @@ Supported strategies:
 Strategy names set sample counts and temperatures only. They do not prevent using
 an arbitrary GGUF path.
 
+Long runs should usually start with `--limit` and `--progress-every 1` (the
+default) so you can see whether the model is loading, generating, or timing out.
+Add `--verbose` for raw candidate details, and use `--no-continue-on-error`
+only when you want a hard stop on the first model failure.
+
 ## Docker Benchmark Mode
 
 Build the benchmark-capable image:

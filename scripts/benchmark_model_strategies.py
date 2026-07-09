@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 from time import perf_counter
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -36,14 +36,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--strategy", choices=sorted(STRATEGIES), required=True)
     parser.add_argument("--model-path", type=Path, default=Path(""))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--limit", type=non_negative_int, default=None)
+    parser.add_argument("--category", default="")
+    parser.add_argument("--progress-every", type=positive_int, default=1)
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument(
+        "--continue-on-error",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        dest="continue_on_error",
+        help="Continue after model or task errors (use --no-continue-on-error to stop on the first error)",
+    )
     parser.add_argument("--n-ctx", type=int, default=2048)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--timeout-s", type=float, default=18.0)
     args = parser.parse_args(argv)
 
-    tasks = load_benchmark_tasks(args.tasks)
-    records = run_strategy(
+    tasks = filter_benchmark_tasks(
+        load_benchmark_tasks(args.tasks),
+        limit=args.limit,
+        category=args.category,
+    )
+    records, interrupted = run_strategy(
         tasks=tasks,
         strategy=args.strategy,
         model_path=args.model_path,
@@ -51,15 +66,19 @@ def main(argv: list[str] | None = None) -> int:
         threads=args.threads,
         max_tokens=args.max_tokens,
         timeout_s=args.timeout_s,
+        progress_every=args.progress_every,
+        verbose=args.verbose,
+        continue_on_error=args.continue_on_error,
+        output_path=args.output,
     )
     payload = {
         "tasks": records,
         "aggregate": aggregate_records(records),
+        "interrupted": interrupted,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(payload["aggregate"], ensure_ascii=False, indent=2, sort_keys=True))
-    return 0
+    write_report(args.output, payload)
+    print(json.dumps(payload["aggregate"], ensure_ascii=False, indent=2, sort_keys=True), flush=True)
+    return 130 if interrupted else 0
 
 
 def load_benchmark_tasks(path: Path) -> list[dict[str, Any]]:
@@ -67,6 +86,18 @@ def load_benchmark_tasks(path: Path) -> list[dict[str, Any]]:
     if not isinstance(payload, list):
         raise ValueError("Benchmark tasks file must be a JSON array")
     return [item for item in payload if isinstance(item, dict)]
+
+
+def filter_benchmark_tasks(
+    tasks: list[dict[str, Any]],
+    *,
+    limit: int | None = None,
+    category: str = "",
+) -> list[dict[str, Any]]:
+    filtered = [task for task in tasks if not category or str(task.get("category", "")) == category]
+    if limit is None:
+        return filtered
+    return filtered[: max(0, limit)]
 
 
 def run_strategy(
@@ -77,10 +108,16 @@ def run_strategy(
     threads: int,
     max_tokens: int,
     timeout_s: float,
-) -> list[dict[str, Any]]:
+    progress_every: int = 1,
+    verbose: bool = False,
+    continue_on_error: bool = True,
+    output_path: Path | None = None,
+) -> tuple[list[dict[str, Any]], bool]:
     samples, temperatures = STRATEGIES[strategy]
     solver = None
-    if strategy != "deterministic_only":
+    total = len(tasks)
+    interrupted = False
+    if strategy != "deterministic_only" and total:
         solver = LocalGGUFSolver(
             LocalGGUFConfig(
                 enabled=True,
@@ -92,11 +129,69 @@ def run_strategy(
                 temperature=0.0,
             )
         )
+        print(
+            f"[0/{total}] loading model path={model_path}",
+            file=sys.stderr,
+            flush=True,
+        )
+        loaded = solver.load_model()
+        if loaded is not None:
+            print(
+                f"[0/{total}] model loaded path={model_path}",
+                file=sys.stderr,
+                flush=True,
+            )
+        else:
+            print(
+                f"[0/{total}] model load failed error={solver.last_error or 'unknown'}",
+                file=sys.stderr,
+                flush=True,
+            )
+            if not continue_on_error:
+                raise RuntimeError(f"failed to load local GGUF model: {solver.last_error or 'unknown'}")
 
     records: list[dict[str, Any]] = []
-    for raw in tasks:
-        records.append(run_task(raw, strategy, model_path, samples, temperatures, solver))
-    return records
+    first_generation_announced = False
+
+    try:
+        for index, raw in enumerate(tasks, start=1):
+            task = Task(
+                id=str(raw["task_id"]),
+                prompt=str(raw["prompt"]),
+                task_type=str(raw.get("category", "unknown")),
+                raw=raw,
+            )
+            if should_print_progress(index, total, progress_every, verbose):
+                print(format_task_start(index, total, task, strategy, model_path), file=sys.stderr, flush=True)
+            record = run_task(
+                raw,
+                strategy,
+                model_path,
+                samples,
+                temperatures,
+                solver,
+                announce_first_generation=make_generation_announcer(
+                    index,
+                    total,
+                    task,
+                    strategy,
+                    model_path,
+                    verbose,
+                    first_generation_announced,
+                ),
+                continue_on_error=continue_on_error,
+            )
+            first_generation_announced = first_generation_announced or bool(record["raw_candidate_answers"])
+            records.append(record)
+            print(format_task_result(record), file=sys.stderr, flush=True)
+            if verbose:
+                print(format_verbose_record(record), file=sys.stderr, flush=True)
+            if output_path is not None:
+                write_report(output_path, {"tasks": records, "aggregate": aggregate_records(records), "interrupted": False})
+    except KeyboardInterrupt:
+        interrupted = True
+        print("Interrupted; writing partial report.", file=sys.stderr, flush=True)
+    return records, interrupted
 
 
 def run_task(
@@ -106,6 +201,8 @@ def run_task(
     samples: int,
     temperatures: tuple[float, ...],
     solver: LocalGGUFSolver | None,
+    announce_first_generation: Callable[[], None] | None = None,
+    continue_on_error: bool = True,
 ) -> dict[str, Any]:
     task = Task(
         id=str(raw["task_id"]),
@@ -118,7 +215,13 @@ def run_task(
     error_flags: list[str] = []
 
     if strategy == "deterministic_only":
-        candidate = solve_deterministic(task)
+        try:
+            candidate = solve_deterministic(task)
+        except Exception as exc:  # noqa: BLE001 - local benchmark should continue after solver errors when allowed
+            error_flags.append(f"deterministic_error:{type(exc).__name__}")
+            if not continue_on_error:
+                raise
+            candidate = None
         if candidate is not None:
             raw_answers.append(str(candidate.answer))
         else:
@@ -126,14 +229,34 @@ def run_task(
     elif solver is not None:
         original_temp = solver.config.temperature
         for temperature in temperatures[:samples]:
+            if announce_first_generation is not None:
+                announce_first_generation()
+                announce_first_generation = None
             solver.config.temperature = temperature
-            candidate = solver.solve(task)
+            try:
+                candidate = solver.solve(task)
+            except TimeoutError:
+                error_flags.append("local_gguf_timeout")
+                if not continue_on_error:
+                    raise
+                candidate = None
+            except Exception as exc:  # noqa: BLE001 - local benchmark should continue after solver errors when allowed
+                error_flags.append(f"local_gguf_error:{type(exc).__name__}")
+                if not continue_on_error:
+                    raise
+                candidate = None
+            finally:
+                solver.config.temperature = original_temp
             if candidate is None:
-                error_flags.append(solver.last_error or "local_gguf_no_answer")
+                model_error = solver.last_error or "local_gguf_no_answer"
+                error_flags.append(model_error)
                 raw_answers.append("")
+                if not continue_on_error and model_error != "local_gguf_no_answer":
+                    raise RuntimeError(model_error)
             else:
                 raw_answers.append(str(candidate.answer))
-        solver.config.temperature = original_temp
+    else:
+        error_flags.append("no_solver_available")
 
     selected = select_answer(raw_answers, raw.get("validator", {}))
     validation = validate_answer(selected, raw.get("validator", {}))
@@ -157,6 +280,87 @@ def run_task(
         "error_flags": error_flags,
         "disagreement": disagreement,
     }
+
+
+def should_print_progress(index: int, total: int, progress_every: int, verbose: bool) -> bool:
+    if total <= 0:
+        return False
+    return verbose or index == 1 or index == total or index % progress_every == 0
+
+
+def format_task_start(index: int, total: int, task: Task, strategy: str, model_path: Path) -> str:
+    model_name = model_path.name if str(model_path) else ""
+    return (
+        f"[{index}/{total}] category={task.task_type} task_id={task.id} "
+        f"strategy={strategy} model={model_name}"
+    )
+
+
+def make_generation_announcer(
+    index: int,
+    total: int,
+    task: Task,
+    strategy: str,
+    model_path: Path,
+    verbose: bool,
+    announced: bool,
+) -> Callable[[], None] | None:
+    if announced:
+        return None
+
+    def announce() -> None:
+        nonlocal announced
+        if announced:
+            return
+        model_name = model_path.name if str(model_path) else ""
+        message = (
+            f"[{index}/{total}] before first generation "
+            f"category={task.task_type} task_id={task.id} strategy={strategy} model={model_name}"
+        )
+        print(message, file=sys.stderr, flush=True)
+        announced = True
+
+    if verbose:
+        return announce
+    return announce
+
+
+def format_task_result(record: dict[str, Any]) -> str:
+    status = "PASS" if record["validator_passed"] else "FAIL"
+    return (
+        f"{status} latency={float(record['latency_seconds']):.4f}s "
+        f"timeout={record['timeout']} selected={short_value(record['selected_answer'])}"
+    )
+
+
+def format_verbose_record(record: dict[str, Any]) -> str:
+    return json.dumps(record, ensure_ascii=False, sort_keys=True)
+
+
+def short_value(value: Any, max_length: int = 120) -> str:
+    text = repr(value)
+    if len(text) <= max_length:
+        return text
+    return text[: max_length - 1] + "…"
+
+
+def write_report(output: Path, payload: dict[str, Any]) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def non_negative_int(raw: str) -> int:
+    value = int(raw)
+    if value < 0:
+        raise argparse.ArgumentTypeError("value must be >= 0")
+    return value
+
+
+def positive_int(raw: str) -> int:
+    value = int(raw)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("value must be > 0")
+    return value
 
 
 def select_answer(raw_answers: list[str], validator: dict[str, Any]) -> str:

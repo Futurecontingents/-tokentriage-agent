@@ -223,6 +223,12 @@ python scripts/benchmark_model_strategies.py \
   --timeout-s 18
 ```
 
+For long benchmark sessions, use `--limit` to sanity-check a small slice first,
+`--progress-every` to reduce chatter, `--verbose` for per-task details, and
+`--no-continue-on-error` only when you want the run to stop on the first model
+error. Progress and load messages print with `flush=True`, so Ctrl+C leaves a
+partial report behind whenever the process can catch it cleanly.
+
 Docker benchmark with a volume-mounted model:
 
 ```bash

@@ -4,6 +4,10 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added a validator-based local model benchmark with 121 synthetic tasks and a model-strategy tournament CLI.
+- Added an optional GGUF local model adapter that is disabled by default and fails gracefully when models or dependencies are absent.
+- Added a Gemma-via-Fireworks judge/repair/arbitration layer for uncertain medium-risk answers, using only Gemma model IDs from `ALLOWED_MODELS`.
+- Added GGUF download helper scripts and local model candidate documentation without downloading weights during tests or Docker builds.
 - Added risk-aware `accuracy_first` routing with safe/medium/high task assessment and `ROUTER_STRATEGY=token_first` as an experimental fallback mode.
 - Added Fireworks allowed-model selection by task type while rejecting explicit `FIREWORKS_MODEL` values that are not in `ALLOWED_MODELS`.
 - Added bounded task-type-specific Fireworks prompts that still return JSON answer-only content.

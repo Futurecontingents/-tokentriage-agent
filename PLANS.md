@@ -106,6 +106,69 @@ remote calls; blank-credential hidden-style router dry-run was 21/36 with 15
 controlled `remote_unavailable` decisions; Docker build and linux/amd64 run
 exited 0 and produced public `task_id`/`answer` rows.
 
+## EP-20260710-local-model-benchmark-gemma
+
+### Goal
+Add a validator-based local-model benchmark, optional GGUF local model backend,
+model-strategy tournament script, and Gemma-via-Fireworks judge/repair layer so
+router choices can be measured instead of guessed.
+
+### Constraints
+- Preserve `/input/tasks.json` to `/output/results.json`.
+- Public output remains only `task_id` and `answer`.
+- Do not require real GGUF models, Fireworks credentials, Hugging Face tokens, or
+  network access in normal tests.
+- Do not download model weights during tests or Docker build.
+- Fireworks/Gemma calls must use `FIREWORKS_BASE_URL` and models from
+  `ALLOWED_MODELS`.
+- Do not commit `.env`, `output/`, caches, `models/`, or `*.gguf`.
+
+### Files to inspect first
+- `tokentriage/router.py`
+- `tokentriage/config.py`
+- `tokentriage/providers/fireworks.py`
+- `tokentriage/models/local_llm.py`
+- `docs/ARCHITECTURE.md`
+- `docs/EVAL_REPORT.md`
+
+### Steps
+1. Add benchmark validator engine and offline tests.
+2. Add optional local GGUF backend and local model strategy benchmark script.
+3. Add Gemma judge module with strict allowed-model selection and graceful fallback.
+4. Add 120-task validator-based benchmark dataset.
+5. Add model download helper scripts that do not run automatically.
+6. Wire optional GGUF/Gemma into router without changing public output.
+7. Update README, architecture, eval report, docs, tasks, decisions, changelog,
+   Dockerfile, `.gitignore`, and `.env.example`.
+8. Run pytest, diff check, eval smoke, and Docker smoke; commit.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+git diff --check
+docker build --platform linux/amd64 -t tokentriage-agent:test .
+docker run --rm --platform linux/amd64 -v "$PWD/input:/input:ro" -v "$PWD/output:/output" tokentriage-agent:test
+python -m json.tool output/results.json
+```
+
+### Risks
+- Local GGUF quality and latency cannot be known until real model files are
+  benchmarked under the 4GB/2 vCPU target.
+- Gemma judge can improve quality control but still consumes Fireworks tokens
+  and needs real credentialed calibration.
+- Validator benchmarks are synthetic and should not be reported as hidden
+  leaderboard performance.
+
+### Result
+Completed. Added a 121-task validator benchmark, offline validators, optional
+GGUF adapter, local strategy tournament script, GGUF download helpers, and
+Gemma-via-Fireworks judge/repair/arbitration that uses only allowed Gemma model
+IDs. Validation: `.venv/bin/python -m pytest` passed with 82 tests;
+`git diff --check` passed; router eval on `examples/tasks.json` stayed 6/6 with
+zero remote calls; deterministic-only local benchmark was 44/121 validator
+passes with recommendation `too_inaccurate`; linux/amd64 Docker build and run
+exited 0 and produced 6 public rows containing only `task_id` and `answer`.
+
 ## EP-20260707-initial-router-hardening
 
 ### Goal

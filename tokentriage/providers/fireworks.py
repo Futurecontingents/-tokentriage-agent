@@ -21,20 +21,47 @@ class FireworksProvider:
 
     def solve(self, task: Task) -> CandidateAnswer:
         model = self.select_model_for(task.task_type)
-        url = self.settings.fireworks_base_url.rstrip("/") + "/chat/completions"
         messages = build_messages(task)
+        content, usage = self.chat_completion(
+            model=model,
+            messages=messages,
+            max_tokens=self.max_tokens_for(task.task_type),
+            response_format=True,
+        )
+
+        answer = parse_answer(content)
+        return CandidateAnswer(
+            answer=answer,
+            confidence=0.96,
+            source="remote_fireworks",
+            rationale="remote fallback",
+            metadata={"model": model, "usage": usage},
+        )
+
+    def chat_completion(
+        self,
+        model: str,
+        messages: list[dict[str, str]],
+        max_tokens: int,
+        response_format: bool = True,
+    ) -> tuple[str, dict[str, Any]]:
+        self._ensure_base_configured()
+        if self.settings.allowed_models and model not in self.settings.allowed_models:
+            raise RemoteUnavailable("Fireworks model is not in ALLOWED_MODELS")
 
         payload: dict[str, Any] = {
             "model": model,
             "messages": messages,
             "temperature": 0,
-            "max_tokens": self.max_tokens_for(task.task_type),
-            "response_format": {"type": "json_object"},
+            "max_tokens": max_tokens,
         }
+        if response_format:
+            payload["response_format"] = {"type": "json_object"}
         headers = {
             "Authorization": f"Bearer {self.settings.fireworks_api_key}",
             "Content-Type": "application/json",
         }
+        url = self.settings.fireworks_base_url.rstrip("/") + "/chat/completions"
 
         try:
             response = requests.post(url, headers=headers, json=payload, timeout=self.timeout_seconds)
@@ -45,15 +72,7 @@ class FireworksProvider:
             raise RemoteUnavailable(f"Fireworks request failed: {type(exc).__name__}") from exc
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise RemoteUnavailable("Fireworks response did not match expected chat schema") from exc
-
-        answer = parse_answer(content)
-        return CandidateAnswer(
-            answer=answer,
-            confidence=0.96,
-            source="remote_fireworks",
-            rationale="remote fallback",
-            metadata={"model": model, "usage": data.get("usage", {})},
-        )
+        return str(content), data.get("usage", {})
 
     def select_model_for(self, task_type: str) -> str:
         self._ensure_base_configured()

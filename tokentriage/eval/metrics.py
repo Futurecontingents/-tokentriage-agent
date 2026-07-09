@@ -89,7 +89,7 @@ def summarize_results(
 
 
 def is_remote_call(route: str) -> bool:
-    return route == "remote_fireworks"
+    return route in {"remote_fireworks", "gemma_judge"}
 
 
 def summarize_decision_tokens(decisions: list[RouteDecision]) -> dict[str, int]:

@@ -54,6 +54,10 @@
                    │ accept │ reject
                    ▼        ▼
                 output   ┌────────────────────┐
+                         │ Gemma Judge        │  optional verify/repair/arbitrate
+                         └─────────┬──────────┘
+                                   ▼
+                         ┌────────────────────┐
                          │ Fireworks Fallback │  OpenAI-compatible API
                          └─────────┬──────────┘
                                    ▼
@@ -76,6 +80,9 @@
 | `tokentriage/router.py` | Own all routing and escalation decisions. |
 | `tokentriage/local_solvers/*` | Return local candidate answers without remote calls. |
 | `tokentriage/models/local_llm.py` | Extension point for actual local model inference. Scaffold starts with a heuristic fallback. |
+| `tokentriage/models/local_gguf.py` | Optional `llama-cpp-python` GGUF backend enabled only when explicitly configured. |
+| `tokentriage/gemma_judge.py` | Optional Gemma-via-Fireworks quality-control layer for verify, repair, and arbitration. |
+| `tokentriage/benchmark_validators.py` | Validator engine for local model strategy benchmarks. |
 | `tokentriage/verifier.py` | Score candidate answers and produce gate reasons. |
 | `tokentriage/providers/fireworks.py` | Remote OpenAI-compatible Fireworks client. |
 | `tokentriage/cache.py` | Exact in-memory cache for repeated normalized prompts. |
@@ -92,7 +99,8 @@ The default `router` mode evaluates candidates in this order:
 3. Deterministic solver matching the task type.
 4. Generic deterministic solvers if task type is uncertain.
 5. Local LLM/heuristic tier when allowed by risk.
-6. Fireworks fallback when local verification fails, no safe local answer exists,
+6. Optional Gemma judge for uncertain medium-risk local answers.
+7. Fireworks fallback when local verification fails, no safe local answer exists,
    or the task is high risk under the active strategy.
 
 The router accepts a candidate only when:
@@ -209,6 +217,28 @@ Possible backends:
 
 Any backend change must update `docs/DECISIONS.md`, `Dockerfile`, `README.md`, and eval notes.
 
+`tokentriage/models/local_gguf.py` is the current optional GGUF adapter. Runtime
+use is disabled unless `ENABLE_LOCAL_GGUF=1` and `LOCAL_MODEL_PROVIDER=gguf` or
+equivalent settings are provided. It reads `LOCAL_MODEL_PATH`,
+`LOCAL_GGUF_N_CTX`, `LOCAL_GGUF_THREADS`, `LOCAL_GGUF_MAX_TOKENS`,
+`LOCAL_GGUF_TIMEOUT_S`, and `LOCAL_GGUF_TEMPERATURE`. Missing model files,
+missing `llama-cpp-python`, OOM, timeout, and generation failures return no
+candidate instead of crashing a batch.
+
+## Gemma judge layer
+
+`tokentriage/gemma_judge.py` uses Gemma via Fireworks as a quality-control layer,
+not as a naive fallback. Modes:
+
+- `verify`: inspect one local candidate and return `accept`, `repair`, or `escalate`;
+- `arbitrate`: choose among two or three local candidates or escalate;
+- `repair_format`: repair compact output formatting or escalate.
+
+The judge selects only Gemma model IDs present in `ALLOWED_MODELS`. If no Gemma
+model is allowed, if credentials are missing, or if the response is malformed,
+the router skips the judge and continues to the existing safe fallback path.
+Judge metadata is only present in debug/eval metadata and never in public output.
+
 ## Remote provider
 
 Remote calls are centralized in `tokentriage/providers/fireworks.py`.
@@ -228,6 +258,23 @@ Rules:
 - request JSON-only output;
 - track approximate token usage;
 - fail gracefully when credentials are missing.
+
+`tokentriage/providers/fireworks.py` remains the only module with HTTP request
+logic for Fireworks. The Gemma judge calls the provider's chat-completion helper
+so all remote calls continue to use `FIREWORKS_BASE_URL` and `ALLOWED_MODELS`.
+
+## Validator benchmark
+
+The local strategy benchmark lives outside the public harness:
+
+- `benchmarks/local_model_benchmark_tasks.json`: 121 validator-based synthetic tasks;
+- `tokentriage/benchmark_validators.py`: exact, numeric, JSON, summary, regex,
+  any-of, and constrained Python-function validators;
+- `scripts/benchmark_model_strategies.py`: deterministic and GGUF strategy
+  tournament with latency, timeout, disagreement, category accuracy, and
+  recommendation metrics.
+
+Normal tests do not require real GGUF models, Fireworks credentials, or network.
 
 ## Evaluation Interpretation
 

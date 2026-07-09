@@ -16,6 +16,19 @@ Task-type instructions are bounded. Examples:
 - NER: preserve requested schema or use a compact list/object;
 - summarization: obey requested length and format exactly.
 
+## Gemma judge prompt shape
+
+The optional Gemma judge/repair/arbitration layer uses the same compact style
+and only runs through the centralized Fireworks provider. It returns strict JSON
+such as:
+
+```json
+{"decision":"accept","answer":"...","confidence":0.8,"reason":"short"}
+```
+
+Malformed judge output is treated as an escalation signal, not as an accepted
+answer.
+
 ## Why short prompts
 
 Track 1 scoring penalizes remote token usage. Long roleplay prompts, verbose reasoning requests, and repeated instructions increase cost.

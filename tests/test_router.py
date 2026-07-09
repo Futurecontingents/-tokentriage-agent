@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 from tokentriage.config import Settings
+from tokentriage.gemma_judge import GemmaDecision
 from tokentriage.io_contract import write_results
 from tokentriage.providers.fireworks import RemoteUnavailable
 from tokentriage.router import TokenEfficientRouter
@@ -31,6 +32,25 @@ class FailingRemoteProvider:
 class UnavailableRemoteProvider:
     def solve(self, task: Task) -> CandidateAnswer:
         raise RemoteUnavailable("mock Fireworks unavailable")
+
+
+class FakeLocalSolver:
+    def solve(self, task: Task) -> CandidateAnswer:
+        return CandidateAnswer(answer="local guess", confidence=0.5, source="local_gguf")
+
+
+class FakeGemmaJudge:
+    def verify(self, task: Task, candidate: CandidateAnswer, validator_reasons: list[str] | None = None) -> GemmaDecision:
+        return GemmaDecision(
+            decision="accept",
+            answer="judge answer",
+            confidence=0.9,
+            reason="format ok",
+            metadata={"model": "accounts/fireworks/models/gemma-test", "usage": {"total_tokens": 5}},
+        )
+
+    def arbitrate(self, task: Task, candidates: list[CandidateAnswer]) -> GemmaDecision:
+        return self.verify(task, candidates[0])
 
 
 def test_router_solves_math_without_remote(tmp_path):
@@ -150,6 +170,26 @@ def test_fireworks_unavailable_does_not_crash_router():
     assert result.route == "no_answer"
     assert result.answer == ""
     assert result.metadata["remote_unavailable"] == "mock Fireworks unavailable"
+
+
+def test_gemma_judge_route_does_not_pollute_public_output(tmp_path):
+    settings = Settings()
+    settings.allow_remote = True
+    settings.gemma_judge_enabled = True
+    router = TokenEfficientRouter(
+        settings,
+        local_llm=FakeLocalSolver(),  # type: ignore[arg-type]
+        remote_provider=FailingRemoteProvider(),
+        gemma_judge=FakeGemmaJudge(),  # type: ignore[arg-type]
+    )
+
+    result = router.solve_task(Task(id="judge", prompt="Logic: choose the safer answer.", task_type="logic"), mode="router")
+    output = tmp_path / "results.json"
+    write_results(output, [result], include_debug=False)
+
+    assert result.route == "gemma_judge"
+    assert "gemma_judge" in result.metadata
+    assert json.loads(output.read_text(encoding="utf-8")) == [{"task_id": "judge", "answer": "judge answer"}]
 
 
 def test_token_first_keeps_best_local_fallback_for_medium_risk():

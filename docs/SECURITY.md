@@ -16,5 +16,9 @@
 ## Input handling
 
 - Treat benchmark tasks as untrusted input.
-- Do not execute arbitrary code from tasks unless a sandbox policy is implemented.
-- The initial code solver does syntax checks only; deeper execution must be explicitly sandboxed.
+- Do not execute arbitrary code from tasks in the production router unless a sandbox policy is implemented.
+- Benchmark Python-function validators use AST checks, a small builtins allowlist,
+  and a timeout for synthetic local benchmark candidates. Treat this as benchmark
+  tooling, not a general-purpose security sandbox.
+- The production code solver keeps execution-free syntax and pattern checks unless
+  a stronger sandbox is added and documented.

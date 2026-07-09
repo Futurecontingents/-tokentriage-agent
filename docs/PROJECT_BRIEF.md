@@ -14,10 +14,13 @@ A transparent cascade beats a single-model baseline:
 
 1. deterministic solvers remove easy tasks at zero remote cost;
 2. risk assessment prevents weak local guesses on hidden-eval-style tasks;
-3. local model handles medium-complexity tasks once a backend is available;
+3. optional local GGUF experiments handle medium-complexity tasks only after
+   benchmark evidence shows they fit the runtime budget;
 4. verifier catches unsafe local answers;
-5. remote fallback protects accuracy threshold;
-6. logs and eval reports tune thresholds and risk rules over time.
+5. optional Gemma judge/repair/arbitration checks uncertain medium-risk answers
+   when an allowed Gemma Fireworks model is available;
+6. remote fallback protects accuracy threshold;
+7. logs and eval reports tune thresholds and risk rules over time.
 
 ## User-visible product
 

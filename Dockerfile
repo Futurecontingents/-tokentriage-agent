@@ -11,6 +11,8 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY tokentriage ./tokentriage
+COPY scripts ./scripts
+COPY benchmarks ./benchmarks
 COPY README.md AGENTS.md CHANGELOG.md ./
 COPY docs ./docs
 

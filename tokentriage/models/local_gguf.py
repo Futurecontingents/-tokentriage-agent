@@ -1,0 +1,151 @@
+from __future__ import annotations
+
+import signal
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from tokentriage.config import Settings
+from tokentriage.schemas import CandidateAnswer, Task
+
+
+@dataclass(slots=True)
+class LocalGGUFConfig:
+    enabled: bool
+    model_path: str
+    n_ctx: int = 2048
+    threads: int = 2
+    max_tokens: int = 96
+    timeout_s: float = 18.0
+    temperature: float = 0.0
+
+    @classmethod
+    def from_settings(cls, settings: Settings) -> LocalGGUFConfig:
+        return cls(
+            enabled=settings.enable_local_gguf,
+            model_path=settings.local_model_path,
+            n_ctx=settings.local_gguf_n_ctx,
+            threads=settings.local_gguf_threads,
+            max_tokens=settings.local_gguf_max_tokens,
+            timeout_s=settings.local_gguf_timeout_s,
+            temperature=settings.local_gguf_temperature,
+        )
+
+
+class LocalGGUFSolver:
+    def __init__(self, config: LocalGGUFConfig) -> None:
+        self.config = config
+        self._llm: Any | None = None
+        self.last_error: str = ""
+
+    @classmethod
+    def from_settings(cls, settings: Settings) -> LocalGGUFSolver:
+        return cls(LocalGGUFConfig.from_settings(settings))
+
+    def solve(self, task: Task) -> CandidateAnswer | None:
+        self.last_error = ""
+        if not self.config.enabled:
+            self.last_error = "local_gguf_disabled"
+            return None
+        if not self.config.model_path:
+            self.last_error = "local_gguf_missing_model_path"
+            return None
+        if not Path(self.config.model_path).exists():
+            self.last_error = "local_gguf_model_not_found"
+            return None
+
+        try:
+            llm = self._load_model()
+            with time_limit(self.config.timeout_s):
+                output = llm(
+                    build_local_prompt(task),
+                    max_tokens=self.config.max_tokens,
+                    temperature=self.config.temperature,
+                    stop=["</s>", "\n\n\n"],
+                )
+        except TimeoutError:
+            self.last_error = "local_gguf_timeout"
+            return None
+        except MemoryError:
+            self.last_error = "local_gguf_oom"
+            return None
+        except Exception as exc:  # noqa: BLE001 - local model failures should never kill batch routing
+            self.last_error = f"local_gguf_error:{type(exc).__name__}"
+            return None
+
+        answer = extract_llama_text(output)
+        if not answer:
+            self.last_error = "local_gguf_empty_output"
+            return None
+        return CandidateAnswer(
+            answer=answer,
+            confidence=0.74,
+            source="local_gguf",
+            rationale="optional local GGUF generation",
+            metadata={
+                "model_path": Path(self.config.model_path).name,
+                "max_tokens": self.config.max_tokens,
+                "temperature": self.config.temperature,
+            },
+        )
+
+    def _load_model(self) -> Any:
+        if self._llm is not None:
+            return self._llm
+        try:
+            from llama_cpp import Llama  # type: ignore[import-not-found]
+        except Exception as exc:  # noqa: BLE001 - optional dependency
+            raise RuntimeError("llama_cpp_missing") from exc
+        self._llm = Llama(
+            model_path=self.config.model_path,
+            n_ctx=self.config.n_ctx,
+            n_threads=self.config.threads,
+            verbose=False,
+        )
+        return self._llm
+
+
+def build_local_prompt(task: Task) -> str:
+    task_type = task.task_type or "unknown"
+    instruction = "Answer directly. Keep the output short."
+    if task_type == "code_generation":
+        instruction = "Return code only. Do not use markdown."
+    elif task_type in {"formatting", "ner"}:
+        instruction = "Obey the requested format. Return JSON only if JSON is requested."
+    elif task_type == "math":
+        instruction = "Return only the final value unless a unit is requested."
+    elif task_type == "summarization":
+        instruction = "Obey the requested length and format. Do not add extra detail."
+    return f"{instruction}\nTask type: {task_type}\nTask: {task.prompt}\nAnswer:"
+
+
+def extract_llama_text(output: Any) -> str:
+    if isinstance(output, dict):
+        choices = output.get("choices")
+        if isinstance(choices, list) and choices:
+            first = choices[0]
+            if isinstance(first, dict):
+                text = first.get("text") or first.get("message", {}).get("content")
+                return str(text or "").strip()
+        if "text" in output:
+            return str(output["text"]).strip()
+    return str(output or "").strip()
+
+
+class time_limit:
+    def __init__(self, seconds: float) -> None:
+        self.seconds = max(0.001, seconds)
+        self.previous: Any = None
+
+    def __enter__(self) -> None:
+        self.previous = signal.getsignal(signal.SIGALRM)
+        signal.signal(signal.SIGALRM, self._handle_timeout)
+        signal.setitimer(signal.ITIMER_REAL, self.seconds)
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, self.previous)
+
+    @staticmethod
+    def _handle_timeout(signum: int, frame: Any) -> None:
+        raise TimeoutError("local GGUF generation timed out")

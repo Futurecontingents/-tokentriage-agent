@@ -198,6 +198,54 @@ This fixture is intentionally mixed. With blank Fireworks env it should show
 controlled `remote_unavailable` rows for prompts the risk classifier considers
 too risky for a confident local-only answer.
 
+## Local model benchmark
+
+Deterministic-only validator baseline:
+
+```bash
+python scripts/benchmark_model_strategies.py \
+  --tasks benchmarks/local_model_benchmark_tasks.json \
+  --strategy deterministic_only \
+  --output output/bench_deterministic_only.json
+```
+
+Phi one-shot benchmark after placing the GGUF under `models/`:
+
+```bash
+python scripts/benchmark_model_strategies.py \
+  --tasks benchmarks/local_model_benchmark_tasks.json \
+  --strategy phi_one_shot \
+  --model-path models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+  --output output/bench_phi_one_shot.json \
+  --n-ctx 2048 \
+  --threads 2 \
+  --max-tokens 96 \
+  --timeout-s 18
+```
+
+Docker benchmark with a volume-mounted model:
+
+```bash
+docker build --platform linux/amd64 -t tokentriage-agent:bench .
+docker run --rm \
+  --platform linux/amd64 \
+  --memory=4g \
+  --cpus=2 \
+  -v "$PWD/models:/app/models:ro" \
+  -v "$PWD/benchmarks:/app/benchmarks:ro" \
+  -v "$PWD/output:/app/output" \
+  tokentriage-agent:bench \
+  python scripts/benchmark_model_strategies.py \
+    --tasks benchmarks/local_model_benchmark_tasks.json \
+    --strategy generic_one_shot \
+    --model-path /app/models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+    --output output/docker_bench_phi_one_shot.json \
+    --n-ctx 2048 \
+    --threads 2 \
+    --max-tokens 96 \
+    --timeout-s 18
+```
+
 ## Docker
 
 ```bash
@@ -251,7 +299,8 @@ competition explicitly requires the artifact to be committed.
    `ALLOWED_MODELS` is set, the override must appear in that list.
 5. Keep `ALLOW_REMOTE=true` for scoring.
 6. Keep `ROUTER_STRATEGY=accuracy_first` for the accuracy-gated submission path.
-7. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
+7. Keep `GEMMA_JUDGE_ENABLED=true` when Gemma model IDs are present in `ALLOWED_MODELS`.
+8. Use debug mode locally to inspect routes, but disable debug metadata for final submission unless allowed.
 
 Recommended Fireworks values for the recorded baseline:
 
@@ -304,8 +353,25 @@ Revert threshold changes, add failure examples to `docs/EVAL_REPORT.md`, and add
 
 ### Local GGUF experiments
 
-The submitted image does not require local model weights. Future local LLM
-experiments should be opt-in, for example `ENABLE_LOCAL_GGUF=1`, and can test
-small GGUF models such as SmolLM2-1.7B-Instruct Q4_K_M or
-Qwen2.5-1.5B-Instruct Q4_K_M. Do not download weights during tests or Docker
-builds unless that opt-in is set.
+The submitted image does not require local model weights. GGUF runtime use is
+opt-in:
+
+```bash
+ENABLE_LOCAL_GGUF=1
+LOCAL_MODEL_PROVIDER=gguf
+LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf
+LOCAL_GGUF_N_CTX=2048
+LOCAL_GGUF_THREADS=2
+LOCAL_GGUF_MAX_TOKENS=96
+LOCAL_GGUF_TIMEOUT_S=18
+LOCAL_GGUF_TEMPERATURE=0
+```
+
+Download helpers are explicit and should not run during tests or Docker builds:
+
+```bash
+python scripts/download_phi35mini_gguf.py
+python scripts/download_qwen25_15b_gguf.py
+python scripts/download_qwen25_3b_gguf.py
+python scripts/download_smollm2_17b_gguf.py
+```

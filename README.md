@@ -18,7 +18,7 @@ user task
   -> feature extraction and task classification
   -> risk assessment
   -> route policy
-  -> exact cache, deterministic solver, or Fireworks fallback
+  -> exact cache, deterministic solver, optional local GGUF, Gemma judge, or Fireworks fallback
   -> final answer
 ```
 
@@ -56,6 +56,38 @@ python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_al
 `ROUTER_STRATEGY=accuracy_first` is the default submission strategy. It keeps safe deterministic tasks local, defers uncertain high-risk local candidates until after remote fallback is attempted, and uses the best local fallback only when remote is unavailable or disabled.
 
 `ROUTER_STRATEGY=token_first` is available for more aggressive local fallback experiments. It can save remote tokens, but it is not the recommended default while the hidden accuracy gate is unknown.
+
+## Local Model Benchmarking
+
+The repository includes a validator-based local model benchmark at
+`benchmarks/local_model_benchmark_tasks.json`. It has 121 tasks across arithmetic,
+word problems, logic, factual QA, sentiment, NER, summarization, code debugging,
+code generation, formatting/JSON, and unknown/mixed prompts.
+
+Run deterministic-only calibration:
+
+```bash
+python scripts/benchmark_model_strategies.py \
+  --tasks benchmarks/local_model_benchmark_tasks.json \
+  --strategy deterministic_only \
+  --output output/bench_deterministic_only.json
+```
+
+Run the known local Phi benchmark after placing the model under `models/`:
+
+```bash
+python scripts/benchmark_model_strategies.py \
+  --tasks benchmarks/local_model_benchmark_tasks.json \
+  --strategy phi_one_shot \
+  --model-path models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
+  --output output/bench_phi_one_shot.json \
+  --n-ctx 2048 \
+  --threads 2 \
+  --max-tokens 96 \
+  --timeout-s 18
+```
+
+See `docs/LOCAL_MODEL_BENCHMARKING.md` and `docs/LOCAL_LLM_CANDIDATES.md`.
 
 ## Official Output Contract
 
@@ -237,11 +269,24 @@ exercise risk-aware routing, not to estimate hidden leaderboard performance.
 
 ## Local LLM Extension Point
 
-The current Docker image does not bundle local model weights. Future optional
-branches can add a GGUF backend behind explicit opt-in env such as
-`ENABLE_LOCAL_GGUF=1`, for example SmolLM2-1.7B-Instruct GGUF Q4_K_M or
-Qwen2.5-1.5B-Instruct GGUF Q4_K_M. Tests and Docker builds must not download
-weights unless that opt-in is set.
+The current Docker image does not bundle local model weights. Optional GGUF
+inference is available behind explicit opt-in env:
+
+```bash
+ENABLE_LOCAL_GGUF=1
+LOCAL_MODEL_PROVIDER=gguf
+LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf
+```
+
+Defaults are `LOCAL_GGUF_N_CTX=2048`, `LOCAL_GGUF_THREADS=2`,
+`LOCAL_GGUF_MAX_TOKENS=96`, `LOCAL_GGUF_TIMEOUT_S=18`, and
+`LOCAL_GGUF_TEMPERATURE=0`. Tests and Docker builds do not download weights and
+do not require `llama-cpp-python`.
+
+Gemma-via-Fireworks is used as an optional judge/repair/arbitration layer for
+uncertain medium-risk local answers. It uses only Gemma model IDs present in
+`ALLOWED_MODELS`; if unavailable or malformed, the router skips it and falls back
+safely.
 
 ## Development Workflow
 

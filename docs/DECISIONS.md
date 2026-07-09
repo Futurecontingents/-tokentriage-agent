@@ -65,7 +65,9 @@ The initial ZIP includes an interface for local LLM backends but not a bundled m
 ### Consequences
 
 - The scaffold is small and runnable everywhere.
-- Actual Gemma/ROCm integration must be added once hardware and allowed model constraints are confirmed.
+- Heavy model runtimes remain opt-in rather than required by the default image.
+- ADR-012 adds the current optional GGUF benchmark path and Gemma-via-Fireworks
+  judge layer without changing this lightweight default.
 
 ## ADR-005 — Use official Track 1 `task_id` output contract
 
@@ -249,3 +251,33 @@ JSON-answer-only and task-type-specific.
   `remote_unavailable` rows instead of claiming they were solved.
 - Risk rules need future calibration against real leaderboard or credentialed
   router eval feedback.
+
+## ADR-012 — Benchmark local GGUF strategies before enabling them
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+### Context
+
+Local tokens are free for Fireworks scoring, but local inference can consume the
+10-minute/4GB/2 vCPU runtime budget. Picking a local model by intuition risks
+either slow execution or weak accuracy.
+
+### Decision
+
+Add a validator-based local model benchmark and strategy tournament before
+enabling any GGUF model in the final router. Keep GGUF inference optional and
+disabled in normal tests and Docker builds. Add Gemma-via-Fireworks as a
+token-bounded judge/repair/arbitration layer for uncertain medium-risk local
+answers, selecting only Gemma model IDs from `ALLOWED_MODELS`.
+
+### Consequences
+
+- Local model choices can be compared by validator accuracy, latency, timeout
+  rate, and category failures.
+- The submitted image remains lightweight unless a final one-model GGUF variant
+  is explicitly built.
+- Gemma judge usage can support quality control and prize positioning, but it
+  must be calibrated because it spends Fireworks tokens.
+- Validators are synthetic benchmark tooling and must not be reported as hidden
+  leaderboard results.

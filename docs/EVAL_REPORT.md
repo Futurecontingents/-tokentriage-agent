@@ -18,6 +18,8 @@ Use this file to record every meaningful router/verifier change.
 | `routes_breakdown` | Count of selected route categories from decision logs. |
 | `risk_breakdown` | Count/correct/remote summaries by `safe`, `medium`, and `high` risk assessment. |
 | `high_risk_success` | Aggregate success summary for tasks assessed as high risk. |
+| `validator_passed` | Benchmark validator pass/fail for local model tournament tasks. |
+| `p50_latency` / `p95_latency` | Local model benchmark latency percentiles in seconds. |
 | `calibration.suggested_next_actions` | Heuristic next action per task type; not proof of remote quality. |
 
 Eval fixtures may use `expected_answer`, `expected`, or `answer` as local-only
@@ -49,6 +51,7 @@ labels. Public output remains `task_id` and `answer`.
 | 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks.json` | 1.0000 | 0.0000 | 0 | 6/6 correct; routes: deterministic=6; risk breakdown safe=4, medium=2, high=0. |
 | 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct; routes: deterministic=44, cache=1, local_unavailable=1; high-risk local fallback success 2/3 because remote was not enabled for this local run. |
 | 2026-07-10 | TASK-019 hidden-style dry-run | `examples/tasks_hidden_style.json` | 0.5833 | 0.0000 | 0 | 21/36 correct with Fireworks env blanked and `--allow-remote`; routes: deterministic=21, remote_unavailable=15. This is a risk-routing calibration run, not a hidden leaderboard estimate. |
+| 2026-07-10 | TASK-023 deterministic benchmark | `benchmarks/local_model_benchmark_tasks.json` | 0.3636 validator accuracy | 0.0000 | 0 | Deterministic-only benchmark: 44/121 validator passes, valid output rate 0.4959, p95 latency 0.0001s, recommendation `too_inaccurate`. |
 
 ## Remote-all baseline
 
@@ -95,6 +98,7 @@ python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode 
 FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= python -m tokentriage.eval.run_eval --input examples/tasks_hidden_style.json --mode router --allow-remote --metrics-output output/router_hidden_style_remote_dry_metrics.json --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl --failure-report-output output/router_hidden_style_remote_dry_failures.json --calibration-output output/router_hidden_style_remote_dry_calibration.json
 python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all --metrics-output output/remote_all_real_metrics.json --decision-log-output output/remote_all_real_decisions.jsonl --failure-report-output output/remote_all_real_failures.json --calibration-output output/remote_all_real_calibration.json
 python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+python scripts/benchmark_model_strategies.py --tasks benchmarks/local_model_benchmark_tasks.json --strategy deterministic_only --output output/bench_deterministic_only.json
 ```
 
 ## Submission Interpretation
@@ -140,3 +144,23 @@ The companion `examples/expected_hidden_style.json` is an answer key for local
 comparison. This fixture intentionally includes tasks that should prefer remote
 fallback under `accuracy_first`; blank-credential dry-runs should therefore show
 controlled `remote_unavailable` decisions.
+
+## Local model benchmark distribution
+
+`benchmarks/local_model_benchmark_tasks.json` contains 121 validator-based tasks:
+
+- arithmetic: 11
+- multi-step word problems: 11
+- logic puzzles: 11
+- factual QA: 11
+- sentiment: 11
+- NER: 11
+- summarization: 11
+- code debugging: 11
+- code generation: 11
+- formatting / JSON: 11
+- unknown / mixed: 11
+
+The deterministic-only baseline is intentionally not strong enough on this suite.
+Its purpose is to expose where a local GGUF model, Gemma judge, or Fireworks
+fallback should be evaluated next.

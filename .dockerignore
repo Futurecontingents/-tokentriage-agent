@@ -9,3 +9,8 @@ __pycache__
 output
 tests
 .codex
+/models
+*.gguf
+*.safetensors
+*.pt
+*.bin

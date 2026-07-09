@@ -5,8 +5,9 @@ from time import perf_counter
 from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
 from tokentriage.config import RunMode, Settings
 from tokentriage.features import classify_task
+from tokentriage.gemma_judge import GemmaDecision, GemmaJudge
 from tokentriage.local_solvers import solve_deterministic
-from tokentriage.models import LocalLLMSolver
+from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
 from tokentriage.providers import FireworksProvider, RemoteUnavailable
 from tokentriage.risk import RiskAssessment, assess_task_risk
 from tokentriage.route_policy import accepts_candidate, policy_for
@@ -20,17 +21,25 @@ class TokenEfficientRouter:
         settings: Settings,
         cache: ExactAnswerCache | None = None,
         usage: TokenUsageTracker | None = None,
-        local_llm: LocalLLMSolver | None = None,
+        local_llm: LocalGGUFSolver | LocalLLMSolver | None = None,
         remote_provider: FireworksProvider | None = None,
+        gemma_judge: GemmaJudge | None = None,
     ) -> None:
         self.settings = settings
         self.cache = cache or ExactAnswerCache()
         self.usage = usage or TokenUsageTracker()
-        self.local_llm = local_llm or LocalLLMSolver(
+        self.local_llm = local_llm or self._build_local_solver(settings)
+        self.remote_provider = remote_provider or FireworksProvider(settings)
+        self.gemma_judge = gemma_judge or GemmaJudge(settings, provider=self.remote_provider)
+
+    @staticmethod
+    def _build_local_solver(settings: Settings) -> LocalGGUFSolver | LocalLLMSolver:
+        if settings.enable_local_gguf or settings.local_model_provider == "gguf":
+            return LocalGGUFSolver.from_settings(settings)
+        return LocalLLMSolver(
             provider=settings.local_model_provider,
             model_path=settings.local_model_path,
         )
-        self.remote_provider = remote_provider or FireworksProvider(settings)
 
     def solve_task(self, task: Task, mode: RunMode | None = None) -> Result:
         started = perf_counter()
@@ -82,6 +91,10 @@ class TokenEfficientRouter:
                     return result
         else:
             route_metadata["local_llm_skipped"] = "risk_disallowed"
+
+        gemma_result = self._try_gemma_judge(task, risk, candidates, route_metadata)
+        if gemma_result:
+            return gemma_result
 
         remote_reason = self._remote_fallback_reason(task, risk, candidates, route_metadata)
         if remote_reason:
@@ -284,6 +297,75 @@ class TokenEfficientRouter:
         except Exception as exc:  # noqa: BLE001 - one failed remote call should not kill entire batch
             route_metadata["remote_error"] = type(exc).__name__
         return None
+
+    def _try_gemma_judge(
+        self,
+        task: Task,
+        risk: RiskAssessment,
+        candidates: list[CandidateAnswer],
+        route_metadata: dict[str, object],
+    ) -> Result | None:
+        if self.settings.router_strategy != "accuracy_first":
+            return None
+        if not self.settings.allow_remote or not self.settings.gemma_judge_enabled:
+            return None
+        if risk.level != "medium" or not candidates:
+            return None
+        if not policy_for(self.settings.route_policy, task.task_type).allow_remote_fallback:
+            return None
+
+        best = self._best_candidate(candidates)
+        if best is None:
+            return None
+        verification = verify_candidate(task, best)
+        if verification.score >= 0.88 and verification.is_valid:
+            return None
+
+        decision: GemmaDecision | None
+        if len(candidates) >= 2:
+            decision = self.gemma_judge.arbitrate(task, candidates[:3])
+        else:
+            decision = self.gemma_judge.verify(task, best, verification.reasons)
+
+        if decision is None:
+            route_metadata["gemma_judge_skipped"] = "gemma_unavailable"
+            return None
+
+        route_metadata["gemma_judge"] = {
+            "decision": decision.decision,
+            "confidence": round(decision.confidence, 4),
+            "reason": decision.reason,
+            "chosen_index": decision.chosen_index,
+            "model": decision.metadata.get("model", ""),
+        }
+        if not decision.accepts and decision.decision != "repair":
+            return None
+
+        answer = decision.answer
+        candidate = CandidateAnswer(
+            answer=answer,
+            confidence=max(0.70, decision.confidence),
+            source="gemma_judge",
+            rationale=decision.reason or "Gemma judge accepted candidate",
+            metadata={"model": decision.metadata.get("model", ""), "usage": decision.metadata.get("usage", {})},
+        )
+        final_verification = verify_candidate(task, candidate)
+        if not final_verification.is_valid:
+            return None
+
+        self.cache.set(task, candidate)
+        return Result(
+            id=task.id,
+            answer=answer,
+            route="gemma_judge",
+            confidence=min(0.90, max(decision.confidence, final_verification.score)),
+            metadata={
+                **route_metadata,
+                "verification_reasons": final_verification.reasons,
+                "remote_usage": decision.metadata.get("usage", {}),
+                "model": decision.metadata.get("model", ""),
+            },
+        )
 
     def _maybe_accept(
         self,

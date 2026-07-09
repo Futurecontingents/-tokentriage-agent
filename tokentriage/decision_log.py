@@ -41,7 +41,7 @@ def build_route_decision(task: Task, result: Result, mode: RunMode) -> RouteDeci
     active_mode = str(metadata.get("mode") or mode)
     input_tokens_estimated = estimate_tokens(task.prompt)
     output_tokens_estimated = estimate_tokens(result.answer)
-    used_remote = result.route == "remote_fireworks"
+    used_remote = result.route in {"remote_fireworks", "gemma_judge"}
 
     remote_usage = parse_remote_usage(metadata.get("remote_usage", {}))
     if used_remote and remote_usage["total"] == 0:
@@ -82,6 +82,8 @@ def canonical_route(route: str, metadata: dict[str, Any], mode: str) -> str:
         return "deterministic"
     if route == "remote_fireworks":
         return "remote_all" if mode == "remote_all" else "remote_fallback"
+    if route == "gemma_judge":
+        return "gemma_judge"
     if route == "remote_unavailable" or "remote_unavailable" in metadata:
         return "remote_unavailable"
     if route == "remote_error" or "remote_error" in metadata:

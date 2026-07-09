@@ -30,6 +30,16 @@ def env_float(name: str, default: float) -> float:
         return default
 
 
+def env_int(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None or raw.strip() == "":
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
 def parse_allowed_models(raw: str) -> tuple[str, ...]:
     return tuple(item.strip() for item in raw.split(",") if item.strip())
 
@@ -79,6 +89,13 @@ class Settings:
     allowed_models: tuple[str, ...] = field(default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", "")))
     local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))
     local_model_path: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PATH", ""))
+    enable_local_gguf: bool = field(default_factory=lambda: env_bool("ENABLE_LOCAL_GGUF", False))
+    local_gguf_n_ctx: int = field(default_factory=lambda: env_int("LOCAL_GGUF_N_CTX", 2048))
+    local_gguf_threads: int = field(default_factory=lambda: env_int("LOCAL_GGUF_THREADS", 2))
+    local_gguf_max_tokens: int = field(default_factory=lambda: env_int("LOCAL_GGUF_MAX_TOKENS", 96))
+    local_gguf_timeout_s: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 18.0))
+    local_gguf_temperature: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TEMPERATURE", 0.0))
+    gemma_judge_enabled: bool = field(default_factory=lambda: env_bool("GEMMA_JUDGE_ENABLED", True))
     thresholds: dict[str, float] = field(default_factory=load_thresholds)
     route_policy: RoutePolicy = field(default_factory=lambda: route_policy_from_thresholds(load_thresholds()))
 

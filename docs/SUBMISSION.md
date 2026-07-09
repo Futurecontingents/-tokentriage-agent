@@ -23,7 +23,7 @@ Task JSON
   -> task classification
   -> risk assessment
   -> route policy
-  -> exact cache / deterministic solver / Fireworks fallback
+  -> exact cache / deterministic solver / optional local GGUF / optional Gemma judge / Fireworks fallback
   -> verifier
   -> public result JSON
 ```
@@ -157,14 +157,15 @@ Official hidden leaderboard accuracy must be measured by the platform evaluator.
 - The local fixture suite is synthetic and not a substitute for hidden benchmark evaluation.
 - Deterministic solvers cover structured patterns; they are not general reasoning engines.
 - The current remote parser is intentionally compact and needs stronger schema-constrained retry behavior.
-- The local LLM backend is still a placeholder; the current local gains come mostly from deterministic modules.
+- Optional local GGUF inference is available, but it is disabled by default and should be enabled only after benchmark evidence shows it fits the 4GB/2 vCPU/10 minute target.
 - Threshold tuning should wait for more credentialed and platform-evaluator evidence.
 - Hidden-style local fixture results are calibration signals, not hidden leaderboard claims.
 
 ## Future Work
 
 - Add schema-constrained Fireworks response parsing and retry logic.
-- Integrate a real local LLM backend behind the existing local model interface.
+- Benchmark real local GGUF models and enable at most one proven model in a dedicated final image variant.
+- Calibrate the optional Gemma judge/repair layer against credentialed eval runs.
 - Tune route policy thresholds using the credentialed `remote_all` baseline and platform feedback.
 - Add more hidden-like synthetic and adversarial fixtures.
 - Train a lightweight router classifier from route decision logs.

@@ -3,7 +3,16 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     INPUT_PATH=/input/tasks.json \
-    OUTPUT_PATH=/output/results.json
+    OUTPUT_PATH=/output/results.json \
+    ACCURACY_MODE=true \
+    STRICT_ALLOWED_MODELS=true \
+    MAX_REMOTE_ATTEMPTS=2 \
+    LOCAL_MODEL_ROLE=disabled \
+    LOCAL_MODEL_PROVIDER=disabled \
+    ENABLE_FORMAT_REPAIR=true \
+    ENABLE_ADAPTIVE_RESAMPLING=false \
+    ENABLE_ADJUDICATION=false \
+    DIAGNOSTICS_PATH=/output/diagnostics.jsonl
 
 WORKDIR /app
 

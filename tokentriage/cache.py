@@ -12,17 +12,18 @@ class ExactAnswerCache:
     def __init__(self) -> None:
         self._items: dict[str, CandidateAnswer] = {}
 
-    def get(self, task: Task) -> CandidateAnswer | None:
-        return self._items.get(self.key(task))
+    def get(self, task: Task, identity: str = "") -> CandidateAnswer | None:
+        return self._items.get(self.key(task, identity))
 
-    def set(self, task: Task, answer: CandidateAnswer) -> None:
-        self._items[self.key(task)] = answer
+    def set(self, task: Task, answer: CandidateAnswer, identity: str = "") -> None:
+        self._items[self.key(task, identity)] = answer
 
     @staticmethod
-    def key(task: Task) -> str:
+    def key(task: Task, identity: str = "") -> str:
         normalized = {
             "type": task.task_type.strip().lower(),
             "prompt": " ".join(task.prompt.strip().lower().split()),
+            "identity": identity,
         }
         raw = json.dumps(normalized, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()

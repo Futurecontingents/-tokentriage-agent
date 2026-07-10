@@ -1,5 +1,20 @@
 # Runbook
 
+## V3 accuracy-single image
+
+The primary image uses `ACCURACY_MODE=true`, `STRICT_ALLOWED_MODELS=true`,
+`MAX_REMOTE_ATTEMPTS=2`, and `LOCAL_MODEL_ROLE=disabled`. A router eval respects
+`ALLOW_REMOTE` from the environment; use `--allow-remote` to explicitly require
+configured Fireworks and fail fast if credentials/model configuration are absent.
+`remote_all` also fails fast when Fireworks is unavailable. Use `--no-remote` or
+`local_only` for a deliberate Fireworks-disabled run.
+
+The selected Kimi A1 completion profile is `256` simple, `1024`
+default/reasoning, `1536` code, and `512` structured/summarization. Keep
+`FIREWORKS_PROMPT_STYLE=baseline`, `FIREWORKS_RESPONSE_MODE=contract_native`, and
+`FIREWORKS_REASONING_MODE=default` unless running a separately recorded direct
+provider experiment.
+
 ## Local setup
 
 ```bash

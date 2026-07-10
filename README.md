@@ -4,6 +4,17 @@ A router-first AI agent that solves structured tasks locally and escalates to Fi
 
 TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
 
+## V3 accuracy-single baseline
+
+The production image enables `ACCURACY_MODE=true`. This is intentionally not the
+legacy local-first cascade: it disables local GGUF/Gemma execution, accepts only
+a formal deterministic whitelist, then uses one ranked model from
+`ALLOWED_MODELS`. A response is parsed conservatively and must pass an
+answer-contract validator before it is returned or cached. There is at most one
+retry for transient, truncated, or invalid-format output. Set
+`DIAGNOSTICS_PATH=/output/diagnostics.jsonl` for sanitized diagnostics; public
+`results.json` still contains only `task_id` and `answer`.
+
 License: MIT. See `LICENSE`.
 
 ## Problem
@@ -137,6 +148,10 @@ Variables for credentialed Fireworks runs:
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
 | `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
+| `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
+| `FIREWORKS_PROMPT_STYLE` | `baseline` by default; `strict_final` remains a direct-benchmark control. |
+| `FIREWORKS_RESPONSE_MODE` | `contract_native` by default; it uses JSON-object mode only when the inferred contract requires an object. |
+| `FIREWORKS_REASONING_MODE` | `default` by default; `none` remains a direct-benchmark control. |
 | `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |
 | `LOCAL_MODEL_PATH` | Path to the one selected GGUF when local model use is enabled. |
 | `LOCAL_MODEL_POLICY` | `disabled` |
@@ -151,6 +166,11 @@ present; otherwise the first allowed model. If remote env vars are absent, the
 router still runs locally and returns controlled unavailable results for tasks
 that need remote fallback. Local-only and zero-Fireworks development remain
 valid.
+
+The selected V3 Kimi completion caps are `256` (simple), `1024` (default and
+reasoning), `1536` (code), and `512` (structured and summarization). They came
+from the A1 hard-suite run; see `reports/V3_KIMI_TRUNCATION_EXPERIMENT.md` for
+its limitations and interrupted comparison variants.
 
 ## Quick Start
 

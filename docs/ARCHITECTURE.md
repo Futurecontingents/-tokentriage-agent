@@ -1,5 +1,27 @@
 # Architecture
 
+## V3 primary accuracy path
+
+When `ACCURACY_MODE=true` (the production Docker default), TokenTriage does not
+use the legacy local-GGUF or Gemma paths. Its route is deliberately narrow:
+
+```text
+normalize -> canonical category + answer contract -> safe deterministic whitelist
+-> one ranked allowlisted Fireworks model -> conservative parse -> structural validation
+-> at most one retry/format repair -> public serialization
+```
+
+Only candidates with a proof-like deterministic acceptance condition may bypass
+Fireworks. Invalid/rejected candidates are never returned or cached. The cache
+key includes the selected model and contract; `DISABLE_CACHE=true` disables it
+for benchmarks. Diagnostics go only to `DIAGNOSTICS_PATH`, never `results.json`.
+
+The selected Kimi A3 profile keeps the production prompt and default reasoning
+behavior, uses contract-native response mode, and raises caps to `256` simple,
+`1024` default/reasoning, `1536` code, and `512` structured/summarization.
+Prompt, response, and reasoning controls remain explicit environment options;
+the benchmark alone may vary them until a separately measured winner is selected.
+
 ## System diagram
 
 ```text

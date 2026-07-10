@@ -4,8 +4,8 @@ import json
 from typing import Any
 
 from tokentriage.decision_log import RouteDecision
-from tokentriage.schemas import Result, Task
-
+from tokentriage.schemas import CandidateAnswer, Result, Task
+from tokentriage.verifier import verify_candidate
 
 EXPECTED_KEYS = ("expected_answer", "expected", "answer")
 
@@ -40,12 +40,27 @@ def summarize_results(
     by_risk: dict[str, dict[str, int]] = {}
     routes_breakdown: dict[str, int] = {}
     decision_by_id = {decision.task_id: decision for decision in decisions or []}
+    contract_valid = 0
+    nonempty = 0
+    expected_ids = [task.id for task in tasks]
+    actual_ids = [result.id for result in results]
+    expected_id_set = set(expected_ids)
+    actual_id_set = set(actual_ids)
 
     for task in tasks:
         expected = expected_answer(task)
         result = by_id.get(task.id)
         if result is None:
             continue
+        if result.answer is not None and (
+            not isinstance(result.answer, str) or bool(result.answer.strip())
+        ):
+            nonempty += 1
+        validation = verify_candidate(
+            task, CandidateAnswer(result.answer, result.confidence, result.route)
+        )
+        if validation.is_valid:
+            contract_valid += 1
         decision = decision_by_id.get(task.id)
         if is_remote_call(result.route):
             remote_calls += 1
@@ -54,8 +69,16 @@ def summarize_results(
         stats["total"] += 1
         if is_remote_call(result.route):
             stats["remote"] += 1
-        risk_level = decision.risk_level if decision and decision.risk_level else str(result.metadata.get("risk_level") or "")
-        risk_stats = by_risk.setdefault(risk_level, {"total": 0, "correct": 0, "remote": 0}) if risk_level else None
+        risk_level = (
+            decision.risk_level
+            if decision and decision.risk_level
+            else str(result.metadata.get("risk_level") or "")
+        )
+        risk_stats = (
+            by_risk.setdefault(risk_level, {"total": 0, "correct": 0, "remote": 0})
+            if risk_level
+            else None
+        )
         if risk_stats is not None:
             risk_stats["total"] += 1
             if is_remote_call(result.route):
@@ -78,8 +101,20 @@ def summarize_results(
         "accuracy": correct / scored if scored else None,
         "remote_calls": remote_calls,
         "remote_call_rate": remote_calls / len(tasks) if tasks else 0.0,
+        "outer_schema_valid_count": sum(
+            1 for result in results if isinstance(result.id, str) and result.answer is not None
+        ),
+        "missing_output_rows": len(expected_id_set - actual_id_set),
+        "extra_output_rows": len(actual_id_set - expected_id_set),
+        "output_order_matches_input": actual_ids == expected_ids,
+        "answer_contract_valid_count": contract_valid,
+        "answer_contract_valid_rate": contract_valid / len(tasks) if tasks else 0.0,
+        "nonempty_count": nonempty,
+        "nonempty_rate": nonempty / len(tasks) if tasks else 0.0,
         "controlled_unavailable_count": count_controlled_unavailable(results, decisions or []),
-        "routes_breakdown": route_breakdown_from_decisions(decisions) if decisions else routes_breakdown,
+        "routes_breakdown": route_breakdown_from_decisions(decisions)
+        if decisions
+        else routes_breakdown,
         "task_type_breakdown": by_type,
         "by_type": by_type,
         "risk_breakdown": by_risk,

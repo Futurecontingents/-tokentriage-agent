@@ -1,5 +1,23 @@
 # Architecture Decision Record
 
+## ADR-017 — V3 accuracy-single Fireworks baseline
+
+**Status:** accepted
+**Date:** 2026-07-10
+
+`ACCURACY_MODE=true` is the production baseline. It disables local model and
+Gemma use, permits only a proof-backed deterministic whitelist, selects the
+first ranked model that appears in `ALLOWED_MODELS`, and accepts/caches remote
+answers only after conservative parsing and structural validation. Remote work
+is limited to two attempts: one initial request and one retry for a transient
+failure, truncation, or invalid format. This prioritizes accuracy evidence over
+token optimization. The first authorized 12-task Kimi budget experiment selected
+the A3 profile: A1 caps (`256` simple, `1024` default/reasoning, `1536` code,
+and `512` structured/summarization), contract-native response mode, baseline
+prompt, and default reasoning. It reached 8/12 strict hard-suite passes, 9/12
+contract-valid answers, and 3/12 truncations. This is single-model benchmark
+evidence, not a hidden-score estimate.
+
 ## ADR-001 — Use local-first cascade
 
 **Status:** accepted

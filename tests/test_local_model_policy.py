@@ -64,8 +64,9 @@ def test_local_model_policy_config_parses(tmp_path):
     assert selection.timeout_s == 7.0
 
 
-def test_missing_local_model_fails_gracefully(tmp_path):
+def test_primary_accuracy_mode_keeps_local_model_disabled(tmp_path):
     settings = Settings()
+    settings.accuracy_mode = True
     settings.allow_remote = False
     settings.enable_local_gguf = True
     settings.local_model_policy = "phi_strong"
@@ -75,7 +76,7 @@ def test_missing_local_model_fails_gracefully(tmp_path):
     result = router.solve_task(
         Task(
             id="logic-local",
-            prompt="Logic: choose the safer answer from the prompt, alpha or beta?",
+            prompt="Resolve this custom benchmark item.",
             task_type="logic",
         ),
         mode="router",
@@ -83,8 +84,7 @@ def test_missing_local_model_fails_gracefully(tmp_path):
 
     assert result.route == "no_answer"
     assert result.answer == ""
-    assert result.metadata["local_model_policy_enabled"] is True
-    assert result.metadata["local_gguf_error"] == "local_gguf_model_not_found"
+    assert result.metadata["local_llm_skipped"] == "accuracy_mode_disabled"
 
 
 def test_local_policy_allows_only_medium_risk_categories():

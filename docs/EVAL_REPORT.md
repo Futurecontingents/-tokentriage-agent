@@ -2,6 +2,41 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## V3 accuracy-single implementation check — 2026-07-10
+
+The V3 change was validated with mocked-provider unit tests and Fireworks-disabled
+local evals only; no real Fireworks request was made. `pytest` covered invalid
+remote rejection/no-cache, bounded retry behavior, safe deterministic arithmetic,
+category aliases, parser/validator handling, diagnostics separation, and eval
+remote-mode clarity. The strict local-only extended fixture is intentionally not
+a quality estimate for V3: it scored 8/46 because non-whitelisted tasks are
+left for Fireworks rather than guessed locally.
+
+An authorized direct-provider V3 run later made 12 measured calls to the sole
+allowlisted model, `accounts/fireworks/models/kimi-k2p6`: 3/12 strict benchmark
+validator passes, 6/12 `length` terminations, and no HTTP or parser failures.
+The remote Docker smoke made eight actual remote attempts across five
+non-whitelisted example tasks; two were accepted and three exhausted their
+format retry. These are integration/format signals, not hidden-score estimates.
+
+The later Kimi A1 cap experiment used the same frozen hard-12 direct-provider
+suite and raised strict correctness from 3/12 to 7/12, structural contract
+validity from 3/12 to 8/12, and reduced `length` terminations from 6/12 to 5/12.
+It used 7,053 provider-reported tokens with 4.63s p50 and 10.45s p95 latency.
+The completed control matrix selected A3: contract-native output with the A1
+budget profile reached 8/12 strict passes, 9/12 structural contract-valid
+answers, and 3/12 `length` terminations. A2 reached 6/12 strict; A4 eliminated
+truncation but fell to 6/12 strict with two parser failures; A5 regressed to
+7/12 strict and p95 24.03s. This is an experiment result, not a hidden-score
+estimate.
+
+The selected A3-profile linux/amd64 image completed one remote smoke: six
+ordered public rows had only `task_id` and `answer`; five remote tasks each
+called the allowlisted Kimi model once and stopped normally, and one safe math
+task remained deterministic. Diagnostics were separate, local/Gemma paths were
+disabled, and no rejected fallback became final. This is an integration check,
+not leaderboard evidence.
+
 ## Metrics
 
 | Metric | Meaning |

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -66,6 +68,8 @@ def first_present(raw: dict[str, Any], keys: tuple[str, ...], default: Any = Non
 def write_results(path: Path, results: list[Result], include_debug: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = [result.to_public_dict(include_debug=include_debug) for result in results]
-    with path.open("w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
+        temporary_path = Path(f.name)
+    os.replace(temporary_path, path)

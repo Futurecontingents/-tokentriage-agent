@@ -1,17 +1,19 @@
 from __future__ import annotations
 
+import time
 from time import perf_counter
 
+from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
 from tokentriage.config import RunMode, Settings
+from tokentriage.diagnostics import write_diagnostic
 from tokentriage.features import classify_task
-from tokentriage.gemma_judge import GemmaDecision, GemmaJudge
-from tokentriage.local_model_policy import LocalModelPolicySelection, resolve_local_model_policy
 from tokentriage.local_solvers import solve_deterministic
+from tokentriage.local_solvers.deterministic import solve_safe_deterministic
 from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
-from tokentriage.providers import FireworksProvider, RemoteUnavailable
+from tokentriage.providers import FireworksProvider, RemoteFailure
 from tokentriage.risk import RiskAssessment, assess_task_risk
-from tokentriage.route_policy import accepts_candidate, policy_for
+from tokentriage.route_policy import accepts_candidate
 from tokentriage.schemas import CandidateAnswer, Result, Task, VerificationResult
 from tokentriage.verifier import verify_candidate
 
@@ -24,414 +26,295 @@ class TokenEfficientRouter:
         usage: TokenUsageTracker | None = None,
         local_llm: LocalGGUFSolver | LocalLLMSolver | None = None,
         remote_provider: FireworksProvider | None = None,
-        gemma_judge: GemmaJudge | None = None,
+        gemma_judge: object
+        | None = None,  # Kept only for constructor compatibility with old experiments.
     ) -> None:
         self.settings = settings
         self.cache = cache or ExactAnswerCache()
         self.usage = usage or TokenUsageTracker()
-        self.local_model_policy = resolve_local_model_policy(settings)
-        self.local_llm = local_llm or self._build_local_solver(settings, self.local_model_policy)
-        self.remote_provider = remote_provider or FireworksProvider(settings)
-        self.gemma_judge = gemma_judge or GemmaJudge(settings, provider=self.remote_provider)
-
-    @staticmethod
-    def _build_local_solver(
-        settings: Settings,
-        local_model_policy: LocalModelPolicySelection,
-    ) -> LocalGGUFSolver | LocalLLMSolver:
-        if local_model_policy.enabled:
-            return LocalGGUFSolver(local_model_policy.to_gguf_config())
-        return LocalLLMSolver(
-            provider=settings.local_model_provider,
-            model_path=settings.local_model_path,
+        self.local_llm = local_llm or LocalLLMSolver(
+            provider="disabled" if settings.accuracy_mode else settings.local_model_provider
         )
+        self.remote_provider = remote_provider or FireworksProvider(settings)
 
     def solve_task(self, task: Task, mode: RunMode | None = None) -> Result:
         started = perf_counter()
         active_mode = mode or self.settings.run_mode
-        if active_mode == "local_only":
-            result = self.solve_task_local_only(task)
+        task.task_type = classify_task(task)
+        if self.settings.accuracy_mode:
+            result = self._solve_accuracy(task, active_mode)
         elif active_mode == "remote_all":
-            result = self.solve_task_remote_all(task)
+            result = self._remote_with_validation(
+                task, active_mode, infer_answer_contract(task), self._metadata(task, active_mode)
+            )
         else:
-            result = self.solve_task_router(task)
+            result = self._solve_legacy_without_rejected_fallback(task, active_mode)
         result.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
+        write_diagnostic(self.settings.diagnostics_path, task, result)
         return result
 
-    def solve_task_router(self, task: Task) -> Result:
-        task.task_type = classify_task(task)
-        risk = assess_task_risk(task, task.task_type)
-        route_metadata = self._route_metadata(task, "router", risk)
+    def _solve_accuracy(self, task: Task, mode: RunMode) -> Result:
+        contract = infer_answer_contract(task)
+        metadata = self._metadata(task, mode, contract)
+        if mode == "remote_all":
+            return self._remote_with_validation(task, mode, contract, metadata)
 
-        cached = self.cache.get(task)
+        cached = self._accepted_cache_get(task, contract)
         if cached:
             verification = verify_candidate(task, cached)
-            return Result(
-                id=task.id,
-                answer=cached.answer,
-                route="cache",
-                confidence=verification.score,
-                metadata={**route_metadata, "verification_reasons": verification.reasons},
-            )
+            return self._result(task, cached, "cache", verification, metadata)
 
-        candidates: list[CandidateAnswer] = []
-
-        deterministic = solve_deterministic(task)
+        deterministic = solve_safe_deterministic(task, contract)
+        metadata["deterministic_solver_attempted"] = deterministic is not None
         if deterministic:
-            candidates.append(deterministic)
-            if risk.allow_deterministic:
-                result = self._maybe_accept(task, deterministic, route_metadata)
-                if result:
-                    return result
-            else:
-                route_metadata["deterministic_acceptance_deferred"] = "high_risk_prefer_remote"
-                self._record_attempt(task, deterministic, route_metadata)
-
-        if risk.allow_local_llm and self._local_solver_allowed(task, risk, route_metadata):
-            local = self.local_llm.solve(task)
-            if local:
-                candidates.append(local)
-                result = self._maybe_accept(task, local, route_metadata)
-                if result:
-                    return result
-            self._record_local_solver_failure(route_metadata)
-        else:
-            route_metadata.setdefault("local_llm_skipped", "risk_disallowed")
-
-        gemma_result = self._try_gemma_judge(task, risk, candidates, route_metadata)
-        if gemma_result:
-            return gemma_result
-
-        remote_reason = self._remote_fallback_reason(task, risk, candidates, route_metadata)
-        if remote_reason:
-            route_metadata["remote_fallback_reason"] = remote_reason
-            remote_result = self._try_remote(task, route_metadata)
-            if remote_result:
-                return remote_result
-
-        best = self._best_candidate(candidates)
-        if best:
-            verification = verify_candidate(task, best)
-            return Result(
-                id=task.id,
-                answer=best.answer,
-                route=f"fallback_best_local:{best.source}",
-                confidence=verification.score,
-                metadata={**route_metadata, "verification_reasons": verification.reasons},
+            verification = self._record_attempt(task, deterministic, metadata)
+            proof = bool(deterministic.metadata.get("safe_proof")) and bool(
+                deterministic.metadata.get("entire_input_consumed")
             )
+            if proof and contract.known and verification.is_valid:
+                self._cache_accepted(task, deterministic, contract)
+                return self._result(
+                    task, deterministic, deterministic.source, verification, metadata
+                )
+            metadata["deterministic_reason"] = "safe_proof_or_contract_validation_failed"
+        else:
+            metadata["deterministic_reason"] = "not_in_formal_whitelist"
 
-        return Result(
-            id=task.id,
-            answer="",
-            route="no_answer",
-            confidence=0.0,
-            metadata={**route_metadata, "verification_reasons": ["no_candidate_and_remote_failed"]},
-        )
+        if mode == "local_only":
+            return self._empty_result(task, metadata, "no_valid_safe_deterministic_answer")
+        return self._remote_with_validation(task, mode, contract, metadata)
 
-    def solve_task_local_only(self, task: Task) -> Result:
-        task.task_type = classify_task(task)
+    def _solve_legacy_without_rejected_fallback(self, task: Task, mode: RunMode) -> Result:
         risk = assess_task_risk(task, task.task_type)
-        route_metadata = self._route_metadata(task, "local_only", risk)
-
-        cached = self.cache.get(task)
+        contract = infer_answer_contract(task)
+        metadata = self._metadata(task, mode, contract, risk)
+        cached = self._accepted_cache_get(task, contract)
         if cached:
-            verification = verify_candidate(task, cached)
-            return Result(
-                id=task.id,
-                answer=cached.answer,
-                route="cache",
-                confidence=verification.score,
-                metadata={**route_metadata, "verification_reasons": verification.reasons},
+            return self._result(task, cached, "cache", verify_candidate(task, cached), metadata)
+
+        candidate = solve_deterministic(task)
+        if candidate:
+            verification = self._record_attempt(task, candidate, metadata)
+            if risk.allow_deterministic and accepts_candidate(
+                task.task_type, candidate, verification, self.settings.route_policy
+            ):
+                self._cache_accepted(task, candidate, contract)
+                return self._result(task, candidate, candidate.source, verification, metadata)
+            metadata["deterministic_reason"] = "rejected_by_policy_or_verifier"
+
+        if mode == "local_only":
+            return self._empty_result(task, metadata, "local_candidate_rejected")
+        return self._remote_with_validation(task, mode, contract, metadata)
+
+    def _remote_with_validation(
+        self,
+        task: Task,
+        mode: RunMode,
+        contract: AnswerContract,
+        metadata: dict[str, object],
+    ) -> Result:
+        if not self.settings.allow_remote:
+            metadata["fallback_reason"] = "remote_disabled"
+            return self._empty_result(task, metadata, "remote_disabled")
+        attempts: list[dict[str, object]] = []
+        retry_task = task
+        for attempt in range(1, self.settings.max_remote_attempts + 1):
+            try:
+                remote = self.remote_provider.solve(retry_task)
+                self.usage.record_remote_call(task.prompt, remote.answer)
+                verification = verify_candidate(task, remote)
+                raw_diagnostics = remote.metadata.get("remote_diagnostics", {})
+                provider_diagnostics = raw_diagnostics if isinstance(raw_diagnostics, dict) else {}
+                finish_reason = str(provider_diagnostics.get("finish_reason", "")).lower()
+                if finish_reason in {"length", "max_tokens"}:
+                    verification = VerificationResult(0.0, False, ["truncated_response"])
+                record: dict[str, object] = {
+                    "attempt": attempt,
+                    "model": remote.metadata.get("model", ""),
+                    "validation_valid": verification.is_valid,
+                    "validation_reasons": verification.reasons,
+                    "parse_method": provider_diagnostics.get("parse_method", "")
+                    if isinstance(provider_diagnostics, dict)
+                    else "",
+                    "parse_error": provider_diagnostics.get("parse_error", "")
+                    if isinstance(provider_diagnostics, dict)
+                    else "",
+                    "finish_reason": finish_reason,
+                }
+                attempts.append(record)
+                metadata.update(
+                    {
+                        "model": remote.metadata.get("model", ""),
+                        "remote_usage": remote.metadata.get("usage", {}),
+                        "parse_method": record["parse_method"],
+                        "parse_error": record["parse_error"],
+                    }
+                )
+                if verification.is_valid:
+                    self._cache_accepted(task, remote, contract)
+                    metadata["remote_attempts"] = attempts
+                    return self._result(task, remote, remote.source, verification, metadata)
+                if (
+                    attempt >= self.settings.max_remote_attempts
+                    or not self.settings.enable_format_repair
+                ):
+                    break
+                metadata["repair_attempted"] = True
+                retry_task = _repair_task(
+                    task,
+                    contract,
+                    str(provider_diagnostics.get("raw_response", "")),
+                    "; ".join(verification.reasons),
+                )
+            except RemoteFailure as exc:
+                attempts.append(
+                    {
+                        "attempt": attempt,
+                        "error_category": exc.category,
+                        "error": str(exc),
+                        "http_status": exc.status_code,
+                        "retry_after_s": exc.retry_after_s,
+                    }
+                )
+                can_failover_model = exc.model_specific and bool(
+                    self.settings.fireworks_secondary_model
+                )
+                if attempt >= self.settings.max_remote_attempts or (
+                    not exc.retryable and not can_failover_model
+                ):
+                    break
+                if can_failover_model:
+                    retry_task = _task_with_model_override(
+                        task, self.settings.fireworks_secondary_model
+                    )
+                if exc.retry_after_s:
+                    time.sleep(min(60.0, exc.retry_after_s))
+            except Exception as exc:  # noqa: BLE001 - a provider must never break a task batch
+                attempts.append(
+                    {
+                        "attempt": attempt,
+                        "error_category": "unexpected",
+                        "error": type(exc).__name__,
+                    }
+                )
+                break
+        metadata["remote_attempts"] = attempts
+        metadata["fallback_reason"] = "remote_attempts_exhausted"
+        if attempts and attempts[-1].get("error_category") in {
+            "configuration",
+            "invalid_model",
+            "authentication",
+        }:
+            metadata["remote_unavailable"] = str(attempts[-1].get("error", "remote unavailable"))
+            return self._empty_result(
+                task, metadata, "remote_unavailable", route="remote_unavailable"
             )
+        return self._empty_result(task, metadata, "remote_attempts_exhausted")
 
-        candidates: list[CandidateAnswer] = []
-        deterministic = solve_deterministic(task)
-        if deterministic:
-            candidates.append(deterministic)
-            if risk.allow_deterministic:
-                result = self._maybe_accept(task, deterministic, route_metadata)
-                if result:
-                    return result
-            else:
-                route_metadata["deterministic_acceptance_deferred"] = "high_risk_local_only"
-                self._record_attempt(task, deterministic, route_metadata)
+    def _accepted_cache_get(self, task: Task, contract: AnswerContract) -> CandidateAnswer | None:
+        if self.settings.disable_cache:
+            return None
+        candidate = self.cache.get(task, identity=self._cache_identity(contract))
+        if candidate is None:
+            return None
+        return candidate if verify_candidate(task, candidate).is_valid else None
 
-        if risk.allow_local_llm and self._local_solver_allowed(task, risk, route_metadata):
-            local = self.local_llm.solve(task)
-            if local:
-                candidates.append(local)
-                result = self._maybe_accept(task, local, route_metadata)
-                if result:
-                    return result
-            self._record_local_solver_failure(route_metadata)
-        else:
-            route_metadata.setdefault("local_llm_skipped", "risk_disallowed")
+    def _cache_accepted(
+        self, task: Task, candidate: CandidateAnswer, contract: AnswerContract
+    ) -> None:
+        if self.settings.disable_cache:
+            return
+        if verify_candidate(task, candidate).is_valid:
+            self.cache.set(task, candidate, identity=self._cache_identity(contract))
 
-        best = self._best_candidate(candidates)
-        if best:
-            verification = verify_candidate(task, best)
-            return Result(
-                id=task.id,
-                answer=best.answer,
-                route=f"fallback_best_local:{best.source}",
-                confidence=verification.score,
-                metadata={**route_metadata, "verification_reasons": verification.reasons},
-            )
+    def _cache_identity(self, contract: AnswerContract) -> str:
+        return f"accuracy={self.settings.accuracy_mode}|model={self.settings.remote_model_name}|contract={contract.kind}"
 
-        return Result(
-            id=task.id,
-            answer="",
-            route="no_answer",
-            confidence=0.0,
-            metadata={**route_metadata, "verification_reasons": ["no_local_candidate"]},
-        )
-
-    def solve_task_remote_all(self, task: Task) -> Result:
-        task.task_type = classify_task(task)
-        risk = assess_task_risk(task, task.task_type)
-        route_metadata = self._route_metadata(task, "remote_all", risk)
-
-        try:
-            remote = self.remote_provider.solve(task)
-        except RemoteUnavailable as exc:
-            return Result(
-                id=task.id,
-                answer="",
-                route="remote_unavailable",
-                confidence=0.0,
-                metadata={**route_metadata, "remote_unavailable": str(exc)},
-            )
-        except Exception as exc:  # noqa: BLE001 - keep batch eval alive on one remote failure
-            return Result(
-                id=task.id,
-                answer="",
-                route="remote_error",
-                confidence=0.0,
-                metadata={**route_metadata, "remote_error": type(exc).__name__},
-            )
-
-        self.usage.record_remote_call(task.prompt, remote.answer)
-        verification = verify_candidate(task, remote)
-        self.cache.set(
-            task,
-            CandidateAnswer(
-                answer=remote.answer,
-                confidence=verification.score,
-                source=remote.source,
-                rationale=remote.rationale,
-                metadata=remote.metadata,
-            ),
-        )
-        return Result(
-            id=task.id,
-            answer=remote.answer,
-            route=remote.source,
-            confidence=verification.score,
-            metadata={
-                **route_metadata,
-                "verification_reasons": verification.reasons,
-                "remote_usage": remote.metadata.get("usage", {}),
-                "model": remote.metadata.get("model", ""),
-            },
-        )
-
-    def _route_metadata(self, task: Task, mode: RunMode, risk: RiskAssessment) -> dict[str, object]:
+    def _metadata(
+        self,
+        task: Task,
+        mode: RunMode,
+        contract: AnswerContract | None = None,
+        risk: RiskAssessment | None = None,
+    ) -> dict[str, object]:
+        active_contract = contract or infer_answer_contract(task)
         return {
             "task_type": task.task_type,
-            "attempts": [],
             "mode": mode,
-            "router_strategy": self.settings.router_strategy,
-            "local_model_policy": self.settings.local_model_policy,
-            "local_model_policy_enabled": self.local_model_policy.enabled,
-            "risk_level": risk.level,
-            "risk_reasons": risk.reasons,
-            "risk_prefer_remote": risk.prefer_remote,
+            "accuracy_mode": self.settings.accuracy_mode,
+            "answer_contract": active_contract.kind,
+            "answer_contract_source": active_contract.source,
+            "remote_configured": self.settings.remote_enabled,
+            "local_model_role": self.settings.local_model_role,
+            "local_llm_skipped": "accuracy_mode_disabled" if self.settings.accuracy_mode else "",
+            "risk_level": risk.level if risk else "",
+            "risk_reasons": risk.reasons if risk else [],
+            "attempts": [],
         }
-
-    def _local_solver_allowed(
-        self,
-        task: Task,
-        risk: RiskAssessment,
-        route_metadata: dict[str, object],
-    ) -> bool:
-        if not isinstance(self.local_llm, LocalGGUFSolver):
-            return True
-        allowed, reason = self.local_model_policy.allows_task(task.task_type, risk.level)
-        if not allowed:
-            route_metadata["local_llm_skipped"] = reason
-        return allowed
-
-    def _record_local_solver_failure(self, route_metadata: dict[str, object]) -> None:
-        if isinstance(self.local_llm, LocalGGUFSolver) and self.local_llm.last_error:
-            route_metadata["local_gguf_error"] = self.local_llm.last_error
-
-    def _remote_fallback_reason(
-        self,
-        task: Task,
-        risk: RiskAssessment,
-        candidates: list[CandidateAnswer],
-        route_metadata: dict[str, object],
-    ) -> str:
-        if not policy_for(self.settings.route_policy, task.task_type).allow_remote_fallback:
-            route_metadata["remote_skipped"] = "route_policy_disallowed"
-            return ""
-        if not self.settings.allow_remote:
-            route_metadata["remote_skipped"] = "remote_disabled"
-            return ""
-
-        if self.settings.router_strategy == "token_first":
-            if risk.prefer_remote and not candidates:
-                return "token_first_high_risk_no_local_candidate"
-            route_metadata["remote_skipped"] = "token_first_kept_local_fallback"
-            return ""
-
-        if risk.prefer_remote:
-            return "high_risk_prefer_remote"
-        if risk.level == "medium":
-            return "medium_risk_local_verification_failed"
-        if not candidates:
-            return "no_local_candidate"
-        return "local_verification_failed"
-
-    def _try_remote(self, task: Task, route_metadata: dict[str, object]) -> Result | None:
-        try:
-            remote = self.remote_provider.solve(task)
-            self.usage.record_remote_call(task.prompt, remote.answer)
-            verification = verify_candidate(task, remote)
-            accepted_answer = CandidateAnswer(
-                answer=remote.answer,
-                confidence=verification.score,
-                source=remote.source,
-                rationale=remote.rationale,
-                metadata=remote.metadata,
-            )
-            self.cache.set(task, accepted_answer)
-            return Result(
-                id=task.id,
-                answer=remote.answer,
-                route=remote.source,
-                confidence=verification.score,
-                metadata={
-                    **route_metadata,
-                    "verification_reasons": verification.reasons,
-                    "remote_usage": remote.metadata.get("usage", {}),
-                    "model": remote.metadata.get("model", ""),
-                },
-            )
-        except RemoteUnavailable as exc:
-            route_metadata["remote_unavailable"] = str(exc)
-        except Exception as exc:  # noqa: BLE001 - one failed remote call should not kill entire batch
-            route_metadata["remote_error"] = type(exc).__name__
-        return None
-
-    def _try_gemma_judge(
-        self,
-        task: Task,
-        risk: RiskAssessment,
-        candidates: list[CandidateAnswer],
-        route_metadata: dict[str, object],
-    ) -> Result | None:
-        if self.settings.router_strategy != "accuracy_first":
-            return None
-        if not self.settings.allow_remote or not self.settings.gemma_judge_enabled:
-            return None
-        if risk.level != "medium" or not candidates:
-            return None
-        if not policy_for(self.settings.route_policy, task.task_type).allow_remote_fallback:
-            return None
-
-        best = self._best_candidate(candidates)
-        if best is None:
-            return None
-        verification = verify_candidate(task, best)
-        if verification.score >= 0.88 and verification.is_valid:
-            return None
-
-        decision: GemmaDecision | None
-        if len(candidates) >= 2:
-            decision = self.gemma_judge.arbitrate(task, candidates[:3])
-        else:
-            decision = self.gemma_judge.verify(task, best, verification.reasons)
-
-        if decision is None:
-            route_metadata["gemma_judge_skipped"] = "gemma_unavailable"
-            return None
-
-        route_metadata["gemma_judge"] = {
-            "decision": decision.decision,
-            "confidence": round(decision.confidence, 4),
-            "reason": decision.reason,
-            "chosen_index": decision.chosen_index,
-            "model": decision.metadata.get("model", ""),
-        }
-        if not decision.accepts and decision.decision != "repair":
-            return None
-
-        answer = decision.answer
-        candidate = CandidateAnswer(
-            answer=answer,
-            confidence=max(0.70, decision.confidence),
-            source="gemma_judge",
-            rationale=decision.reason or "Gemma judge accepted candidate",
-            metadata={"model": decision.metadata.get("model", ""), "usage": decision.metadata.get("usage", {})},
-        )
-        final_verification = verify_candidate(task, candidate)
-        if not final_verification.is_valid:
-            return None
-
-        self.cache.set(task, candidate)
-        return Result(
-            id=task.id,
-            answer=answer,
-            route="gemma_judge",
-            confidence=min(0.90, max(decision.confidence, final_verification.score)),
-            metadata={
-                **route_metadata,
-                "verification_reasons": final_verification.reasons,
-                "remote_usage": decision.metadata.get("usage", {}),
-                "model": decision.metadata.get("model", ""),
-            },
-        )
-
-    def _maybe_accept(
-        self,
-        task: Task,
-        candidate: CandidateAnswer,
-        route_metadata: dict[str, object],
-    ) -> Result | None:
-        verification = self._record_attempt(task, candidate, route_metadata)
-        if accepts_candidate(task.task_type, candidate, verification, self.settings.route_policy):
-            self.cache.set(task, candidate)
-            return Result(
-                id=task.id,
-                answer=candidate.answer,
-                route=candidate.source,
-                confidence=verification.score,
-                metadata={**route_metadata, "verification_reasons": verification.reasons},
-            )
-        return None
 
     @staticmethod
     def _record_attempt(
-        task: Task,
-        candidate: CandidateAnswer,
-        route_metadata: dict[str, object],
+        task: Task, candidate: CandidateAnswer, metadata: dict[str, object]
     ) -> VerificationResult:
         verification = verify_candidate(task, candidate)
-        attempts = route_metadata.setdefault("attempts", [])
+        attempts = metadata.setdefault("attempts", [])
         if isinstance(attempts, list):
             attempts.append(
                 {
                     "source": candidate.source,
                     "score": round(verification.score, 4),
+                    "valid": verification.is_valid,
                     "reasons": verification.reasons,
                 }
             )
         return verification
 
-    @staticmethod
-    def _best_candidate(candidates: list[CandidateAnswer]) -> CandidateAnswer | None:
-        valid = [candidate for candidate in candidates if candidate.has_answer]
-        if not valid:
-            return None
-        return max(valid, key=lambda candidate: candidate.confidence)
+    def _result(
+        self,
+        task: Task,
+        candidate: CandidateAnswer,
+        route: str,
+        verification: VerificationResult,
+        metadata: dict[str, object],
+    ) -> Result:
+        metadata["verification_reasons"] = verification.reasons
+        return Result(task.id, candidate.answer, route, verification.score, metadata)
+
+    def _empty_result(
+        self, task: Task, metadata: dict[str, object], reason: str, route: str = "no_answer"
+    ) -> Result:
+        metadata["verification_reasons"] = [reason]
+        return Result(task.id, _empty_answer(infer_answer_contract(task)), route, 0.0, metadata)
+
+
+def _repair_task(task: Task, contract: AnswerContract, response: str, error: str) -> Task:
+    prompt = (
+        "The previous response did not satisfy the required output contract.\n"
+        f"Original task:\n{task.prompt}\n"
+        f"Required output contract:\n{contract.describe()}\n"
+        f"Previous response:\n{response}\n"
+        f"Validation error:\n{error}\n"
+        "Return only a corrected final answer in the required format. Do not include explanation or Markdown."
+    )
+    return Task(
+        id=task.id,
+        prompt=prompt,
+        task_type=task.task_type,
+        metadata=dict(task.metadata),
+        raw=task.raw,
+    )
+
+
+def _task_with_model_override(task: Task, model: str) -> Task:
+    metadata = {**task.metadata, "_fireworks_model_override": model}
+    return Task(
+        id=task.id, prompt=task.prompt, task_type=task.task_type, metadata=metadata, raw=task.raw
+    )
+
+
+def _empty_answer(contract: AnswerContract) -> object:
+    if contract.kind in {"ordered_list", "list_of_strings", "json_array"}:
+        return []
+    if contract.kind == "json_object":
+        return {}
+    return ""

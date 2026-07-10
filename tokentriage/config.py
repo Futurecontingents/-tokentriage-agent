@@ -63,7 +63,31 @@ def parse_allowed_models(raw: str) -> tuple[str, ...]:
     return tuple(item.strip() for item in raw.split(",") if item.strip())
 
 
-def parse_stop_sequences(raw: str, default: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES) -> tuple[str, ...]:
+def select_ranked_model(
+    allowed_models: tuple[str, ...],
+    ranking: tuple[str, ...],
+    explicit_model: str = "",
+    strict_allowed_models: bool = False,
+) -> tuple[str, str]:
+    """Return a model that is allowlisted, plus a sanitized configuration error."""
+    explicit = explicit_model.strip()
+    if explicit:
+        if strict_allowed_models and explicit not in allowed_models:
+            return "", "FIREWORKS_MODEL is not in ALLOWED_MODELS"
+        if allowed_models and explicit not in allowed_models:
+            return "", "FIREWORKS_MODEL is not in ALLOWED_MODELS"
+        return explicit, ""
+    for model in ranking:
+        if model in allowed_models:
+            return model, ""
+    if allowed_models:
+        return allowed_models[0], ""
+    return "", "missing ALLOWED_MODELS or FIREWORKS_MODEL"
+
+
+def parse_stop_sequences(
+    raw: str, default: tuple[str, ...] = DEFAULT_LOCAL_GGUF_STOP_SEQUENCES
+) -> tuple[str, ...]:
     text = raw.strip()
     if not text:
         return default
@@ -111,46 +135,146 @@ def load_thresholds() -> dict[str, float]:
 
 @dataclass(slots=True)
 class Settings:
-    input_path: Path = field(default_factory=lambda: Path(os.getenv("INPUT_PATH", "/input/tasks.json")))
-    output_path: Path = field(default_factory=lambda: Path(os.getenv("OUTPUT_PATH", "/output/results.json")))
-    include_debug_metadata: bool = field(default_factory=lambda: env_bool("INCLUDE_DEBUG_METADATA", False))
-    run_mode: RunMode = field(default_factory=lambda: parse_run_mode(os.getenv("RUN_MODE", "router")))
-    router_strategy: RouterStrategy = field(
-        default_factory=lambda: parse_router_strategy(os.getenv("ROUTER_STRATEGY", "accuracy_first"))
+    input_path: Path = field(
+        default_factory=lambda: Path(os.getenv("INPUT_PATH", "/input/tasks.json"))
     )
+    output_path: Path = field(
+        default_factory=lambda: Path(os.getenv("OUTPUT_PATH", "/output/results.json"))
+    )
+    include_debug_metadata: bool = field(
+        default_factory=lambda: env_bool("INCLUDE_DEBUG_METADATA", False)
+    )
+    run_mode: RunMode = field(
+        default_factory=lambda: parse_run_mode(os.getenv("RUN_MODE", "router"))
+    )
+    router_strategy: RouterStrategy = field(
+        default_factory=lambda: parse_router_strategy(
+            os.getenv("ROUTER_STRATEGY", "accuracy_first")
+        )
+    )
+    accuracy_mode: bool = field(default_factory=lambda: env_bool("ACCURACY_MODE", False))
     allow_remote: bool = field(default_factory=lambda: env_bool("ALLOW_REMOTE", True))
     fireworks_api_key: str = field(default_factory=lambda: os.getenv("FIREWORKS_API_KEY", ""))
     fireworks_base_url: str = field(default_factory=lambda: os.getenv("FIREWORKS_BASE_URL", ""))
     fireworks_model: str = field(default_factory=lambda: os.getenv("FIREWORKS_MODEL", ""))
-    allowed_models: tuple[str, ...] = field(default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", "")))
-    local_model_provider: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic"))
+    allowed_models: tuple[str, ...] = field(
+        default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", ""))
+    )
+    fireworks_model_ranking: tuple[str, ...] = field(
+        default_factory=lambda: parse_allowed_models(os.getenv("FIREWORKS_MODEL_RANKING", ""))
+    )
+    fireworks_secondary_model: str = field(
+        default_factory=lambda: os.getenv("FIREWORKS_SECONDARY_MODEL", "")
+    )
+    fireworks_max_tokens_simple: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_SIMPLE", 256)
+    )
+    fireworks_max_tokens_default: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_DEFAULT", 1024)
+    )
+    fireworks_max_tokens_reasoning: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_REASONING", 1024)
+    )
+    fireworks_max_tokens_code: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_CODE", 1536)
+    )
+    fireworks_max_tokens_structured: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_STRUCTURED", 512)
+    )
+    fireworks_max_tokens_summarization: int = field(
+        default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_SUMMARIZATION", 512)
+    )
+    fireworks_response_mode: str = field(
+        default_factory=lambda: os.getenv("FIREWORKS_RESPONSE_MODE", "contract_native").strip().lower()
+    )
+    fireworks_prompt_style: str = field(
+        default_factory=lambda: os.getenv("FIREWORKS_PROMPT_STYLE", "baseline").strip().lower()
+    )
+    fireworks_reasoning_mode: str = field(
+        default_factory=lambda: os.getenv("FIREWORKS_REASONING_MODE", "default").strip().lower()
+    )
+    strict_allowed_models: bool = field(
+        default_factory=lambda: env_bool("STRICT_ALLOWED_MODELS", False)
+    )
+    max_remote_attempts: int = field(
+        default_factory=lambda: min(2, max(1, env_int("MAX_REMOTE_ATTEMPTS", 2)))
+    )
+    remote_connect_timeout_s: float = field(
+        default_factory=lambda: env_float("REMOTE_CONNECT_TIMEOUT_S", 10.0)
+    )
+    remote_read_timeout_s: float = field(
+        default_factory=lambda: env_float("REMOTE_READ_TIMEOUT_S", 60.0)
+    )
+    task_deadline_s: float = field(default_factory=lambda: env_float("TASK_DEADLINE_S", 90.0))
+    enable_category_prompts: bool = field(
+        default_factory=lambda: env_bool("ENABLE_CATEGORY_PROMPTS", False)
+    )
+    enable_format_repair: bool = field(
+        default_factory=lambda: env_bool("ENABLE_FORMAT_REPAIR", True)
+    )
+    enable_adaptive_resampling: bool = field(
+        default_factory=lambda: env_bool("ENABLE_ADAPTIVE_RESAMPLING", False)
+    )
+    enable_adjudication: bool = field(
+        default_factory=lambda: env_bool("ENABLE_ADJUDICATION", False)
+    )
+    disable_cache: bool = field(default_factory=lambda: env_bool("DISABLE_CACHE", False))
+    diagnostics_path: Path | None = field(
+        default_factory=lambda: (
+            Path(os.environ["DIAGNOSTICS_PATH"]) if os.getenv("DIAGNOSTICS_PATH") else None
+        )
+    )
+    local_model_provider: str = field(
+        default_factory=lambda: os.getenv("LOCAL_MODEL_PROVIDER", "heuristic")
+    )
+    local_model_role: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_ROLE", "disabled"))
     local_model_path: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_PATH", ""))
-    local_model_policy: str = field(default_factory=lambda: os.getenv("LOCAL_MODEL_POLICY", "disabled"))
+    local_model_policy: str = field(
+        default_factory=lambda: os.getenv("LOCAL_MODEL_POLICY", "disabled")
+    )
     local_policy_config: str = field(
-        default_factory=lambda: os.getenv("LOCAL_POLICY_CONFIG", "configs/local_model_policy.example.json")
+        default_factory=lambda: os.getenv(
+            "LOCAL_POLICY_CONFIG", "configs/local_model_policy.example.json"
+        )
     )
     enable_local_gguf: bool = field(default_factory=lambda: env_bool("ENABLE_LOCAL_GGUF", False))
     local_gguf_n_ctx: int = field(default_factory=lambda: env_int("LOCAL_GGUF_N_CTX", 1024))
     local_gguf_threads: int = field(default_factory=lambda: env_int("LOCAL_GGUF_THREADS", 2))
     local_gguf_max_tokens: int = field(default_factory=lambda: env_int("LOCAL_GGUF_MAX_TOKENS", 64))
-    local_gguf_timeout_s: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 20.0))
-    local_gguf_temperature: float = field(default_factory=lambda: env_float("LOCAL_GGUF_TEMPERATURE", 0.0))
+    local_gguf_timeout_s: float = field(
+        default_factory=lambda: env_float("LOCAL_GGUF_TIMEOUT_S", 20.0)
+    )
+    local_gguf_temperature: float = field(
+        default_factory=lambda: env_float("LOCAL_GGUF_TEMPERATURE", 0.0)
+    )
     local_gguf_stop_sequences: tuple[str, ...] = field(
         default_factory=lambda: parse_stop_sequences(os.getenv("LOCAL_GGUF_STOP_SEQUENCES", ""))
     )
     gemma_judge_enabled: bool = field(default_factory=lambda: env_bool("GEMMA_JUDGE_ENABLED", True))
     thresholds: dict[str, float] = field(default_factory=load_thresholds)
-    route_policy: RoutePolicy = field(default_factory=lambda: route_policy_from_thresholds(load_thresholds()))
+    route_policy: RoutePolicy = field(
+        default_factory=lambda: route_policy_from_thresholds(load_thresholds())
+    )
 
     @property
     def remote_model_name(self) -> str:
-        if self.fireworks_model:
-            if self.allowed_models and self.fireworks_model not in self.allowed_models:
-                return ""
-            return self.fireworks_model
-        if self.allowed_models:
-            return self.allowed_models[0]
-        return ""
+        model, _ = select_ranked_model(
+            self.allowed_models,
+            self.fireworks_model_ranking,
+            self.fireworks_model,
+            self.strict_allowed_models,
+        )
+        return model
+
+    @property
+    def remote_configuration_error(self) -> str:
+        _, error = select_ranked_model(
+            self.allowed_models,
+            self.fireworks_model_ranking,
+            self.fireworks_model,
+            self.strict_allowed_models,
+        )
+        return error
 
     @property
     def remote_enabled(self) -> bool:

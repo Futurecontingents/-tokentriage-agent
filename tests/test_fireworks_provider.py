@@ -5,16 +5,17 @@ from typing import Any
 import pytest
 
 from tokentriage.config import Settings
-from tokentriage.providers.fireworks import FireworksProvider, RemoteUnavailable
+from tokentriage.providers.fireworks import FireworksProvider, RemoteFailure, RemoteUnavailable
 from tokentriage.schemas import Task
 
 
 class FakeResponse:
-    def __init__(self, payload: dict[str, Any]) -> None:
+    def __init__(
+        self, payload: dict[str, Any], status_code: int = 200, headers: dict[str, str] | None = None
+    ) -> None:
         self.payload = payload
-
-    def raise_for_status(self) -> None:
-        return None
+        self.status_code = status_code
+        self.headers = headers or {}
 
     def json(self) -> dict[str, Any]:
         return self.payload
@@ -25,129 +26,150 @@ def configured_settings() -> Settings:
     settings.allow_remote = True
     settings.fireworks_api_key = "test-key"
     settings.fireworks_base_url = "https://fireworks.test/v1"
-    settings.fireworks_model = ""
     settings.allowed_models = ("first-model", "second-model")
+    settings.strict_allowed_models = True
+    settings.fireworks_model_ranking = ("second-model", "first-model")
+    settings.fireworks_response_mode = "json_object"
     return settings
 
 
-def test_fireworks_provider_uses_first_allowed_model_and_answer_only(monkeypatch):
+def test_v3_kimi_budget_defaults_match_selected_a1_configuration(monkeypatch):
+    for name in (
+        "FIREWORKS_MAX_TOKENS_SIMPLE",
+        "FIREWORKS_MAX_TOKENS_DEFAULT",
+        "FIREWORKS_MAX_TOKENS_REASONING",
+        "FIREWORKS_MAX_TOKENS_CODE",
+        "FIREWORKS_MAX_TOKENS_STRUCTURED",
+        "FIREWORKS_MAX_TOKENS_SUMMARIZATION",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    settings = Settings()
+
+    assert (
+        settings.fireworks_max_tokens_simple,
+        settings.fireworks_max_tokens_default,
+        settings.fireworks_max_tokens_reasoning,
+        settings.fireworks_max_tokens_code,
+        settings.fireworks_max_tokens_structured,
+        settings.fireworks_max_tokens_summarization,
+    ) == (256, 1024, 1024, 1536, 512, 512)
+    assert settings.fireworks_response_mode == "contract_native"
+
+
+def test_provider_uses_ranked_allowlisted_model_and_preserves_json_type(monkeypatch):
     settings = configured_settings()
     captured: dict[str, Any] = {}
 
-    def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int) -> FakeResponse:
-        captured["url"] = url
-        captured["headers"] = headers
-        captured["json"] = json
-        captured["timeout"] = timeout
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"url": url, "headers": headers, "json": json, "timeout": timeout})
         return FakeResponse(
             {
-                "choices": [{"message": {"content": "{\"answer\": \"Jane Austen\"}"}}],
+                "choices": [{"message": {"content": '{"answer": 4}'}, "finish_reason": "stop"}],
                 "usage": {"total_tokens": 9},
             }
         )
 
     monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
-
-    result = FireworksProvider(settings, timeout_seconds=7).solve(
-        Task(id="qa", prompt="Who wrote Pride and Prejudice?", task_type="factual_qa")
+    result = FireworksProvider(settings).solve(
+        Task(id="m", prompt="What is 2 + 2?", task_type="math")
     )
-
-    assert result.answer == "Jane Austen"
-    assert result.metadata["model"] == "first-model"
-    assert result.metadata["usage"] == {"total_tokens": 9}
-    assert captured["url"] == "https://fireworks.test/v1/chat/completions"
-    assert captured["headers"]["Authorization"] == "Bearer test-key"
-    assert captured["json"]["model"] == "first-model"
-    assert captured["json"]["temperature"] == 0
-    assert captured["json"]["max_tokens"] == 256
-    assert captured["json"]["response_format"] == {"type": "json_object"}
-    assert "Answer directly" in captured["json"]["messages"][1]["content"]
-
-
-def test_fireworks_provider_explicit_model_overrides_when_allowed(monkeypatch):
-    settings = configured_settings()
-    settings.fireworks_model = "second-model"
-    captured: dict[str, Any] = {}
-
-    def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int) -> FakeResponse:
-        captured["json"] = json
-        return FakeResponse({"choices": [{"message": {"content": "{\"answer\": 4}"}}]})
-
-    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
-
-    result = FireworksProvider(settings).solve(Task(id="m", prompt="What is 2+2?", task_type="math"))
 
     assert result.answer == 4
+    assert result.metadata["model"] == "second-model"
     assert captured["json"]["model"] == "second-model"
-    assert captured["json"]["max_tokens"] == 64
-    assert "final value" in captured["json"]["messages"][1]["content"]
-
-
-def test_fireworks_provider_rejects_explicit_model_not_in_allowed_models(monkeypatch):
-    settings = configured_settings()
-    settings.fireworks_model = "not-allowed-model"
-
-    def fail_post(*args: object, **kwargs: object) -> None:
-        raise AssertionError("network should not be called when model is not allowed")
-
-    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
-
-    with pytest.raises(RemoteUnavailable, match="ALLOWED_MODELS"):
-        FireworksProvider(settings).solve(Task(id="m", prompt="What is 2+2?", task_type="math"))
-
-
-def test_fireworks_provider_prefers_task_appropriate_allowed_model(monkeypatch):
-    settings = configured_settings()
-    settings.allowed_models = (
-        "accounts/fireworks/models/tiny-chat",
-        "accounts/fireworks/models/gemma-3",
-        "accounts/fireworks/models/kimi-k2p6",
+    assert captured["json"]["response_format"] == {"type": "json_object"}
+    assert captured["timeout"] == (
+        settings.remote_connect_timeout_s,
+        settings.remote_read_timeout_s,
     )
-    captured_models: list[str] = []
+    assert result.metadata["remote_diagnostics"]["finish_reason"] == "stop"
+    assert result.metadata["remote_diagnostics"]["raw_content_length"] == len('{"answer": 4}')
+    assert "FIREWORKS_API_KEY" not in str(result.metadata)
 
-    def fake_post(url: str, headers: dict[str, str], json: dict[str, Any], timeout: int) -> FakeResponse:
-        captured_models.append(json["model"])
-        return FakeResponse({"choices": [{"message": {"content": "{\"answer\": \"ok\"}"}}]})
+
+def test_provider_contract_native_mode_uses_text_for_scalar_and_keeps_reasoning_telemetry(
+    monkeypatch,
+):
+    settings = configured_settings()
+    settings.fireworks_response_mode = "contract_native"
+    settings.fireworks_reasoning_mode = "none"
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse(
+            {
+                "choices": [
+                    {
+                        "message": {"content": "positive", "reasoning_content": "short trace"},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {},
+            }
+        )
 
     monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    result = FireworksProvider(settings).solve(
+        Task(id="s", prompt="Return one label: positive", task_type="sentiment")
+    )
 
-    provider = FireworksProvider(settings)
-    provider.solve(Task(id="m", prompt="What is 8 * 7?", task_type="math"))
-    provider.solve(Task(id="q", prompt="Who wrote Emma?", task_type="factual_qa"))
-
-    assert captured_models == [
-        "accounts/fireworks/models/kimi-k2p6",
-        "accounts/fireworks/models/gemma-3",
-    ]
+    assert "response_format" not in captured["json"]
+    assert captured["json"]["reasoning_effort"] == "none"
+    assert result.answer == "positive"
+    assert result.metadata["remote_diagnostics"]["reasoning_content_present"] is True
+    assert result.metadata["remote_diagnostics"]["reasoning_content_length"] == len("short trace")
 
 
-def test_fireworks_provider_missing_api_key_raises_controlled_error_without_network(monkeypatch):
+def test_provider_rejects_explicit_model_outside_allowlist_without_network(monkeypatch):
+    settings = configured_settings()
+    settings.fireworks_model = "not-allowed"
+
+    def fail_post(*args: object, **kwargs: object) -> None:
+        raise AssertionError("network must not be called")
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
+    with pytest.raises(RemoteUnavailable, match="ALLOWED_MODELS"):
+        FireworksProvider(settings).solve(Task(id="m", prompt="What is 2 + 2?", task_type="math"))
+
+
+@pytest.mark.parametrize("status", [429, 500, 502, 503, 504])
+def test_transient_http_failures_are_retryable(monkeypatch, status):
+    settings = configured_settings()
+    monkeypatch.setattr(
+        "tokentriage.providers.fireworks.requests.post",
+        lambda *args, **kwargs: FakeResponse({}, status, {"Retry-After": "2"}),
+    )
+    with pytest.raises(RemoteFailure) as exc:
+        FireworksProvider(settings).solve(Task(id="u", prompt="Task", task_type="unknown"))
+    assert exc.value.retryable is True
+    assert exc.value.retry_after_s == 2
+
+
+@pytest.mark.parametrize("status", [400, 401, 403, 404, 422])
+def test_permanent_http_failures_are_not_retryable(monkeypatch, status):
+    settings = configured_settings()
+    monkeypatch.setattr(
+        "tokentriage.providers.fireworks.requests.post",
+        lambda *args, **kwargs: FakeResponse({}, status),
+    )
+    with pytest.raises(RemoteFailure) as exc:
+        FireworksProvider(settings).solve(Task(id="u", prompt="Task", task_type="unknown"))
+    assert exc.value.retryable is False
+
+
+def test_missing_credentials_are_visible_without_network(monkeypatch):
     settings = configured_settings()
     settings.fireworks_api_key = ""
 
     def fail_post(*args: object, **kwargs: object) -> None:
-        raise AssertionError("network should not be called when provider config is missing")
+        raise AssertionError("network must not be called")
 
     monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
-
     with pytest.raises(RemoteUnavailable, match="FIREWORKS_API_KEY"):
-        FireworksProvider(settings).solve(Task(id="qa", prompt="Question?", task_type="factual_qa"))
-
-
-def test_fireworks_provider_missing_base_url_and_model_are_controlled(monkeypatch):
-    settings = configured_settings()
-    settings.fireworks_base_url = ""
-    settings.fireworks_model = ""
-    settings.allowed_models = ()
-
-    def fail_post(*args: object, **kwargs: object) -> None:
-        raise AssertionError("network should not be called when provider config is missing")
-
-    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
-
-    with pytest.raises(RemoteUnavailable) as exc:
-        FireworksProvider(settings).solve(Task(id="qa", prompt="Question?", task_type="factual_qa"))
-
-    message = str(exc.value)
-    assert "FIREWORKS_BASE_URL" in message
-    assert "ALLOWED_MODELS or FIREWORKS_MODEL" in message
+        FireworksProvider(settings).solve(Task(id="u", prompt="Task", task_type="unknown"))

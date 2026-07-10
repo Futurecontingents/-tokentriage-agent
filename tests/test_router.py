@@ -2,275 +2,206 @@ from __future__ import annotations
 
 import json
 
+from tokentriage.answer_contract import infer_answer_contract
+from tokentriage.cache import ExactAnswerCache
 from tokentriage.config import Settings
-from tokentriage.gemma_judge import GemmaDecision
 from tokentriage.io_contract import write_results
-from tokentriage.providers.fireworks import RemoteUnavailable
+from tokentriage.providers import RemoteFailure, RemoteUnavailable
 from tokentriage.router import TokenEfficientRouter
 from tokentriage.schemas import CandidateAnswer, Task
 
 
-class FakeRemoteProvider:
+class ValidRemote:
     def __init__(self) -> None:
         self.calls: list[str] = []
 
     def solve(self, task: Task) -> CandidateAnswer:
         self.calls.append(task.id)
+        answer = (
+            4
+            if task.task_type == "math"
+            else "positive"
+            if task.task_type == "sentiment"
+            else "remote answer"
+        )
         return CandidateAnswer(
-            answer=f"remote:{task.id}",
-            confidence=0.96,
-            source="remote_fireworks",
+            answer,
+            1.0,
+            "remote_fireworks",
             metadata={"model": "test-model", "usage": {"total_tokens": 3}},
         )
 
 
-class FailingRemoteProvider:
-    def solve(self, task: Task) -> CandidateAnswer:  # pragma: no cover - assertion failure path
-        raise AssertionError(f"remote provider should not be called for {task.id}")
+class RaisingLocal:
+    def solve(self, task: Task) -> CandidateAnswer:  # pragma: no cover - assertion path
+        raise AssertionError("accuracy mode must not invoke a local model")
 
 
-class UnavailableRemoteProvider:
+class SequenceRemote:
+    def __init__(self, outcomes: list[CandidateAnswer | Exception]) -> None:
+        self.outcomes = outcomes
+        self.calls = 0
+
     def solve(self, task: Task) -> CandidateAnswer:
-        raise RemoteUnavailable("mock Fireworks unavailable")
+        outcome = self.outcomes[self.calls]
+        self.calls += 1
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
 
 
-class FakeLocalSolver:
-    def solve(self, task: Task) -> CandidateAnswer:
-        return CandidateAnswer(answer="local guess", confidence=0.5, source="local_gguf")
-
-
-class FakeGemmaJudge:
-    def verify(self, task: Task, candidate: CandidateAnswer, validator_reasons: list[str] | None = None) -> GemmaDecision:
-        return GemmaDecision(
-            decision="accept",
-            answer="judge answer",
-            confidence=0.9,
-            reason="format ok",
-            metadata={"model": "accounts/fireworks/models/gemma-test", "usage": {"total_tokens": 5}},
-        )
-
-    def arbitrate(self, task: Task, candidates: list[CandidateAnswer]) -> GemmaDecision:
-        return self.verify(task, candidates[0])
-
-
-def test_router_solves_math_without_remote(tmp_path):
+def accuracy_settings() -> Settings:
     settings = Settings()
-    settings.allow_remote = False
-    settings.output_path = tmp_path / "results.json"
-    router = TokenEfficientRouter(settings)
+    settings.accuracy_mode = True
+    settings.allow_remote = True
+    settings.max_remote_attempts = 2
+    settings.local_model_role = "disabled"
+    return settings
 
-    result = router.solve_task(Task(id="1", prompt="What is 2 + 2?", task_type="math"))
+
+def test_accuracy_mode_uses_safe_pure_arithmetic_without_remote():
+    settings = accuracy_settings()
+    remote = ValidRemote()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+
+    result = router.solve_task(Task(id="m", prompt="What is 2 + 2?", task_type="arithmetic"))
 
     assert result.answer == "4"
-    assert result.route == "deterministic_math"
-    assert result.metadata["risk_level"] == "safe"
+    assert result.route == "deterministic_safe_arithmetic"
+    assert remote.calls == []
 
 
-def test_router_returns_empty_when_no_local_and_no_remote(tmp_path):
-    settings = Settings()
+def test_rejected_deterministic_candidate_never_becomes_final(monkeypatch):
+    settings = accuracy_settings()
     settings.allow_remote = False
-    settings.output_path = tmp_path / "results.json"
+    candidate = CandidateAnswer(
+        "not-a-number",
+        1.0,
+        "deterministic_bad",
+        metadata={"safe_proof": True, "entire_input_consumed": True},
+    )
+    monkeypatch.setattr(
+        "tokentriage.router.solve_safe_deterministic", lambda task, contract: candidate
+    )
     router = TokenEfficientRouter(settings)
 
-    result = router.solve_task(Task(id="qa", prompt="Who wrote Emma?", task_type="factual_qa"))
-
-    assert result.route == "no_answer"
-
-
-def test_remote_all_routes_every_task_to_remote_provider(tmp_path):
-    settings = Settings()
-    settings.output_path = tmp_path / "results.json"
-    remote = FakeRemoteProvider()
-    router = TokenEfficientRouter(settings, remote_provider=remote)
-    tasks = [
-        Task(id="math", prompt="What is 2 + 2?", task_type="math"),
-        Task(id="sentiment", prompt="Classify sentiment: I love this.", task_type="sentiment"),
-    ]
-
-    results = [router.solve_task(task, mode="remote_all") for task in tasks]
-
-    assert remote.calls == ["math", "sentiment"]
-    assert [result.route for result in results] == ["remote_fireworks", "remote_fireworks"]
-
-
-def test_accuracy_first_high_risk_logic_routes_to_remote_provider():
-    settings = Settings()
-    settings.allow_remote = True
-    settings.router_strategy = "accuracy_first"
-    remote = FakeRemoteProvider()
-    router = TokenEfficientRouter(settings, remote_provider=remote)
-
-    result = router.solve_task(
-        Task(
-            id="logic-risk",
-            prompt=(
-                "Logic puzzle: Alice, Ben, and Cora sit in different seats. "
-                "Exactly one person is left of Ben and Cora is before Alice. Who is in the middle?"
-            ),
-            task_type="logic",
-        ),
-        mode="router",
-    )
-
-    assert remote.calls == ["logic-risk"]
-    assert result.route == "remote_fireworks"
-    assert result.metadata["risk_level"] == "high"
-    assert result.metadata["remote_fallback_reason"] == "high_risk_prefer_remote"
-
-
-def test_accuracy_first_unknown_task_prefers_remote():
-    settings = Settings()
-    settings.allow_remote = True
-    settings.router_strategy = "accuracy_first"
-    remote = FakeRemoteProvider()
-    router = TokenEfficientRouter(settings, remote_provider=remote)
-
-    result = router.solve_task(
-        Task(id="unknown-risk", prompt="Resolve this custom benchmark item with an external rubric.", task_type="unknown"),
-        mode="router",
-    )
-
-    assert remote.calls == ["unknown-risk"]
-    assert result.route == "remote_fireworks"
-    assert result.metadata["risk_level"] == "high"
-
-
-def test_accuracy_first_multistep_math_prefers_remote_when_uncertain():
-    settings = Settings()
-    settings.allow_remote = True
-    settings.router_strategy = "accuracy_first"
-    remote = FakeRemoteProvider()
-    router = TokenEfficientRouter(settings, remote_provider=remote)
-
-    result = router.solve_task(
-        Task(
-            id="math-risk",
-            prompt="A store has 240 items. It sells 15% on Monday and 60 more on Tuesday. How many items remain?",
-            task_type="math",
-        ),
-        mode="router",
-    )
-
-    assert remote.calls == ["math-risk"]
-    assert result.route == "remote_fireworks"
-    assert result.metadata["risk_level"] == "high"
-
-
-def test_fireworks_unavailable_does_not_crash_router():
-    settings = Settings()
-    settings.allow_remote = True
-    settings.router_strategy = "accuracy_first"
-    router = TokenEfficientRouter(settings, remote_provider=UnavailableRemoteProvider())
-
-    result = router.solve_task(
-        Task(id="unknown-risk", prompt="Resolve this custom benchmark item with an external rubric.", task_type="unknown"),
-        mode="router",
-    )
+    result = router.solve_task(Task(id="m", prompt="What is 2 + 2?", task_type="math"))
 
     assert result.route == "no_answer"
     assert result.answer == ""
-    assert result.metadata["remote_unavailable"] == "mock Fireworks unavailable"
 
 
-def test_gemma_judge_route_does_not_pollute_public_output(tmp_path):
-    settings = Settings()
-    settings.allow_remote = True
-    settings.gemma_judge_enabled = True
-    router = TokenEfficientRouter(
-        settings,
-        local_llm=FakeLocalSolver(),  # type: ignore[arg-type]
-        remote_provider=FailingRemoteProvider(),
-        gemma_judge=FakeGemmaJudge(),  # type: ignore[arg-type]
+def test_accuracy_mode_never_instantiates_or_calls_local_solver():
+    settings = accuracy_settings()
+    remote = ValidRemote()
+    router = TokenEfficientRouter(settings, local_llm=RaisingLocal(), remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(
+        Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown")
     )
 
-    result = router.solve_task(Task(id="judge", prompt="Logic: choose the safer answer.", task_type="logic"), mode="router")
-    output = tmp_path / "results.json"
-    write_results(output, [result], include_debug=False)
-
-    assert result.route == "gemma_judge"
-    assert "gemma_judge" in result.metadata
-    assert json.loads(output.read_text(encoding="utf-8")) == [{"task_id": "judge", "answer": "judge answer"}]
+    assert result.route == "remote_fireworks"
+    assert remote.calls == ["u"]
+    assert result.metadata["local_llm_skipped"] == "accuracy_mode_disabled"
 
 
-def test_token_first_keeps_best_local_fallback_for_medium_risk():
-    settings = Settings()
-    settings.allow_remote = True
-    settings.router_strategy = "token_first"
-    router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
+def test_invalid_remote_answer_is_not_returned_or_cached():
+    settings = accuracy_settings()
+    cache = ExactAnswerCache()
+    invalid = CandidateAnswer("explanation: 4", 1.0, "remote_fireworks", metadata={"model": "test"})
+    remote = SequenceRemote([invalid, invalid])
+    router = TokenEfficientRouter(settings, cache=cache, remote_provider=remote)  # type: ignore[arg-type]
+    task = Task(
+        id="m",
+        prompt="A store has 2 items and receives 2 more. How many items are there?",
+        task_type="math",
+    )
+
+    result = router.solve_task(task)
+
+    assert remote.calls == 2
+    assert result.route == "no_answer"
+    assert result.answer == ""
+    assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task))) is None
+
+
+def test_transient_failure_retries_once_then_accepts_valid_remote():
+    settings = accuracy_settings()
+    remote = SequenceRemote(
+        [
+            RemoteFailure("server_error", "Fireworks HTTP 503", retryable=True, status_code=503),
+            CandidateAnswer(4, 1.0, "remote_fireworks", metadata={"model": "test"}),
+        ]
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
 
     result = router.solve_task(
         Task(
-            id="strict-summary",
-            prompt="Summarize: Alpha shipped. Beta waited. Gamma reviewed.",
-            task_type="summarization",
-        ),
-        mode="router",
+            id="m",
+            prompt="A store has 2 items and receives 2 more. How many items are there?",
+            task_type="math",
+        )
     )
 
-    assert result.route == "deterministic_summarizer"
-    assert result.metadata["risk_level"] == "medium"
+    assert remote.calls == 2
+    assert result.answer == 4
+    assert result.route == "remote_fireworks"
 
 
-def test_remote_all_output_uses_task_id(tmp_path):
-    settings = Settings()
-    remote = FakeRemoteProvider()
+def test_permanent_failure_does_not_loop():
+    settings = accuracy_settings()
+    remote = SequenceRemote(
+        [RemoteFailure("authentication", "Fireworks HTTP 401", status_code=401)]
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(
+        Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown")
+    )
+
+    assert remote.calls == 1
+    assert result.route == "remote_unavailable"
+    assert "401" in str(result.metadata["remote_unavailable"])
+
+
+def test_remote_all_validates_and_preserves_public_output(tmp_path):
+    settings = accuracy_settings()
+    remote = ValidRemote()
     router = TokenEfficientRouter(settings, remote_provider=remote)
-    result = router.solve_task(Task(id="t1", prompt="What is 2 + 2?", task_type="math"), mode="remote_all")
+    result = router.solve_task(
+        Task(id="m", prompt="What is 2 + 2?", task_type="math"), mode="remote_all"
+    )
     path = tmp_path / "results.json"
 
-    write_results(path, [result], include_debug=False)
+    write_results(path, [result])
 
-    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "t1", "answer": "remote:t1"}]
+    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "m", "answer": 4}]
 
 
-def test_remote_all_missing_config_returns_controlled_unavailable_without_network(tmp_path):
-    settings = Settings()
-    settings.allow_remote = True
-    settings.fireworks_api_key = ""
-    settings.fireworks_base_url = "https://example.invalid"
-    settings.allowed_models = ("model-a",)
-    router = TokenEfficientRouter(settings)
+def test_remote_unavailable_does_not_crash():
+    settings = accuracy_settings()
+    remote = SequenceRemote([RemoteUnavailable("missing FIREWORKS_API_KEY")])
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
 
-    result = router.solve_task(Task(id="qa", prompt="Who wrote Pride and Prejudice?"), mode="remote_all")
+    result = router.solve_task(
+        Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown")
+    )
 
     assert result.route == "remote_unavailable"
     assert result.answer == ""
-    assert "FIREWORKS_API_KEY" in str(result.metadata["remote_unavailable"])
 
 
-def test_local_only_never_calls_remote_provider(tmp_path):
-    settings = Settings()
-    settings.output_path = tmp_path / "results.json"
-    router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
+def test_diagnostics_are_separate_from_public_output(tmp_path):
+    settings = accuracy_settings()
+    settings.diagnostics_path = tmp_path / "diagnostics.jsonl"
+    remote = ValidRemote()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+    result = router.solve_task(Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown"))
+    public = tmp_path / "results.json"
 
-    result = router.solve_task(Task(id="qa", prompt="Who wrote Pride and Prejudice?"), mode="local_only")
+    write_results(public, [result])
 
-    assert result.route == "deterministic_factual"
-
-
-def test_local_only_uses_improved_deterministic_solvers_without_remote(tmp_path):
-    settings = Settings()
-    settings.output_path = tmp_path / "results.json"
-    router = TokenEfficientRouter(settings, remote_provider=FailingRemoteProvider())
-    tasks = [
-        Task(id="percent", prompt="What is 15% of 200?", task_type="math"),
-        Task(id="case", prompt="Convert to uppercase: audit log", task_type="formatting"),
-        Task(id="code", prompt="What is the output of this Python code: print(2 + 3 * 4)", task_type="code_debug"),
-        Task(id="codegen", prompt="Write a Python function square(x) that returns x squared.", task_type="code_generation"),
-        Task(
-            id="logic",
-            prompt="Logic: All cats are mammals. All mammals are animals. Are all cats animals?",
-            task_type="logic",
-        ),
-    ]
-
-    results = [router.solve_task(task, mode="local_only") for task in tasks]
-
-    assert [result.answer for result in results] == [
-        "30",
-        "AUDIT LOG",
-        "14",
-        "def square(x):\n    return x * x",
-        "yes",
-    ]
-    assert all(result.route.startswith("deterministic_") for result in results)
+    assert set(json.loads(public.read_text(encoding="utf-8"))[0]) == {"task_id", "answer"}
+    diagnostic = json.loads(settings.diagnostics_path.read_text(encoding="utf-8"))
+    assert diagnostic["final_route"] == "remote_fireworks"
+    assert "FIREWORKS_API_KEY" not in settings.diagnostics_path.read_text(encoding="utf-8")

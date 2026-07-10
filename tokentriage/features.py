@@ -5,6 +5,37 @@ from dataclasses import dataclass
 
 from tokentriage.schemas import KNOWN_TASK_TYPES, Task
 
+CANONICAL_CATEGORY_ALIASES: dict[str, str] = {
+    "arithmetic": "math",
+    "math": "math",
+    "code_debugging": "code_debug",
+    "code_debug": "code_debug",
+    "code_generation": "code_generation",
+    "formatting_json": "formatting",
+    "formatting": "formatting",
+    "logic_puzzle": "logic",
+    "logic_puzzles": "logic",
+    "logic": "logic",
+    "multi_step_word_problem": "math",
+    "multi_step_word_problems": "math",
+    "structured_ner": "ner",
+    "ner": "ner",
+    "summarization_constraints": "summarization",
+    "summarization": "summarization",
+    "unknown_mixed": "unknown",
+    "unknown": "unknown",
+    "mixed": "unknown",
+    "qa": "factual_qa",
+    "question_answering": "factual_qa",
+    "code": "code_generation",
+    "debugging": "code_debug",
+    "entity_extraction": "ner",
+    "named_entity_recognition": "ner",
+    "summary": "summarization",
+    "summarize": "summarization",
+    "json": "formatting",
+}
+
 
 @dataclass(slots=True)
 class TaskFeatures:
@@ -29,7 +60,9 @@ def extract_features(prompt: str) -> TaskFeatures:
         has_numbers=bool(re.search(r"\d", prompt)),
         has_equation_operator=bool(re.search(r"[+\-*/=]", prompt)),
         asks_for_summary=any(word in lower for word in ("summarize", "summary", "tl;dr")),
-        asks_for_sentiment=any(word in lower for word in ("sentiment", "positive", "negative", "neutral")),
+        asks_for_sentiment=any(
+            word in lower for word in ("sentiment", "positive", "negative", "neutral")
+        ),
         asks_for_entities=any(
             word in lower
             for word in (
@@ -56,8 +89,12 @@ def extract_features(prompt: str) -> TaskFeatures:
                 "comma separated",
             )
         ),
-        asks_for_logic=any(word in lower for word in ("logic", "logical", "if and only if", "truth", "deduce")),
-        asks_for_generation=any(word in lower for word in ("write code", "generate code", "implement")),
+        asks_for_logic=any(
+            word in lower for word in ("logic", "logical", "if and only if", "truth", "deduce")
+        ),
+        asks_for_generation=any(
+            word in lower for word in ("write code", "generate code", "implement")
+        ),
     )
 
 
@@ -70,7 +107,9 @@ def classify_task(task: Task) -> str:
     lower = prompt.lower()
     features = extract_features(prompt)
 
-    if features.has_code and any(word in lower for word in ("bug", "debug", "fix", "traceback", "error", "syntax", "output")):
+    if features.has_code and any(
+        word in lower for word in ("bug", "debug", "fix", "traceback", "error", "syntax", "output")
+    ):
         return "code_debug"
     if features.has_code or features.asks_for_generation:
         return "code_generation"
@@ -83,12 +122,15 @@ def classify_task(task: Task) -> str:
     if features.asks_for_json:
         return "formatting"
     if features.has_numbers and (
-        features.has_equation_operator or any(w in lower for w in ("calculate", "compute", "what is"))
+        features.has_equation_operator
+        or any(w in lower for w in ("calculate", "compute", "what is"))
     ):
         return "math"
     if features.asks_for_logic:
         return "logic"
-    if "?" in prompt or any(lower.startswith(prefix) for prefix in ("who ", "what ", "when ", "where ", "why ", "how ")):
+    if "?" in prompt or any(
+        lower.startswith(prefix) for prefix in ("who ", "what ", "when ", "where ", "why ", "how ")
+    ):
         return "factual_qa"
     return "unknown"
 
@@ -97,16 +139,5 @@ def normalize_type(task_type: str | None) -> str:
     if not task_type:
         return "unknown"
     normalized = task_type.strip().lower().replace("-", "_").replace(" ", "_")
-    aliases = {
-        "qa": "factual_qa",
-        "question_answering": "factual_qa",
-        "code": "code_generation",
-        "debugging": "code_debug",
-        "entity_extraction": "ner",
-        "named_entity_recognition": "ner",
-        "summary": "summarization",
-        "summarize": "summarization",
-        "json": "formatting",
-    }
-    normalized = aliases.get(normalized, normalized)
+    normalized = CANONICAL_CATEGORY_ALIASES.get(normalized, normalized)
     return normalized if normalized in KNOWN_TASK_TYPES else "unknown"

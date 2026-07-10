@@ -90,16 +90,12 @@ def canonical_route(route: str, metadata: dict[str, Any], mode: str) -> str:
         return "remote_error"
     if route == "no_answer":
         return "local_unavailable"
-    if route.startswith("fallback_best_local:"):
-        return "local_llm" if "local_llm" in route else "deterministic"
     if "local_llm" in route:
         return "local_llm"
     return route
 
 
 def solver_name(route: str) -> str:
-    if route.startswith("fallback_best_local:"):
-        return route.split(":", 1)[1]
     return route
 
 

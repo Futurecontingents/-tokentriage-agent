@@ -37,6 +37,8 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-029 | done | P0 | Codex | Prepare v2 submission workflow and guarded benchmark scripts | MIT license, submission checklist/security workflow, leaderboard baseline, Fireworks tiny benchmark dry-run script, Gemma ablation plan, Docker local-model image workflow, and v2 research draft exist. |
 | TASK-030 | todo | P0 | Codex | Build and stress v2 local-model Docker image | Build `futurecontingents/tokentriage-agent:v2-localmodel` with exactly one Phi GGUF, run hard-32 under 4GB/2 vCPU, and record image size plus accuracy/latency. |
 | TASK-031 | todo | P0 | Codex | Run budget-guarded Fireworks tiny benchmark | With `RUN_REAL_FIREWORKS_BENCH=1`, benchmark allowed Gemma/strong/first models on hard-16 with max 24 calls, 5000 tokens, and 1 USD estimated budget. |
+| TASK-032 | done | P0 | Codex | Build V3 accuracy-single baseline | `ACCURACY_MODE=true` uses only the formal deterministic whitelist or a validated Fireworks answer; local/Gemma paths are disabled, retries are bounded to two, diagnostics are separate, and the V3 reports/tests document the uncredentialed validation state. |
+| TASK-033 | done | P0 | Codex | Kimi truncation/contract experiment | Completed A0–A5 matrix selected A3: contract-native output with A1 budgets improved the frozen hard-12 result to 8/12 strict, 9/12 contract-valid, and 3/12 truncated; A4 removed truncation but regressed strict accuracy. |
 
 ## Backlog notes
 

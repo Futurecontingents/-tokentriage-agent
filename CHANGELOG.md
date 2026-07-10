@@ -4,6 +4,24 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added a direct Kimi truncation experiment interface with opt-in token,
+  prompt, response-mode, and reasoning controls; isolated sanitized per-variant
+  artifacts now record provider finish reasons, usage, parse, contract, and
+  strict-validation telemetry. The selected V3 A1 cap defaults raise completion
+  limits without enabling a local model, ensemble, judge, or extra model. The
+  completed matrix selected contract-native response mode with the A1 budget
+  profile, baseline prompting, and default reasoning.
+
+- Added the V3 accuracy-single route behind `ACCURACY_MODE=true`: proof-backed
+  deterministic answers only, ranked allowlisted Fireworks selection, bounded
+  retry/format repair, conservative response parsing, contract validation, and
+  sanitized diagnostics outside the public output.
+- Disabled local-model and Gemma execution in the primary Docker image; retained
+  their existing code only for explicit non-primary experiments.
+- Added canonical category aliases, model-aware cache identity, atomic public
+  result writes, explicit remote-eval preflight, and a direct local-backend
+  reality-check script.
+
 - Added MIT licensing and v2 submission workflow docs, including checklist,
   security workflow, leaderboard baseline, Docker local-model image guide, Gemma
   ablation plan, and research draft.

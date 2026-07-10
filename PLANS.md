@@ -2,6 +2,81 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260710-kimi-truncation-contract-experiment
+
+### Goal
+Use the frozen 12-task hard suite to determine whether Kimi K2P6's V3 failures
+come from completion caps, final-only prompting, response-mode incompatibility,
+or model quality; apply only the best measured single-model configuration.
+
+### Constraints
+- Keep the V3 router architecture, expected answers, and public output schema unchanged.
+- Use only `accounts/fireworks/models/kimi-k2p6` from the current allowlist.
+- Preserve A0 and write every real variant to its own ignored artifact directory.
+- No ensemble, judge, local model, adaptive sampling, push, or submission.
+
+### Steps
+1. Add experiment-only request controls and raw sanitized telemetry to the direct-provider benchmark.
+2. Run A1–A4 on the same 12 tasks; run A5 only if budgeting is material.
+3. Compare strict correctness, validation, truncation, reliability, latency, and task-level recovery.
+4. Apply only the winning measured provider configuration, then test, build a new tag, and run one remote smoke.
+
+### Risks
+- The one-model allowlist prevents a model-quality comparison.
+- The hard 12-task suite is too small to estimate hidden leaderboard accuracy.
+- Increased budgets can remove truncation without improving correctness.
+
+### Result
+The direct benchmark scaffold, isolated artifacts, telemetry, partial-run
+persistence, tests, and A0–A5 comparison are complete. A3 (A1 budgets,
+baseline prompt, contract-native response mode, default reasoning) won at 8/12
+strict, 9/12 contract-valid, and 3/12 truncated. The final linux/amd64 image
+and remote smoke passed; no commit, push, or submission was made.
+
+
+## EP-20260710-v3-accuracy-single
+
+### Goal
+Replace the submission path with an accuracy-first, single-Fireworks-model
+baseline: only proof-backed deterministic answers may bypass Fireworks; all
+remote answers must parse and pass a structural contract validator before being
+returned or cached.
+
+### Constraints
+- Keep `/input/tasks.json` to `/output/results.json` and public rows limited to
+  `task_id` and `answer`.
+- Do not use local-model drafting, Gemma judging, ensembles, adaptive sampling,
+  Docker pushes, leaderboard submissions, or live Fireworks calls.
+- Preserve the existing local-model code only behind explicit non-primary flags.
+- Do not commit generated artifacts, model weights, or credentials.
+
+### Steps
+1. Audit tracked model source, fallback paths, provider error handling, eval
+   mode handling, reports, Docker configuration, and tests.
+2. Add canonical category aliases, answer-contract inference, conservative
+   response parsing, structural validation/repair, sanitized diagnostics, and a
+   proof-backed deterministic whitelist.
+3. Route `ACCURACY_MODE=true` through at most two validated Fireworks attempts;
+   reject invalid candidates and cache only accepted final answers.
+4. Make model selection ranking/allowlist enforcement and eval remote state
+   explicit; add direct-provider and backend-only benchmark support.
+5. Update documentation, reports, task status, changelog, and regression tests;
+   run pytest, Ruff, evals, and an unpushed linux/amd64 Docker build/smoke.
+
+### Risks
+- No real Fireworks calls are authorized in this pass, so provider reachability
+  and model ranking remain unverified runtime configuration.
+- Docker availability and linux/amd64 emulation may be absent locally; record
+  any inability transparently rather than masking it.
+
+### Result
+Completed without a commit. Added the strict accuracy route, parser/validator,
+sanitized diagnostics, bounded provider retries, model allowlist/ranking,
+explicit eval preflight, direct benchmark changes, and backend reality check.
+Mocked tests passed; the no-secret Linux Docker build/smoke passed; no Fireworks
+call, Docker push, or leaderboard submission occurred.
+
+
 ## ExecPlan template
 
 ```md

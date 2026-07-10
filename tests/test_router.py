@@ -122,7 +122,7 @@ def test_invalid_remote_answer_is_not_returned_or_cached():
     assert remote.calls == 2
     assert result.route == "no_answer"
     assert result.answer == ""
-    assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task))) is None
+    assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
 
 
 def test_transient_failure_retries_once_then_accepts_valid_remote():

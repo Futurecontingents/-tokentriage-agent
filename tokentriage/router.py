@@ -11,10 +11,22 @@ from tokentriage.features import classify_task
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.local_solvers.deterministic import solve_safe_deterministic
 from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
+from tokentriage.prompts.specialists import (
+    N0_SPECIALIST_PROMPT_VERSION,
+    apply_specialist_contract,
+    classify_specialist_category,
+)
 from tokentriage.providers import FireworksProvider, RemoteFailure
 from tokentriage.risk import RiskAssessment, assess_task_risk
 from tokentriage.route_policy import accepts_candidate
 from tokentriage.schemas import CandidateAnswer, Result, Task, VerificationResult
+from tokentriage.semantic import SemanticToolResult
+from tokentriage.semantic_ner import (
+    SEMANTIC_NER_VERIFIER_VERSION,
+    SEMANTIC_NER_VERSION,
+    analyze_ner_task,
+    verify_ner_answer,
+)
 from tokentriage.verifier import verify_candidate
 
 
@@ -41,33 +53,43 @@ class TokenEfficientRouter:
         started = perf_counter()
         active_mode = mode or self.settings.run_mode
         task.task_type = classify_task(task)
+        semantic = analyze_ner_task(task) if self.settings.enable_semantic_ner else None
+        semantic_bypass = self._semantic_exact_bypass(task, active_mode, semantic)
+        if semantic_bypass is not None:
+            semantic_bypass.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
+            write_diagnostic(self.settings.diagnostics_path, task, semantic_bypass)
+            return semantic_bypass
         if self.settings.accuracy_mode:
-            result = self._solve_accuracy(task, active_mode)
+            result = self._solve_accuracy(task, active_mode, semantic)
         elif active_mode == "remote_all":
             result = self._remote_with_validation(
-                task, active_mode, infer_answer_contract(task), self._metadata(task, active_mode)
+                task, active_mode, self._answer_contract(task), self._metadata(task, active_mode), semantic
             )
         else:
-            result = self._solve_legacy_without_rejected_fallback(task, active_mode)
+            result = self._solve_legacy_without_rejected_fallback(task, active_mode, semantic)
+        if semantic is not None:
+            result.metadata.setdefault("semantic_ner", semantic.diagnostic_metadata())
         result.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
         write_diagnostic(self.settings.diagnostics_path, task, result)
         return result
 
-    def _solve_accuracy(self, task: Task, mode: RunMode) -> Result:
-        contract = infer_answer_contract(task)
+    def _solve_accuracy(
+        self, task: Task, mode: RunMode, semantic: SemanticToolResult | None = None
+    ) -> Result:
+        contract = self._answer_contract(task)
         metadata = self._metadata(task, mode, contract)
         if mode == "remote_all":
-            return self._remote_with_validation(task, mode, contract, metadata)
+            return self._remote_with_validation(task, mode, contract, metadata, semantic)
 
         cached = self._accepted_cache_get(task, contract)
         if cached:
-            verification = verify_candidate(task, cached)
+            verification = verify_candidate(task, cached, contract)
             return self._result(task, cached, "cache", verification, metadata)
 
         deterministic = solve_safe_deterministic(task, contract)
         metadata["deterministic_solver_attempted"] = deterministic is not None
         if deterministic:
-            verification = self._record_attempt(task, deterministic, metadata)
+            verification = self._record_attempt(task, deterministic, metadata, contract)
             proof = bool(deterministic.metadata.get("safe_proof")) and bool(
                 deterministic.metadata.get("entire_input_consumed")
             )
@@ -82,19 +104,23 @@ class TokenEfficientRouter:
 
         if mode == "local_only":
             return self._empty_result(task, metadata, "no_valid_safe_deterministic_answer")
-        return self._remote_with_validation(task, mode, contract, metadata)
+        return self._remote_with_validation(task, mode, contract, metadata, semantic)
 
-    def _solve_legacy_without_rejected_fallback(self, task: Task, mode: RunMode) -> Result:
+    def _solve_legacy_without_rejected_fallback(
+        self, task: Task, mode: RunMode, semantic: SemanticToolResult | None = None
+    ) -> Result:
         risk = assess_task_risk(task, task.task_type)
-        contract = infer_answer_contract(task)
+        contract = self._answer_contract(task)
         metadata = self._metadata(task, mode, contract, risk)
         cached = self._accepted_cache_get(task, contract)
         if cached:
-            return self._result(task, cached, "cache", verify_candidate(task, cached), metadata)
+            return self._result(
+                task, cached, "cache", verify_candidate(task, cached, contract), metadata
+            )
 
         candidate = solve_deterministic(task)
         if candidate:
-            verification = self._record_attempt(task, candidate, metadata)
+            verification = self._record_attempt(task, candidate, metadata, contract)
             if risk.allow_deterministic and accepts_candidate(
                 task.task_type, candidate, verification, self.settings.route_policy
             ):
@@ -104,7 +130,7 @@ class TokenEfficientRouter:
 
         if mode == "local_only":
             return self._empty_result(task, metadata, "local_candidate_rejected")
-        return self._remote_with_validation(task, mode, contract, metadata)
+        return self._remote_with_validation(task, mode, contract, metadata, semantic)
 
     def _remote_with_validation(
         self,
@@ -112,6 +138,7 @@ class TokenEfficientRouter:
         mode: RunMode,
         contract: AnswerContract,
         metadata: dict[str, object],
+        semantic: SemanticToolResult | None = None,
     ) -> Result:
         if not self.settings.allow_remote:
             metadata["fallback_reason"] = "remote_disabled"
@@ -122,7 +149,18 @@ class TokenEfficientRouter:
             try:
                 remote = self.remote_provider.solve(retry_task)
                 self.usage.record_remote_call(task.prompt, remote.answer)
-                verification = verify_candidate(task, remote)
+                verification = verify_candidate(task, remote, contract)
+                semantic_feedback = ""
+                if semantic is not None and semantic.recognized and semantic.supported:
+                    semantic_verification = verify_ner_answer(task, remote.answer, semantic)
+                    metadata["semantic_ner_verification"] = semantic_verification.diagnostic_metadata()
+                    if not semantic_verification.verified:
+                        semantic_feedback = "; ".join(semantic_verification.failure_reasons)
+                        verification = VerificationResult(
+                            0.0,
+                            False,
+                            [f"semantic_ner:{reason}" for reason in semantic_verification.failure_reasons],
+                        )
                 raw_diagnostics = remote.metadata.get("remote_diagnostics", {})
                 provider_diagnostics = raw_diagnostics if isinstance(raw_diagnostics, dict) else {}
                 finish_reason = str(provider_diagnostics.get("finish_reason", "")).lower()
@@ -148,6 +186,23 @@ class TokenEfficientRouter:
                         "remote_usage": remote.metadata.get("usage", {}),
                         "parse_method": record["parse_method"],
                         "parse_error": record["parse_error"],
+                        "specialist_category": remote.metadata.get(
+                            "specialist_category", metadata.get("specialist_category", "unknown")
+                        ),
+                        "specialist_confidence": remote.metadata.get(
+                            "specialist_confidence", metadata.get("specialist_confidence", 0.0)
+                        ),
+                        "specialist_reason": remote.metadata.get(
+                            "specialist_reason", metadata.get("specialist_reason", "")
+                        ),
+                        "specialist_prompt_applied": remote.metadata.get(
+                            "specialist_prompt_applied",
+                            metadata.get("specialist_prompt_applied", False),
+                        ),
+                        "specialist_prompt_version": remote.metadata.get(
+                            "specialist_prompt_version",
+                            metadata.get("specialist_prompt_version", "generic"),
+                        ),
                     }
                 )
                 if verification.is_valid:
@@ -165,6 +220,7 @@ class TokenEfficientRouter:
                     contract,
                     str(provider_diagnostics.get("raw_response", "")),
                     "; ".join(verification.reasons),
+                    semantic_feedback=semantic_feedback,
                 )
             except RemoteFailure as exc:
                 attempts.append(
@@ -214,21 +270,70 @@ class TokenEfficientRouter:
     def _accepted_cache_get(self, task: Task, contract: AnswerContract) -> CandidateAnswer | None:
         if self.settings.disable_cache:
             return None
-        candidate = self.cache.get(task, identity=self._cache_identity(contract))
+        candidate = self.cache.get(task, identity=self._cache_identity(contract, task))
         if candidate is None:
             return None
-        return candidate if verify_candidate(task, candidate).is_valid else None
+        return candidate if verify_candidate(task, candidate, contract).is_valid else None
 
     def _cache_accepted(
         self, task: Task, candidate: CandidateAnswer, contract: AnswerContract
     ) -> None:
         if self.settings.disable_cache:
             return
-        if verify_candidate(task, candidate).is_valid:
-            self.cache.set(task, candidate, identity=self._cache_identity(contract))
+        if verify_candidate(task, candidate, contract).is_valid:
+            self.cache.set(task, candidate, identity=self._cache_identity(contract, task))
 
-    def _cache_identity(self, contract: AnswerContract) -> str:
-        return f"accuracy={self.settings.accuracy_mode}|model={self.settings.remote_model_name}|contract={contract.kind}"
+    def _cache_identity(self, contract: AnswerContract, task: Task | None = None) -> str:
+        specialist = classify_specialist_category(task) if task is not None else None
+        specialist_applied = bool(
+            self.settings.enable_category_prompts and specialist and specialist.specialized
+        )
+        specialist_category = specialist.category if specialist_applied and specialist else "generic"
+        prompt_version = N0_SPECIALIST_PROMPT_VERSION if specialist_applied else "generic"
+        return (
+            f"accuracy={self.settings.accuracy_mode}"
+            f"|model={self.settings.remote_model_name}"
+            f"|contract={contract.kind}"
+            f"|prompt_style={self.settings.fireworks_prompt_style}"
+            f"|response_mode={self.settings.fireworks_response_mode}"
+            f"|reasoning_mode={self.settings.fireworks_reasoning_mode}"
+            f"|specialist={specialist_category}"
+            f"|prompt_version={prompt_version}"
+            f"|semantic_ner={self.settings.enable_semantic_ner}"
+            f"|semantic_ner_version={SEMANTIC_NER_VERSION}"
+            f"|semantic_ner_verifier={SEMANTIC_NER_VERIFIER_VERSION}"
+        )
+
+    def _semantic_exact_bypass(
+        self, task: Task, mode: RunMode, semantic: SemanticToolResult | None
+    ) -> Result | None:
+        if (
+            semantic is None
+            or not semantic.recognized
+            or not semantic.supported
+            or not semantic.verified
+            or semantic.candidate_answer is None
+        ):
+            return None
+        contract = self._answer_contract(task)
+        candidate = CandidateAnswer(
+            answer=semantic.candidate_answer,
+            confidence=semantic.confidence,
+            source=semantic.route_name,
+            rationale="exact source-span semantic proof",
+            metadata={
+                "safe_proof": True,
+                "entire_input_consumed": True,
+                "semantic_ner_version": SEMANTIC_NER_VERSION,
+            },
+        )
+        verification = verify_candidate(task, candidate, contract)
+        if not verification.is_valid:
+            return None
+        metadata = self._metadata(task, mode, contract)
+        metadata["semantic_ner"] = semantic.diagnostic_metadata()
+        self._cache_accepted(task, candidate, contract)
+        return self._result(task, candidate, semantic.route_name, verification, metadata)
 
     def _metadata(
         self,
@@ -237,13 +342,22 @@ class TokenEfficientRouter:
         contract: AnswerContract | None = None,
         risk: RiskAssessment | None = None,
     ) -> dict[str, object]:
-        active_contract = contract or infer_answer_contract(task)
+        active_contract = contract or self._answer_contract(task)
+        specialist = classify_specialist_category(task)
+        specialist_applied = self.settings.enable_category_prompts and specialist.specialized
         return {
             "task_type": task.task_type,
             "mode": mode,
             "accuracy_mode": self.settings.accuracy_mode,
             "answer_contract": active_contract.kind,
             "answer_contract_source": active_contract.source,
+            "specialist_category": specialist.category,
+            "specialist_confidence": specialist.confidence,
+            "specialist_reason": specialist.reason,
+            "specialist_prompt_applied": specialist_applied,
+            "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
+            if specialist_applied
+            else "generic",
             "remote_configured": self.settings.remote_enabled,
             "local_model_role": self.settings.local_model_role,
             "local_llm_skipped": "accuracy_mode_disabled" if self.settings.accuracy_mode else "",
@@ -252,11 +366,14 @@ class TokenEfficientRouter:
             "attempts": [],
         }
 
-    @staticmethod
     def _record_attempt(
-        task: Task, candidate: CandidateAnswer, metadata: dict[str, object]
+        self,
+        task: Task,
+        candidate: CandidateAnswer,
+        metadata: dict[str, object],
+        contract: AnswerContract,
     ) -> VerificationResult:
-        verification = verify_candidate(task, candidate)
+        verification = verify_candidate(task, candidate, contract)
         attempts = metadata.setdefault("attempts", [])
         if isinstance(attempts, list):
             attempts.append(
@@ -284,16 +401,29 @@ class TokenEfficientRouter:
         self, task: Task, metadata: dict[str, object], reason: str, route: str = "no_answer"
     ) -> Result:
         metadata["verification_reasons"] = [reason]
-        return Result(task.id, _empty_answer(infer_answer_contract(task)), route, 0.0, metadata)
+        return Result(task.id, _empty_answer(self._answer_contract(task)), route, 0.0, metadata)
+
+    def _answer_contract(self, task: Task) -> AnswerContract:
+        contract = infer_answer_contract(task)
+        if not self.settings.enable_category_prompts:
+            return contract
+        specialist = classify_specialist_category(task)
+        return apply_specialist_contract(specialist, contract) if specialist.specialized else contract
 
 
-def _repair_task(task: Task, contract: AnswerContract, response: str, error: str) -> Task:
+def _repair_task(
+    task: Task, contract: AnswerContract, response: str, error: str, *, semantic_feedback: str = ""
+) -> Task:
+    semantic_line = (
+        f"Semantic NER verification failures: {semantic_feedback}\n" if semantic_feedback else ""
+    )
     prompt = (
         "The previous response did not satisfy the required output contract.\n"
         f"Original task:\n{task.prompt}\n"
         f"Required output contract:\n{contract.describe()}\n"
         f"Previous response:\n{response}\n"
         f"Validation error:\n{error}\n"
+        f"{semantic_line}"
         "Return only a corrected final answer in the required format. Do not include explanation or Markdown."
     )
     return Task(

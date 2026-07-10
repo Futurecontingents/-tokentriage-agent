@@ -1,0 +1,27 @@
+{
+  "manifest": {
+    "name": "semantic_ner_validation",
+    "split": "validation",
+    "creation_method": "16 manually authored and reviewed cases, source/entity and template-family disjoint from development",
+    "leakage_control": "Evaluator-only expected_answer fields; production code does not import this directory.",
+    "grader": "exact ordered entity-list comparison plus semantic NER evidence checks"
+  },
+  "tasks": [
+    {"task_id": "ner-val-01", "template_family": "val_incident_escalation", "prompt": "Identify emails as a JSON array.\nText: Escalate through nora.bell@cobalt.example before ops@cobalt.example replies.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["nora.bell@cobalt.example", "ops@cobalt.example"]},
+    {"task_id": "ner-val-02", "template_family": "val_navigation_reference", "prompt": "List URLs as a JSON array.\nSource: Start at https://atlas.example.org/intro; troubleshooting is at https://atlas.example.org/fixes.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["https://atlas.example.org/intro", "https://atlas.example.org/fixes"]},
+    {"task_id": "ner-val-03", "template_family": "val_vendor_call_sheet", "prompt": "Extract phone numbers as a JSON array.\nPassage: Vendor support is 718-555-0162 and the overnight desk is 718-555-0110.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["718-555-0162", "718-555-0110"]},
+    {"task_id": "ner-val-04", "template_family": "val_deployment_window", "prompt": "Return dates as a JSON array.\nInput: Deploy on 2032-09-06, then verify again on 2032-09-13.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["2032-09-06", "2032-09-13"]},
+    {"task_id": "ner-val-05", "template_family": "val_archive_letter", "prompt": "Find dates as a JSON array.\nText: The archive was sealed October 2, 2033 and reopened November 19, 2033.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["October 2, 2033", "November 19, 2033"]},
+    {"task_id": "ner-val-06", "template_family": "val_latency_review", "prompt": "Extract percentages as a JSON array.\nSource: Median latency fell 18% while cache hits rose 4.5%.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["18%", "4.5%"]},
+    {"task_id": "ner-val-07", "template_family": "val_procurement_entry", "prompt": "List monetary amounts as a JSON array.\nText: The license is £75.00 and customs adds 19.50 EUR.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["£75.00", "19.50 EUR"]},
+    {"task_id": "ner-val-08", "template_family": "val_observability_clock", "prompt": "Identify times as a JSON array.\nPassage: Sampling occurred at 06:40 AM, followed by 13:20.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["06:40 AM", "13:20"]},
+    {"task_id": "ner-val-09", "template_family": "val_dual_channel_alert", "prompt": "Return emails and URLs as a JSON array.\nText: Read https://alerts.slate.example/runbook and notify oncall@slate.example.", "recognition_expected": true, "supported_expected": true, "expected_answer": ["https://alerts.slate.example/runbook", "oncall@slate.example"]},
+    {"task_id": "ner-val-10", "template_family": "val_structured_date_span", "prompt": "Return a JSON array with text, start, end, and type for all dates.\nText: Freeze begins 2034-02-10.", "recognition_expected": true, "supported_expected": true, "expected_answer": [{"text": "2034-02-10", "start": 14, "end": 24, "type": "date"}]},
+    {"task_id": "ner-val-11", "template_family": "val_empty_url_policy", "prompt": "Extract URLs as a JSON array.\nSource: The printed handbook has no web link.", "recognition_expected": true, "supported_expected": true, "expected_answer": []},
+    {"task_id": "ner-val-12", "template_family": "val_location_request", "prompt": "List locations as a JSON array.\nText: The team moved from Tallinn to Valparaíso.", "recognition_expected": true, "supported_expected": false, "expected_answer": null},
+    {"task_id": "ner-val-13", "template_family": "val_person_and_org_request", "prompt": "Extract people and organizations as a JSON array.\nSource: Leila Nordin joined Aurora Systems Ltd.", "recognition_expected": true, "supported_expected": false, "expected_answer": null},
+    {"task_id": "ner-val-14", "template_family": "val_source_ambiguity", "prompt": "Identify dates as a JSON array. The release is 2035-01-05.", "recognition_expected": true, "supported_expected": false, "expected_answer": null},
+    {"task_id": "ner-val-15", "template_family": "val_table_extraction", "prompt": "Extract the table headers as a JSON array.\nText: Quarter | Revenue | Margin", "recognition_expected": false, "supported_expected": false, "expected_answer": null},
+    {"task_id": "ner-val-16", "template_family": "val_plain_question", "prompt": "Which message arrived first?\nText: The first memo preceded the second.", "recognition_expected": false, "supported_expected": false, "expected_answer": null}
+  ]
+}

@@ -15,6 +15,101 @@ default/reasoning, `1536` code, and `512` structured/summarization. Keep
 `FIREWORKS_REASONING_MODE=default` unless running a separately recorded direct
 provider experiment.
 
+## N0 paired specialist validation
+
+N0 is implemented but disabled by default. Use a frozen external validation set
+that contains evaluator-only expected answers and is not imported by production
+code. Run the generic and specialist variants against the same file with cache
+disabled. These commands make live Fireworks calls and therefore require
+separate user authorization before execution.
+
+```bash
+export N0_VALIDATION_PATH=/absolute/path/to/frozen-n0-validation.json
+
+ACCURACY_MODE=true DISABLE_CACHE=true \
+ENABLE_CATEGORY_PROMPTS=false \
+ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6 \
+FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6 \
+FIREWORKS_PROMPT_STYLE=baseline \
+FIREWORKS_RESPONSE_MODE=contract_native \
+FIREWORKS_REASONING_MODE=default \
+python -m tokentriage.eval.run_eval \
+  --input "$N0_VALIDATION_PATH" --mode remote_all \
+  --metrics-output output/n0/generic-metrics.json \
+  --decision-log-output output/n0/generic-decisions.jsonl \
+  --failure-report-output output/n0/generic-failures.json \
+  --calibration-output output/n0/generic-calibration.json
+
+ACCURACY_MODE=true DISABLE_CACHE=true \
+ENABLE_CATEGORY_PROMPTS=true \
+ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6 \
+FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6 \
+FIREWORKS_PROMPT_STYLE=baseline \
+FIREWORKS_RESPONSE_MODE=contract_native \
+FIREWORKS_REASONING_MODE=default \
+python -m tokentriage.eval.run_eval \
+  --input "$N0_VALIDATION_PATH" --mode remote_all \
+  --metrics-output output/n0/specialist-metrics.json \
+  --decision-log-output output/n0/specialist-decisions.jsonl \
+  --failure-report-output output/n0/specialist-failures.json \
+  --calibration-output output/n0/specialist-calibration.json
+```
+
+Evaluate the promotion gate from the two failure reports:
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+
+generic = json.loads(Path("output/n0/generic-failures.json").read_text())
+specialist = json.loads(Path("output/n0/specialist-failures.json").read_text())
+generic_wrong = set(generic["incorrect_task_ids"])
+specialist_wrong = set(specialist["incorrect_task_ids"])
+wrong_to_correct = sorted(generic_wrong - specialist_wrong)
+correct_to_wrong = sorted(specialist_wrong - generic_wrong)
+categories = set(generic["task_type_breakdown"]) | set(specialist["task_type_breakdown"])
+category_delta = {
+    category: specialist["task_type_breakdown"].get(category, {}).get("correct", 0)
+    - generic["task_type_breakdown"].get(category, {}).get("correct", 0)
+    for category in sorted(categories)
+}
+net_gain = len(wrong_to_correct) - len(correct_to_wrong)
+print(json.dumps({
+    "wrong_to_correct": wrong_to_correct,
+    "correct_to_wrong": correct_to_wrong,
+    "category_correct_delta": category_delta,
+    "net_gain": net_gain,
+}, indent=2))
+if net_gain < 2 or any(delta < 0 for delta in category_delta.values()):
+    raise SystemExit("N0 promotion gate failed")
+PY
+```
+
+Passing this mechanical check is necessary but not sufficient: inspect the
+sanitized decisions and confirm that no gain comes from leakage, malformed
+contracts, or duplicated template families before enabling N0 by default.
+
+## Semantic NER source-span offline evaluation
+
+The exact semantic NER component is disabled unless `ENABLE_SEMANTIC_NER=true`.
+Run its evaluator offline; expected answers remain in evaluator-only fixture
+records and are never supplied to the production router:
+
+```bash
+.venv/bin/python scripts/evaluate_semantic_ner.py \
+  --input benchmarks/semantic_ner/development.json \
+  --output output/semantic_ner/development.json
+.venv/bin/python scripts/evaluate_semantic_ner.py \
+  --input benchmarks/semantic_ner/validation.json \
+  --output output/semantic_ner/validation.json
+```
+
+Do not run a credentialed paired test from these visible fixtures. An
+independent owner must create and keep the sealed final outside the workspace,
+following `benchmarks/semantic_ner/SEALED_FINAL_OWNER_TEMPLATE.md`, then provide
+only aggregate results for a separately authorized A/B decision.
+
 ## Local setup
 
 ```bash

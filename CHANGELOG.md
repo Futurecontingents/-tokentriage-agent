@@ -4,6 +4,18 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added an opt-in exact source-span semantic NER bypass/verifier for explicit,
+  source-delimited JSON-array extraction requests. It is standard-library-only,
+  records semantic provenance separately, and remains disabled pending an
+  authorized paired gate and sealed evaluation.
+
+- Added an opt-in N0 prompt-only specialist layer for the eight public semantic
+  categories. It uses short category-native Kimi instructions, falls back to the
+  generic prompt on ambiguity, records sanitized prompt provenance separately,
+  and includes model/category/prompt version in cache identity. The authorized
+  44-task Kimi A/B had a net strict gain of zero (`N0_GATE_FAILED`), so it
+  remains disabled by default.
+
 - Added V4 benchmark-integrity fixtures, direct chat-template local-GGUF
   telemetry, and opt-in direct Fireworks sampling temperature. The V4 research
   reports record that final-only/no-reasoning removes Kimi truncation, but the

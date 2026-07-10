@@ -1,5 +1,60 @@
 # Architecture
 
+## N0 specialist-prompt candidate
+
+The first staged N8 component is implemented behind
+`ENABLE_CATEGORY_PROMPTS=true` and is not a production default:
+
+```text
+prompt-only semantic classification
+-> exactly one high-confidence public category: add versioned specialist instruction
+-> ambiguous or unsupported: retain generic Kimi prompt
+-> infer category-native answer contract
+-> existing validated Fireworks route
+```
+
+The eight specialist categories are factual QA, math, sentiment, summarization,
+NER, code debugging, logic, and code generation. JSON and formatting words affect
+the answer contract but never select a semantic specialist. The classifier does
+not require input labels. It ignores them for specialist selection so evaluation
+can pass only `task_id` and `prompt`.
+
+`tokentriage/prompts/specialists.py` owns the prompt-only classifier, prompt
+version, and short category-native instructions. Ambiguity is proof that the
+specialist is unsafe, so the provider uses the unchanged generic prompt. Cache
+identity includes the selected model, answer contract, prompt/response/reasoning
+modes, specialist category, and prompt version. Diagnostics record selection and
+application separately; public rows remain only `task_id` and `answer`.
+
+N0 is gated: it stays disabled until a frozen paired validation shows at least
+two net additional correct tasks without a category regression. The authorized
+44-task frozen Kimi A/B recorded a net strict gain of zero, so
+`N0_GATE_FAILED`; the default remains disabled. See
+`reports/N0_SPECIALIST_AB_EVALUATION.md`.
+
+## Semantic NER source-span candidate
+
+`ENABLE_SEMANTIC_NER=true` activates a separate, disabled-by-default semantic
+component; it neither needs nor changes N0 category prompting. Its narrow route
+is:
+
+```text
+explicit source-delimited NER request
+-> high-precision type/schema recognizer
+-> exact source-span extraction with offsets
+-> complete ordered semantic verification
+-> accept only an exact verified candidate
+-> otherwise generic Kimi fallback and, when supported, one concrete semantic repair
+```
+
+The first version supports emails, URLs, phone numbers, dates, times, money,
+and percentages in explicit JSON-array contracts. It records source offsets and
+types as internal evidence, but diagnostics omit source entity text and public
+rows remain only `task_id` and `answer`. Generic named entities, people,
+organizations, locations, unsupported schemas, and undelimited sources are not
+locally accepted. Cache identity includes enabled state plus semantic tool and
+verifier versions. See `reports/SEMANTIC_NER_SOURCE_SPANS_IMPLEMENTATION.md`.
+
 ## V3 primary accuracy path
 
 When `ACCURACY_MODE=true` (the production Docker default), TokenTriage does not
@@ -98,6 +153,7 @@ the benchmark alone may vary them until a separately measured winner is selected
 |---|---|
 | `tokentriage/io_contract.py` | Read official `task_id`/`prompt` tasks from JSON, normalize supported local aliases, write `task_id`/`answer` result JSON. |
 | `tokentriage/features.py` | Extract prompt features and infer task type. |
+| `tokentriage/prompts/specialists.py` | Infer an opt-in prompt-only semantic specialist and provide versioned category-native instructions. |
 | `tokentriage/risk.py` | Assign safe/medium/high risk, reasons, and local/remote preferences. |
 | `tokentriage/router.py` | Own all routing and escalation decisions. |
 | `tokentriage/local_solvers/*` | Return local candidate answers without remote calls. |

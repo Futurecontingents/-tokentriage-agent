@@ -2,6 +2,146 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-semantic-ner-source-spans
+
+### Goal
+Implement one opt-in, source-grounded semantic NER component that can accept a
+local answer only when every requested entity is exactly extracted from the
+source and independently verified. Keep `ENABLE_CATEGORY_PROMPTS=false`; do
+not tune N0 or use the frozen N0 answers.
+
+### Selection
+`SELECTED_COMPONENT=semantic_ner_source_spans`
+`SELECTION_CONFIDENCE=high`
+`WHY_THIS_COMPONENT=NER is the largest objectively checkable measured gap: 0/10
+on hard-80 and 0/2 on the credentialed hard-16 control, while source text,
+offsets, ordering, and high-precision entity families can be verified without a
+hosted model.`
+
+### Constraints
+- One semantic component only; standard library only; disable it by default.
+- Never make a provider call from the component and never import benchmark
+  validators or expected answers into production code.
+- Accept a local bypass only for a high-precision, complete, source-grounded
+  family; unsupported or ambiguous tasks fall through to generic Kimi.
+- Cache identity and diagnostics must carry component/verifier provenance.
+- Build development and validation fixtures with disjoint source/entity and
+  template families; do not inspect or claim a sealed final result.
+- No real Fireworks evaluation, commit, push, Docker build, or submission in
+  this task without a fresh explicit authorization.
+
+### Implementation map
+- `tokentriage/semantic.py`: typed no-side-effect semantic-tool result.
+- `tokentriage/semantic_ner.py`: prompt recognizer, source spans, exact local
+  candidates, candidate verification, and targeted failure evidence.
+- `tokentriage/config.py`, `tokentriage/router.py`, `tokentriage/diagnostics.py`:
+  disabled-by-default gate, route integration, cache identity, and diagnostics.
+- `benchmarks/semantic_ner/`: manually reviewed development/validation manifests
+  and an owner-only sealed-final specification.
+- `scripts/evaluate_semantic_ner.py`, `tests/test_semantic_ner.py`: evaluator-only
+  coverage and regression tests.
+
+### Validation
+1. Unit-test recognition, exact spans, source order, offsets, completeness,
+   ambiguity/unsupported fallthrough, disabled state, cache identity, and no
+   provider access.
+2. Run the development and validation evaluator; require zero observed semantic
+   false accepts for a local bypass.
+3. Run full pytest, changed-path Ruff, diff checks, no-network eval, public
+   output smoke, and RSS/runtime measurement.
+4. Document an owner-run sealed procedure only; do not claim paired or sealed
+   performance from this pass.
+
+### Risks
+- Regex/source evidence can prove selected entity families, not complete general
+  NER semantics. Conservative unsupported outcomes are expected and preferred.
+- Existing hard fixtures are stress evidence, not a valid sealed evaluation.
+- No fresh authorization covers a new credentialed paired Fireworks A/B.
+
+### Result
+Implemented `semantic_ner_source_spans` behind `ENABLE_SEMANTIC_NER=false`.
+The manual 24-task development manifest
+(`1a2dfe5901a13ef95e27461c86f7a0c0f768ad1de2a56ca2a055e6a85472bae0`) passed
+17/17 supported strict cases; the disjoint 16-task validation manifest
+(`fd61d0d6de5e1e17da7aec3bcb64f5e956b54e678dfdecfd5c08d44cb7b12490`) passed
+11/11. Both had recognition precision/recall 1.00 and zero observed semantic
+false accepts. Full regression passed 173 tests, changed-path Ruff, diff checks,
+offline evaluator runs, and a no-network public-schema smoke at 36.6 MB maximum
+RSS. No sealed final or new authorized provider A/B exists, so the component
+remains opt-in and `SEMANTIC_COMPONENT_GATE_FAILED`.
+
+## EP-20260711-n8-n0-specialist-prompts
+
+### Goal
+Implement and validate only the first staged N8 component: an opt-in,
+prompt-only classifier for the eight public semantic categories and short,
+category-native Kimi instructions. Preserve generic Kimi as the default until
+an authorized paired validation shows at least two net additional correct tasks
+without a category regression.
+
+### Constraints
+- Work from clean `0347adb` in the isolated `codex/n8-specialist-tools` worktree;
+  do not touch or import the original dirty V5 worktree.
+- Make no live Fireworks call, Docker build/submission, commit, push, or PR.
+- Keep public output exactly `task_id` and `answer`.
+- Treat formatting/JSON as an answer contract, not a semantic specialist.
+- Ambiguous prompt-only classification must use the generic Kimi prompt.
+- Keep specialist prompts disabled by default until the N0 gate passes.
+- Stop after Phase 1 because live provider evaluation is not authorized.
+
+### Implementation map
+- `tokentriage/prompts/specialists.py`: prompt-only specialist selection,
+  prompt version, and category-native instructions.
+- `tokentriage/features.py`: eliminate `return`/`runner` substring classifier bugs.
+- `tokentriage/answer_contract.py`: explicit scalar contract for factual QA.
+- `tokentriage/providers/fireworks.py`: opt-in specialist prompt construction and
+  sanitized provenance.
+- `tokentriage/router.py`, `tokentriage/diagnostics.py`: prompt-version-aware
+  cache identity and separate diagnostics.
+- `tests/test_specialist_prompts.py`: eight-category, ambiguity, prompt,
+  provider-provenance, and cache-identity regressions.
+
+### Steps
+1. Record the clean baseline tests, no-network eval, CLI IO smoke, and RSS.
+2. Add prompt-only classification and centralized versioned specialist prompts.
+3. Keep ambiguous prompts generic and keep the feature disabled by default.
+4. Add provider/cache/diagnostic provenance without changing public output.
+5. Run targeted and full tests, Ruff, offline evals, IO smoke, RSS, and diff checks.
+6. Document the exact credentialed owner-run A/B command and stop at the N0 gate.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+.venv/bin/python -m ruff check .
+git diff --check
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
+  ACCURACY_MODE=true ALLOW_REMOTE=false \
+  .venv/bin/python -m tokentriage.eval.run_eval \
+  --input examples/tasks.json --mode local_only
+FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
+  ACCURACY_MODE=true ALLOW_REMOTE=false \
+  .venv/bin/python -m tokentriage.main \
+  --input examples/tasks.json --output /tmp/n8-n0-results.json --mode local_only --debug
+```
+
+### Baseline
+- Python 3.13.5 satisfies the Python 3.11+ project requirement.
+- Clean `0347adb`: 138/138 tests passed.
+- Accuracy-mode local-only `examples/tasks.json`: 1/6, zero remote calls; only
+  formal safe arithmetic is accepted, as designed.
+- CLI smoke: six ordered rows; peak RSS 36,634,624 bytes.
+
+### Result
+Phase 0 and the offline N0 implementation are complete. The authorized frozen
+44-task Kimi paired A/B then recorded 36/44 strict-correct for generic and N0,
+with one wrong-to-correct and one correct-to-wrong flip (net zero). Although N0
+used 1,422 fewer provider tokens, it did not meet the required `+2` strict-task
+gain; `N0_GATE_FAILED`. The feature remains opt-in and Phase 2 must not start.
+Final offline verification passed 158 tests, changed-path Ruff, diff checks,
+and a six-row public-schema smoke; peak RSS was 36,421,632 bytes and no remote
+call occurred. Repository-wide Ruff still reports 23 pre-existing findings
+outside this change. See `reports/N0_SPECIALIST_AB_EVALUATION.md`.
+
 ## EP-20260710-v4-maximum-accuracy-research
 
 ### Goal

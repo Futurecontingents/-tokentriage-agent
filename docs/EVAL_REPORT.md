@@ -2,6 +2,80 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## Semantic NER source-span offline validation — 2026-07-11
+
+The post-N0 selected component is an opt-in exact source-span NER tool, not a
+prompt suite or classifier iteration. It is standard-library-only and accepts a
+local answer only for explicit, source-delimited JSON-array requests where all
+requested emails, URLs, phone numbers, dates, times, money, or percentages are
+fully source-grounded and semantically verified. The tool made no provider call.
+
+Manual fixtures are template-family and source/entity disjoint: development has
+24 tasks (`1a2dfe5901a13ef95e27461c86f7a0c0f768ad1de2a56ca2a055e6a85472bae0`)
+and validation has 16 (`fd61d0d6de5e1e17da7aec3bcb64f5e956b54e678dfdecfd5c08d44cb7b12490`).
+Development passed 17/17 supported strict cases and validation 11/11; both had
+recognition precision/recall 1.00 and zero observed semantic false accepts or
+false rejects. Unsupported rates were 29.17% and 31.25%, respectively, by
+design. There is no visible sealed final and no fresh credentialed paired run,
+so `ENABLE_SEMANTIC_NER=false` remains the default. Full limits and owner-run
+procedure are in the semantic NER reports.
+
+## N0 specialist-prompt frozen paired A/B — 2026-07-11
+
+The authorized paired evaluation used the 44-task frozen
+`benchmarks/v4_holdout.json` with SHA-256
+`5b6f5d1a0d04d288617d48b5bf4b0a71f6bb684c5bd70a5fb59760a8ff93c6e6`.
+Expected-answer validators were evaluator-only and removed from every runtime
+task before the production router/provider call. Both sequential real runs used
+only `accounts/fireworks/models/kimi-k2p6`, cache disabled, the same budgets,
+response/reasoning modes, retry policy, and task order; the sole configuration
+difference was `ENABLE_CATEGORY_PROMPTS=false` versus `true`.
+
+Generic and N0 both reached 36/44 strict correct (81.82%), 36/44 contract-valid,
+and 36/44 nonempty. N0 made 52 Fireworks calls and used 20,073 total tokens,
+versus generic's 55 calls and 21,495 tokens, but token reduction is not a
+promotion criterion. There were no provider or parser failures. One
+wrong-to-correct flip and one correct-to-wrong flip produced a net strict gain
+of zero; every semantic-category aggregate was unchanged. The changed answers
+were prompt-only `unknown` summary cases, so no specialist instruction applied
+to either variant. `N0_GATE_FAILED`: leave the feature opt-in and do not start
+Phase 2. Full methodology, paired table, and limits are in
+`reports/N0_SPECIALIST_AB_EVALUATION.md`.
+
+## N0 specialist-prompt offline implementation — 2026-07-11
+
+The clean `0347adb` baseline passed 138/138 tests. With Fireworks variables
+explicitly blanked, `ACCURACY_MODE=true`, and `local_only`, the six-task fixture
+scored 1/6 with zero remote calls because only the formal safe arithmetic task
+bypasses remote in V3. The baseline CLI wrote six ordered public-compatible rows
+and peaked at 36,634,624 bytes RSS on macOS.
+
+The opt-in N0 implementation adds prompt-only classification for the eight
+public semantic categories, generic fallback on ambiguity, category-native
+instructions, specialist provenance, and model/category/prompt-version-aware
+cache identity. Targeted tests use mocked HTTP only and make no live provider
+request. `ENABLE_CATEGORY_PROMPTS=false` remains the default.
+
+An offline label-blind classifier audit matched all 36 category labels in
+`examples/tasks_hidden_style.json`. Against the coarse hard-80 labels it matched
+77/80 literally: two `unknown/mixed` records explicitly request summarization
+and were intentionally assigned the summary specialist, while one ordering
+logic prompt remained generic rather than being forced to the wrong specialist.
+This is routing-regression evidence only, not an answer-accuracy result.
+
+Before the authorized paired run recorded above, no N0 accuracy result existed.
+The gate required at least two net additional correct tasks and no category
+regression; the measured net gain of zero leaves later N8 phases gated.
+
+Final offline verification passed 158/158 tests and changed-path Ruff. The
+specialist-enabled, Fireworks-disabled local-only smoke preserved the 1/6 formal
+deterministic result and made zero remote calls. The non-debug CLI emitted six
+ordered rows with exactly `task_id` and `answer`, wrote specialist provenance to
+separate diagnostics, and peaked at 36,421,632 bytes RSS. Repository-wide Ruff
+continues to report 23 pre-existing findings in unrelated benchmark scripts,
+legacy tests, `tokentriage/models/__init__.py`, and `route_policy.py`; they were
+not widened into this task.
+
 ## V3 accuracy-single implementation check — 2026-07-10
 
 The V3 change was validated with mocked-provider unit tests and Fireworks-disabled

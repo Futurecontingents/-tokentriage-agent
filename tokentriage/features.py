@@ -56,17 +56,23 @@ def extract_features(prompt: str) -> TaskFeatures:
     return TaskFeatures(
         length_chars=len(prompt),
         has_code="```" in prompt
-        or bool(re.search(r"\b(def|class|import|return|console\.log|function|print\()\b", lower)),
+        or bool(
+            re.search(
+                r"(?m)^\s*(?:def|class|import|from)\s+|"
+                r"\b(?:console\.log|function|print)\s*\(",
+                lower,
+            )
+        ),
         has_numbers=bool(re.search(r"\d", prompt)),
         has_equation_operator=bool(re.search(r"[+\-*/=]", prompt)),
         asks_for_summary=any(word in lower for word in ("summarize", "summary", "tl;dr")),
         asks_for_sentiment=any(
             word in lower for word in ("sentiment", "positive", "negative", "neutral")
         ),
-        asks_for_entities=any(
+        asks_for_entities=bool(re.search(r"\bner\b", lower))
+        or any(
             word in lower
             for word in (
-                "ner",
                 "entities",
                 "entity",
                 "extract names",

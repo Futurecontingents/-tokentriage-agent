@@ -40,6 +40,8 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-032 | done | P0 | Codex | Build V3 accuracy-single baseline | `ACCURACY_MODE=true` uses only the formal deterministic whitelist or a validated Fireworks answer; local/Gemma paths are disabled, retries are bounded to two, diagnostics are separate, and the V3 reports/tests document the uncredentialed validation state. |
 | TASK-033 | done | P0 | Codex | Kimi truncation/contract experiment | Completed A0–A5 matrix selected A3: contract-native output with A1 budgets improved the frozen hard-12 result to 8/12 strict, 9/12 contract-valid, and 3/12 truncated; A4 removed truncation but regressed strict accuracy. |
 | TASK-034 | blocked | P0 | Codex | V4 maximum-accuracy architecture search | Benchmark integrity audit and direct local/Kimi measurements are recorded. The near-perfect generated-suite result falls to 47/80 on hard stress, and the single-model allowlist does not support evidence-backed independent adjudication. A broader independent allowlist or a stronger manually authored holdout is required before a V4 production architecture is selected. |
+| TASK-035 | done | P0 | Codex | Validate N0 prompt-only Kimi specialists | Authorized frozen 44-task Kimi A/B completed: generic and N0 each scored 36/44 strict-correct, for net zero and `N0_GATE_FAILED`. Default remains disabled; do not start Phase 2. See `reports/N0_SPECIALIST_AB_EVALUATION.md`. |
+| TASK-036 | done | P0 | Codex | Add source-grounded semantic NER verifier | Disabled-by-default exact-span component, 24/16 manual development/validation fixtures, zero observed semantic false accepts, and owner-run sealed-final procedure are complete. No new credentialed A/B or sealed result exists; do not promote. |
 
 ## Backlog notes
 

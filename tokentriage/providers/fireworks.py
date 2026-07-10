@@ -8,6 +8,13 @@ import requests
 
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.config import Settings, select_ranked_model
+from tokentriage.prompts.specialists import (
+    N0_SPECIALIST_PROMPT_VERSION,
+    SpecialistSelection,
+    apply_specialist_contract,
+    classify_specialist_category,
+    specialist_instruction,
+)
 from tokentriage.response_parser import parse_response
 from tokentriage.schemas import CandidateAnswer, Task
 
@@ -46,19 +53,27 @@ class FireworksProvider:
         model = self.select_model_for(
             task.task_type, override=str(task.metadata.get("_fireworks_model_override", ""))
         )
+        specialist = classify_specialist_category(task)
+        specialist_applied = self.settings.enable_category_prompts and specialist.specialized
+        response_mode = (
+            "contract_native" if specialist_applied else self.settings.fireworks_response_mode
+        )
         contract = infer_answer_contract(task)
+        if specialist_applied:
+            contract = apply_specialist_contract(specialist, contract)
         messages = build_messages(
             task,
             contract,
             enable_category_prompts=self.settings.enable_category_prompts,
             prompt_style=self.settings.fireworks_prompt_style,
-            response_mode=self.settings.fireworks_response_mode,
+            response_mode=response_mode,
+            specialist=specialist,
         )
         content, usage, diagnostics = self.chat_completion(
             model=model,
             messages=messages,
             max_tokens=self.max_tokens_for(task.task_type),
-            response_format=self.response_format_for(contract),
+            response_format=self.response_format_for(contract, response_mode=response_mode),
             reasoning_effort=self.reasoning_effort_for_request(),
         )
         parsed = parse_response(content)
@@ -69,6 +84,13 @@ class FireworksProvider:
                 "raw_response": parsed.raw,
                 "answer_type": parsed.answer_type,
                 "answer_contract": contract.kind,
+                "specialist_category": specialist.category,
+                "specialist_confidence": specialist.confidence,
+                "specialist_reason": specialist.reason,
+                "specialist_prompt_applied": specialist_applied,
+                "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
+                if specialist_applied
+                else "generic",
             }
         )
         return CandidateAnswer(
@@ -76,7 +98,18 @@ class FireworksProvider:
             confidence=1.0,
             source="remote_fireworks",
             rationale="single Fireworks attempt",
-            metadata={"model": model, "usage": usage, "remote_diagnostics": diagnostics},
+            metadata={
+                "model": model,
+                "usage": usage,
+                "remote_diagnostics": diagnostics,
+                "specialist_category": specialist.category,
+                "specialist_confidence": specialist.confidence,
+                "specialist_reason": specialist.reason,
+                "specialist_prompt_applied": specialist_applied,
+                "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
+                if specialist_applied
+                else "generic",
+            },
         )
 
     def chat_completion(
@@ -185,10 +218,13 @@ class FireworksProvider:
             return self.settings.fireworks_max_tokens_reasoning
         return self.settings.fireworks_max_tokens_default
 
-    def response_format_for(self, contract: AnswerContract) -> bool:
-        if self.settings.fireworks_response_mode == "plain_text":
+    def response_format_for(
+        self, contract: AnswerContract, *, response_mode: str | None = None
+    ) -> bool:
+        active_mode = response_mode or self.settings.fireworks_response_mode
+        if active_mode == "plain_text":
             return False
-        if self.settings.fireworks_response_mode == "contract_native":
+        if active_mode == "contract_native":
             return contract.kind == "json_object"
         return True
 
@@ -251,8 +287,12 @@ def build_messages(
     enable_category_prompts: bool = False,
     prompt_style: str = "baseline",
     response_mode: str = "json_object",
+    specialist: SpecialistSelection | None = None,
 ) -> list[dict[str, str]]:
+    active_specialist = specialist or classify_specialist_category(task)
     active_contract = contract or infer_answer_contract(task)
+    if enable_category_prompts and active_specialist.specialized:
+        active_contract = apply_specialist_contract(active_specialist, active_contract)
     if response_mode == "json_object":
         output_instruction = (
             'Return only JSON matching exactly: {"answer": <final answer>}. '
@@ -274,7 +314,11 @@ def build_messages(
     contract_line = (
         f"Expected output: {active_contract.describe()}." if active_contract.known else ""
     )
-    category_line = task_instruction(task.task_type) if enable_category_prompts else ""
+    category_line = (
+        specialist_instruction(active_specialist, active_contract)
+        if enable_category_prompts and active_specialist.specialized
+        else ""
+    )
     user = "\n".join(
         part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
     )
@@ -282,6 +326,7 @@ def build_messages(
 
 
 def task_instruction(task_type: str) -> str:
+    """Compatibility helper for older direct benchmark callers."""
     if task_type in {"code_debug", "code_generation"}:
         return "Return corrected code only when the task requests code."
     if task_type == "ner":

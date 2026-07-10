@@ -26,3 +26,9 @@ def test_settings_reads_local_model_policy_and_stop_sequences(monkeypatch):
     assert settings.local_gguf_n_ctx == 1024
     assert settings.local_gguf_max_tokens == 64
     assert settings.local_gguf_timeout_s == 20.0
+
+
+def test_semantic_ner_is_disabled_by_default_and_explicitly_enableable(monkeypatch):
+    assert Settings().enable_semantic_ner is False
+    monkeypatch.setenv("ENABLE_SEMANTIC_NER", "true")
+    assert Settings().enable_semantic_ner is True

@@ -79,6 +79,8 @@ def infer_answer_contract(task: Task) -> AnswerContract:
         r"\b(return|output|respond with|answer with)\s+(?:only\s+)?(?:a\s+)?(?:json\s+)?(?:array|list)\b",
         lower,
     ):
+        if all(term in lower for term in ("text", "start", "end", "type")):
+            return AnswerContract("json_array", 0.9, "prompt_structured_ner")
         kind: AnswerKind = (
             "list_of_strings" if "string" in lower or task.task_type == "ner" else "ordered_list"
         )

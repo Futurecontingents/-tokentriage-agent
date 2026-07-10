@@ -1,5 +1,42 @@
 # Architecture Decision Record
 
+## ADR-019 — Keep exact source-span semantic NER opt-in pending paired evidence
+
+**Status:** accepted — do not promote yet
+**Date:** 2026-07-11
+
+Post-N0 evidence identifies NER as the largest objectively checkable failure:
+structured NER was 0/10 on hard-80 and 0/2 in the credentialed hard-16 control.
+`ENABLE_SEMANTIC_NER=true` therefore adds a single standard-library semantic
+tool, restricted to explicit source-delimited extraction of exact entity
+families. Its local candidate is accepted only after source-order, completeness,
+offset/type, and normal answer-contract verification. Unsupported semantic types
+fall through safely; the component never calls Fireworks directly.
+
+The reviewed development/validation fixtures have zero observed semantic false
+accepts, but there is no sealed final or new authorized generic-Kimi paired A/B.
+The default remains false, N0 remains false, and no accuracy promotion is made.
+See `reports/SEMANTIC_NER_SOURCE_SPANS_IMPLEMENTATION.md` and
+`reports/SEMANTIC_NER_SOURCE_SPANS_PAIRED_EVALUATION.md`.
+
+## ADR-018 — Gate prompt-only Kimi specialists behind paired validation
+
+**Status:** accepted — do not promote N0
+**Date:** 2026-07-11
+
+The N0 candidate adds one short, category-native instruction when prompt text
+selects exactly one of the eight public semantic categories. Input category
+labels are not required. Formatting remains a cross-cutting answer contract,
+and ambiguous prompts use the generic Kimi prompt. Prompt selection and version
+are included in cache identity and separate diagnostics.
+
+`ENABLE_CATEGORY_PROMPTS=false` remains the default. Promotion requires an
+authorized frozen A/B evaluation with at least two net additional correct tasks
+and no category regression. The authorized 44-task Kimi A/B recorded 36/44
+strict-correct in both variants, or a net gain of zero, so `N0_GATE_FAILED`.
+This preserves the accepted V3 production decision and does not authorize N1
+or later N8 components. See `reports/N0_SPECIALIST_AB_EVALUATION.md`.
+
 ## ADR-017 — V3 accuracy-single Fireworks baseline
 
 **Status:** accepted

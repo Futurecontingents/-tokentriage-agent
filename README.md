@@ -17,6 +17,30 @@ retry for transient, truncated, or invalid-format output. Set
 
 License: MIT. See `LICENSE`.
 
+## N0 specialist-prompt candidate
+
+`ENABLE_CATEGORY_PROMPTS=true` enables the first staged N8 experiment. It
+classifies prompt text into one of the eight public semantic categories and adds
+a short category-native Kimi instruction. Labels in the input are not required;
+ambiguous prompts retain the generic Kimi prompt, and formatting/JSON remains an
+answer contract rather than a semantic category. The prompt profile is versioned
+in cache identity and recorded only in diagnostics.
+
+This feature is disabled by default. The authorized 44-task frozen paired
+Kimi evaluation recorded 36/44 strict-correct for both generic and N0, for a
+net gain of zero; `N0_GATE_FAILED`. It therefore must not replace the V3
+baseline. See `reports/N0_SPECIALIST_AB_EVALUATION.md`.
+
+## Semantic NER source-span candidate
+
+`ENABLE_SEMANTIC_NER=true` enables an independent, standard-library-only NER
+tool. It only accepts a local answer for explicit source-delimited extraction
+requests whose emails, URLs, phone numbers, dates, times, money, or percentages
+can be completely reconstructed and verified in source order. Unsupported
+semantic types and ambiguous requests remain generic remote fallbacks. The
+feature is disabled by default because no new authorized paired Kimi or sealed
+evaluation has occurred. See `reports/SEMANTIC_NER_SOURCE_SPANS_IMPLEMENTATION.md`.
+
 ## Problem
 
 Remote LLM calls are powerful, but they can be unnecessary, slow, and costly for structured tasks such as arithmetic, formatting, entity extraction, sentiment labels, and small schema-bound outputs. A benchmark runner that sends every task to a remote model can spend tokens on work that local deterministic modules can already solve safely.
@@ -152,6 +176,8 @@ Variables for credentialed Fireworks runs:
 | `FIREWORKS_PROMPT_STYLE` | `baseline` by default; `strict_final` remains a direct-benchmark control. |
 | `FIREWORKS_RESPONSE_MODE` | `contract_native` by default; it uses JSON-object mode only when the inferred contract requires an object. |
 | `FIREWORKS_REASONING_MODE` | `default` by default; `none` remains a direct-benchmark control. |
+| `ENABLE_CATEGORY_PROMPTS` | `false` by default; enables the opt-in, versioned N0 eight-domain specialist prompts for paired validation. |
+| `ENABLE_SEMANTIC_NER` | `false` by default; enables the opt-in exact source-span semantic NER bypass/verifier. |
 | `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |
 | `LOCAL_MODEL_PATH` | Path to the one selected GGUF when local model use is enabled. |
 | `LOCAL_MODEL_POLICY` | `disabled` |

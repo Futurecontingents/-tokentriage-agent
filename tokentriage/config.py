@@ -209,6 +209,9 @@ class Settings:
     enable_category_prompts: bool = field(
         default_factory=lambda: env_bool("ENABLE_CATEGORY_PROMPTS", False)
     )
+    enable_semantic_ner: bool = field(
+        default_factory=lambda: env_bool("ENABLE_SEMANTIC_NER", False)
+    )
     enable_format_repair: bool = field(
         default_factory=lambda: env_bool("ENABLE_FORMAT_REPAIR", True)
     )

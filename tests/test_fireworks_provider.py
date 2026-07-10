@@ -26,6 +26,7 @@ def configured_settings() -> Settings:
     settings.allow_remote = True
     settings.fireworks_api_key = "test-key"
     settings.fireworks_base_url = "https://fireworks.test/v1"
+    settings.fireworks_model = ""
     settings.allowed_models = ("first-model", "second-model")
     settings.strict_allowed_models = True
     settings.fireworks_model_ranking = ("second-model", "first-model")
@@ -124,6 +125,44 @@ def test_provider_contract_native_mode_uses_text_for_scalar_and_keeps_reasoning_
     assert result.answer == "positive"
     assert result.metadata["remote_diagnostics"]["reasoning_content_present"] is True
     assert result.metadata["remote_diagnostics"]["reasoning_content_length"] == len("short trace")
+
+
+def test_direct_completion_allows_opt_in_sampling_temperature(monkeypatch):
+    settings = configured_settings()
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse({"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    FireworksProvider(settings).chat_completion(
+        model="first-model",
+        messages=[{"role": "user", "content": "Task"}],
+        max_tokens=32,
+        response_format=False,
+        temperature=0.7,
+    )
+
+    assert captured["json"]["temperature"] == 0.7
+
+
+def test_direct_completion_rejects_invalid_sampling_temperature_without_network(monkeypatch):
+    settings = configured_settings()
+
+    def fail_post(*args: object, **kwargs: object) -> None:
+        raise AssertionError("network must not be called")
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fail_post)
+    with pytest.raises(ValueError, match="temperature"):
+        FireworksProvider(settings).chat_completion(
+            model="first-model",
+            messages=[{"role": "user", "content": "Task"}],
+            max_tokens=32,
+            temperature=2.1,
+        )
 
 
 def test_provider_rejects_explicit_model_outside_allowlist_without_network(monkeypatch):

@@ -4,6 +4,12 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added V4 benchmark-integrity fixtures, direct chat-template local-GGUF
+  telemetry, and opt-in direct Fireworks sampling temperature. The V4 research
+  reports record that final-only/no-reasoning removes Kimi truncation, but the
+  generated-suite result does not transfer to the hard-80 stress suite; the V3
+  production route is intentionally unchanged.
+
 - Added a direct Kimi truncation experiment interface with opt-in token,
   prompt, response-mode, and reasoning controls; isolated sanitized per-variant
   artifacts now record provider finish reasons, usage, parse, contract, and

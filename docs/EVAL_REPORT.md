@@ -37,6 +37,19 @@ task remained deterministic. Diagnostics were separate, local/Gemma paths were
 disabled, and no rejected fallback became final. This is an integration check,
 not leaderboard evidence.
 
+## V4 benchmark-integrity and direct-provider research — 2026-07-10
+
+The V4 research split contains 88 generated development tasks and 44
+template-disjoint generated holdout tasks across 11 categories. It is retained
+as a controlled output-format/truncation diagnostic, not a hidden-score proxy.
+Direct Kimi calls with V3 A3 default reasoning reached 53/88 development and
+39 `length` terminations. Strict-final, contract-native output with
+`reasoning_effort=none` reached 87/88 development and 43/44 holdout with no
+truncations; the two strict misses were accent/finite-decimal representation
+differences. On the existing hard 80-task stress suite, however, that same
+configuration reached 47/80. The V3 production setting therefore remains
+unchanged. See the V4 reports for per-category and artifact details.
+
 ## Metrics
 
 | Metric | Meaning |

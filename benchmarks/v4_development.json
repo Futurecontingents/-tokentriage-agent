@@ -1,0 +1,1330 @@
+[
+  {
+    "task_id": "v4-arithmetic-00",
+    "category": "arithmetic",
+    "prompt": "Compute (17 * 5) - 0.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 85
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-00",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 30 books, receives 7, then lends out 2. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 35
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-00",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Ari. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-00",
+    "category": "factual_qa",
+    "prompt": "What is the capital of France?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Paris"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-00",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is reliable and delightful.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-00",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira0 visited Osaka0.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira0",
+        "Osaka0"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-00",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal0: The signal0 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal0"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-00",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (6 * 2) - 0. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "12"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-00",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_0(x) that returns x multiplied by 2.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_0",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-00",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item0 and numeric value 100.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item0": 100
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-00",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 9 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 12
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-01",
+    "category": "arithmetic",
+    "prompt": "Compute (20 * 6) - 1.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 119
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-01",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 31 books, receives 8, then lends out 3. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 36
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-01",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Bea. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-01",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Japan?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tokyo"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-01",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is broken and frustrating.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-01",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira1 visited Osaka1.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira1",
+        "Osaka1"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-01",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal1: The signal1 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal1"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-01",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (7 * 2) - 1. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "13"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-01",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_1(x) that returns x multiplied by 3.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_1",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-01",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item1 and numeric value 101.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item1": 101
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-01",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 10 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 13
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-02",
+    "category": "arithmetic",
+    "prompt": "Compute (23 * 7) - 2.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 159
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-02",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 32 books, receives 9, then lends out 4. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 37
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-02",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Cal. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-02",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Italy?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Rome"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-02",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update was installed on Tuesday.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-02",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira2 visited Osaka2.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira2",
+        "Osaka2"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-02",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal2: The signal2 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal2"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-02",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (8 * 2) - 2. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "14"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-02",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_2(x) that returns x multiplied by 4.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_2",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-02",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item2 and numeric value 102.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item2": 102
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-02",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 11 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 14
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-03",
+    "category": "arithmetic",
+    "prompt": "Compute (26 * 8) - 3.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 205
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-03",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 33 books, receives 10, then lends out 5. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 38
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-03",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Dee. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-03",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Canada?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-03",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is reliable and delightful.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-03",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira3 visited Osaka3.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira3",
+        "Osaka3"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-03",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal3: The signal3 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal3"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-03",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (9 * 2) - 3. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-03",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_3(x) that returns x multiplied by 5.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_3",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 15
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-03",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item3 and numeric value 103.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item3": 103
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-03",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 12 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 15
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-04",
+    "category": "arithmetic",
+    "prompt": "Compute (29 * 9) - 4.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 257
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-04",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 34 books, receives 11, then lends out 2. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 43
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-04",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Ari. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-04",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Brazil?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Brasilia"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-04",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is broken and frustrating.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-04",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira4 visited Osaka4.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira4",
+        "Osaka4"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-04",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal4: The signal4 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal4"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-04",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (10 * 2) - 4. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "16"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-04",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_4(x) that returns x multiplied by 6.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_4",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 18
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-04",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item4 and numeric value 104.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item4": 104
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-04",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 13 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 16
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-05",
+    "category": "arithmetic",
+    "prompt": "Compute (32 * 10) - 5.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 315
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-05",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 35 books, receives 12, then lends out 3. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-05",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Bea. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-05",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Australia?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Canberra"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-05",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update was installed on Tuesday.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-05",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira5 visited Osaka5.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira5",
+        "Osaka5"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-05",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal5: The signal5 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal5"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-05",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (11 * 2) - 5. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "17"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-05",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_5(x) that returns x multiplied by 7.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_5",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 21
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-05",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item5 and numeric value 105.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item5": 105
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-05",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 14 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 17
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-06",
+    "category": "arithmetic",
+    "prompt": "Compute (35 * 11) - 6.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 379
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-06",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 36 books, receives 13, then lends out 4. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 45
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-06",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Cal. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-06",
+    "category": "factual_qa",
+    "prompt": "What is the capital of Egypt?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Cairo"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-06",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is reliable and delightful.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-06",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira6 visited Osaka6.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira6",
+        "Osaka6"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-06",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal6: The signal6 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal6"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-06",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (12 * 2) - 6. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "18"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-06",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_6(x) that returns x multiplied by 8.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_6",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 24
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-06",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item6 and numeric value 106.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item6": 106
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-06",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 15 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 18
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-07",
+    "category": "arithmetic",
+    "prompt": "Compute (38 * 12) - 7.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 449
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_product_offset"
+    }
+  },
+  {
+    "task_id": "v4-word-07",
+    "category": "multi_step_word_problem",
+    "prompt": "A library has 37 books, receives 14, then lends out 5. How many books remain?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 46
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_inventory"
+    }
+  },
+  {
+    "task_id": "v4-logic-07",
+    "category": "logic_puzzle",
+    "prompt": "Logic: exactly one of Ari, Bea, Cal, Dee won. The winner is Dee. Return only the winner.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_explicit_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-07",
+    "category": "factual_qa",
+    "prompt": "What is the capital of India?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "New Delhi"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_development_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-07",
+    "category": "sentiment",
+    "prompt": "Classify sentiment as positive, negative, or neutral: The update is broken and frustrating.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_development"
+    }
+  },
+  {
+    "task_id": "v4-ner-07",
+    "category": "ner",
+    "prompt": "Extract the named entities as a JSON array: Mira7 visited Osaka7.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira7",
+        "Osaka7"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_development_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-07",
+    "category": "summarization",
+    "prompt": "Summarize in at most 10 words and include signal7: The signal7 reduced failures after validation.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal7"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_development_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-07",
+    "category": "code_debugging",
+    "prompt": "What does this Python expression evaluate to? (13 * 2) - 7. Return only the value.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "19"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_development_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-07",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_7(x) that returns x multiplied by 9.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_7",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 27
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_development_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-07",
+    "category": "formatting_json",
+    "prompt": "Return valid JSON with key item7 and numeric value 107.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item7": 107
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_development_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-07",
+    "category": "unknown_mixed",
+    "prompt": "A mixed instruction: calculate 16 plus 3, then return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 19
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_development_arithmetic"
+    }
+  }
+]

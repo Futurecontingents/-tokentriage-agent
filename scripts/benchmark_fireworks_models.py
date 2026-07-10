@@ -81,6 +81,7 @@ class ExperimentConfig:
     prompt_style: str
     response_mode: str
     reasoning_mode: str
+    temperature: float
 
     def max_tokens_for(self, task_type: str) -> int:
         normalized = normalize_type(task_type)
@@ -116,7 +117,7 @@ class ExperimentConfig:
             "prompt_style": self.prompt_style,
             "response_mode": self.response_mode,
             "reasoning_mode": self.reasoning_mode,
-            "temperature": 0,
+            "temperature": self.temperature,
         }
 
 
@@ -250,6 +251,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--prompt-style", choices=("baseline", "strict_final"), default="baseline")
     parser.add_argument("--response-mode", choices=("json_object", "contract_native"), default="json_object")
     parser.add_argument("--reasoning-mode", choices=("default", "none"), default="default")
+    parser.add_argument("--temperature", type=temperature_value, default=0.0)
     return parser
 
 
@@ -265,6 +267,7 @@ def experiment_from_args(args: argparse.Namespace) -> ExperimentConfig:
         prompt_style=args.prompt_style,
         response_mode=args.response_mode,
         reasoning_mode=args.reasoning_mode,
+        temperature=args.temperature,
     )
 
 
@@ -416,6 +419,7 @@ def run_real_benchmark(
                     max_tokens=max_tokens,
                     response_format=experiment.response_format_for(contract.kind),
                     reasoning_effort=experiment.reasoning_effort_for_request(),
+                    temperature=experiment.temperature,
                 )
                 parsed = parse_response(content)
                 answer = parsed.answer
@@ -784,6 +788,13 @@ def positive_float(raw: str) -> float:
     value = float(raw)
     if value <= 0:
         raise argparse.ArgumentTypeError("value must be > 0")
+    return value
+
+
+def temperature_value(raw: str) -> float:
+    value = float(raw)
+    if not 0.0 <= value <= 2.0:
+        raise argparse.ArgumentTypeError("value must be between 0.0 and 2.0")
     return value
 
 

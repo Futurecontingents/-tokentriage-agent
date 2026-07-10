@@ -86,6 +86,7 @@ class FireworksProvider:
         max_tokens: int,
         response_format: bool = True,
         reasoning_effort: str | None = None,
+        temperature: float = 0.0,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         self._ensure_base_configured()
         if model not in self.settings.allowed_models:
@@ -93,10 +94,12 @@ class FireworksProvider:
                 "Fireworks model is not in ALLOWED_MODELS", category="invalid_model"
             )
 
+        if not 0.0 <= temperature <= 2.0:
+            raise ValueError("temperature must be between 0.0 and 2.0")
         payload: dict[str, Any] = {
             "model": model,
             "messages": messages,
-            "temperature": 0,
+            "temperature": temperature,
             "max_tokens": max_tokens,
         }
         if response_format:

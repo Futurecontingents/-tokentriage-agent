@@ -1,0 +1,666 @@
+[
+  {
+    "task_id": "v4-arithmetic-08",
+    "category": "arithmetic",
+    "prompt": "What is 541 divided by 13?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 41.61538461538461
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_division"
+    }
+  },
+  {
+    "task_id": "v4-word-08",
+    "category": "multi_step_word_problem",
+    "prompt": "A notebook costs 17 credits. Buying 5 costs how many credits after a 2-credit coupon?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 83
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_price_coupon"
+    }
+  },
+  {
+    "task_id": "v4-logic-08",
+    "category": "logic_puzzle",
+    "prompt": "A box is red. If a box is red, label it Ari. What label belongs on this box?",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_conditional_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-08",
+    "category": "factual_qa",
+    "prompt": "Name the capital city of Spain?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Madrid"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_holdout_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-08",
+    "category": "sentiment",
+    "prompt": "Return one sentiment label (positive/negative/neutral) for: The update was installed on Tuesday.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_holdout"
+    }
+  },
+  {
+    "task_id": "v4-ner-08",
+    "category": "ner",
+    "prompt": "Return only a JSON array of people and places in order: Mira8 arrived in Osaka8.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira8",
+        "Osaka8"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_holdout_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-08",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words containing signal8: Engineers monitored signal8 during deployment.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal8"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_holdout_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-08",
+    "category": "code_debugging",
+    "prompt": "Debug mentally and return only the output: 14 + 14 - 8.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "20"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_holdout_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-08",
+    "category": "code_generation",
+    "prompt": "Return Python code only defining scale_8(value) that multiplies value by 10.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_8",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 30
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_holdout_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-08",
+    "category": "formatting_json",
+    "prompt": "Output only a JSON object mapping item8 to 108.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item8": 108
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_holdout_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-08",
+    "category": "unknown_mixed",
+    "prompt": "Resolve this request and output the number only: 24 minus 4.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 20
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_holdout_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-09",
+    "category": "arithmetic",
+    "prompt": "What is 625 divided by 14?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44.642857142857146
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_division"
+    }
+  },
+  {
+    "task_id": "v4-word-09",
+    "category": "multi_step_word_problem",
+    "prompt": "A notebook costs 18 credits. Buying 3 costs how many credits after a 3-credit coupon?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 51
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_price_coupon"
+    }
+  },
+  {
+    "task_id": "v4-logic-09",
+    "category": "logic_puzzle",
+    "prompt": "A box is blue. If a box is blue, label it Bea. What label belongs on this box?",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_conditional_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-09",
+    "category": "factual_qa",
+    "prompt": "Name the capital city of Kenya?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Nairobi"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_holdout_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-09",
+    "category": "sentiment",
+    "prompt": "Return one sentiment label (positive/negative/neutral) for: The update is reliable and delightful.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_holdout"
+    }
+  },
+  {
+    "task_id": "v4-ner-09",
+    "category": "ner",
+    "prompt": "Return only a JSON array of people and places in order: Mira9 arrived in Osaka9.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira9",
+        "Osaka9"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_holdout_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-09",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words containing signal9: Engineers monitored signal9 during deployment.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal9"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_holdout_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-09",
+    "category": "code_debugging",
+    "prompt": "Debug mentally and return only the output: 15 + 15 - 9.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "21"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_holdout_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-09",
+    "category": "code_generation",
+    "prompt": "Return Python code only defining scale_9(value) that multiplies value by 11.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_9",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 33
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_holdout_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-09",
+    "category": "formatting_json",
+    "prompt": "Output only a JSON object mapping item9 to 109.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item9": 109
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_holdout_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-09",
+    "category": "unknown_mixed",
+    "prompt": "Resolve this request and output the number only: 25 minus 4.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 21
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_holdout_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-10",
+    "category": "arithmetic",
+    "prompt": "What is 715 divided by 15?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 47.666666666666664
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_division"
+    }
+  },
+  {
+    "task_id": "v4-word-10",
+    "category": "multi_step_word_problem",
+    "prompt": "A notebook costs 19 credits. Buying 4 costs how many credits after a 2-credit coupon?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 74
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_price_coupon"
+    }
+  },
+  {
+    "task_id": "v4-logic-10",
+    "category": "logic_puzzle",
+    "prompt": "A box is green. If a box is green, label it Cal. What label belongs on this box?",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_conditional_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-10",
+    "category": "factual_qa",
+    "prompt": "Name the capital city of Norway?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Oslo"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_holdout_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-10",
+    "category": "sentiment",
+    "prompt": "Return one sentiment label (positive/negative/neutral) for: The update is broken and frustrating.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_holdout"
+    }
+  },
+  {
+    "task_id": "v4-ner-10",
+    "category": "ner",
+    "prompt": "Return only a JSON array of people and places in order: Mira10 arrived in Osaka10.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira10",
+        "Osaka10"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_holdout_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-10",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words containing signal10: Engineers monitored signal10 during deployment.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal10"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_holdout_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-10",
+    "category": "code_debugging",
+    "prompt": "Debug mentally and return only the output: 16 + 16 - 10.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "22"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_holdout_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-10",
+    "category": "code_generation",
+    "prompt": "Return Python code only defining scale_10(value) that multiplies value by 12.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_10",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 36
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_holdout_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-10",
+    "category": "formatting_json",
+    "prompt": "Output only a JSON object mapping item10 to 110.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item10": 110
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_holdout_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-10",
+    "category": "unknown_mixed",
+    "prompt": "Resolve this request and output the number only: 26 minus 4.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 22
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_holdout_arithmetic"
+    }
+  },
+  {
+    "task_id": "v4-arithmetic-11",
+    "category": "arithmetic",
+    "prompt": "What is 811 divided by 16?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 50.6875
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "arithmetic_division"
+    }
+  },
+  {
+    "task_id": "v4-word-11",
+    "category": "multi_step_word_problem",
+    "prompt": "A notebook costs 20 credits. Buying 5 costs how many credits after a 3-credit coupon?",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 97
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "word_problem_price_coupon"
+    }
+  },
+  {
+    "task_id": "v4-logic-11",
+    "category": "logic_puzzle",
+    "prompt": "A box is yellow. If a box is yellow, label it Dee. What label belongs on this box?",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "logic_conditional_label"
+    }
+  },
+  {
+    "task_id": "v4-fact-11",
+    "category": "factual_qa",
+    "prompt": "Name the capital city of Peru?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Lima"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "factual_holdout_capital"
+    }
+  },
+  {
+    "task_id": "v4-sentiment-11",
+    "category": "sentiment",
+    "prompt": "Return one sentiment label (positive/negative/neutral) for: The update was installed on Tuesday.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "sentiment_holdout"
+    }
+  },
+  {
+    "task_id": "v4-ner-11",
+    "category": "ner",
+    "prompt": "Return only a JSON array of people and places in order: Mira11 arrived in Osaka11.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira11",
+        "Osaka11"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "ner_holdout_person_place"
+    }
+  },
+  {
+    "task_id": "v4-summary-11",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words containing signal11: Engineers monitored signal11 during deployment.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal11"
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "summary_holdout_keyword"
+    }
+  },
+  {
+    "task_id": "v4-debug-11",
+    "category": "code_debugging",
+    "prompt": "Debug mentally and return only the output: 17 + 17 - 11.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "23"
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_debug_holdout_expression"
+    }
+  },
+  {
+    "task_id": "v4-code-11",
+    "category": "code_generation",
+    "prompt": "Return Python code only defining scale_11(value) that multiplies value by 13.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_11",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 39
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "code_generation_holdout_scale"
+    }
+  },
+  {
+    "task_id": "v4-format-11",
+    "category": "formatting_json",
+    "prompt": "Output only a JSON object mapping item11 to 111.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "item11": 111
+      }
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "format_holdout_object"
+    }
+  },
+  {
+    "task_id": "v4-mixed-11",
+    "category": "unknown_mixed",
+    "prompt": "Resolve this request and output the number only: 27 minus 4.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 23
+    },
+    "benchmark_meta": {
+      "suite": "v4",
+      "template_family": "mixed_holdout_arithmetic"
+    }
+  }
+]

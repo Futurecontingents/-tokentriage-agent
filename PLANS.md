@@ -2,6 +2,47 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260710-v4-maximum-accuracy-research
+
+### Goal
+Build the strongest evidence-backed accuracy-first candidate without claiming
+hidden-evaluation certainty: audit benchmark integrity, freeze a broad
+development/holdout suite, measure every available backend, compare staged
+multi-call architectures, and select only a measured winner.
+
+### Constraints
+- Keep public rows limited to `task_id` and `answer`; write diagnostics separately.
+- Use only models in the runtime `ALLOWED_MODELS`; never print credentials.
+- Preserve V3 artifacts and Docker tags; do not commit, push, or submit.
+- Do not encode benchmark task IDs, prompts, or expected answers into production logic.
+- Treat local and synthetic benchmark results as proxy evidence, not hidden-score claims.
+
+### Steps
+1. Audit datasets, validators, route/cache boundaries, existing artifacts, local-model files, and allowed remote models.
+2. Freeze an explicit development/holdout suite with provenance, integrity checks, category balance, and task-disjoint templates.
+3. Run direct backend benchmarks for every local GGUF and allowed Fireworks model/strategy.
+4. Compare B0 control, higher-budget repair, independent solves, critic/revision, self-consistency, and measured local-assisted variants.
+5. Select the best architecture using paired strict-correctness changes, then test it once on the untouched holdout.
+6. Build and smoke unpushed linux/amd64 candidate images; record measured limits and a final decision.
+
+### Risks
+- A synthetic suite cannot prove hidden leaderboard accuracy or support a 100% hidden-score claim.
+- CPU GGUF runtimes may be impractical despite useful task accuracy.
+- A one-model Fireworks allowlist can limit independent adjudication and diversity.
+- Repeated sampling can overfit a small development suite or add cost without real accuracy gain.
+
+### Interim result
+The first direct measurements established a material benchmark-integrity limit.
+On the generated V4 suite, strict-final plus `reasoning_effort=none` reached
+87/88 development and 43/44 untouched holdout with zero truncations. The two
+only misses were an accent-equivalent factual answer and a rounded repeating
+decimal, which are strict-normalization artifacts rather than evidence of
+general answer quality. On the pre-existing harder 80-task stress suite, the
+same configuration reached only 47/80. The synthetic V4 suite is therefore
+retained as a format/truncation diagnostic, not used to select a production
+runtime or claim 100% readiness. The next justified external requirement is a
+broader independent model allowlist or a substantially stronger held-out suite.
+
 ## EP-20260710-kimi-truncation-contract-experiment
 
 ### Goal

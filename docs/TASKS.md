@@ -39,6 +39,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-031 | todo | P0 | Codex | Run budget-guarded Fireworks tiny benchmark | With `RUN_REAL_FIREWORKS_BENCH=1`, benchmark allowed Gemma/strong/first models on hard-16 with max 24 calls, 5000 tokens, and 1 USD estimated budget. |
 | TASK-032 | done | P0 | Codex | Build V3 accuracy-single baseline | `ACCURACY_MODE=true` uses only the formal deterministic whitelist or a validated Fireworks answer; local/Gemma paths are disabled, retries are bounded to two, diagnostics are separate, and the V3 reports/tests document the uncredentialed validation state. |
 | TASK-033 | done | P0 | Codex | Kimi truncation/contract experiment | Completed A0–A5 matrix selected A3: contract-native output with A1 budgets improved the frozen hard-12 result to 8/12 strict, 9/12 contract-valid, and 3/12 truncated; A4 removed truncation but regressed strict accuracy. |
+| TASK-034 | blocked | P0 | Codex | V4 maximum-accuracy architecture search | Benchmark integrity audit and direct local/Kimi measurements are recorded. The near-perfect generated-suite result falls to 47/80 on hard stress, and the single-model allowlist does not support evidence-backed independent adjudication. A broader independent allowlist or a stronger manually authored holdout is required before a V4 production architecture is selected. |
 
 ## Backlog notes
 

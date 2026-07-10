@@ -21,6 +21,7 @@ def experiment(**overrides: Any) -> benchmark.ExperimentConfig:
         "prompt_style": "strict_final",
         "response_mode": "contract_native",
         "reasoning_mode": "none",
+        "temperature": 0.0,
     }
     values.update(overrides)
     return benchmark.ExperimentConfig(**values)
@@ -68,6 +69,7 @@ def test_real_benchmark_propagates_experiment_and_records_telemetry():
     assert provider.calls[0]["max_tokens"] == 128
     assert provider.calls[0]["response_format"] is False
     assert provider.calls[0]["reasoning_effort"] == "none"
+    assert provider.calls[0]["temperature"] == 0.0
     record = payload["records"][0]
     assert record["variant"] == "A4"
     assert record["prompt_style"] == "strict_final"
@@ -202,4 +204,5 @@ def test_dry_run_writes_artifacts_without_network(tmp_path: Path, monkeypatch):
 
     assert exit_code == 0
     assert json.loads(output.read_text())["summary"]["network_calls_made"] == 0
+    assert json.loads(output.read_text())["experiment"]["temperature"] == 0.0
     assert (artifacts / "calls.jsonl").exists()

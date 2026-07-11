@@ -142,6 +142,7 @@ def main() -> int:
         ("minimax_only", code, MINIMAX, [MINIMAX]),
         ("kimi_only", generic, KIMI, [KIMI]),
         ("minimax_kimi", generic, f"{MINIMAX},{KIMI}", [MINIMAX]),
+        ("minimax_kimi_gemma", generic, f"{MINIMAX},{KIMI},{GEMMA}", [MINIMAX]),
         ("gemma_only_blocked", generic, GEMMA, [GEMMA]),
         ("one_unavailable", generic, f"{GEMMA},{MINIMAX}", [MINIMAX]),
         ("missing_allowlist", generic, None, []),

@@ -6,7 +6,7 @@ Architecture, source validation, and Docker pre-certification are complete.
 The pre-cert image is linux/amd64, 46,655,291 bytes uncompressed and 46,311,389
 bytes compressed, with entrypoint `python -m tokentriage.main`. The live 4 GB / 2
 CPU canary exited 0 in 1.31 seconds, sampled 37.73 MiB peak, and was not OOM
-killed. All 18 failure/output-safety and 16 allowlist/model profiles passed.
+killed. All 18 failure/output-safety and 17 allowlist/model profiles passed.
 
 ## Immutable local release
 
@@ -18,7 +18,7 @@ killed. All 18 failure/output-safety and 16 allowlist/model profiles passed.
 - entrypoint: `python -m tokentriage.main`;
 - workdir: `/app`.
 
-The exact Git-archive image repeated all 18 failure/output-safety and 16
+The exact Git-archive image repeated all 18 failure/output-safety and 17
 allowlist/model profiles with zero failures. Its live 4 GB / 2 CPU canary exited
 0 in 3.36 seconds, sampled 38.05 MiB peak, was not OOM killed, and returned the
 expected exact public row.

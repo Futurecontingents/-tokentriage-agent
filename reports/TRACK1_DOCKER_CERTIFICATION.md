@@ -15,10 +15,10 @@ missing base URL, unreachable provider, forced task/parser/timeout failures,
 invalid/empty/duplicate inputs, output failures, 48 MB memory, and forced-kill
 checkpoint durability.
 
-All 16 current-model profiles passed: short/full MiniMax, short/full Kimi, JSON
+All 17 current-model profiles passed: short/full MiniMax, short/full Kimi, JSON
 array, comma list, space list, MiniMax-only, Kimi-only, MiniMax+Kimi,
-Gemma-only blocked, one unavailable model, missing/empty allowlist, long context,
-and duplicate/case-sensitive task-ID alignment. Observed mock request models
+MiniMax+Kimi+Gemma, Gemma-only blocked, one unavailable model, missing/empty
+allowlist, long context, and duplicate/case-sensitive task-ID alignment. Observed mock request models
 matched the expected exact or proven-compatible IDs.
 
 The runtime copy contains no benchmarks, reports, scripts, tests, `.env`, or
@@ -31,5 +31,5 @@ Source commit `b43833c99adb40be0d1ec5067a134d4eda0a8f04` produced
 with image ID
 `sha256:271820d05e29ab9eec4966715048d09078cfa304e12c9b83e06ee6ab351da508`.
 It is linux/amd64, 46,617,781 bytes uncompressed and 46,273,677 bytes
-compressed. All 34 profiles passed again. The final live canary completed in
+compressed. All 35 profiles passed. The final live canary completed in
 3.36 seconds at 38.05 MiB sampled peak with exit 0 and OOM false.

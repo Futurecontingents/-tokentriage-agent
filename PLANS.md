@@ -83,7 +83,7 @@ returned 404. The frozen MiniMax-general/Kimi-code router won the fresh seal at
 119/136 versus 113/136 for direct Kimi. Production validation completed all
 112 calls at 110/112 after the bounded scheduler repair. Final verification
 passed 329 tests, changed-path Ruff/compile/docs/IO checks, 18 failure profiles,
-16 allowlist/model profiles, and a live 4 GB/2 CPU canary. Git-archive image
+17 allowlist/model profiles, and a live 4 GB/2 CPU canary. Git-archive image
 `futurecontingents/tokentriage-agent:track1-actual-models-b43833c-single-amd64`
 was built locally and not pushed or submitted.
 

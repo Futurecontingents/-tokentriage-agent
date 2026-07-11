@@ -2,6 +2,75 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-local-architecture-lab
+
+### Goal
+Determine whether a production-safe local or hybrid architecture can remain
+within one strict-correct task of the frozen C0 corrected-77 control while
+materially reducing Fireworks calls or tokens under linux/amd64, 4 GB RAM,
+2 vCPU, and the ten-minute runtime. Evaluate local models as calibrated typed
+components and selective answerers, not only as direct chatbots.
+
+### Constraints
+- Work only on `codex/local-architecture-lab` in the isolated lab worktree.
+- Preserve C0 output initialization, atomic checkpointing, exception isolation,
+  bounded calls, global deadlines, and public `task_id`/`answer` output.
+- Keep expected answers and validators evaluator-only; production selection may
+  not inspect labels or benchmark IDs.
+- Use only allowlisted Fireworks models and centralized provider calls.
+- Keep full-process RSS at or below 3.3 GB for preferred candidates; reject any
+  experimental run above 3.6 GB.
+- Do not push, publish images, submit, expose credentials, or commit weights.
+
+### Implementation map
+- `benchmarks/local_lab/`, `scripts/local_lab_*`, and focused tests: verified,
+  family-disjoint role datasets, resource preflight, typed-role evaluation,
+  abstention/calibration, and architecture accounting.
+- `tokentriage/`: only independently promoted deterministic tools, verifiers,
+  and router gates; local models remain behind explicit configuration.
+- `reports/LOCAL_*`, `docs/*`, `CHANGELOG.md`, and `docs/TASKS.md`: experiment
+  provenance, measured before/after evidence, decisions, risks, and handoff.
+- `output/local_lab/`: ignored append-only ledger, summaries, model metadata,
+  role/domain/architecture results, calibration artifacts, and budget state.
+
+### Steps
+1. Reconstruct prior V3/V4/V5/N0/overnight/C0/output-safe evidence and audit
+   benchmark/runtime boundaries.
+2. Discover official compact models, preflight only credible candidates, and
+   reject early on RSS, speed, template, or malformed-output grounds.
+3. Build family-disjoint verified role development/validation suites and compare
+   free-form, JSON-prompted, and grammar-constrained typed outputs.
+4. Run per-domain strategy tournaments and calibrate selective acceptance using
+   label-free runtime features.
+5. Compare H0-H10 where evidence supports a real implementation; do not report
+   unimplemented designs as tested.
+6. Assemble only independently promoted components, run corrected-77 paired
+   comparisons, full tests, lint/diff checks, and constrained Docker validation.
+7. Freeze results, create local-only checkpoint commits/images if justified,
+   and prepare exact owner handoff commands.
+
+### Validation
+```bash
+.venv/bin/python -m pytest
+.venv/bin/python -m ruff check .
+git diff --check
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks.json
+.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+```
+
+### Risks
+- Existing local-role screens show very low exact schema fidelity and may bound
+  the achievable local-model gain despite improved compact model releases.
+- Corrected-77 is a consumed stress/control suite, not sealed hidden evidence;
+  prompt or threshold selection must use separate family-disjoint development.
+- macOS RSS/speed is preflight evidence only; final promotion requires
+  constrained linux/amd64 validation.
+- A local component can save calls on objective fixtures yet regress broad
+  stress accuracy through contract or routing interactions.
+
+### Result
+In progress.
+
 ## EP-20260711-c0-output-safe
 
 ### Goal

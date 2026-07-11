@@ -32,6 +32,20 @@ The current corrected-77 reproduction reached 68/77 (88.31%) with 77 calls and
 8,245 provider tokens in 82.99 seconds. This is a frozen stress-suite result,
 not a hidden leaderboard claim. The historical direct control was 70/77.
 
+## Local architecture lab candidate
+
+The isolated local-architecture lab adds one proof-backed quantity whitelist
+before the C0 fallback. It recognizes six fully consumed quantity grammars and
+otherwise abstains. On the oracle-free corrected-77 control, four local answers
+were accepted and all four were strictly correct; the integrated route reached
+69/77 with 73 Fireworks calls, 7,859 provider tokens, and 61.13 seconds. This is
+a consumed stress/control result, not hidden leaderboard evidence.
+
+Compact local models were also benchmarked as classifiers, tool callers,
+formalizers, extractors, and direct answerers. Granite 4.0 1B was the strongest
+typed component but did not meet the semantic acceptance gate, so no GGUF is
+bundled in the candidate image.
+
 ## N0 specialist-prompt candidate
 
 `ENABLE_CATEGORY_PROMPTS=true` enables the first staged N8 experiment. It

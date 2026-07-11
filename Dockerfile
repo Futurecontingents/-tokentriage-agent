@@ -41,7 +41,8 @@ COPY tokentriage/__init__.py tokentriage/answer_contract.py tokentriage/cache.py
     tokentriage/risk.py tokentriage/route_policy.py tokentriage/router.py \
     tokentriage/runtime.py tokentriage/schemas.py tokentriage/semantic.py \
     tokentriage/semantic_ner.py tokentriage/token_accounting.py \
-    tokentriage/validators.py tokentriage/verifier.py ./tokentriage/
+    tokentriage/quantity_solver.py tokentriage/validators.py \
+    tokentriage/verifier.py ./tokentriage/
 COPY tokentriage/local_solvers ./tokentriage/local_solvers
 COPY tokentriage/models/__init__.py tokentriage/models/local_llm.py ./tokentriage/models/
 COPY tokentriage/prompts ./tokentriage/prompts

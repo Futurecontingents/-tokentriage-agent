@@ -44,6 +44,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-036 | done | P0 | Codex | Add source-grounded semantic NER verifier | Disabled-by-default exact-span component, 24/16 manual development/validation fixtures, zero observed semantic false accepts, and owner-run sealed-final procedure are complete. No new credentialed A/B or sealed result exists; do not promote. |
 | TASK-037 | done | P0 | Codex | Repair `OUTPUT_MISSING` runtime and harden release image | Initial ordered fallback output is written before router/network work; writes are atomic and checkpointed per task; task failures and deadlines preserve valid public output; malformed input and output permission failures are explicit; 19-case evaluator-like Docker matrix, reports, and local-only `linux/amd64` release preparation pass. |
 | TASK-038 | done | P0 | Codex | Build output-safe C0 direct accuracy probe | Minimal official environment activates one generic strict-final/no-reasoning/contract-native Kimi request per task at temperature zero; corrected-77 reached 68/77 with 77 calls and 8,245 tokens; 195 tests and the 19-case Docker matrix pass; local commit/tag/image and reports are prepared without push or submission. |
+| TASK-039 | doing | P0 | Codex | Deep local-model architecture and selective-routing lab | H1 quantity proof to C0 reached 69/77 with 73 calls and 7,859 tokens; all generative local routes are rejected. Final full-test and linux/amd64 Docker gates remain. |
 
 ## Backlog notes
 

@@ -1,5 +1,29 @@
 # Architecture
 
+## Local safe-token candidate
+
+The local architecture lab preserves the complete C0/output-safe lifecycle and
+adds one proof-backed stage only when runtime mode is `router` with accuracy
+mode enabled:
+
+```text
+strict input -> early typed checkpoint -> quantity grammar whitelist
+-> exact candidate plus full-consumption proof -> accept locally
+-> otherwise one generic C0 Kimi request -> atomic checkpoint
+```
+
+`tokentriage/quantity_solver.py` recognizes six closed quantity grammars:
+inventory percentage plus removal, percent-full tank plus drain, two sequential
+discounts, absent population plus a fractional departure, dilution by pure
+water, and a two-leg trip with one stop. Unsupported or incomplete prompts
+return `None`. Router acceptance still requires the numeric answer contract,
+`safe_proof`, `entire_input_consumed`, and the normal verifier.
+
+No local GGUF is in the promoted route. Granite 4.0 1B role experiments showed
+better typed output than earlier compact models, but tool routing is redundant
+with directly trying cheap exact tools, and NER/direct answers lack an
+independent semantic completeness proof.
+
 ## C0 direct accuracy candidate
 
 The C0 image keeps the output-safe lifecycle below but selects `remote_all` as

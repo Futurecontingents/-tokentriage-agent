@@ -28,6 +28,14 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added a proof-backed deterministic quantity whitelist for six fully consumed
+  math grammars. It accepts only numeric candidates carrying safe-proof and
+  complete-input metadata; every unsupported prompt falls through to the
+  existing one-shot C0 provider path.
+- Added family-disjoint local-role/classification benchmarks and corrected the
+  role RSS harness to stream GGUF hashing instead of allocating the whole
+  weight file. No generative local-model route is enabled in production.
+
 - Added an opt-in exact source-span semantic NER bypass/verifier for explicit,
   source-delimited JSON-array extraction requests. It is standard-library-only,
   records semantic provenance separately, and remains disabled pending an

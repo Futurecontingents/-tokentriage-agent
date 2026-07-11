@@ -2,6 +2,23 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-039 local architecture lab — 2026-07-11
+
+The role harness was corrected to stream model hashing; the prior whole-file
+`read_bytes()` hash inflated role-run peak RSS and those RSS values are
+withdrawn. Fresh Granite 4.0 1B Q4_K_M measured 2.29 GB peak RSS, 41–43 generated
+tokens/s, 6/16 corrected direct answers, 4/16 structured-role development, and
+7/16 structured-role validation. Classification validation was 5/9 category,
+3/5 contract, 3/8 tool, and 6/8 sentiment. JSON-constrained decoding improved
+neither semantic accuracy nor JSON validity over the prompt-only run.
+
+The new proof-backed quantity solver accepted 4/77 oracle-free corrected tasks,
+all strictly correct. The fresh integrated H1 run reached 69/77 (89.61%) with
+73 provider calls, 6,413 prompt tokens, 1,446 completion tokens, 7,859 total
+tokens, and 61.13 seconds. Fresh frozen C0 was 68/77, 77 calls, 8,245 tokens,
+and 82.99 seconds; historical C0 was 70/77. H1 is the promoted local safe-token
+candidate, pending final Docker/resource checks. No GGUF route is promoted.
+
 ## TASK-038 C0 output-safe direct reproduction — 2026-07-11
 
 The oracle-free corrected-77 runtime input retained only `task_id`, `prompt`,

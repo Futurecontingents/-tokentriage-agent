@@ -1,0 +1,18 @@
+[
+  {"task_id":"tool-dev-math","mode":"tool_call","input":"A jacket costs 240 dollars, is discounted 15 percent, then has a 60 dollar coupon. Return the final price.","expected":{"tool":"math_solver","contract":"numeric"}},
+  {"task_id":"tool-dev-logic","mode":"tool_call","input":"Ava, Ben, and Cy present Monday through Wednesday. Ava is before Ben and Cy is Wednesday. Who presents Tuesday?","expected":{"tool":"logic_solver","contract":"string"}},
+  {"task_id":"tool-dev-ner","mode":"tool_call","input":"Extract typed entities from: Mira joined Orion Labs in Seoul on 4 May 2026.","expected":{"tool":"ner_extractor","contract":"json"}},
+  {"task_id":"tool-dev-code","mode":"tool_call","input":"Run this Python snippet and return stdout: print(sum([2, 3, 5]))","expected":{"tool":"code_runner","contract":"string"}},
+  {"task_id":"tool-dev-summary","mode":"tool_call","input":"Check whether this summary preserves all source facts and stays under 12 words.","expected":{"tool":"summary_checker","contract":"string"}},
+  {"task_id":"tool-dev-factual","mode":"tool_call","input":"Using the frozen evidence index, identify the author of Pride and Prejudice.","expected":{"tool":"retriever","contract":"string"}},
+  {"task_id":"tool-dev-sentiment","mode":"tool_call","input":"Classify sentiment: The setup was annoying, but the final result is excellent.","expected":{"tool":"direct","contract":"label"}},
+  {"task_id":"tool-dev-json","mode":"tool_call","input":"Return JSON with literal keys record.id and record.score from the supplied record.","expected":{"tool":"direct","contract":"json"}},
+  {"task_id":"form-dev-math-1","mode":"math_formalizer","input":"A 240 dollar item is discounted 15 percent, then a 60 dollar coupon is applied. Formalize only.","expected":{"target":"final_price","equation":"240*(1-0.15)-60"}},
+  {"task_id":"form-dev-math-2","mode":"math_formalizer","input":"A train travels 80 km at 50 km/h, 20 km at 60 km/h, and 120 km at 60 km/h. Formalize total travel time.","expected":{"target":"total_time","equation":"80/50+20/60+120/60"}},
+  {"task_id":"form-dev-math-3","mode":"math_formalizer","input":"A class has 84 students. Three sevenths join a club, then 18 more join. Formalize the final count.","expected":{"target":"final_count","equation":"84*3/7+18"}},
+  {"task_id":"form-dev-ner-1","mode":"ner_formalizer","input":"Mira joined Orion Labs in Seoul on 4 May 2026.","expected":{"spans":[{"text":"Mira","type":"person"},{"text":"Orion Labs","type":"organization"},{"text":"Seoul","type":"location"},{"text":"4 May 2026","type":"date"}]}},
+  {"task_id":"form-dev-ner-2","mode":"ner_formalizer","input":"Diego met Northstar Bank in Lima on Tuesday.","expected":{"spans":[{"text":"Diego","type":"person"},{"text":"Northstar Bank","type":"organization"},{"text":"Lima","type":"location"},{"text":"Tuesday","type":"date"}]}},
+  {"task_id":"form-dev-summary-1","mode":"summary_planner","input":"Source: The router runs local checks first. It calls Kimi only when verification fails. The report must include fallback.","expected":{"facts":["The router runs local checks first.","It calls Kimi only when verification fails."],"must_include":["fallback"]}},
+  {"task_id":"form-dev-summary-2","mode":"summary_planner","input":"Source: The image is linux/amd64. It is limited to 4 GB RAM and 2 CPUs. Preserve linux/amd64.","expected":{"facts":["The image is linux/amd64.","It is limited to 4 GB RAM and 2 CPUs."],"must_include":["linux/amd64"]}},
+  {"task_id":"form-dev-summary-3","mode":"summary_planner","input":"Source: Qwen and Phi were compared. No winner was reported. Do not claim one outperformed the other.","expected":{"facts":["Qwen and Phi were compared.","No winner was reported."],"must_include":[]}}
+]

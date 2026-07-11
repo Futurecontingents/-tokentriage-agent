@@ -1,5 +1,23 @@
 # Architecture Decision Record
 
+## ADR-022 — Promote exact quantity bypass; reject generative local acceptance
+
+**Status:** accepted for local safe-token candidate
+**Date:** 2026-07-11
+
+Official compact-model discovery and family-disjoint role benchmarks selected
+Granite 4.0 1B as the best local typed component, but its validation results
+were only 5/9 category, 3/5 contract, 3/8 tool selection, 6/8 sentiment, 0/3
+math formalization, and 2/2 NER formalization. Model confidence produced a
+semantic false accept at the 0.8 threshold, and exact NER spans still cannot
+prove type/completeness at runtime. No generative local answer is promoted.
+
+The proof-backed quantity whitelist accepted four corrected-77 tasks and was
+strictly correct on all four. Integrated before one-shot C0 fallback, it reached
+69/77 with 73 calls and 7,859 tokens versus fresh C0's 68/77, 77 calls, and
+8,245 tokens. The candidate therefore promotes only this deterministic
+component. The production image does not bundle model weights.
+
 ## ADR-021 — Package C0 as a one-shot direct candidate
 
 **Status:** accepted for separate release probe

@@ -12,6 +12,7 @@ from tokentriage.local_solvers.math_solver import try_math
 from tokentriage.local_solvers.ner_solver import try_ner
 from tokentriage.local_solvers.sentiment_solver import try_sentiment
 from tokentriage.local_solvers.summarizer import try_summarize
+from tokentriage.quantity_solver import solve_quantity_task
 from tokentriage.schemas import CandidateAnswer, Task
 
 SOLVER_BY_TYPE = {
@@ -61,6 +62,9 @@ def solve_safe_deterministic(task: Task, contract: AnswerContract) -> CandidateA
     never guesses word problems, facts, sentiment, NER spans, logic, summaries,
     or generated code.
     """
+    candidate = solve_quantity_task(task) if contract.kind == "numeric" else None
+    if candidate and re.fullmatch(r"-?\d+(?:\.\d+)?", str(candidate.answer)):
+        return candidate
     candidate = _pure_arithmetic(task, contract)
     if candidate:
         return candidate

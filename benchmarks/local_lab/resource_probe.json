@@ -1,0 +1,5 @@
+[
+  {"task_id":"probe-math","prompt":"Return only the number: What is 37 * 14?"},
+  {"task_id":"probe-json","prompt":"Return only JSON matching {\"label\":\"positive|negative|neutral\"}: The ending was excellent."},
+  {"task_id":"probe-tool","prompt":"Choose one tool for 17 + 25. Return only JSON: {\"tool\":\"math|remote\"}."}
+]

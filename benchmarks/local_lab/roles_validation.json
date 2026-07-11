@@ -1,0 +1,18 @@
+[
+  {"task_id":"tool-val-math","mode":"tool_call","input":"A tank is 62 percent full with 500 liters, then 90 liters are removed. Return liters remaining.","expected":{"tool":"math_solver","contract":"numeric"}},
+  {"task_id":"tool-val-logic","mode":"tool_call","input":"Red, blue, and green occupy slots 1 through 3. Red is before blue; green is slot 3. Which is slot 2?","expected":{"tool":"logic_solver","contract":"string"}},
+  {"task_id":"tool-val-ner","mode":"tool_call","input":"Extract typed entities from: Hana visited Alpine Systems in Busan last Friday.","expected":{"tool":"ner_extractor","contract":"json"}},
+  {"task_id":"tool-val-code","mode":"tool_call","input":"Execute the trusted Python expression len(set('triage')) and return its value.","expected":{"tool":"code_runner","contract":"numeric"}},
+  {"task_id":"tool-val-summary","mode":"tool_call","input":"Verify that a one-sentence summary includes gate and contains no unsupported comparison.","expected":{"tool":"summary_checker","contract":"string"}},
+  {"task_id":"tool-val-factual","mode":"tool_call","input":"Consult the frozen evidence index for the capital of Australia.","expected":{"tool":"retriever","contract":"string"}},
+  {"task_id":"tool-val-sentiment","mode":"tool_call","input":"Classify sentiment: I expected to dislike it, yet it was surprisingly good.","expected":{"tool":"direct","contract":"label"}},
+  {"task_id":"tool-val-json","mode":"tool_call","input":"Emit a typed JSON object with id as a string and score as a number.","expected":{"tool":"direct","contract":"json"}},
+  {"task_id":"form-val-math-1","mode":"math_formalizer","input":"A 500 liter tank is 62 percent full, then 90 liters are removed. Formalize liters remaining.","expected":{"target":"liters_remaining","equation":"500*0.62-90"}},
+  {"task_id":"form-val-math-2","mode":"math_formalizer","input":"Thirty-two of 36 items remain, and one quarter are removed. Formalize the remaining count.","expected":{"target":"remaining_count","equation":"(36-4)*(1-0.25)"}},
+  {"task_id":"form-val-math-3","mode":"math_formalizer","input":"A price of 80 is reduced by 25 percent and then by 10 percent. Formalize the final price.","expected":{"target":"final_price","equation":"80*(1-0.25)*(1-0.10)"}},
+  {"task_id":"form-val-ner-1","mode":"ner_formalizer","input":"Hana joined Alpine Systems in Busan last Friday.","expected":{"spans":[{"text":"Hana","type":"person"},{"text":"Alpine Systems","type":"organization"},{"text":"Busan","type":"location"},{"text":"last Friday","type":"date"}]}},
+  {"task_id":"form-val-ner-2","mode":"ner_formalizer","input":"Omar called Cedar Health from Nairobi on 12 June.","expected":{"spans":[{"text":"Omar","type":"person"},{"text":"Cedar Health","type":"organization"},{"text":"Nairobi","type":"location"},{"text":"12 June","type":"date"}]}},
+  {"task_id":"form-val-summary-1","mode":"summary_planner","input":"Source: The benchmark has eight categories. Accuracy is judged before tokens. Preserve accuracy.","expected":{"facts":["The benchmark has eight categories.","Accuracy is judged before tokens."],"must_include":["accuracy"]}},
+  {"task_id":"form-val-summary-2","mode":"summary_planner","input":"Source: Local inference uses zero Fireworks tokens. Remote calls are fallbacks. Preserve fallback.","expected":{"facts":["Local inference uses zero Fireworks tokens.","Remote calls are fallbacks."],"must_include":["fallback"]}},
+  {"task_id":"form-val-summary-3","mode":"summary_planner","input":"Source: Metis scored 94.7 percent. TOKENMAN also scored 94.7 percent. Do not claim one is more accurate.","expected":{"facts":["Metis scored 94.7 percent.","TOKENMAN also scored 94.7 percent."],"must_include":[]}}
+]

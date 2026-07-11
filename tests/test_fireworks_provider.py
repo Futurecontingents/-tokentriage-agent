@@ -149,6 +149,22 @@ def test_direct_completion_allows_opt_in_sampling_temperature(monkeypatch):
     assert captured["json"]["temperature"] == 0.7
 
 
+def test_provider_solve_uses_zero_temperature_by_default(monkeypatch):
+    settings = configured_settings()
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse({"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    FireworksProvider(settings).solve(Task(id="x", prompt="Return ok", task_type="unknown"))
+
+    assert captured["json"]["temperature"] == 0.0
+
+
 def test_direct_completion_rejects_invalid_sampling_temperature_without_network(monkeypatch):
     settings = configured_settings()
 

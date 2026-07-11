@@ -17,6 +17,21 @@ retry for transient, truncated, or invalid-format output. Set
 
 License: MIT. See `LICENSE`.
 
+## C0 output-safe candidate
+
+This branch packages a separate direct accuracy probe on the durable output
+runtime. The image defaults to `remote_all` and makes exactly one generic Kimi
+request per task with `strict_final`, `contract_native`, no reasoning, and
+temperature zero. Category prompts, semantic NER, deterministic/local model
+paths, retries, repair, committees, adjudication, adaptive resampling, and cache
+reuse are disabled. The submission UI needs only the official Fireworks
+credentials/base URL/model allowlist variables; no custom feature flag is
+required. See `reports/C0_OUTPUT_SAFE_CONFIG.md`.
+
+The current corrected-77 reproduction reached 68/77 (88.31%) with 77 calls and
+8,245 provider tokens in 82.99 seconds. This is a frozen stress-suite result,
+not a hidden leaderboard claim. The historical direct control was 70/77.
+
 ## N0 specialist-prompt candidate
 
 `ENABLE_CATEGORY_PROMPTS=true` enables the first staged N8 experiment. It
@@ -192,9 +207,9 @@ Variables for credentialed Fireworks runs:
 | `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
 | `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
-| `FIREWORKS_PROMPT_STYLE` | `baseline` by default; `strict_final` remains a direct-benchmark control. |
+| `FIREWORKS_PROMPT_STYLE` | `strict_final` in the C0 image. |
 | `FIREWORKS_RESPONSE_MODE` | `contract_native` by default; it uses JSON-object mode only when the inferred contract requires an object. |
-| `FIREWORKS_REASONING_MODE` | `default` by default; `none` remains a direct-benchmark control. |
+| `FIREWORKS_REASONING_MODE` | `none` in the C0 image. |
 | `ENABLE_CATEGORY_PROMPTS` | `false` by default; enables the opt-in, versioned N0 eight-domain specialist prompts for paired validation. |
 | `ENABLE_SEMANTIC_NER` | `false` by default; enables the opt-in exact source-span semantic NER bypass/verifier. |
 | `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |

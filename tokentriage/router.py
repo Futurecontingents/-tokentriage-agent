@@ -234,6 +234,16 @@ class TokenEfficientRouter:
                     self._cache_accepted(task, remote, contract)
                     metadata["remote_attempts"] = attempts
                     return self._result(task, remote, remote.source, verification, metadata)
+                if self.settings.preserve_remote_candidate and remote.answer not in ("", None):
+                    metadata["remote_attempts"] = attempts
+                    metadata["candidate_preserved_after_validation"] = True
+                    return self._result(
+                        task,
+                        remote,
+                        "remote_fireworks_preserved",
+                        verification,
+                        metadata,
+                    )
                 if (
                     attempt >= self.settings.max_remote_attempts
                     or not self.settings.enable_format_repair
@@ -330,6 +340,15 @@ class TokenEfficientRouter:
             f"|prompt_style={self.settings.fireworks_prompt_style}"
             f"|response_mode={self.settings.fireworks_response_mode}"
             f"|reasoning_mode={self.settings.fireworks_reasoning_mode}"
+            f"|run_mode={self.settings.run_mode}"
+            f"|max_remote_attempts={self.settings.max_remote_attempts}"
+            f"|preserve_remote_candidate={self.settings.preserve_remote_candidate}"
+            f"|format_repair={self.settings.enable_format_repair}"
+            f"|adaptive_resampling={self.settings.enable_adaptive_resampling}"
+            f"|adjudication={self.settings.enable_adjudication}"
+            f"|local_role={self.settings.local_model_role}"
+            f"|local_provider={self.settings.local_model_provider}"
+            f"|local_gguf={self.settings.enable_local_gguf}"
             f"|specialist={specialist_category}"
             f"|prompt_version={prompt_version}"
             f"|semantic_ner={self.settings.enable_semantic_ner}"

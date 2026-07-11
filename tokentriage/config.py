@@ -229,6 +229,9 @@ class Settings:
     enable_adjudication: bool = field(
         default_factory=lambda: env_bool("ENABLE_ADJUDICATION", False)
     )
+    preserve_remote_candidate: bool = field(
+        default_factory=lambda: env_bool("PRESERVE_REMOTE_CANDIDATE", False)
+    )
     disable_cache: bool = field(default_factory=lambda: env_bool("DISABLE_CACHE", False))
     diagnostics_path: Path | None = field(
         default_factory=lambda: (

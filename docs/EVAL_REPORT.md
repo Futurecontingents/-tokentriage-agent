@@ -2,6 +2,23 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-038 C0 output-safe direct reproduction — 2026-07-11
+
+The oracle-free corrected-77 runtime input retained only `task_id`, `prompt`,
+and public `category`; expected answers and validators stayed in an external
+grader. The C0 runtime made exactly 77 allowlisted Kimi calls with strict-final,
+contract-native, no-reasoning, temperature-zero requests and no alternate route.
+The unchanged instrumented run scored 68/77 (88.31%), with 55 internal
+contract-valid candidates and 22 nonempty sole candidates preserved after
+validation. It used 6,770 prompt, 1,475 completion, and 8,245 total provider
+tokens; p50/p95 were 0.7119/4.4082 seconds and wall time was 82.99 seconds.
+
+The prior direct artifact scored 70/77 with 8,246 tokens; the same-suite V6
+image scored 50/77 in 522 seconds. Both fresh C0 passes produced the same nine
+failures, so the two-task historical difference is recorded as provider/model
+drift rather than tuned away. Full provenance is in
+`reports/C0_EVIDENCE_RECONSTRUCTION.md`.
+
 ## TASK-037 output-missing reproduction and runtime repair — 2026-07-11
 
 The exact submitted image

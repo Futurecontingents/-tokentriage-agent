@@ -250,6 +250,27 @@ def test_production_dockerfile_is_runtime_only_and_has_explicit_entrypoint():
     assert "tokentriage/benchmark_validators.py" not in dockerfile
 
 
+def test_production_dockerfile_bakes_c0_without_submission_feature_flags():
+    dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
+    expected = {
+        "RUN_MODE=remote_all",
+        "ACCURACY_MODE=false",
+        "MAX_REMOTE_ATTEMPTS=1",
+        "ENABLE_CATEGORY_PROMPTS=false",
+        "ENABLE_SEMANTIC_NER=false",
+        "ENABLE_LOCAL_GGUF=false",
+        "GEMMA_JUDGE_ENABLED=false",
+        "ENABLE_ADJUDICATION=false",
+        "ENABLE_ADAPTIVE_RESAMPLING=false",
+        "FIREWORKS_PROMPT_STYLE=strict_final",
+        "FIREWORKS_REASONING_MODE=none",
+        "FIREWORKS_RESPONSE_MODE=contract_native",
+        "PRESERVE_REMOTE_CANDIDATE=true",
+    }
+
+    assert all(item in dockerfile for item in expected)
+
+
 def test_production_runtime_has_no_task_id_answer_hardcoding_or_expected_answer_import():
     production_files = [
         Path("tokentriage/main.py"),

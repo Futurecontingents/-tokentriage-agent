@@ -1,5 +1,15 @@
 # Runbook
 
+## C0 output-safe image
+
+The C0 candidate bakes its non-secret behavior controls. A production run should
+pass only `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, `ALLOWED_MODELS`, and the
+optional official `FIREWORKS_MODEL`; do not add category, semantic, retry, local
+model, or reasoning overrides. The image reads `/input/tasks.json`, checkpoints
+`/output/results.json` before and after remote work, and emits only `task_id` and
+`answer` by default. See `reports/C0_OUTPUT_SAFE_CONFIG.md` for the audited
+effective profile.
+
 ## Output-safe runtime contract
 
 The production module validates `/input/tasks.json`, creates ordered fallback

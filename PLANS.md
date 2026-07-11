@@ -2,6 +2,56 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-c0-output-safe
+
+### Goal
+Build a separate submission-safe C0 release candidate on the hardened output
+runtime: every task receives one generic strict-final, no-reasoning,
+contract-native Kimi request at temperature zero, while the durable output
+checkpoint and deadline behavior remain unchanged. Reconstruct and reproduce
+the frozen corrected-77 evidence without exposing evaluator-only fields to the
+runtime, then prepare a local-only commit, tag, image, and owner handoff.
+
+### Constraints
+- Work only in the `codex/c0-output-safe` isolated worktree.
+- Preserve the output-safe runtime and its 19-case Docker failure matrix.
+- Use one allowlisted Fireworks request per task; no deterministic bypass,
+  semantic NER, category prompts, local model, committee, adjudication, retry,
+  repair, or adaptive resampling.
+- Keep public output exactly `task_id` and `answer`; grade externally.
+- Do not tune after observing corrected-77 answers.
+- Do not push, publish, or submit.
+
+### Implementation map
+- `Dockerfile`, `tokentriage/config.py`, `tokentriage/router.py`, and provider
+  tests: bake and prove the C0 profile, preserve the sole parsed remote candidate
+  after contract validation, and version every behavior-affecting cache field.
+- `tests/`: prove minimal-official-environment activation, one-call behavior,
+  disabled alternate paths, provider temperature zero, and unchanged output
+  failure handling.
+- `reports/C0_*`, `README.md`, `docs/*`, and `CHANGELOG.md`: provenance,
+  configuration, reproduction, failure matrix, decision, and release handoff.
+
+### Validation
+1. Run targeted tests, full pytest, changed-path Ruff, and `git diff --check`.
+2. Materialize only `task_id`, `prompt`, and public `category` for runtime;
+   execute corrected-77 through `tokentriage.runtime` and grade out of process.
+3. Compare with the same-suite V6 evidence using the same external grader.
+4. Commit and tag locally only if the gate passes; build a clean-archive
+   `linux/amd64` image and rerun the output-safe Docker matrix plus leakage audit.
+
+### Risks
+- The direct control retained parsed answers even when a coarse internal
+  contract validator rejected them; C0 must record validation without erasing a
+  nonempty one-shot candidate, or it cannot reproduce the measured baseline.
+- Seventy-seven sequential remote calls may approach the evaluator deadline;
+  the runtime must stop safely at its existing finalization reserve.
+- Credential or network availability can block fresh reproduction even when
+  offline tests pass; that is a release-gate failure, not evidence to impute.
+
+### Result
+Pending.
+
 ## EP-20260711-output-missing-runtime-repair
 
 ### Goal

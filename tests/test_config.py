@@ -32,3 +32,47 @@ def test_semantic_ner_is_disabled_by_default_and_explicitly_enableable(monkeypat
     assert Settings().enable_semantic_ner is False
     monkeypatch.setenv("ENABLE_SEMANTIC_NER", "true")
     assert Settings().enable_semantic_ner is True
+
+
+def test_c0_environment_activates_only_direct_single_remote_path(monkeypatch):
+    values = {
+        "RUN_MODE": "remote_all",
+        "ACCURACY_MODE": "false",
+        "MAX_REMOTE_ATTEMPTS": "1",
+        "ENABLE_CATEGORY_PROMPTS": "false",
+        "ENABLE_SEMANTIC_NER": "false",
+        "ENABLE_FORMAT_REPAIR": "false",
+        "ENABLE_ADAPTIVE_RESAMPLING": "false",
+        "ENABLE_ADJUDICATION": "false",
+        "PRESERVE_REMOTE_CANDIDATE": "true",
+        "DISABLE_CACHE": "true",
+        "FIREWORKS_PROMPT_STYLE": "strict_final",
+        "FIREWORKS_REASONING_MODE": "none",
+        "FIREWORKS_RESPONSE_MODE": "contract_native",
+        "LOCAL_MODEL_ROLE": "disabled",
+        "LOCAL_MODEL_PROVIDER": "disabled",
+        "ENABLE_LOCAL_GGUF": "false",
+        "GEMMA_JUDGE_ENABLED": "false",
+    }
+    for name, value in values.items():
+        monkeypatch.setenv(name, value)
+
+    settings = Settings()
+
+    assert settings.run_mode == "remote_all"
+    assert settings.accuracy_mode is False
+    assert settings.max_remote_attempts == 1
+    assert settings.enable_category_prompts is False
+    assert settings.enable_semantic_ner is False
+    assert settings.enable_format_repair is False
+    assert settings.enable_adaptive_resampling is False
+    assert settings.enable_adjudication is False
+    assert settings.preserve_remote_candidate is True
+    assert settings.disable_cache is True
+    assert settings.fireworks_prompt_style == "strict_final"
+    assert settings.fireworks_reasoning_mode == "none"
+    assert settings.fireworks_response_mode == "contract_native"
+    assert settings.local_model_role == "disabled"
+    assert settings.local_model_provider == "disabled"
+    assert settings.enable_local_gguf is False
+    assert settings.gemma_judge_enabled is False

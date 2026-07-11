@@ -43,6 +43,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-035 | done | P0 | Codex | Validate N0 prompt-only Kimi specialists | Authorized frozen 44-task Kimi A/B completed: generic and N0 each scored 36/44 strict-correct, for net zero and `N0_GATE_FAILED`. Default remains disabled; do not start Phase 2. See `reports/N0_SPECIALIST_AB_EVALUATION.md`. |
 | TASK-036 | done | P0 | Codex | Add source-grounded semantic NER verifier | Disabled-by-default exact-span component, 24/16 manual development/validation fixtures, zero observed semantic false accepts, and owner-run sealed-final procedure are complete. No new credentialed A/B or sealed result exists; do not promote. |
 | TASK-037 | done | P0 | Codex | Repair `OUTPUT_MISSING` runtime and harden release image | Initial ordered fallback output is written before router/network work; writes are atomic and checkpointed per task; task failures and deadlines preserve valid public output; malformed input and output permission failures are explicit; 19-case evaluator-like Docker matrix, reports, and local-only `linux/amd64` release preparation pass. |
+| TASK-038 | doing | P0 | Codex | Build output-safe C0 direct accuracy probe | Minimal official environment activates one generic strict-final/no-reasoning/contract-native Kimi request per task at temperature zero; corrected-77 is externally graded; output-safe tests and Docker matrix pass; local commit/tag/image and reports are prepared without push or submission. |
 
 ## Backlog notes
 

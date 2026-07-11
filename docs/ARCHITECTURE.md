@@ -1,5 +1,27 @@
 # Architecture
 
+## C0 direct accuracy candidate
+
+The C0 image keeps the output-safe lifecycle below but selects `remote_all` as
+its production mode. It performs one generic strict-final, no-reasoning,
+contract-native Fireworks request at temperature zero for every task. Alternate
+local, semantic, specialist, repair, retry, committee, and cache paths are
+disabled by baked non-secret Docker settings.
+
+```text
+strict input -> early typed checkpoint -> one allowlisted Kimi request
+-> contract-native parse -> record contract validation
+-> preserve valid or sole nonempty remote candidate, otherwise typed fallback
+-> atomic checkpoint
+```
+
+Preservation after failed coarse contract validation is deliberate: the direct
+C0 evidence graded parsed answers out of process and several strictly correct
+answers were marked invalid by the generic internal contract validator. Such a
+candidate is never cached. Provider failures still leave the initialized typed
+fallback. Cache identity nevertheless versions all C0 behavior controls so an
+accidentally enabled cache cannot cross policy profiles.
+
 ## Output-safe production runtime
 
 The production entrypoint treats `/output/results.json` as a durable checkpoint,

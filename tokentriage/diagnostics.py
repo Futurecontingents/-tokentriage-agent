@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from tokentriage.schemas import Result, Task
+from tokentriage.token_accounting import parse_remote_usage
 
 
 def write_diagnostic(path: Path | None, task: Task, result: Result) -> None:
@@ -29,11 +30,15 @@ def write_diagnostic(path: Path | None, task: Task, result: Result) -> None:
         "remote_configured": metadata.get("remote_configured", False),
         "selected_model": metadata.get("model", ""),
         "attempts": metadata.get("remote_attempts", metadata.get("attempts", [])),
+        "remote_usage": parse_remote_usage(metadata.get("remote_usage", {})),
         "parse_method": metadata.get("parse_method", ""),
         "parse_error": metadata.get("parse_error", ""),
         "validation_result": metadata.get("verification_reasons", []),
         "repair_attempted": metadata.get("repair_attempted", False),
         "fallback_reason": metadata.get("fallback_reason", ""),
+        "candidate_preserved_after_validation": metadata.get(
+            "candidate_preserved_after_validation", False
+        ),
         "final_route": result.route,
         "final_answer_json_type": type(result.answer).__name__,
         "latency_ms": metadata.get("latency_ms"),

@@ -1,5 +1,25 @@
 # Architecture Decision Record
 
+## ADR-021 — Package C0 as a one-shot direct candidate
+
+**Status:** accepted for separate release probe
+**Date:** 2026-07-11
+
+The corrected hard77 evidence showed generic strict-final Kimi with reasoning
+disabled outperforming the integrated V6 route. The C0 image therefore uses
+`remote_all`, one request, contract-native parsing, temperature zero, and no
+semantic/category/local/repair/adjudication/cache path. It retains the repaired
+durable output runtime unchanged.
+
+The historical direct harness graded every parsed nonempty answer externally,
+even when the generic contract validator rejected it. C0 records that validation
+but preserves the one available remote candidate and never caches an invalid
+candidate. A new `PRESERVE_REMOTE_CANDIDATE` switch is required because no
+existing setting represented that behavior; it is baked into this image, not
+required from the submission UI. The fresh frozen reproduction was 68/77, versus
+historical C0 70/77 and same-suite V6 50/77. This is a separate accuracy probe,
+not a replacement for or overwrite of the V6 image.
+
 ## ADR-020 — Make the public output a durable runtime checkpoint
 
 **Status:** accepted

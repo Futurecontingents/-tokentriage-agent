@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-07-11 — C0 output-safe accuracy probe
+
+- Added a separate direct C0 image profile: one generic strict-final,
+  contract-native, no-reasoning, temperature-zero Kimi request per task.
+- Disabled semantic/category/local-model/cache/retry/repair/committee paths and
+  baked the profile so submission-specific feature flags are unnecessary.
+- Preserve the sole nonempty remote candidate after recording failed coarse
+  contract validation, without caching it; provider failures retain typed
+  output-safe fallbacks.
+- Added sanitized provider-token diagnostics and corrected-77 provenance,
+  reproduction, configuration, failure-matrix, and release-handoff reports.
+
 ## 2026-07-11 — Output-safe runtime repair
 
 - Write an ordered, valid fallback `/output/results.json` before router/model or

@@ -125,6 +125,42 @@ def test_invalid_remote_answer_is_not_returned_or_cached():
     assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
 
 
+def test_c0_preserves_single_nonempty_remote_candidate_without_caching():
+    settings = Settings()
+    settings.run_mode = "remote_all"
+    settings.accuracy_mode = False
+    settings.max_remote_attempts = 1
+    settings.preserve_remote_candidate = True
+    cache = ExactAnswerCache()
+    remote = SequenceRemote([CandidateAnswer("not-json", 1.0, "remote_fireworks")])
+    task = Task("c0", "Return a JSON object", raw={"answer_contract": "json_object"})
+    router = TokenEfficientRouter(settings, cache=cache, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert result.answer == "not-json"
+    assert result.route == "remote_fireworks_preserved"
+    assert result.metadata["candidate_preserved_after_validation"] is True
+    assert len(result.metadata["remote_attempts"]) == 1
+    assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
+
+
+def test_cache_identity_includes_c0_behavior_settings():
+    task = Task("cache", "Return one label")
+    contract = infer_answer_contract(task)
+    baseline = Settings()
+    c0 = Settings()
+    c0.run_mode = "remote_all"
+    c0.max_remote_attempts = 1
+    c0.preserve_remote_candidate = True
+    c0.enable_format_repair = False
+    c0.local_model_provider = "disabled"
+
+    assert TokenEfficientRouter(baseline)._cache_identity(contract, task) != TokenEfficientRouter(
+        c0
+    )._cache_identity(contract, task)
+
+
 def test_transient_failure_retries_once_then_accepts_valid_remote():
     settings = accuracy_settings()
     remote = SequenceRemote(

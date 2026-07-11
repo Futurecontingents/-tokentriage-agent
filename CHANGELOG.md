@@ -9,6 +9,9 @@
   six runtime allowlist configurations and explicit outside-allowlist rejection.
   The candidate is certified with documented provider-answer drift (75/77
   strict), without a tag, Git push, Docker push, or external submission.
+- Rebuilt and published the unchanged M9 runtime under a new immutable tag
+  after confirming the previously submitted-candidate tag was absent from
+  Docker Hub and could cause evaluator `INFRA_ERROR`.
 
 ## 2026-07-11 — Endpoint-verified multi-model accuracy architecture
 

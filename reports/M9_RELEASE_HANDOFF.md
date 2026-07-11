@@ -39,9 +39,12 @@ proves runtime selection stays inside the supplied intersection.
   external submission was created. The local digest above is not a published
   Docker registry digest.
 
-## Recommended next action
+## INFRA_ERROR recovery
 
-Review and commit the narrowly staged certification evidence, then obtain
-explicit owner authorization before creating an immutable M9 tag or pushing the
-image/branch. Do not submit to the external evaluation platform without a
-separate instruction.
+The previously cited local-only candidate tag was not present in Docker Hub.
+It has been replaced by the remote-verified immutable image
+`futurecontingents/tokentriage-agent:m9-infrafix-43443be-single-amd64` at
+`sha256:7abd3d5a29ca1b5de6563c4c1601789476e5df6dc19817e012f81d87a52945ca`.
+See `reports/M9_INFRA_ERROR_ROOT_CAUSE.md` and
+`reports/M9_INFRA_ERROR_HANDOFF.md` for the anonymous-pull and registry-smoke
+evidence. The competition website remains untouched.

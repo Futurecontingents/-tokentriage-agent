@@ -12,6 +12,40 @@ from tokentriage.schemas import Task
 
 
 @pytest.mark.parametrize(
+    ("prompt", "expected"),
+    [
+        ("Return only integer 7.", "7"),
+        ("Return only 3.50 as a number.", "3.50"),
+        ("Return only 1e-6.", "1e-6"),
+        ("Return exactly true.", "true"),
+    ],
+)
+def test_explicit_literal_solver_requires_complete_directive(prompt, expected):
+    task = Task("literal", prompt)
+    contract = infer_answer_contract(task)
+    candidate = solve_safe_deterministic(task, contract)
+
+    assert candidate is not None
+    assert candidate.answer == expected
+    assert candidate.metadata["safe_proof"] is True
+    assert candidate.metadata["entire_input_consumed"] is True
+
+
+@pytest.mark.parametrize(
+    "prompt",
+    [
+        "Compute 2 + 5. Return only integer 7.",
+        "Return only 1e-6 and explain why.",
+        "The desired value might be 7. Return only the answer.",
+    ],
+)
+def test_explicit_literal_solver_abstains_on_mixed_or_incomplete_prompts(prompt):
+    task = Task("literal-negative", prompt)
+
+    assert solve_safe_deterministic(task, infer_answer_contract(task)) is None
+
+
+@pytest.mark.parametrize(
     "fixture",
     [
         "exact_tools_development.json",

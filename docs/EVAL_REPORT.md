@@ -2,6 +2,46 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-046 Track 1 actual-model rebuild — 2026-07-12
+
+Sanitized proxy probes confirmed full-path MiniMax M3 and Kimi K2P7 Code chat
+and structured calls. Their short IDs returned 404. The three documented Gemma
+4 variants returned 404 in both forms. The endpoint catalog itself still listed
+seven older IDs, demonstrating why endpoint visibility cannot narrow runtime
+authorization.
+
+An objective generator defect was corrected before full evaluation: 23
+nonsealed logic prompts excluded their own keyed answer. Corrected suite counts
+are 182 development, 112 validation, 70 OOD, 72 contracts, and 60 long-context.
+Prompt screens selected MiniMax P0 and Kimi P3. Full corrected
+validation/OOD/contracts results were 246/254 and 247/254 respectively. A
+proof-backed full-input literal grammar accepted 24/24 contract tasks with zero
+false accepts and raised the deterministic/Kimi hybrid to 253/254.
+
+Kimi P3 scored 57/60 on the full long-context suite with 2,394,123 provider
+tokens, one timeout, and no truncations. A bucket-stratified MiniMax sample was
+20/20 with 836,975 tokens; a full run was not made because it would exceed the
+predeclared 5M-token research ceiling.
+
+The previously corrected 110-task seal was already opened by another frozen
+study and is retained only as an evaluation set. A new 136-task seal was
+generated after five finalists were frozen. It contains 16 tasks per core
+category, eight mixed tasks, 16 long-context tasks, and 24 contract-adversarial
+tasks. Aggregate results:
+
+| Finalist | Correct | Accuracy | Wrong to correct | Correct to wrong |
+|---|---:|---:|---:|---:|
+| A Kimi P3 direct | 113/136 | 83.09% | 0 | 0 |
+| B MiniMax general + Kimi code | 119/136 | 87.50% | 8 | 2 |
+| D objective two-model | 113/136 | 83.09% | 0 | 0 |
+| E deterministic + Kimi | 113/136 | 83.09% | 0 | 0 |
+| F maximum-accuracy objective | 113/136 | 83.09% | 0 | 0 |
+
+The first production validation run left two code-output rows empty because the
+adaptive per-task allowance was 6.75 seconds. The bounded allowance was raised
+to 18 seconds, after which production completed 112/112 calls and scored
+110/112 with exact public schema/order and no empty rows.
+
 ## TASK-045 M9 zero-score integration repair — 2026-07-11
 
 The exact submitted source at `43443be` was reproduced with its original

@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-07-11T17:14:17.693634+00:00",
+  "generator": "/Users/namem/Documents/tokentriage-agent-track1-rebuild/scripts/generate_track1_sealed.py",
+  "generator_sha256": "0638538f65259c236ea81751386d7783aacbcf05ea31372ca1e0f62c2d3ad969",
+  "spec_sha256": "85fd550ab401ed739026271ec3d89289b3f0e0c4d600a17e52153770b102daf4",
+  "finalist_manifest_sha256": "fdc83a684441b28813e41fe21e6b410ace937160df180f9dbd4a08776f3f95c9",
+  "task_count": 136,
+  "runtime_sha256": "0e979f33845a2b624a50f36a4f37d5ca39f0611aa935994e35b5a56fa516788d",
+  "key_sha256": "4dc2f6018e4544c6a5e59bd1d5eb2bd61c290deabb013cdb4cbe81e635b0d64d",
+  "core_distribution": {
+    "factual": 16,
+    "math": 16,
+    "sentiment": 16,
+    "summarization": 16,
+    "ner": 16,
+    "code_debug": 16,
+    "logic": 16,
+    "code_generation": 16
+  },
+  "mixed_count": 8,
+  "long_context_count": 16,
+  "contract_adversarial_count": 24,
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "oracle_audit": "passed before candidate execution"
+}

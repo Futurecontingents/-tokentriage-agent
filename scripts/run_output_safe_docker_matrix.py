@@ -62,8 +62,8 @@ def main() -> int:
             env={
                 "FIREWORKS_API_KEY": "invalid-test-key",
                 "FIREWORKS_BASE_URL": "https://api.fireworks.ai/inference/v1",
-                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p6",
-                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p6",
+                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p7-code",
+                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p7-code",
             },
         )
     )
@@ -75,8 +75,8 @@ def main() -> int:
             VALID_TASKS,
             env={
                 "FIREWORKS_API_KEY": "invalid-test-key",
-                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p6",
-                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p6",
+                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p7-code",
+                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p7-code",
             },
         )
     )
@@ -89,8 +89,8 @@ def main() -> int:
             env={
                 "FIREWORKS_API_KEY": "invalid-test-key",
                 "FIREWORKS_BASE_URL": "http://127.0.0.1:9",
-                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p6",
-                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p6",
+                "ALLOWED_MODELS": "accounts/fireworks/models/kimi-k2p7-code",
+                "FIREWORKS_MODEL": "accounts/fireworks/models/kimi-k2p7-code",
             },
         )
     )
@@ -246,8 +246,8 @@ def run_kill_case(image: str, root: Path) -> dict[str, Any]:
             "-v", f"{input_dir}:/input:ro", "-v", f"{output_dir}:/output",
             "-e", "FIREWORKS_API_KEY=invalid-test-key",
             "-e", "FIREWORKS_BASE_URL=http://host.docker.internal:18081",
-            "-e", "ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p6",
-            "-e", "FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p6",
+            "-e", "ALLOWED_MODELS=accounts/fireworks/models/kimi-k2p7-code",
+            "-e", "FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p7-code",
             image,
         ]
         started_at = datetime.now(UTC)
@@ -343,7 +343,7 @@ def redact_command(cmd: list[str]) -> list[str]:
 def expected(record: dict[str, Any]) -> bool:
     invalid_input = {
         "malformed_json", "top_level_object", "missing_task_id",
-        "duplicate_task_id", "invalid_task_structure",
+        "invalid_task_structure",
     }
     if record["name"] in invalid_input:
         return record["exit_code"] == 2 and not record["results_exists"]

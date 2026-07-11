@@ -58,9 +58,10 @@ class DeadlineScheduler:
 
     def task_deadline(self, now: float, task_deadline_s: float, model: str = "") -> float:
         estimate = self.estimate_primary_s(model)
-        # Keep a bounded allowance for a single primary call.  A 10-second
-        # outlier must not consume the former 110-second per-task allowance.
-        allowance = max(estimate * 1.5, self.minimum_primary_s + 1.0)
+        # Keep enough headroom for measured Kimi tail latency without allowing
+        # one request to exceed the Track 1 30-second request boundary. Global
+        # primary-coverage checks still stop new work before batch starvation.
+        allowance = min(25.0, max(12.0, estimate * 4.0))
         return min(self.work_deadline, now + min(task_deadline_s, allowance))
 
     def record_primary_latency(self, latency_s: float, model: str = "") -> None:

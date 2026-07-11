@@ -7,18 +7,22 @@ import pytest
 
 from tokentriage.config import Settings
 from tokentriage.model_registry import (
+    classify_runtime_model,
+    compatibility_partner,
+    filter_chat_models,
     load_model_registry,
     production_intersection,
+    provider_request_model,
+    select_capability_model,
     select_registry_model,
 )
-from tokentriage.providers.fireworks import FireworksProvider, RemoteUnavailable
+from tokentriage.providers.fireworks import FireworksProvider
 
-M9_KIMI = "accounts/fireworks/models/kimi-k2p6"
-M9_GLM = "accounts/fireworks/models/glm-5p1"
-M9_DEEPSEEK = "accounts/fireworks/models/deepseek-v4-pro"
+MINIMAX = "accounts/fireworks/models/minimax-m3"
+KIMI = "accounts/fireworks/models/kimi-k2p7-code"
 
 
-def test_m9_registry_allows_only_the_three_frozen_production_models() -> None:
+def test_current_registry_contains_only_actual_documented_model_families() -> None:
     records = load_model_registry(Path("configs/fireworks_model_registry.json"))
 
     production_ids = {
@@ -27,42 +31,42 @@ def test_m9_registry_allows_only_the_three_frozen_production_models() -> None:
         if record.endpoint_confirmed and record.allowed_for_production
     }
 
-    assert production_ids == {M9_KIMI, M9_GLM, M9_DEEPSEEK}
+    assert production_ids == {
+        "accounts/fireworks/models/minimax-m3",
+        "accounts/fireworks/models/kimi-k2p7-code",
+    }
 
 
 @pytest.mark.parametrize(
-    ("runtime_allowed", "expected"),
+    "runtime_allowed",
     [
-        ((M9_KIMI,), (M9_KIMI,)),
-        ((M9_KIMI, M9_GLM), (M9_KIMI, M9_GLM)),
-        ((M9_KIMI, M9_DEEPSEEK), (M9_KIMI, M9_DEEPSEEK)),
-        ((M9_GLM,), (M9_GLM,)),
-        ((M9_DEEPSEEK,), (M9_DEEPSEEK,)),
-        (("accounts/fireworks/models/glm-5p2",), ()),
-        (("accounts/fireworks/models/gpt-oss-120b",), ()),
-        ((), ()),
+        (MINIMAX,),
+        (KIMI,),
+        (MINIMAX, KIMI),
+        ("minimax-m3", "kimi-k2p7-code"),
+        ("runtime-chat-model",),
+        (),
     ],
 )
-def test_m9_registry_intersection_never_promotes_endpoint_only_models(
-    runtime_allowed: tuple[str, ...], expected: tuple[str, ...]
+def test_runtime_allowlist_is_authoritative_even_for_models_absent_from_registry(
+    runtime_allowed: tuple[str, ...],
 ) -> None:
     records = load_model_registry(Path("configs/fireworks_model_registry.json"))
 
-    assert production_intersection(runtime_allowed, records) == expected
+    assert production_intersection(runtime_allowed, records) == runtime_allowed
 
 
 @pytest.mark.parametrize(
     ("runtime_allowed", "task_type", "expected"),
     [
-        ((M9_KIMI,), "logic", M9_KIMI),
-        ((M9_KIMI, M9_GLM, M9_DEEPSEEK), "logic", M9_GLM),
-        ((M9_KIMI, M9_GLM), "summarization", M9_KIMI),
-        ((M9_KIMI, M9_DEEPSEEK), "logic", M9_KIMI),
-        ((M9_GLM,), "summarization", M9_GLM),
-        ((M9_DEEPSEEK,), "logic", M9_DEEPSEEK),
+        ((MINIMAX, KIMI), "logic", MINIMAX),
+        ((MINIMAX, KIMI), "code_debug", KIMI),
+        ((MINIMAX, KIMI), "code_generation", KIMI),
+        ((MINIMAX,), "code_generation", MINIMAX),
+        ((KIMI,), "summarization", KIMI),
     ],
 )
-def test_m9_fallback_priority_uses_only_runtime_intersection(
+def test_current_registry_roles_use_only_runtime_authorized_models(
     runtime_allowed: tuple[str, ...], task_type: str, expected: str
 ) -> None:
     records = load_model_registry(Path("configs/fireworks_model_registry.json"))
@@ -71,7 +75,7 @@ def test_m9_fallback_priority_uses_only_runtime_intersection(
     assert select_registry_model(task_type, allowed, records) == expected
 
 
-def test_registry_intersects_runtime_allowlist_and_selects_role(tmp_path):
+def test_registry_roles_select_only_from_authoritative_runtime_allowlist(tmp_path):
     path = tmp_path / "registry.json"
     path.write_text(
         json.dumps(
@@ -109,12 +113,12 @@ def test_registry_intersects_runtime_allowlist_and_selects_role(tmp_path):
     records = load_model_registry(path)
     allowed = production_intersection(("unverified", "model-fallback", "model-math"), records)
 
-    assert allowed == ("model-fallback", "model-math")
+    assert allowed == ("unverified", "model-fallback", "model-math")
     assert select_registry_model("math", allowed, records) == "model-math"
     assert select_registry_model("factual_qa", allowed, records) == "model-fallback"
 
 
-def test_provider_fails_closed_when_registry_has_no_runtime_intersection(tmp_path):
+def test_provider_accepts_runtime_model_absent_from_historical_registry(tmp_path):
     path = tmp_path / "registry.json"
     path.write_text(
         json.dumps(
@@ -145,5 +149,67 @@ def test_provider_fails_closed_when_registry_has_no_runtime_intersection(tmp_pat
     settings.model_registry_path = path
     provider = FireworksProvider(settings)
 
-    with pytest.raises(RemoteUnavailable, match="intersects"):
-        provider.select_model_for("math")
+    assert provider.select_model_for("math") == "runtime-only"
+
+
+@pytest.mark.parametrize(
+    ("model_id", "family"),
+    [
+        ("minimax-m3", "minimax"),
+        ("accounts/fireworks/models/minimax-m3", "minimax"),
+        ("kimi-k2p7-code", "kimi"),
+        ("accounts/fireworks/models/kimi-k2p7-code", "kimi"),
+        ("gemma-4-31b-it", "gemma"),
+        ("accounts/fireworks/models/gemma-4-26b-a4b-it", "gemma"),
+    ],
+)
+def test_runtime_capability_classifier_preserves_exact_ids(model_id, family):
+    capability = classify_runtime_model(model_id)
+
+    assert capability.model_id == model_id
+    assert capability.family == family
+    assert capability.chat_eligible is True
+
+
+def test_dynamic_roles_choose_exact_supplied_ids() -> None:
+    allowed = (
+        "minimax-m3",
+        "accounts/fireworks/models/kimi-k2p7-code",
+        "gemma-4-31b-it",
+    )
+
+    assert select_capability_model("code_generation", allowed) == allowed[1]
+    assert select_capability_model("factual_qa", allowed) == allowed[0]
+    assert select_capability_model("formatting", allowed) == allowed[2]
+
+
+def test_filter_removes_only_clearly_non_chat_models() -> None:
+    allowed = (
+        "gemma-4-31b-it",
+        "accounts/fireworks/models/text-embedding-3",
+        "accounts/fireworks/models/flux-1-dev",
+        "custom-vision-language-chat",
+    )
+
+    assert filter_chat_models(allowed) == (allowed[0], allowed[3])
+
+
+@pytest.mark.parametrize(
+    ("short_id", "full_id"),
+    [
+        ("minimax-m3", "accounts/fireworks/models/minimax-m3"),
+        ("kimi-k2p7-code", "accounts/fireworks/models/kimi-k2p7-code"),
+    ],
+)
+def test_proven_compatibility_map_is_bijective(short_id, full_id):
+    assert compatibility_partner(short_id) == full_id
+    assert compatibility_partner(full_id) == short_id
+    assert provider_request_model(short_id) == full_id
+    assert provider_request_model(full_id) == full_id
+
+
+def test_unproven_model_id_is_never_rewritten() -> None:
+    model_id = "gemma-4-31b-it"
+
+    assert compatibility_partner(model_id) == ""
+    assert provider_request_model(model_id) == model_id

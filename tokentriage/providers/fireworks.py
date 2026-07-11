@@ -9,8 +9,11 @@ import requests
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.config import Settings, select_ranked_model
 from tokentriage.model_registry import (
+    classify_runtime_model,
     load_model_registry,
     production_intersection,
+    provider_request_model,
+    select_capability_model,
     select_registry_model,
 )
 from tokentriage.prompts.specialists import (
@@ -77,6 +80,7 @@ class FireworksProvider:
         messages = build_messages(
             task,
             contract,
+            model=model,
             enable_category_prompts=self.settings.enable_category_prompts,
             prompt_style=self.settings.fireworks_prompt_style,
             response_mode=response_mode,
@@ -178,6 +182,7 @@ class FireworksProvider:
         response_format: bool = True,
         reasoning_effort: str | None = None,
         temperature: float = 0.0,
+        use_compatibility_mapping: bool = True,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         self._ensure_base_configured()
         if model not in self.production_allowed_models:
@@ -187,8 +192,9 @@ class FireworksProvider:
 
         if not 0.0 <= temperature <= 2.0:
             raise ValueError("temperature must be between 0.0 and 2.0")
+        request_model = provider_request_model(model) if use_compatibility_mapping else model
         payload: dict[str, Any] = {
-            "model": model,
+            "model": request_model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
@@ -233,6 +239,8 @@ class FireworksProvider:
         raw_content = str(content or "")
         diagnostics = {
             "model": model,
+            "request_model": request_model,
+            "compatibility_mapping_applied": request_model != model,
             "attempt_http_status_class": f"{status // 100}xx",
             "http_status": status,
             "latency_ms": round((perf_counter() - started) * 1000, 3),
@@ -270,6 +278,10 @@ class FireworksProvider:
                 self.production_allowed_models,
                 self.registry_records,
             )
+            if selected:
+                return selected
+        if not explicit and not self.settings.fireworks_model_ranking:
+            selected = select_capability_model(task_type, self.production_allowed_models)
             if selected:
                 return selected
         model, error = select_ranked_model(
@@ -326,9 +338,9 @@ class FireworksProvider:
             raise RemoteUnavailable(
                 self.settings.remote_configuration_error, category="invalid_model"
             )
-        if self.registry_records and not self.production_allowed_models:
+        if self.settings.allowed_models and not self.production_allowed_models:
             raise RemoteUnavailable(
-                "No endpoint-confirmed production model intersects ALLOWED_MODELS",
+                "ALLOWED_MODELS contains no chat-eligible model",
                 category="invalid_model",
             )
 
@@ -366,6 +378,7 @@ def build_messages(
     task: Task,
     contract: AnswerContract | None = None,
     *,
+    model: str = "",
     enable_category_prompts: bool = False,
     prompt_style: str = "baseline",
     response_mode: str = "json_object",
@@ -385,7 +398,19 @@ def build_messages(
             "Return only the final answer in the exact requested type and structure. "
             "Do not include reasoning, explanation, commentary, prefixes, or Markdown."
         )
-    if prompt_style == "strict_final":
+    if prompt_style == "track1_actual":
+        family = classify_runtime_model(model).family
+        if family == "kimi":
+            system = (
+                "Solve the task, silently verify the answer against every explicit "
+                "requirement, then return only the final answer with no reasoning or extra text."
+            )
+        else:
+            system = (
+                "Solve the task exactly as requested. Return only the final answer in the "
+                "requested format. Do not include explanations, reasoning, Markdown, or extra fields."
+            )
+    elif prompt_style == "strict_final":
         system = (
             "Solve the task carefully and reason internally. " + output_instruction
         )
@@ -406,8 +431,12 @@ def build_messages(
         if enable_category_prompts and active_specialist.specialized
         else ""
     )
-    user = "\n".join(
-        part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
+    user = (
+        task.prompt
+        if prompt_style == "track1_actual"
+        else "\n".join(
+            part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
+        )
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 

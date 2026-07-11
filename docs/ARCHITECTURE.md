@@ -1,5 +1,40 @@
 # Architecture
 
+## Track 1 actual-model winner
+
+```text
+official task_id/prompt input
+-> durable ordered fallback checkpoint
+-> prompt-only classification and answer contract
+-> proof-backed deterministic literal/exact-tool whitelist
+-> exact runtime ALLOWED_MODELS authorization
+-> Kimi K2P7 Code P3 when classified code
+-> MiniMax M3 P0 otherwise, including uncertain tasks
+-> conservative parse and public task_id/answer checkpoint
+```
+
+Runtime `ALLOWED_MODELS` is authoritative. The historical endpoint registry no
+longer intersects or narrows it; any optional registry record is capability
+evidence only. Clearly non-chat model IDs are filtered conservatively. Short
+and full IDs are preserved except for the two bijective MiniMax/Kimi pairs that
+were directly proven necessary because short calls returned 404 while full-path
+calls succeeded. Gemma IDs are never rewritten because neither short nor full
+forms succeeded.
+
+The sealed winner is one-call and model-specific: MiniMax receives the measured
+minimal P0 instruction; Kimi receives the measured silent-verification P3
+instruction. Both use reasoning disabled, plain-text response mode,
+temperature zero, and 512 completion tokens. Optional repair, secondary models,
+generic structured response mode, category prompts, local LLMs, and Gemma are
+disabled. Deterministic acceptance still requires a known contract,
+`safe_proof`, complete input consumption, and verifier validity.
+
+Fresh sealed evidence was 119/136 for the winner versus 113/136 for direct
+Kimi. The prompt classifier routed 120 tasks to MiniMax and 16 to Kimi in the
+frozen research bundle. Production validation completed 112/112 primary calls
+and reproduced 110/112 after the task allowance was raised from 6.75 to 18
+seconds while remaining below the 30-second request boundary.
+
 ## Endpoint-verified multi-model candidate
 
 ```text

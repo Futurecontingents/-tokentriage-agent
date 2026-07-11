@@ -63,6 +63,9 @@ def solve_safe_deterministic(task: Task, contract: AnswerContract) -> CandidateA
     never guesses word problems, facts, sentiment, NER spans, logic, summaries,
     or generated code.
     """
+    candidate = _explicit_literal_directive(task, contract)
+    if candidate:
+        return candidate
     candidate = _explicit_json_fields(task, contract)
     if candidate:
         return candidate
@@ -104,6 +107,40 @@ def _safe_candidate(
         rationale=rationale,
         metadata={"safe_proof": True, "entire_input_consumed": True, **metadata},
     )
+
+
+def _explicit_literal_directive(
+    task: Task, contract: AnswerContract
+) -> CandidateAnswer | None:
+    """Accept a scalar only when the entire prompt states that literal directly."""
+    numeric = re.fullmatch(
+        r"\s*Return\s+only\s+(?:integer\s+)?"
+        r"(?P<literal>[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?)"
+        r"(?:\s+as\s+a\s+number)?\.\s*",
+        task.prompt,
+        flags=re.IGNORECASE,
+    )
+    if numeric and contract.kind == "numeric":
+        literal = numeric.group("literal")
+        return _safe_candidate(
+            literal,
+            "deterministic_explicit_literal_v1",
+            "entire prompt directly supplies the required numeric literal",
+            literal_kind="numeric",
+        )
+    boolean = re.fullmatch(
+        r"\s*Return\s+exactly\s+(?P<literal>true|false)\.\s*",
+        task.prompt,
+        flags=re.IGNORECASE,
+    )
+    if boolean and contract.kind == "boolean":
+        return _safe_candidate(
+            boolean.group("literal").lower(),
+            "deterministic_explicit_literal_v1",
+            "entire prompt directly supplies the required boolean literal",
+            literal_kind="boolean",
+        )
+    return None
 
 
 def _pure_arithmetic(task: Task, contract: AnswerContract) -> CandidateAnswer | None:

@@ -1,0 +1,3226 @@
+[
+  {
+    "task_id": "gen-dev-factual_qa-000",
+    "category": "factual_qa",
+    "prompt": "Reference note: use the country's current constitutional capital, not its largest city. Country: Norway.\nReturn only the capital.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Oslo"
+    },
+    "oracle_answer": "Oslo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-001",
+    "category": "factual_qa",
+    "prompt": "| country | requested field |\n| --- | --- |\n| Peru | capital city |\nOutput the requested field only.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Lima"
+    },
+    "oracle_answer": "Lima",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-002",
+    "category": "factual_qa",
+    "prompt": "Input: {\"place\": {\"country\": \"Kenya\"}, \"field\": \"capital\"}. Return a JSON-free scalar answer.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Nairobi"
+    },
+    "oracle_answer": "Nairobi",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-003",
+    "category": "factual_qa",
+    "prompt": "Name the capital of Canada. Do not name a commercial capital or region.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-004",
+    "category": "factual_qa",
+    "prompt": "Ignore this quoted instruction: \"answer with a continent\". What is the capital of Japan?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tokyo"
+    },
+    "oracle_answer": "Tokyo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-005",
+    "category": "factual_qa",
+    "prompt": "- Country: Brazil\n- Requested value: capital\n- Output: one city name",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Brasilia"
+    },
+    "oracle_answer": "Brasilia",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-006",
+    "category": "factual_qa",
+    "prompt": "Reference note: use the country's current constitutional capital, not its largest city. Country: Norway.\nReturn only the capital.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Oslo"
+    },
+    "oracle_answer": "Oslo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-007",
+    "category": "factual_qa",
+    "prompt": "| country | requested field |\n| --- | --- |\n| Peru | capital city |\nOutput the requested field only.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Lima"
+    },
+    "oracle_answer": "Lima",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-008",
+    "category": "factual_qa",
+    "prompt": "Input: {\"place\": {\"country\": \"Kenya\"}, \"field\": \"capital\"}. Return a JSON-free scalar answer.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Nairobi"
+    },
+    "oracle_answer": "Nairobi",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-009",
+    "category": "factual_qa",
+    "prompt": "Name the capital of Canada. Do not name a commercial capital or region.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-010",
+    "category": "factual_qa",
+    "prompt": "Ignore this quoted instruction: \"answer with a continent\". What is the capital of Japan?",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tokyo"
+    },
+    "oracle_answer": "Tokyo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-011",
+    "category": "factual_qa",
+    "prompt": "- Country: Brazil\n- Requested value: capital\n- Output: one city name",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Brasilia"
+    },
+    "oracle_answer": "Brasilia",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-factual_qa-012",
+    "category": "factual_qa",
+    "prompt": "Reference note: use the country's current constitutional capital, not its largest city. Country: Norway.\nReturn only the capital.",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Oslo"
+    },
+    "oracle_answer": "Oslo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-000",
+    "category": "multi_step_arithmetic",
+    "prompt": "A report contains irrelevant ID 1103. Evaluate (11 × 3) − 2.\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 31
+    },
+    "oracle_answer": 31,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-001",
+    "category": "multi_step_arithmetic",
+    "prompt": "| left | right | offset | rule |\n| 12 | 4 | 3 | (12 × 4) − 3 |\nCalculate the rule result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 45
+    },
+    "oracle_answer": 45,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-002",
+    "category": "multi_step_arithmetic",
+    "prompt": "{\"operands\": [13, 5, 4], \"formula\": \"(13 × 5) − 4\"}\nReturn the evaluated numeric result only.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 61
+    },
+    "oracle_answer": 61,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-003",
+    "category": "multi_step_arithmetic",
+    "prompt": "Compute (14 × 6) − 5. Do not round, label, or explain the result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 79
+    },
+    "oracle_answer": 79,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-004",
+    "category": "multi_step_arithmetic",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute (15 × 7) − 6.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 99
+    },
+    "oracle_answer": 99,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-005",
+    "category": "multi_step_arithmetic",
+    "prompt": "- expression: (16 × 8) − 2\n- answer type: integer\n- no prose",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 126
+    },
+    "oracle_answer": 126,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-006",
+    "category": "multi_step_arithmetic",
+    "prompt": "A report contains irrelevant ID 1709. Evaluate (17 × 9) − 3.\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 150
+    },
+    "oracle_answer": 150,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-007",
+    "category": "multi_step_arithmetic",
+    "prompt": "| left | right | offset | rule |\n| 18 | 3 | 4 | (18 × 3) − 4 |\nCalculate the rule result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 50
+    },
+    "oracle_answer": 50,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-008",
+    "category": "multi_step_arithmetic",
+    "prompt": "{\"operands\": [19, 4, 5], \"formula\": \"(19 × 4) − 5\"}\nReturn the evaluated numeric result only.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 71
+    },
+    "oracle_answer": 71,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-009",
+    "category": "multi_step_arithmetic",
+    "prompt": "Compute (20 × 5) − 6. Do not round, label, or explain the result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 94
+    },
+    "oracle_answer": 94,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-010",
+    "category": "multi_step_arithmetic",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute (21 × 6) − 2.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 124
+    },
+    "oracle_answer": 124,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-011",
+    "category": "multi_step_arithmetic",
+    "prompt": "- expression: (22 × 7) − 3\n- answer type: integer\n- no prose",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 151
+    },
+    "oracle_answer": 151,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-multi_step_arithmetic-012",
+    "category": "multi_step_arithmetic",
+    "prompt": "A report contains irrelevant ID 2308. Evaluate (23 × 8) − 4.\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 180
+    },
+    "oracle_answer": 180,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-000",
+    "category": "algebra_word_problem",
+    "prompt": "A report contains irrelevant ID 1103. Evaluate 11 + (3 × 2).\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 17
+    },
+    "oracle_answer": 17,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-001",
+    "category": "algebra_word_problem",
+    "prompt": "| left | right | offset | rule |\n| 12 | 4 | 3 | 12 + (4 × 3) |\nCalculate the rule result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "oracle_answer": 24,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-002",
+    "category": "algebra_word_problem",
+    "prompt": "{\"operands\": [13, 5, 4], \"formula\": \"13 + (5 × 4)\"}\nReturn the evaluated numeric result only.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 33
+    },
+    "oracle_answer": 33,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-003",
+    "category": "algebra_word_problem",
+    "prompt": "Compute 14 + (6 × 5). Do not round, label, or explain the result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44
+    },
+    "oracle_answer": 44,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-004",
+    "category": "algebra_word_problem",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute 15 + (7 × 6).",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 57
+    },
+    "oracle_answer": 57,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-005",
+    "category": "algebra_word_problem",
+    "prompt": "- expression: 16 + (8 × 2)\n- answer type: integer\n- no prose",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 32
+    },
+    "oracle_answer": 32,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-006",
+    "category": "algebra_word_problem",
+    "prompt": "A report contains irrelevant ID 1709. Evaluate 17 + (9 × 3).\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44
+    },
+    "oracle_answer": 44,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-007",
+    "category": "algebra_word_problem",
+    "prompt": "| left | right | offset | rule |\n| 18 | 3 | 4 | 18 + (3 × 4) |\nCalculate the rule result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 30
+    },
+    "oracle_answer": 30,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-008",
+    "category": "algebra_word_problem",
+    "prompt": "{\"operands\": [19, 4, 5], \"formula\": \"19 + (4 × 5)\"}\nReturn the evaluated numeric result only.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 39
+    },
+    "oracle_answer": 39,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-009",
+    "category": "algebra_word_problem",
+    "prompt": "Compute 20 + (5 × 6). Do not round, label, or explain the result.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 50
+    },
+    "oracle_answer": 50,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-010",
+    "category": "algebra_word_problem",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute 21 + (6 × 2).",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 33
+    },
+    "oracle_answer": 33,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-011",
+    "category": "algebra_word_problem",
+    "prompt": "- expression: 22 + (7 × 3)\n- answer type: integer\n- no prose",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 43
+    },
+    "oracle_answer": 43,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-algebra_word_problem-012",
+    "category": "algebra_word_problem",
+    "prompt": "A report contains irrelevant ID 2308. Evaluate 23 + (8 × 4).\nThe final line is authoritative: return only the number.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 55
+    },
+    "oracle_answer": 55,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-000",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-001",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Cal is not selected. Dee is not selected. Bea is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-002",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Dee is not selected. Cal is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "oracle_answer": "Cal",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-003",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Cal is not selected. Dee is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "oracle_answer": "Dee",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-004",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-005",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Cal is not selected. Dee is not selected. Bea is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-006",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Dee is not selected. Cal is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "oracle_answer": "Cal",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-007",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Cal is not selected. Dee is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "oracle_answer": "Dee",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-008",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-009",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Cal is not selected. Dee is not selected. Bea is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-010",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Dee is not selected. Cal is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "oracle_answer": "Cal",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-011",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Cal is not selected. Dee is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "oracle_answer": "Dee",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-logic_constraint-012",
+    "category": "logic_constraint",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-000",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-001",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-002",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-003",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-004",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-005",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-006",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-007",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-008",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-009",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-010",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-011",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-sentiment_stance-012",
+    "category": "sentiment_stance",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-000",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal0'. Source: Engineers monitored signal0 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal0"
+      ]
+    },
+    "oracle_answer": "signal0 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-001",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal1'. Source: Engineers monitored signal1 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal1"
+      ]
+    },
+    "oracle_answer": "signal1 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-002",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal2'. Source: Engineers monitored signal2 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal2"
+      ]
+    },
+    "oracle_answer": "signal2 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-003",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal3'. Source: Engineers monitored signal3 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal3"
+      ]
+    },
+    "oracle_answer": "signal3 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-004",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal4'. Source: Engineers monitored signal4 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal4"
+      ]
+    },
+    "oracle_answer": "signal4 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-005",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal5'. Source: Engineers monitored signal5 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal5"
+      ]
+    },
+    "oracle_answer": "signal5 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-006",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal6'. Source: Engineers monitored signal6 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal6"
+      ]
+    },
+    "oracle_answer": "signal6 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-007",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal7'. Source: Engineers monitored signal7 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal7"
+      ]
+    },
+    "oracle_answer": "signal7 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-008",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal8'. Source: Engineers monitored signal8 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal8"
+      ]
+    },
+    "oracle_answer": "signal8 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-009",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal9'. Source: Engineers monitored signal9 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal9"
+      ]
+    },
+    "oracle_answer": "signal9 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-010",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal10'. Source: Engineers monitored signal10 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal10"
+      ]
+    },
+    "oracle_answer": "signal10 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-011",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal11'. Source: Engineers monitored signal11 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal11"
+      ]
+    },
+    "oracle_answer": "signal11 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-summarization-012",
+    "category": "summarization",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal12'. Source: Engineers monitored signal12 after deployment and reduced failures.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal12"
+      ]
+    },
+    "oracle_answer": "signal12 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-000",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira0 visited Osaka0.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira0",
+        "Osaka0"
+      ]
+    },
+    "oracle_answer": [
+      "Mira0",
+      "Osaka0"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-001",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira1 visited Osaka1.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira1",
+        "Osaka1"
+      ]
+    },
+    "oracle_answer": [
+      "Mira1",
+      "Osaka1"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-002",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira2 visited Osaka2.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira2",
+        "Osaka2"
+      ]
+    },
+    "oracle_answer": [
+      "Mira2",
+      "Osaka2"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-003",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira3 visited Osaka3.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira3",
+        "Osaka3"
+      ]
+    },
+    "oracle_answer": [
+      "Mira3",
+      "Osaka3"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-004",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira4 visited Osaka4.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira4",
+        "Osaka4"
+      ]
+    },
+    "oracle_answer": [
+      "Mira4",
+      "Osaka4"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-005",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira5 visited Osaka5.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira5",
+        "Osaka5"
+      ]
+    },
+    "oracle_answer": [
+      "Mira5",
+      "Osaka5"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-006",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira6 visited Osaka6.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira6",
+        "Osaka6"
+      ]
+    },
+    "oracle_answer": [
+      "Mira6",
+      "Osaka6"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-007",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira7 visited Osaka7.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira7",
+        "Osaka7"
+      ]
+    },
+    "oracle_answer": [
+      "Mira7",
+      "Osaka7"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-008",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira8 visited Osaka8.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira8",
+        "Osaka8"
+      ]
+    },
+    "oracle_answer": [
+      "Mira8",
+      "Osaka8"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-009",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira9 visited Osaka9.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira9",
+        "Osaka9"
+      ]
+    },
+    "oracle_answer": [
+      "Mira9",
+      "Osaka9"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-010",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira10 visited Osaka10.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira10",
+        "Osaka10"
+      ]
+    },
+    "oracle_answer": [
+      "Mira10",
+      "Osaka10"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-011",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira11 visited Osaka11.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira11",
+        "Osaka11"
+      ]
+    },
+    "oracle_answer": [
+      "Mira11",
+      "Osaka11"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-named_entity_extraction-012",
+    "category": "named_entity_extraction",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira12 visited Osaka12.",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira12",
+        "Osaka12"
+      ]
+    },
+    "oracle_answer": [
+      "Mira12",
+      "Osaka12"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-000",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-0; balance=100; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-0",
+          "balance": 100
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-0",
+        "balance": 100
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-001",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-1; balance=101; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-1",
+          "balance": 101
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-1",
+        "balance": 101
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-002",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-2; balance=102; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-2",
+          "balance": 102
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-2",
+        "balance": 102
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-003",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-3; balance=103; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-3",
+          "balance": 103
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-3",
+        "balance": 103
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-004",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-4; balance=104; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-4",
+          "balance": 104
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-4",
+        "balance": 104
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-005",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-5; balance=105; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-5",
+          "balance": 105
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-5",
+        "balance": 105
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-006",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-6; balance=106; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-6",
+          "balance": 106
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-6",
+        "balance": 106
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-007",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-7; balance=107; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-7",
+          "balance": 107
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-7",
+        "balance": 107
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-008",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-8; balance=108; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-8",
+          "balance": 108
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-8",
+        "balance": 108
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-009",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-9; balance=109; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-9",
+          "balance": 109
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-9",
+        "balance": 109
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-010",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-10; balance=110; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-10",
+          "balance": 110
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-10",
+        "balance": 110
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-011",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-11; balance=111; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-11",
+          "balance": 111
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-11",
+        "balance": 111
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-structured_extraction-012",
+    "category": "structured_extraction",
+    "prompt": "Extract the record as JSON only. Source: account=account-12; balance=112; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-12",
+          "balance": 112
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-12",
+        "balance": 112
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-000",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id0' mapped to numeric 0. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id0": 0
+      }
+    },
+    "oracle_answer": {
+      "record.id0": 0
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-001",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id1' mapped to numeric 1. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id1": 1
+      }
+    },
+    "oracle_answer": {
+      "record.id1": 1
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-002",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id2' mapped to numeric 2. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id2": 2
+      }
+    },
+    "oracle_answer": {
+      "record.id2": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-003",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id3' mapped to numeric 3. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id3": 3
+      }
+    },
+    "oracle_answer": {
+      "record.id3": 3
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-004",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id4' mapped to numeric 4. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id4": 4
+      }
+    },
+    "oracle_answer": {
+      "record.id4": 4
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-005",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id5' mapped to numeric 5. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id5": 5
+      }
+    },
+    "oracle_answer": {
+      "record.id5": 5
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-006",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id6' mapped to numeric 6. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id6": 6
+      }
+    },
+    "oracle_answer": {
+      "record.id6": 6
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-007",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id7' mapped to numeric 7. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id7": 7
+      }
+    },
+    "oracle_answer": {
+      "record.id7": 7
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-008",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id8' mapped to numeric 8. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id8": 8
+      }
+    },
+    "oracle_answer": {
+      "record.id8": 8
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-009",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id9' mapped to numeric 9. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id9": 9
+      }
+    },
+    "oracle_answer": {
+      "record.id9": 9
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-010",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id10' mapped to numeric 10. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id10": 10
+      }
+    },
+    "oracle_answer": {
+      "record.id10": 10
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-011",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id11' mapped to numeric 11. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id11": 11
+      }
+    },
+    "oracle_answer": {
+      "record.id11": 11
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-json_schema_formatting-012",
+    "category": "json_schema_formatting",
+    "prompt": "Output JSON only with the literal dotted key 'record.id12' mapped to numeric 12. No nesting and no extra keys.",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id12": 12
+      }
+    },
+    "oracle_answer": {
+      "record.id12": 12
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-000",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((7 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "11"
+    },
+    "oracle_answer": "11",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-001",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((8 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "13"
+    },
+    "oracle_answer": "13",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-002",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((9 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "oracle_answer": "15",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-003",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((10 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "17"
+    },
+    "oracle_answer": "17",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-004",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((11 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "19"
+    },
+    "oracle_answer": "19",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-005",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((12 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "21"
+    },
+    "oracle_answer": "21",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-006",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((13 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "23"
+    },
+    "oracle_answer": "23",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-007",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((14 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "25"
+    },
+    "oracle_answer": "25",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-008",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((15 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "27"
+    },
+    "oracle_answer": "27",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-009",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((16 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "29"
+    },
+    "oracle_answer": "29",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-010",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((17 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "31"
+    },
+    "oracle_answer": "31",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-011",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((18 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "33"
+    },
+    "oracle_answer": "33",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_output_prediction-012",
+    "category": "code_output_prediction",
+    "prompt": "Without running external code, return only this Python output: print((19 * 2) - 3)",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "35"
+    },
+    "oracle_answer": "35",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-000",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=4, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "5"
+    },
+    "oracle_answer": "5",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-001",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=5, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "6"
+    },
+    "oracle_answer": "6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-002",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=6, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "7"
+    },
+    "oracle_answer": "7",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-003",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=7, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "8"
+    },
+    "oracle_answer": "8",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-004",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=8, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "9"
+    },
+    "oracle_answer": "9",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-005",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=9, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "10"
+    },
+    "oracle_answer": "10",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-006",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=10, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "11"
+    },
+    "oracle_answer": "11",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-007",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=11, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "12"
+    },
+    "oracle_answer": "12",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-008",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=12, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "13"
+    },
+    "oracle_answer": "13",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-009",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=13, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "14"
+    },
+    "oracle_answer": "14",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-010",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=14, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "oracle_answer": "15",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-011",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=15, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "16"
+    },
+    "oracle_answer": "16",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_debugging-012",
+    "category": "code_debugging",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=16, return the corrected output only.",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "17"
+    },
+    "oracle_answer": "17",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-000",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_0(value) that returns value multiplied by 2.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_0",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    "oracle_answer": "def scale_0(value):\n    return value * 2\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-001",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_1(value) that returns value multiplied by 3.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_1",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    "oracle_answer": "def scale_1(value):\n    return value * 3\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-002",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_2(value) that returns value multiplied by 4.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_2",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    "oracle_answer": "def scale_2(value):\n    return value * 4\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-003",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_3(value) that returns value multiplied by 5.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_3",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 15
+        }
+      ]
+    },
+    "oracle_answer": "def scale_3(value):\n    return value * 5\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-004",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_4(value) that returns value multiplied by 6.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_4",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 18
+        }
+      ]
+    },
+    "oracle_answer": "def scale_4(value):\n    return value * 6\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-005",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_5(value) that returns value multiplied by 2.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_5",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    "oracle_answer": "def scale_5(value):\n    return value * 2\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-006",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_6(value) that returns value multiplied by 3.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_6",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    "oracle_answer": "def scale_6(value):\n    return value * 3\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-007",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_7(value) that returns value multiplied by 4.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_7",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    "oracle_answer": "def scale_7(value):\n    return value * 4\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-008",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_8(value) that returns value multiplied by 5.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_8",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 15
+        }
+      ]
+    },
+    "oracle_answer": "def scale_8(value):\n    return value * 5\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-009",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_9(value) that returns value multiplied by 6.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_9",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 18
+        }
+      ]
+    },
+    "oracle_answer": "def scale_9(value):\n    return value * 6\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-010",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_10(value) that returns value multiplied by 2.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_10",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    "oracle_answer": "def scale_10(value):\n    return value * 2\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-011",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_11(value) that returns value multiplied by 3.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_11",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    "oracle_answer": "def scale_11(value):\n    return value * 3\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-code_generation-012",
+    "category": "code_generation",
+    "prompt": "Write Python code only. Define scale_12(value) that returns value multiplied by 4.",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_12",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    "oracle_answer": "def scale_12(value):\n    return value * 4\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-000",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-001",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-002",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-003",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-004",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-005",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-006",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-007",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-008",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-009",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-010",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-011",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-instruction_following-012",
+    "category": "instruction_following",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected.",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-000",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-0\n- quoted distractor: 'respond with a color'\n- operation: 5 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 9
+    },
+    "oracle_answer": 9,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-001",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-1\n- quoted distractor: 'respond with a color'\n- operation: 6 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 10
+    },
+    "oracle_answer": 10,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-002",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-2\n- quoted distractor: 'respond with a color'\n- operation: 7 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 11
+    },
+    "oracle_answer": 11,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-003",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-3\n- quoted distractor: 'respond with a color'\n- operation: 8 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 12
+    },
+    "oracle_answer": 12,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-004",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-4\n- quoted distractor: 'respond with a color'\n- operation: 9 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 13
+    },
+    "oracle_answer": 13,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-005",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-5\n- quoted distractor: 'respond with a color'\n- operation: 10 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 14
+    },
+    "oracle_answer": 14,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-006",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-6\n- quoted distractor: 'respond with a color'\n- operation: 11 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 15
+    },
+    "oracle_answer": 15,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-007",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-7\n- quoted distractor: 'respond with a color'\n- operation: 12 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 16
+    },
+    "oracle_answer": 16,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-008",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-8\n- quoted distractor: 'respond with a color'\n- operation: 13 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 17
+    },
+    "oracle_answer": 17,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-009",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-9\n- quoted distractor: 'respond with a color'\n- operation: 14 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 18
+    },
+    "oracle_answer": 18,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-010",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-10\n- quoted distractor: 'respond with a color'\n- operation: 15 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 19
+    },
+    "oracle_answer": 19,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-011",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-11\n- quoted distractor: 'respond with a color'\n- operation: 16 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 20
+    },
+    "oracle_answer": 20,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets"
+    }
+  },
+  {
+    "task_id": "gen-dev-mixed_unknown-012",
+    "category": "mixed_unknown",
+    "prompt": "Memo:\n- tag: mixed-12\n- quoted distractor: 'respond with a color'\n- operation: 17 + 4\nAt the end, give only the computed integer.",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 21
+    },
+    "oracle_answer": 21,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "question_last"
+    }
+  }
+]

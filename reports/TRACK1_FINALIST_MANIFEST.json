@@ -1,0 +1,65 @@
+{
+  "freeze_date": "2026-07-12",
+  "base_commit": "49d5e5b562d52120635cf1a6c8c064e87d8ed4f2",
+  "pre_freeze_diff_sha256": "96433f98d3ec0a93bcf80e3e919377c219610c856616c35b7e6e8c8e04689dd2",
+  "shared": {
+    "temperature": 0,
+    "short_full_compatibility": "proven bijective MiniMax M3 and Kimi K2P7 Code mapping only",
+    "public_output": ["task_id", "answer"],
+    "cache": false
+  },
+  "finalists": [
+    {
+      "id": "A",
+      "name": "best_single_kimi",
+      "models": ["accounts/fireworks/models/kimi-k2p7-code"],
+      "pipeline": "Kimi P3 direct",
+      "max_calls_per_task": 1
+    },
+    {
+      "id": "B",
+      "name": "minimax_general_kimi_code",
+      "models": [
+        "accounts/fireworks/models/minimax-m3",
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "pipeline": "prompt classifier; Kimi P3 for code_debug/code_generation, MiniMax P0 otherwise",
+      "max_calls_per_task": 1
+    },
+    {
+      "id": "D",
+      "name": "objective_two_model",
+      "models": [
+        "accounts/fireworks/models/kimi-k2p7-code",
+        "accounts/fireworks/models/minimax-m3"
+      ],
+      "pipeline": "Kimi P3 primary plus MiniMax P0 candidate on objectively rankable tasks; deterministic host selector; Kimi on ties",
+      "max_calls_per_task": 2
+    },
+    {
+      "id": "E",
+      "name": "deterministic_kimi_hybrid",
+      "models": ["accounts/fireworks/models/kimi-k2p7-code"],
+      "pipeline": "proof-backed deterministic whitelist, including full-input explicit literals; otherwise Kimi P3",
+      "max_calls_per_task": 1
+    },
+    {
+      "id": "F",
+      "name": "maximum_accuracy_objective",
+      "models": [
+        "accounts/fireworks/models/kimi-k2p7-code",
+        "accounts/fireworks/models/minimax-m3"
+      ],
+      "pipeline": "proof-backed deterministic first; otherwise Kimi P3 plus MiniMax P0 on objectively rankable tasks and host selection",
+      "max_calls_per_task": 2
+    }
+  ],
+  "blocked_representative": {
+    "id": "C",
+    "name": "gemma_substantive",
+    "status": "GEMMA_RUNTIME_BLOCKED"
+  },
+  "report_alias": {
+    "G_token_efficient_gate": "E_deterministic_kimi_hybrid"
+  }
+}

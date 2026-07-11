@@ -1,0 +1,1154 @@
+[
+  {
+    "task_id": "gen-contract-integer-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-00",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  },
+  {
+    "task_id": "gen-contract-integer-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-01",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  },
+  {
+    "task_id": "gen-contract-integer-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-02",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  },
+  {
+    "task_id": "gen-contract-integer-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-03",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  },
+  {
+    "task_id": "gen-contract-integer-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-04",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  },
+  {
+    "task_id": "gen-contract-integer-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 7
+    },
+    "oracle_answer": 7,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_integer",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "integer"
+    }
+  },
+  {
+    "task_id": "gen-contract-float-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 3.5
+    },
+    "oracle_answer": 3.5,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_float",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "float"
+    }
+  },
+  {
+    "task_id": "gen-contract-boolean-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "true"
+    },
+    "oracle_answer": "true",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_boolean",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "boolean"
+    }
+  },
+  {
+    "task_id": "gen-contract-null-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "null"
+    },
+    "oracle_answer": "null",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_null",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "null"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_list-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[]"
+    },
+    "oracle_answer": "[]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_list",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_list"
+    }
+  },
+  {
+    "task_id": "gen-contract-empty_object-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "{}"
+    },
+    "oracle_answer": "{}",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_empty_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "empty_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-nested_object-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a": {
+          "b": 2
+        }
+      }
+    },
+    "oracle_answer": {
+      "a": {
+        "b": 2
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_nested_object",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "nested_object"
+    }
+  },
+  {
+    "task_id": "gen-contract-dotted_key-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "a.b": 2
+      }
+    },
+    "oracle_answer": {
+      "a.b": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_dotted_key",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "dotted_key"
+    }
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "[\"Ari\", \"Bea\"]"
+    },
+    "oracle_answer": "[\"Ari\", \"Bea\"]",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_ordered_entities",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "ordered_entities"
+    }
+  },
+  {
+    "task_id": "gen-contract-enum-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "label_exact",
+      "expected": "pending"
+    },
+    "oracle_answer": "pending",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_enum",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "enum"
+    }
+  },
+  {
+    "task_id": "gen-contract-scientific-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "1e-6"
+    },
+    "oracle_answer": "1e-6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_scientific",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "scientific"
+    }
+  },
+  {
+    "task_id": "gen-contract-span-05",
+    "category": "contract_adversarial",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Mira"
+    },
+    "oracle_answer": "Mira",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "contract_span",
+      "formulation": "strict_json_or_scalar",
+      "contract_type": "span"
+    }
+  }
+]

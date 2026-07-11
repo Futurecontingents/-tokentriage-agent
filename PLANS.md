@@ -2,6 +2,80 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-track1-actual-models-rebuild
+
+### Goal
+Rebuild the Track 1 production candidate around the runtime-supplied current
+model set. Treat `ALLOWED_MODELS` as the complete authorization boundary,
+measure MiniMax M3, Kimi K2P7 Code, and each callable Gemma 4 variant on
+independent controls, freeze finalists before a fresh sealed run, and prepare a
+locally committed and certified linux/amd64 release image without publishing or
+submitting it.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-track1-rebuild` on
+  `codex/track1-actual-models-rebuild`, based at `49d5e5b`.
+- Never print or commit credentials, raw provider payloads, evaluator prompts,
+  answer keys in runtime assets, or provider responses.
+- Pass exact runtime `ALLOWED_MODELS` strings to Fireworks. Capability
+  classification may rank supplied IDs but may not add, rewrite, alias, or
+  authorize a model.
+- Preserve durable ordered `task_id`/`answer` output, atomic checkpoints,
+  task-level isolation, global deadline scheduling, and separate diagnostics.
+- Keep research under 2,000 calls and 5,000,000 provider tokens. Do not tune on
+  task-level fresh-sealed failures, and do not push Git, Docker, or the website.
+
+### Affected modules and artifacts
+- `tokentriage/config.py`, `tokentriage/model_registry.py`,
+  `tokentriage/providers/fireworks.py`, `tokentriage/router.py`, and focused
+  runtime/model-selection tests.
+- `scripts/` research harnesses, independent benchmark manifests, ignored
+  `output/track1_rebuild/` ledgers, and the required `reports/TRACK1_*.md` set.
+- `README.md`, `docs/RUNBOOK.md`, `docs/ARCHITECTURE.md`,
+  `docs/DECISIONS.md`, `docs/EVAL_REPORT.md`, `docs/TASKS.md`, and
+  `CHANGELOG.md`.
+
+### Steps
+1. Repair dynamic allowlist authorization and exhaustively test supported
+   scalar/list encodings, exact-value preservation, soft family roles, and
+   clearly non-chat filtering.
+2. Probe documented current model IDs through the configured competition
+   endpoint, sanitize access evidence, and freeze the callable research roster.
+3. Audit development, validation, OOD, contract, long-context, and prior sealed
+   assets across isolated worktrees; hash and classify contamination before use.
+4. Run staged prompt and direct-model screens, then full nonsealed single-model,
+   routed, critic/repair, ensemble, Gemma-substantive, deterministic, contract,
+   classifier, and long-context comparisons with append-only accounting.
+5. Freeze at most five strongest production finalists plus required reporting
+   representatives, create and hash a new independent sealed set if needed, and
+   execute each frozen finalist exactly once before aggregate grading.
+6. Implement the winner cleanly, update required documentation, and run focused
+   tests, full pytest, static checks, IO smoke tests, Docker failure profiles,
+   linux/amd64 4 GB/2 CPU runtime checks, and forced-kill durability.
+7. Stage only release-safe production/test/report/doc assets, commit the frozen
+   candidate, build from a Git archive, record the local immutable image, and
+   stop before any external publication or submission.
+
+### Validation
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
+.venv/bin/python -m ruff check <changed Python paths>
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks.json
+.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+git diff --check && git diff --cached --check
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
+```
+
+### Risks
+- The local credentials may still target an older proxy or allowlist; endpoint
+  callability and official runtime authorization must be reported separately.
+- Existing corrected and sealed suites may already be consumed and can support
+  diagnosis but not an unseen promotion claim.
+- Extra calls help only when objective adjudication selects among candidates;
+  ungrounded voting can regress accuracy and runtime.
+- Gemma deployment-only errors may prevent a compliant substantive prize route;
+  such a result must be recorded as `GEMMA_RUNTIME_BLOCKED` rather than hidden.
+
 ## EP-20260711-m9-zero-score-runtime-audit
 
 ### Goal

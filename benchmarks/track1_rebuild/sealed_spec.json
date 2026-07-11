@@ -1,0 +1,26 @@
+{
+  "version": "track1-fresh-sealed-v1",
+  "seed": 20260712,
+  "core_categories": [
+    "factual",
+    "math",
+    "sentiment",
+    "summarization",
+    "ner",
+    "code_debug",
+    "logic",
+    "code_generation"
+  ],
+  "tasks_per_core_category": 16,
+  "mixed_tasks": 8,
+  "long_context_per_core_category": 2,
+  "contract_adversarial_per_core_category": 2,
+  "runtime_fields": ["task_id", "prompt"],
+  "generator_inputs_excluded": [
+    "candidate outputs",
+    "candidate failures",
+    "routing rules",
+    "model rankings",
+    "old sealed failure details"
+  ]
+}

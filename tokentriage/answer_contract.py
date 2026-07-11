@@ -91,6 +91,12 @@ def infer_answer_contract(task: Task) -> AnswerContract:
         return AnswerContract(kind, 0.85, "prompt")
     if task.task_type == "ner" or "named entities" in lower:
         return AnswerContract("list_of_strings", 0.75, "category")
+    if re.fullmatch(
+        r"\s*return\s+(?:only\s+integer\s+[-+]?\d+|only\s+[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[-+]?\d+)?(?:\s+as\s+a\s+number)?|exactly\s+(?:true|false))\.\s*",
+        lower,
+    ):
+        kind: AnswerKind = "boolean" if re.search(r"\b(?:true|false)\b", lower) else "numeric"
+        return AnswerContract(kind, 1.0, "explicit_literal_directive")
     if task.task_type in {"math", "arithmetic"} or re.search(
         r"\b(single\s+)?numeric\s+(?:value|answer)\b", lower
     ):

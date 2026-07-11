@@ -239,6 +239,15 @@ def test_optional_work_is_disabled_before_primary_coverage_is_sacrificed():
     assert not scheduler.optional_allowed(200.0, 77)
 
 
+def test_initial_task_deadline_covers_measured_kimi_tail_but_stays_under_30_seconds():
+    scheduler = DeadlineScheduler(work_deadline=540.0, total_tasks=112)
+
+    deadline = scheduler.task_deadline(100.0, 110.0)
+
+    assert deadline == 118.0
+    assert deadline - 100.0 < 30.0
+
+
 def test_adaptive_estimate_moves_down_and_up_without_one_outlier_starvation():
     scheduler = DeadlineScheduler(work_deadline=540.0, total_tasks=77)
 
@@ -365,26 +374,28 @@ def test_production_dockerfile_is_runtime_only_and_has_explicit_entrypoint():
     assert "tokentriage/benchmark_validators.py" not in dockerfile
 
 
-def test_production_dockerfile_bakes_safe_token_router_without_submission_feature_flags():
+def test_production_dockerfile_bakes_actual_model_winner_without_submission_flags():
     dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
     expected = {
         "RUN_MODE=router",
         "ACCURACY_MODE=true",
-        "MAX_REMOTE_ATTEMPTS=2",
+        "MAX_REMOTE_ATTEMPTS=1",
         "ENABLE_CATEGORY_PROMPTS=false",
         "ENABLE_SEMANTIC_NER=false",
         "ENABLE_LOCAL_GGUF=false",
         "GEMMA_JUDGE_ENABLED=false",
         "ENABLE_ADJUDICATION=false",
         "ENABLE_ADAPTIVE_RESAMPLING=false",
-        "ENABLE_ALTERNATE_MODEL_REPAIR=true",
-        "FIREWORKS_PROMPT_STYLE=strict_final",
+        "ENABLE_ALTERNATE_MODEL_REPAIR=false",
+        "FIREWORKS_PROMPT_STYLE=track1_actual",
         "FIREWORKS_REASONING_MODE=none",
-        "FIREWORKS_RESPONSE_MODE=contract_native",
+        "FIREWORKS_RESPONSE_MODE=plain_text",
         "PRESERVE_REMOTE_CANDIDATE=true",
     }
 
     assert all(item in dockerfile for item in expected)
+    assert "FIREWORKS_SECONDARY_MODEL=" not in dockerfile
+    assert "MODEL_REGISTRY_PATH=" not in dockerfile
 
 
 def test_production_runtime_has_no_task_id_answer_hardcoding_or_expected_answer_import():

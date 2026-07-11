@@ -1,25 +1,49 @@
 # Runbook
 
-## Multi-model accuracy image
+## Track 1 actual-model release candidate
 
-The image includes an endpoint-evidence registry but never expands runtime
-authorization. The actual `ALLOWED_MODELS` value must come from the organizer
-harness. Leave `FIREWORKS_MODEL` empty to permit registry role selection; an
-explicit value pins all calls to that allowed model.
+The organizer's runtime `ALLOWED_MODELS` is the authorization source of truth.
+Leave `FIREWORKS_MODEL` empty to allow the measured prompt-only route. The
+release uses MiniMax M3 for general/uncertain prompts and Kimi K2P7 Code for
+prompts classified as code. If only one family is supplied, every unresolved
+task safely falls back to that exact authorized model.
 
 ```bash
 docker build --platform linux/amd64 --provenance=false --sbom=false \
-  -t tokentriage-agent:multi-model-accuracy-local .
+  -t tokentriage-agent:track1-actual-models-local .
 docker run --rm --platform linux/amd64 --memory=4g --cpus=2 \
   -v "$PWD/input:/input:ro" -v "$PWD/output:/output" \
   -e FIREWORKS_API_KEY -e FIREWORKS_BASE_URL -e ALLOWED_MODELS \
   -e FIREWORKS_MODEL= \
-  tokentriage-agent:multi-model-accuracy-local
+  tokentriage-agent:track1-actual-models-local
 ```
 
-If only Kimi is present in `ALLOWED_MODELS`, GLM/DeepSeek roles are unavailable
-and the router degrades to Kimi. Do not replace the harness allowlist with the
-endpoint catalog. See `reports/MULTI_MODEL_RELEASE_HANDOFF.md`.
+Supported allowlist encodings include scalar, quoted scalar,
+comma/space/newline lists, JSON arrays, and Python string lists. Supplied IDs
+are not prefixed or aliased except for the two directly proven MiniMax/Kimi
+short/full compatibility pairs. All Gemma probes returned HTTP 404, so a
+Gemma-only run is expected to preserve valid fallback output and report model
+unavailability rather than invent another model.
+
+The baked winner profile is:
+
+```text
+RUN_MODE=router
+ACCURACY_MODE=true
+MAX_REMOTE_ATTEMPTS=1
+FIREWORKS_PROMPT_STYLE=track1_actual
+FIREWORKS_RESPONSE_MODE=plain_text
+FIREWORKS_REASONING_MODE=none
+FIREWORKS_MAX_TOKENS_*=512
+REMOTE_CONNECT_TIMEOUT_S=5
+REMOTE_READ_TIMEOUT_S=25
+GLOBAL_DEADLINE_S=570
+FINALIZATION_RESERVE_S=30
+```
+
+The sections below describe historical candidates and experiments. Do not copy
+their old model IDs, prompt profiles, or secondary-repair settings into the
+actual-model release.
 
 ## Emergency accuracy image
 
@@ -77,20 +101,20 @@ contain a prompt. Duplicate IDs are preserved in input order; the runtime never
 uses an ID-keyed dictionary to construct output. `[]` is valid and writes `[]`.
 
 `ALLOWED_MODELS` may be a plain/quoted scalar, comma/space/newline-separated
-list, JSON array, or Python-style string list. Normalization only produces
-exact strings; the frozen registry still rejects every unknown or
-non-production ID. Set `DIAGNOSTICS_PATH` only when aggregate, prompt-free
-runtime telemetry is desired.
+list, JSON array, or Python-style string list. Normalization preserves exact
+authorization values and removes only clearly non-chat IDs. Optional registry
+records are capability evidence and never narrow the runtime list. Set
+`DIAGNOSTICS_PATH` only when aggregate, prompt-free runtime telemetry is desired.
 
 Runtime bounds default to:
 
 ```text
 REMOTE_CONNECT_TIMEOUT_S=5
-REMOTE_READ_TIMEOUT_S=45
+REMOTE_READ_TIMEOUT_S=25
 TASK_DEADLINE_S=110
 GLOBAL_DEADLINE_S=570
 FINALIZATION_RESERVE_S=30
-MAX_REMOTE_ATTEMPTS=2
+MAX_REMOTE_ATTEMPTS=1
 ```
 
 The work deadline is the global deadline minus the reserve. A new provider call

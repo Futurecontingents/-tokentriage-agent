@@ -1,5 +1,44 @@
 # Architecture Decision Record
 
+## ADR-029 — Promote the MiniMax-general / Kimi-code actual-model router
+
+**Status:** accepted for local release candidate
+**Date:** 2026-07-12
+
+Matched corrected nonsealed results selected MiniMax P0 and Kimi P3. Kimi was
+the best single model at 247/254 versus MiniMax at 246/254. Proof-backed literal
+handling improved the hybrid to 253/254, but its new sealed set had no matching
+local acceptances and remained tied with Kimi.
+
+Five configurations were frozen before a fresh 136-task seal. The prompt-only
+MiniMax-general/Kimi-code router scored 119/136 versus direct Kimi's 113/136,
+with eight wrong-to-correct and two correct-to-wrong changes. Objective
+two-model selection and the maximum-accuracy ensemble tied the direct control.
+The winner therefore uses one call, MiniMax P0 for general/uncertain prompts and
+Kimi P3 only when prompt classification selects code. It uses plain text,
+reasoning disabled, temperature zero, and a 512-token cap.
+
+The first production reproduction exposed two Kimi calls beyond the former
+6.75-second adaptive task allowance. Raising the bounded allowance to 18
+seconds completed all 112 validation primaries and reproduced 110/112 without
+weakening the global deadline or 30-second request boundary.
+
+## ADR-028 — Make runtime ALLOWED_MODELS authoritative
+
+**Status:** accepted
+**Date:** 2026-07-12
+
+The old historical registry intersection rejected the documented current Track
+1 families. Runtime `ALLOWED_MODELS` now authorizes every conservatively
+chat-eligible exact value; registries provide soft capability evidence only.
+The parser continues to support scalar, quoted, comma/space/newline, JSON-array,
+and Python-list representations with order-preserving deduplication.
+
+Direct probes showed short MiniMax M3 and Kimi K2P7 Code IDs return 404 while
+their full Fireworks paths succeed. A tested bijective compatibility map is
+therefore allowed only for those two pairs. All Gemma 4 short/full probes
+returned 404, so no Gemma mapping or production role is inferred.
+
 ## ADR-027 — Normalize the evaluator allowlist before registry intersection
 
 **Status:** accepted

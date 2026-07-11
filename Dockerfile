@@ -9,30 +9,33 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ALLOW_REMOTE=true \
     ACCURACY_MODE=true \
     STRICT_ALLOWED_MODELS=true \
-    MAX_REMOTE_ATTEMPTS=2 \
+    MAX_REMOTE_ATTEMPTS=1 \
     REMOTE_CONNECT_TIMEOUT_S=5 \
-    REMOTE_READ_TIMEOUT_S=45 \
+    REMOTE_READ_TIMEOUT_S=25 \
     TASK_DEADLINE_S=110 \
     GLOBAL_DEADLINE_S=570 \
     FINALIZATION_RESERVE_S=30 \
     LOCAL_MODEL_ROLE=disabled \
     LOCAL_MODEL_PROVIDER=disabled \
     ENABLE_FORMAT_REPAIR=false \
-    ENABLE_ALTERNATE_MODEL_REPAIR=true \
+    ENABLE_ALTERNATE_MODEL_REPAIR=false \
     ENABLE_ADAPTIVE_RESAMPLING=false \
     ENABLE_ADJUDICATION=false \
     PRESERVE_REMOTE_CANDIDATE=true \
     DISABLE_CACHE=true \
-    FIREWORKS_PROMPT_STYLE=strict_final \
+    FIREWORKS_PROMPT_STYLE=track1_actual \
     FIREWORKS_REASONING_MODE=none \
-    FIREWORKS_RESPONSE_MODE=contract_native \
+    FIREWORKS_RESPONSE_MODE=plain_text \
+    FIREWORKS_MAX_TOKENS_SIMPLE=512 \
+    FIREWORKS_MAX_TOKENS_DEFAULT=512 \
+    FIREWORKS_MAX_TOKENS_REASONING=512 \
+    FIREWORKS_MAX_TOKENS_CODE=512 \
+    FIREWORKS_MAX_TOKENS_STRUCTURED=512 \
+    FIREWORKS_MAX_TOKENS_SUMMARIZATION=512 \
     ENABLE_CATEGORY_PROMPTS=false \
     ENABLE_SEMANTIC_NER=false \
     ENABLE_LOCAL_GGUF=false \
     GEMMA_JUDGE_ENABLED=false
-
-ENV FIREWORKS_SECONDARY_MODEL=accounts/fireworks/models/deepseek-v4-pro \
-    MODEL_REGISTRY_PATH=/app/configs/fireworks_model_registry.json
 
 WORKDIR /app
 
@@ -52,8 +55,6 @@ COPY tokentriage/local_solvers ./tokentriage/local_solvers
 COPY tokentriage/models/__init__.py tokentriage/models/local_llm.py ./tokentriage/models/
 COPY tokentriage/prompts ./tokentriage/prompts
 COPY tokentriage/providers ./tokentriage/providers
-COPY configs/fireworks_model_registry.json ./configs/fireworks_model_registry.json
-
 RUN mkdir -p /input /output
 
 ENTRYPOINT ["python", "-m", "tokentriage.main"]

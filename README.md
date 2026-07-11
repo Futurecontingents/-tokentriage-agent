@@ -4,6 +4,28 @@ A router-first AI agent that solves structured tasks locally and escalates to Fi
 
 TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
 
+## Track 1 actual-model release candidate
+
+The current production candidate treats runtime `ALLOWED_MODELS` as the
+authorization source of truth. It preserves supplied IDs and applies only two
+competition-proxy compatibility pairs proven by direct probes:
+`minimax-m3` ↔ `accounts/fireworks/models/minimax-m3` and
+`kimi-k2p7-code` ↔ `accounts/fireworks/models/kimi-k2p7-code`.
+
+The frozen winner uses a prompt-only classifier, proof-backed deterministic
+literal handling, MiniMax M3 P0 for general or uncertain work, and Kimi K2P7
+Code P3 for prompts classified as code. It makes one remote call per unresolved
+task, uses a 512-token cap, and keeps public output to `task_id` plus `answer`.
+On the fresh 136-task sealed set it scored 119/136 versus 113/136 for the best
+single-model control, with eight wrong-to-correct and two correct-to-wrong
+changes. This is local sealed evidence, not a hidden leaderboard claim.
+
+All three documented Gemma 4 variants returned sanitized HTTP 404 responses in
+both short and full forms through the configured competition proxy, so the
+Gemma candidate is recorded as `GEMMA_RUNTIME_BLOCKED` rather than simulated.
+The older V3/M9/C0 sections below are retained as historical experiment context;
+they are not the active production policy.
+
 ## V3 accuracy-single baseline
 
 The production image enables `ACCURACY_MODE=true`. This is intentionally not the
@@ -268,12 +290,12 @@ Variables for credentialed Fireworks runs:
 |---|---|
 | `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
-| `ALLOWED_MODELS` | Runtime model list. Plain, comma/space/newline-separated, JSON-array, Python-list, and quoted-scalar representations are normalized before production-registry intersection. |
+| `ALLOWED_MODELS` | Authoritative runtime model list. Plain, comma/space/newline-separated, JSON-array, Python-list, and quoted-scalar representations are normalized without adding authorization. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
 | `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
-| `FIREWORKS_PROMPT_STYLE` | `strict_final` in the C0 image. |
-| `FIREWORKS_RESPONSE_MODE` | `contract_native` by default; it uses JSON-object mode only when the inferred contract requires an object. |
-| `FIREWORKS_REASONING_MODE` | `none` in the C0 image. |
+| `FIREWORKS_PROMPT_STYLE` | `track1_actual` in the release candidate; applies measured MiniMax P0 and Kimi P3 prompts. |
+| `FIREWORKS_RESPONSE_MODE` | `plain_text` in the release candidate. |
+| `FIREWORKS_REASONING_MODE` | `none` in the release candidate. |
 | `ENABLE_CATEGORY_PROMPTS` | `false` by default; enables the opt-in, versioned N0 eight-domain specialist prompts for paired validation. |
 | `ENABLE_SEMANTIC_NER` | `false` by default; enables the opt-in exact source-span semantic NER bypass/verifier. |
 | `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |

@@ -1,0 +1,79 @@
+{
+  "created_at": "2026-07-11T16:34:53.347555+00:00",
+  "source_root": "/Users/namem/Documents/tokentriage-agent-generalization-lab/benchmarks/generalization",
+  "correction": "logic_constraint_oracle_exclusion_v1",
+  "suites": {
+    "dev": {
+      "count": 182,
+      "original_sha256": "6df4c1720fcd46b42140b711fc51c91b02be4dccbea270b5c1f2e25c17fa0508",
+      "source_sha256": "d1b4e162b4d6e972b53d365759ee97edbdd2c27f6f62965ac1c30c0bf41b320e",
+      "runtime_sha256": "faa9183a7cdd1ca08c7c9999e5e6432dcd088b90c7e21cfdb98c0e098e8280b3",
+      "key_sha256": "2a99fc3740b0a77634bc8b6ba2c9a320f59bd40deb0d3245d56a73ce07bf7c8a",
+      "corrected_logic_count": 9,
+      "corrected_logic_ids": [
+        "gen-dev-logic_constraint-001",
+        "gen-dev-logic_constraint-002",
+        "gen-dev-logic_constraint-003",
+        "gen-dev-logic_constraint-005",
+        "gen-dev-logic_constraint-006",
+        "gen-dev-logic_constraint-007",
+        "gen-dev-logic_constraint-009",
+        "gen-dev-logic_constraint-010",
+        "gen-dev-logic_constraint-011"
+      ]
+    },
+    "validation": {
+      "count": 112,
+      "original_sha256": "71c34128217a36163a1922f1d685fa380c428a3c5a0f5dbd01542ee3659311d5",
+      "source_sha256": "f20fa6e805f9ae47165041842bf3da670d070c62597d6388b79c30a92e7eef8e",
+      "runtime_sha256": "3c21eee2f6907204db174b6d33c64fa842e63af4eb864d221d757fa6d57da309",
+      "key_sha256": "2d4f1edc54559c28ae34b595caddf29f93fcde40d1bd144ec699e1ddcffcb087",
+      "corrected_logic_count": 6,
+      "corrected_logic_ids": [
+        "gen-validation-logic_constraint-001",
+        "gen-validation-logic_constraint-002",
+        "gen-validation-logic_constraint-003",
+        "gen-validation-logic_constraint-005",
+        "gen-validation-logic_constraint-006",
+        "gen-validation-logic_constraint-007"
+      ]
+    },
+    "ood_mixed": {
+      "count": 70,
+      "original_sha256": "2467404fa05b6c2f823a116fa7a7b31801f97b90b07bdba02cc53bedfbe0eac6",
+      "source_sha256": "4b2e931bdb9d6ee0f41d409d3308d863a77c73b7fb902ac18cae9109ec281626",
+      "runtime_sha256": "1f9dd3055e1e96c1f9fc112eaf824606e4831c1627599158062bf2e98eda5815",
+      "key_sha256": "9882678d0ed72481a04a1da04083b668c6cb7c095769a2b1e6b3a389f2a83dc2",
+      "corrected_logic_count": 3,
+      "corrected_logic_ids": [
+        "gen-ood-logic_constraint-001",
+        "gen-ood-logic_constraint-002",
+        "gen-ood-logic_constraint-003"
+      ]
+    },
+    "contract_adversarial": {
+      "count": 72,
+      "original_sha256": "7d1c2eb57e1da57595b64af581e11334276887408e7e99d2f2ca5d03f9fe337b",
+      "source_sha256": "7d1c2eb57e1da57595b64af581e11334276887408e7e99d2f2ca5d03f9fe337b",
+      "runtime_sha256": "72ba732e2c52345d8dfbaa8820bfea3cae1259305c8095a1447ddeda690e9cc5",
+      "key_sha256": "fde8922769d8ad2d4f708120f69d786e2c77a28115b6d225b84cdbf160361372",
+      "corrected_logic_count": 0,
+      "corrected_logic_ids": []
+    },
+    "long_context": {
+      "count": 60,
+      "original_sha256": "97aa1cc508621087bed16b0d4f92fc25a6e4f553a5e6d7498796b8dbae38d952",
+      "source_sha256": "8b09e00c5d626cfc8d5bfa05e18f9f7bd2f469dc5abf5e6ad12d1c56168611ce",
+      "runtime_sha256": "cf4ab83a15e24670f6a542974961004bb2fad617b39827ea4c09a14d21faf58e",
+      "key_sha256": "b430043b873b87786eb110cd542edadcbe4d098d6df6a94f556a2cd52454008f",
+      "corrected_logic_count": 5,
+      "corrected_logic_ids": [
+        "gen-long-logic_constraint-005",
+        "gen-long-logic_constraint-017",
+        "gen-long-logic_constraint-029",
+        "gen-long-logic_constraint-041",
+        "gen-long-logic_constraint-053"
+      ]
+    }
+  }
+}

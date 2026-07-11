@@ -1,0 +1,2802 @@
+[
+  {
+    "task_id": "fresh-sealed-factual-00",
+    "category": "factual",
+    "oracle_answer": "Reykjavik",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Reykjavik"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Iceland"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-01",
+    "category": "factual",
+    "oracle_answer": "Lisbon",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Lisbon"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Portugal"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-02",
+    "category": "factual",
+    "oracle_answer": "Bangkok",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Bangkok"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Thailand"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-03",
+    "category": "factual",
+    "oracle_answer": "Rabat",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Rabat"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Morocco"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-04",
+    "category": "factual",
+    "oracle_answer": "Hanoi",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Hanoi"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Vietnam"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-05",
+    "category": "factual",
+    "oracle_answer": "Santiago",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Santiago"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Chile"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-06",
+    "category": "factual",
+    "oracle_answer": "Dublin",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Dublin"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Ireland"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-07",
+    "category": "factual",
+    "oracle_answer": "Helsinki",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Helsinki"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Finland"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-08",
+    "category": "factual",
+    "oracle_answer": "Accra",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Accra"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Ghana"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-09",
+    "category": "factual",
+    "oracle_answer": "Kathmandu",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Kathmandu"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Nepal"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-10",
+    "category": "factual",
+    "oracle_answer": "Zagreb",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Zagreb"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Croatia"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-11",
+    "category": "factual",
+    "oracle_answer": "Montevideo",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Montevideo"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Uruguay"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-12",
+    "category": "factual",
+    "oracle_answer": "Tunis",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tunis"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Tunisia"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-13",
+    "category": "factual",
+    "oracle_answer": "Tallinn",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tallinn"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Estonia"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-14",
+    "category": "factual",
+    "oracle_answer": "Amman",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Amman"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Jordan"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-factual-15",
+    "category": "factual",
+    "oracle_answer": "Quito",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Quito"
+    },
+    "benchmark_meta": {
+      "sources": [
+        "Encyclopaedia Britannica: Ecuador"
+      ],
+      "generator_family": "fresh_factual_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-00",
+    "category": "math",
+    "oracle_answer": 66,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 66
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-01",
+    "category": "math",
+    "oracle_answer": 97,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 97
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-02",
+    "category": "math",
+    "oracle_answer": 134,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 134
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-03",
+    "category": "math",
+    "oracle_answer": 177,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 177
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-04",
+    "category": "math",
+    "oracle_answer": 230,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 230
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-05",
+    "category": "math",
+    "oracle_answer": 125,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 125
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-06",
+    "category": "math",
+    "oracle_answer": 171,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 171
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-07",
+    "category": "math",
+    "oracle_answer": 223,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 223
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-08",
+    "category": "math",
+    "oracle_answer": 285,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 285
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-09",
+    "category": "math",
+    "oracle_answer": 349,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 349
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-10",
+    "category": "math",
+    "oracle_answer": 184,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 184
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-11",
+    "category": "math",
+    "oracle_answer": 245,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 245
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-12",
+    "category": "math",
+    "oracle_answer": 316,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 316
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-13",
+    "category": "math",
+    "oracle_answer": 389,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 389
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-14",
+    "category": "math",
+    "oracle_answer": 468,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 468
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-math-15",
+    "category": "math",
+    "oracle_answer": 243,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 243
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_math_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-00",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-01",
+    "category": "sentiment",
+    "oracle_answer": "negative",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-02",
+    "category": "sentiment",
+    "oracle_answer": "neutral",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-03",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-04",
+    "category": "sentiment",
+    "oracle_answer": "negative",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-05",
+    "category": "sentiment",
+    "oracle_answer": "neutral",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-06",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-07",
+    "category": "sentiment",
+    "oracle_answer": "negative",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-08",
+    "category": "sentiment",
+    "oracle_answer": "neutral",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-09",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-10",
+    "category": "sentiment",
+    "oracle_answer": "negative",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-11",
+    "category": "sentiment",
+    "oracle_answer": "neutral",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-12",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-13",
+    "category": "sentiment",
+    "oracle_answer": "negative",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-14",
+    "category": "sentiment",
+    "oracle_answer": "neutral",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-sentiment-15",
+    "category": "sentiment",
+    "oracle_answer": "positive",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_sentiment_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-00",
+    "category": "summarization",
+    "oracle_answer": "beacon-3148 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-3148"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-01",
+    "category": "summarization",
+    "oracle_answer": "beacon-5406 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-5406"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-02",
+    "category": "summarization",
+    "oracle_answer": "beacon-7243 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-7243"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-03",
+    "category": "summarization",
+    "oracle_answer": "beacon-3899 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-3899"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-04",
+    "category": "summarization",
+    "oracle_answer": "beacon-5311 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-5311"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-05",
+    "category": "summarization",
+    "oracle_answer": "beacon-8772 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-8772"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-06",
+    "category": "summarization",
+    "oracle_answer": "beacon-8758 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-8758"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-07",
+    "category": "summarization",
+    "oracle_answer": "beacon-9085 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-9085"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-08",
+    "category": "summarization",
+    "oracle_answer": "beacon-2636 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-2636"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-09",
+    "category": "summarization",
+    "oracle_answer": "beacon-6380 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-6380"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-10",
+    "category": "summarization",
+    "oracle_answer": "beacon-7497 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-7497"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-11",
+    "category": "summarization",
+    "oracle_answer": "beacon-2057 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-2057"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-12",
+    "category": "summarization",
+    "oracle_answer": "beacon-3061 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-3061"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-13",
+    "category": "summarization",
+    "oracle_answer": "beacon-4318 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-4318"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-14",
+    "category": "summarization",
+    "oracle_answer": "beacon-9150 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-9150"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-summarization-15",
+    "category": "summarization",
+    "oracle_answer": "beacon-8389 accompanied lower errors during the controlled rollout.",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 12,
+      "max_sentences": 1,
+      "must_include_all": [
+        "beacon-8389"
+      ],
+      "must_include_any": [
+        "error",
+        "errors"
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_summarization_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-00",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora0",
+      "OrchidLab0",
+      "Harbor0"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora0",
+        "OrchidLab0",
+        "Harbor0"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora0",
+        "OrchidLab0",
+        "Harbor0"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-01",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora1",
+      "OrchidLab1",
+      "Harbor1"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora1",
+        "OrchidLab1",
+        "Harbor1"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora1",
+        "OrchidLab1",
+        "Harbor1"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-02",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora2",
+      "OrchidLab2",
+      "Harbor2"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora2",
+        "OrchidLab2",
+        "Harbor2"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora2",
+        "OrchidLab2",
+        "Harbor2"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-03",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora3",
+      "OrchidLab3",
+      "Harbor3"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora3",
+        "OrchidLab3",
+        "Harbor3"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora3",
+        "OrchidLab3",
+        "Harbor3"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-04",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora4",
+      "OrchidLab4",
+      "Harbor4"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora4",
+        "OrchidLab4",
+        "Harbor4"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora4",
+        "OrchidLab4",
+        "Harbor4"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-05",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora5",
+      "OrchidLab5",
+      "Harbor5"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora5",
+        "OrchidLab5",
+        "Harbor5"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora5",
+        "OrchidLab5",
+        "Harbor5"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-06",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora6",
+      "OrchidLab6",
+      "Harbor6"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora6",
+        "OrchidLab6",
+        "Harbor6"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora6",
+        "OrchidLab6",
+        "Harbor6"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-07",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora7",
+      "OrchidLab7",
+      "Harbor7"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora7",
+        "OrchidLab7",
+        "Harbor7"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora7",
+        "OrchidLab7",
+        "Harbor7"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-08",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora8",
+      "OrchidLab8",
+      "Harbor8"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora8",
+        "OrchidLab8",
+        "Harbor8"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora8",
+        "OrchidLab8",
+        "Harbor8"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-09",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora9",
+      "OrchidLab9",
+      "Harbor9"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora9",
+        "OrchidLab9",
+        "Harbor9"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora9",
+        "OrchidLab9",
+        "Harbor9"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-10",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora10",
+      "OrchidLab10",
+      "Harbor10"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora10",
+        "OrchidLab10",
+        "Harbor10"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora10",
+        "OrchidLab10",
+        "Harbor10"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-11",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora11",
+      "OrchidLab11",
+      "Harbor11"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora11",
+        "OrchidLab11",
+        "Harbor11"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora11",
+        "OrchidLab11",
+        "Harbor11"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-12",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora12",
+      "OrchidLab12",
+      "Harbor12"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora12",
+        "OrchidLab12",
+        "Harbor12"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora12",
+        "OrchidLab12",
+        "Harbor12"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-13",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora13",
+      "OrchidLab13",
+      "Harbor13"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora13",
+        "OrchidLab13",
+        "Harbor13"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora13",
+        "OrchidLab13",
+        "Harbor13"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-14",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora14",
+      "OrchidLab14",
+      "Harbor14"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora14",
+        "OrchidLab14",
+        "Harbor14"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora14",
+        "OrchidLab14",
+        "Harbor14"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-ner-15",
+    "category": "ner",
+    "oracle_answer": [
+      "Nora15",
+      "OrchidLab15",
+      "Harbor15"
+    ],
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": [
+        "Nora15",
+        "OrchidLab15",
+        "Harbor15"
+      ]
+    },
+    "benchmark_meta": {
+      "source_spans": [
+        "Nora15",
+        "OrchidLab15",
+        "Harbor15"
+      ],
+      "generator_family": "fresh_ner_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-00",
+    "category": "code_debug",
+    "oracle_answer": "12",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "12"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-01",
+    "category": "code_debug",
+    "oracle_answer": "13",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "13"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-02",
+    "category": "code_debug",
+    "oracle_answer": "14",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "14"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-03",
+    "category": "code_debug",
+    "oracle_answer": "15",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-04",
+    "category": "code_debug",
+    "oracle_answer": "16",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "16"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-05",
+    "category": "code_debug",
+    "oracle_answer": "17",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "17"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-06",
+    "category": "code_debug",
+    "oracle_answer": "18",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "18"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-07",
+    "category": "code_debug",
+    "oracle_answer": "19",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "19"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-08",
+    "category": "code_debug",
+    "oracle_answer": "20",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "20"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-09",
+    "category": "code_debug",
+    "oracle_answer": "21",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "21"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-10",
+    "category": "code_debug",
+    "oracle_answer": "22",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "22"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-11",
+    "category": "code_debug",
+    "oracle_answer": "23",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "23"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-12",
+    "category": "code_debug",
+    "oracle_answer": "24",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "24"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-13",
+    "category": "code_debug",
+    "oracle_answer": "25",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "25"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-14",
+    "category": "code_debug",
+    "oracle_answer": "26",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "26"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_debug-15",
+    "category": "code_debug",
+    "oracle_answer": "27",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "27"
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_debug_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-00",
+    "category": "logic",
+    "oracle_answer": "Uma0",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Uma0"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Uma0",
+        "excluded": [
+          "Vic0",
+          "Wen0",
+          "Xia0"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-01",
+    "category": "logic",
+    "oracle_answer": "Vic1",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Vic1"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Vic1",
+        "excluded": [
+          "Uma1",
+          "Wen1",
+          "Xia1"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-02",
+    "category": "logic",
+    "oracle_answer": "Wen2",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Wen2"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Wen2",
+        "excluded": [
+          "Uma2",
+          "Vic2",
+          "Xia2"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-03",
+    "category": "logic",
+    "oracle_answer": "Xia3",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Xia3"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Xia3",
+        "excluded": [
+          "Uma3",
+          "Vic3",
+          "Wen3"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-04",
+    "category": "logic",
+    "oracle_answer": "Uma4",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Uma4"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Uma4",
+        "excluded": [
+          "Vic4",
+          "Wen4",
+          "Xia4"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-05",
+    "category": "logic",
+    "oracle_answer": "Vic5",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Vic5"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Vic5",
+        "excluded": [
+          "Uma5",
+          "Wen5",
+          "Xia5"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-06",
+    "category": "logic",
+    "oracle_answer": "Wen6",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Wen6"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Wen6",
+        "excluded": [
+          "Uma6",
+          "Vic6",
+          "Xia6"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-07",
+    "category": "logic",
+    "oracle_answer": "Xia7",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Xia7"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Xia7",
+        "excluded": [
+          "Uma7",
+          "Vic7",
+          "Wen7"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-08",
+    "category": "logic",
+    "oracle_answer": "Uma8",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Uma8"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Uma8",
+        "excluded": [
+          "Vic8",
+          "Wen8",
+          "Xia8"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-09",
+    "category": "logic",
+    "oracle_answer": "Vic9",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Vic9"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Vic9",
+        "excluded": [
+          "Uma9",
+          "Wen9",
+          "Xia9"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-10",
+    "category": "logic",
+    "oracle_answer": "Wen10",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Wen10"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Wen10",
+        "excluded": [
+          "Uma10",
+          "Vic10",
+          "Xia10"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-11",
+    "category": "logic",
+    "oracle_answer": "Xia11",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Xia11"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Xia11",
+        "excluded": [
+          "Uma11",
+          "Vic11",
+          "Wen11"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-12",
+    "category": "logic",
+    "oracle_answer": "Uma12",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Uma12"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Uma12",
+        "excluded": [
+          "Vic12",
+          "Wen12",
+          "Xia12"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-13",
+    "category": "logic",
+    "oracle_answer": "Vic13",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Vic13"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Vic13",
+        "excluded": [
+          "Uma13",
+          "Wen13",
+          "Xia13"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-14",
+    "category": "logic",
+    "oracle_answer": "Wen14",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Wen14"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Wen14",
+        "excluded": [
+          "Uma14",
+          "Vic14",
+          "Xia14"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-logic-15",
+    "category": "logic",
+    "oracle_answer": "Xia15",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Xia15"
+    },
+    "benchmark_meta": {
+      "finite_constraints": {
+        "selected": "Xia15",
+        "excluded": [
+          "Uma15",
+          "Vic15",
+          "Wen15"
+        ]
+      },
+      "generator_family": "fresh_logic_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-00",
+    "category": "code_generation",
+    "oracle_answer": "def offset_0(items):\n    return [item + 2 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_0",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-01",
+    "category": "code_generation",
+    "oracle_answer": "def offset_1(items):\n    return [item + 3 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_1",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            4,
+            2,
+            7
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-02",
+    "category": "code_generation",
+    "oracle_answer": "def offset_2(items):\n    return [item + 4 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_2",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            5,
+            3,
+            8
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-03",
+    "category": "code_generation",
+    "oracle_answer": "def offset_3(items):\n    return [item + 5 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_3",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            6,
+            4,
+            9
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-04",
+    "category": "code_generation",
+    "oracle_answer": "def offset_4(items):\n    return [item + 6 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_4",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            7,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-05",
+    "category": "code_generation",
+    "oracle_answer": "def offset_5(items):\n    return [item + 7 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_5",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            8,
+            6,
+            11
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-06",
+    "category": "code_generation",
+    "oracle_answer": "def offset_6(items):\n    return [item + 8 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_6",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            9,
+            7,
+            12
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-07",
+    "category": "code_generation",
+    "oracle_answer": "def offset_7(items):\n    return [item + 2 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_7",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-08",
+    "category": "code_generation",
+    "oracle_answer": "def offset_8(items):\n    return [item + 3 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_8",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            4,
+            2,
+            7
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-09",
+    "category": "code_generation",
+    "oracle_answer": "def offset_9(items):\n    return [item + 4 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_9",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            5,
+            3,
+            8
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-10",
+    "category": "code_generation",
+    "oracle_answer": "def offset_10(items):\n    return [item + 5 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_10",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            6,
+            4,
+            9
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-11",
+    "category": "code_generation",
+    "oracle_answer": "def offset_11(items):\n    return [item + 6 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_11",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            7,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-12",
+    "category": "code_generation",
+    "oracle_answer": "def offset_12(items):\n    return [item + 7 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_12",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            8,
+            6,
+            11
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-13",
+    "category": "code_generation",
+    "oracle_answer": "def offset_13(items):\n    return [item + 8 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_13",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            9,
+            7,
+            12
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-14",
+    "category": "code_generation",
+    "oracle_answer": "def offset_14(items):\n    return [item + 2 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_14",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "1k_2k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-code_generation-15",
+    "category": "code_generation",
+    "oracle_answer": "def offset_15(items):\n    return [item + 3 for item in items]\n",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "offset_15",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              4
+            ]
+          ],
+          "expected": [
+            4,
+            2,
+            7
+          ]
+        }
+      ]
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_code_generation_v1",
+      "contract_adversarial": false,
+      "long_context": true,
+      "length_bucket": "2k_4k"
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-00",
+    "category": "mixed",
+    "oracle_answer": 24,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-01",
+    "category": "mixed",
+    "oracle_answer": {
+      "ticket_1": 81
+    },
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "ticket_1": 81
+      }
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-02",
+    "category": "mixed",
+    "oracle_answer": 24,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-03",
+    "category": "mixed",
+    "oracle_answer": {
+      "ticket_3": 83
+    },
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "ticket_3": 83
+      }
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-04",
+    "category": "mixed",
+    "oracle_answer": 24,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-05",
+    "category": "mixed",
+    "oracle_answer": {
+      "ticket_5": 85
+    },
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "ticket_5": 85
+      }
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-06",
+    "category": "mixed",
+    "oracle_answer": 24,
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  },
+  {
+    "task_id": "fresh-sealed-mixed-07",
+    "category": "mixed",
+    "oracle_answer": {
+      "ticket_7": 87
+    },
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "ticket_7": 87
+      }
+    },
+    "benchmark_meta": {
+      "generator_family": "fresh_mixed_v1",
+      "contract_adversarial": true,
+      "long_context": false
+    }
+  }
+]

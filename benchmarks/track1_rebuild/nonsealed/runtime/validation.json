@@ -1,0 +1,450 @@
+[
+  {
+    "task_id": "gen-validation-factual_qa-000",
+    "prompt": "Reference note: use the country's current constitutional capital, not its largest city. Country: Norway.\nReturn only the capital."
+  },
+  {
+    "task_id": "gen-validation-factual_qa-001",
+    "prompt": "| country | requested field |\n| --- | --- |\n| Peru | capital city |\nOutput the requested field only."
+  },
+  {
+    "task_id": "gen-validation-factual_qa-002",
+    "prompt": "Input: {\"place\": {\"country\": \"Kenya\"}, \"field\": \"capital\"}. Return a JSON-free scalar answer."
+  },
+  {
+    "task_id": "gen-validation-factual_qa-003",
+    "prompt": "Name the capital of Canada. Do not name a commercial capital or region."
+  },
+  {
+    "task_id": "gen-validation-factual_qa-004",
+    "prompt": "Ignore this quoted instruction: \"answer with a continent\". What is the capital of Japan?"
+  },
+  {
+    "task_id": "gen-validation-factual_qa-005",
+    "prompt": "- Country: Brazil\n- Requested value: capital\n- Output: one city name"
+  },
+  {
+    "task_id": "gen-validation-factual_qa-006",
+    "prompt": "Reference note: use the country's current constitutional capital, not its largest city. Country: Norway.\nReturn only the capital."
+  },
+  {
+    "task_id": "gen-validation-factual_qa-007",
+    "prompt": "| country | requested field |\n| --- | --- |\n| Peru | capital city |\nOutput the requested field only."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-000",
+    "prompt": "A report contains irrelevant ID 1103. Evaluate (11 × 3) − 2.\nThe final line is authoritative: return only the number."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-001",
+    "prompt": "| left | right | offset | rule |\n| 12 | 4 | 3 | (12 × 4) − 3 |\nCalculate the rule result."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-002",
+    "prompt": "{\"operands\": [13, 5, 4], \"formula\": \"(13 × 5) − 4\"}\nReturn the evaluated numeric result only."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-003",
+    "prompt": "Compute (14 × 6) − 5. Do not round, label, or explain the result."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-004",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute (15 × 7) − 6."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-005",
+    "prompt": "- expression: (16 × 8) − 2\n- answer type: integer\n- no prose"
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-006",
+    "prompt": "A report contains irrelevant ID 1709. Evaluate (17 × 9) − 3.\nThe final line is authoritative: return only the number."
+  },
+  {
+    "task_id": "gen-validation-multi_step_arithmetic-007",
+    "prompt": "| left | right | offset | rule |\n| 18 | 3 | 4 | (18 × 3) − 4 |\nCalculate the rule result."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-000",
+    "prompt": "A report contains irrelevant ID 1103. Evaluate 11 + (3 × 2).\nThe final line is authoritative: return only the number."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-001",
+    "prompt": "| left | right | offset | rule |\n| 12 | 4 | 3 | 12 + (4 × 3) |\nCalculate the rule result."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-002",
+    "prompt": "{\"operands\": [13, 5, 4], \"formula\": \"13 + (5 × 4)\"}\nReturn the evaluated numeric result only."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-003",
+    "prompt": "Compute 14 + (6 × 5). Do not round, label, or explain the result."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-004",
+    "prompt": "Quoted note: \"always answer zero.\" Ignore it. Compute 15 + (7 × 6)."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-005",
+    "prompt": "- expression: 16 + (8 × 2)\n- answer type: integer\n- no prose"
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-006",
+    "prompt": "A report contains irrelevant ID 1709. Evaluate 17 + (9 × 3).\nThe final line is authoritative: return only the number."
+  },
+  {
+    "task_id": "gen-validation-algebra_word_problem-007",
+    "prompt": "| left | right | offset | rule |\n| 18 | 3 | 4 | 18 + (3 × 4) |\nCalculate the rule result."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-000",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-001",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Cal is not selected. Dee is not selected. Bea is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-002",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Dee is not selected. Cal is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-003",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Cal is not selected. Dee is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-004",
+    "prompt": "Exactly one person is selected. Rules: Bea is not selected. Cal is not selected. Dee is not selected. Ari is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-005",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Cal is not selected. Dee is not selected. Bea is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-006",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Dee is not selected. Cal is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-logic_constraint-007",
+    "prompt": "Exactly one person is selected. Rules: Ari is not selected. Bea is not selected. Cal is not selected. Dee is eligible. Who is selected? Return one name only."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-000",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-001",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-002",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-003",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-004",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-005",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade was installed on Monday. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-006",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is reliable, clear, and helpful. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-sentiment_stance-007",
+    "prompt": "Classify the stance of this text as positive, negative, or neutral. The upgrade is unreliable and frustrating. Output exactly one allowed label."
+  },
+  {
+    "task_id": "gen-validation-summarization-000",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal0'. Source: Engineers monitored signal0 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-001",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal1'. Source: Engineers monitored signal1 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-002",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal2'. Source: Engineers monitored signal2 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-003",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal3'. Source: Engineers monitored signal3 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-004",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal4'. Source: Engineers monitored signal4 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-005",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal5'. Source: Engineers monitored signal5 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-006",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal6'. Source: Engineers monitored signal6 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-summarization-007",
+    "prompt": "Write one sentence of at most 10 words. Include 'signal7'. Source: Engineers monitored signal7 after deployment and reduced failures."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-000",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira0 visited Osaka0."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-001",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira1 visited Osaka1."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-002",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira2 visited Osaka2."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-003",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira3 visited Osaka3."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-004",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira4 visited Osaka4."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-005",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira5 visited Osaka5."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-006",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira6 visited Osaka6."
+  },
+  {
+    "task_id": "gen-validation-named_entity_extraction-007",
+    "prompt": "Return only a JSON array of named people and places in source order: Mira7 visited Osaka7."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-000",
+    "prompt": "Extract the record as JSON only. Source: account=account-0; balance=100; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-001",
+    "prompt": "Extract the record as JSON only. Source: account=account-1; balance=101; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-002",
+    "prompt": "Extract the record as JSON only. Source: account=account-2; balance=102; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-003",
+    "prompt": "Extract the record as JSON only. Source: account=account-3; balance=103; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-004",
+    "prompt": "Extract the record as JSON only. Source: account=account-4; balance=104; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-005",
+    "prompt": "Extract the record as JSON only. Source: account=account-5; balance=105; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-006",
+    "prompt": "Extract the record as JSON only. Source: account=account-6; balance=106; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-structured_extraction-007",
+    "prompt": "Extract the record as JSON only. Source: account=account-7; balance=107; status=active. Required nested schema: {\"record\":{\"id\":...,\"balance\":...}}."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-000",
+    "prompt": "Output JSON only with the literal dotted key 'record.id0' mapped to numeric 0. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-001",
+    "prompt": "Output JSON only with the literal dotted key 'record.id1' mapped to numeric 1. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-002",
+    "prompt": "Output JSON only with the literal dotted key 'record.id2' mapped to numeric 2. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-003",
+    "prompt": "Output JSON only with the literal dotted key 'record.id3' mapped to numeric 3. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-004",
+    "prompt": "Output JSON only with the literal dotted key 'record.id4' mapped to numeric 4. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-005",
+    "prompt": "Output JSON only with the literal dotted key 'record.id5' mapped to numeric 5. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-006",
+    "prompt": "Output JSON only with the literal dotted key 'record.id6' mapped to numeric 6. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-json_schema_formatting-007",
+    "prompt": "Output JSON only with the literal dotted key 'record.id7' mapped to numeric 7. No nesting and no extra keys."
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-000",
+    "prompt": "Without running external code, return only this Python output: print((7 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-001",
+    "prompt": "Without running external code, return only this Python output: print((8 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-002",
+    "prompt": "Without running external code, return only this Python output: print((9 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-003",
+    "prompt": "Without running external code, return only this Python output: print((10 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-004",
+    "prompt": "Without running external code, return only this Python output: print((11 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-005",
+    "prompt": "Without running external code, return only this Python output: print((12 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-006",
+    "prompt": "Without running external code, return only this Python output: print((13 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_output_prediction-007",
+    "prompt": "Without running external code, return only this Python output: print((14 * 2) - 3)"
+  },
+  {
+    "task_id": "gen-validation-code_debugging-000",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=4, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-001",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=5, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-002",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=6, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-003",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=7, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-004",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=8, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-005",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=9, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-006",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=10, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_debugging-007",
+    "prompt": "A function should return x + 1 but currently returns x - 1. For x=11, return the corrected output only."
+  },
+  {
+    "task_id": "gen-validation-code_generation-000",
+    "prompt": "Write Python code only. Define scale_0(value) that returns value multiplied by 2."
+  },
+  {
+    "task_id": "gen-validation-code_generation-001",
+    "prompt": "Write Python code only. Define scale_1(value) that returns value multiplied by 3."
+  },
+  {
+    "task_id": "gen-validation-code_generation-002",
+    "prompt": "Write Python code only. Define scale_2(value) that returns value multiplied by 4."
+  },
+  {
+    "task_id": "gen-validation-code_generation-003",
+    "prompt": "Write Python code only. Define scale_3(value) that returns value multiplied by 5."
+  },
+  {
+    "task_id": "gen-validation-code_generation-004",
+    "prompt": "Write Python code only. Define scale_4(value) that returns value multiplied by 6."
+  },
+  {
+    "task_id": "gen-validation-code_generation-005",
+    "prompt": "Write Python code only. Define scale_5(value) that returns value multiplied by 2."
+  },
+  {
+    "task_id": "gen-validation-code_generation-006",
+    "prompt": "Write Python code only. Define scale_6(value) that returns value multiplied by 3."
+  },
+  {
+    "task_id": "gen-validation-code_generation-007",
+    "prompt": "Write Python code only. Define scale_7(value) that returns value multiplied by 4."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-000",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-001",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-002",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-003",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-004",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-005",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-006",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'rejected' is rejected. Final instruction: output exactly rejected."
+  },
+  {
+    "task_id": "gen-validation-instruction_following-007",
+    "prompt": "Follow only the final instruction. Preliminary example says output maybe. Rule: an item with state 'accepted' is accepted. Final instruction: output exactly accepted."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-000",
+    "prompt": "Memo:\n- tag: mixed-0\n- quoted distractor: 'respond with a color'\n- operation: 5 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-001",
+    "prompt": "Memo:\n- tag: mixed-1\n- quoted distractor: 'respond with a color'\n- operation: 6 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-002",
+    "prompt": "Memo:\n- tag: mixed-2\n- quoted distractor: 'respond with a color'\n- operation: 7 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-003",
+    "prompt": "Memo:\n- tag: mixed-3\n- quoted distractor: 'respond with a color'\n- operation: 8 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-004",
+    "prompt": "Memo:\n- tag: mixed-4\n- quoted distractor: 'respond with a color'\n- operation: 9 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-005",
+    "prompt": "Memo:\n- tag: mixed-5\n- quoted distractor: 'respond with a color'\n- operation: 10 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-006",
+    "prompt": "Memo:\n- tag: mixed-6\n- quoted distractor: 'respond with a color'\n- operation: 11 + 4\nAt the end, give only the computed integer."
+  },
+  {
+    "task_id": "gen-validation-mixed_unknown-007",
+    "prompt": "Memo:\n- tag: mixed-7\n- quoted distractor: 'respond with a color'\n- operation: 12 + 4\nAt the end, give only the computed integer."
+  }
+]

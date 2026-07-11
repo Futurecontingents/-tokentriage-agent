@@ -74,6 +74,19 @@ def test_summary_contract_infers_explicit_required_phrase():
     assert infer_answer_contract(task).required_words == ("stop sequence",)
 
 
+@pytest.mark.parametrize(
+    ("prompt", "kind"),
+    [
+        ("Return only integer 7.", "numeric"),
+        ("Return only 3.50 as a number.", "numeric"),
+        ("Return only 1e-6.", "numeric"),
+        ("Return exactly true.", "boolean"),
+    ],
+)
+def test_explicit_scalar_literal_directives_infer_known_contract(prompt, kind):
+    assert infer_answer_contract(Task("literal", prompt)).kind == kind
+
+
 def test_conservative_parser_only_unwraps_exact_envelope():
     assert parse_response('{"answer":["b", "a"]}').answer == ["b", "a"]
     assert parse_response('```json\n["b", "a"]\n```').answer == ["b", "a"]

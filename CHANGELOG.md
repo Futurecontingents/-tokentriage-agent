@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Rebuilt production authorization around runtime `ALLOWED_MODELS`, with exact
+  ID preservation, conservative non-chat filtering, and only two directly
+  proven short/full compatibility pairs for MiniMax M3 and Kimi K2P7 Code.
+- Replaced the obsolete registry-driven model roles with the fresh sealed
+  winner: proof-backed exact tools, MiniMax P0 for general/uncertain prompts,
+  and Kimi P3 for prompt-classified code tasks.
+- Added corrected independent nonsealed controls, staged prompt/model and
+  architecture tournaments, a fresh 136-task seal, and append-only research
+  accounting. The winner scored 119/136 versus 113/136 for direct Kimi.
+- Added full-input explicit literal acceptance with scientific numeric
+  validation; 24/24 nonsealed contract acceptances were correct.
+- Raised the adaptive task allowance to cover measured Kimi tail latency while
+  retaining the global finalization reserve and sub-30-second request bound.
+- Removed obsolete secondary-model repair and historical registry files from
+  the production image; Gemma remains `GEMMA_RUNTIME_BLOCKED` after short/full
+  404 probes.
+
 - Fixed M9 runtime allowlist normalization so supported evaluator list formats
   reach the existing closed production registry intersection instead of
   suppressing all remote calls.

@@ -1,0 +1,1172 @@
+[
+  {
+    "task_id": "gen-ood-factual_qa-000",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Oslo"
+    },
+    "oracle_answer": "Oslo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-factual_qa-001",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Lima"
+    },
+    "oracle_answer": "Lima",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-factual_qa-002",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Nairobi"
+    },
+    "oracle_answer": "Nairobi",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-factual_qa-003",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-factual_qa-004",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Tokyo"
+    },
+    "oracle_answer": "Tokyo",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-multi_step_arithmetic-000",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 31
+    },
+    "oracle_answer": 31,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-multi_step_arithmetic-001",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 45
+    },
+    "oracle_answer": 45,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-multi_step_arithmetic-002",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 61
+    },
+    "oracle_answer": 61,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-multi_step_arithmetic-003",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 79
+    },
+    "oracle_answer": 79,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-multi_step_arithmetic-004",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 99
+    },
+    "oracle_answer": 99,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-algebra_word_problem-000",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 17
+    },
+    "oracle_answer": 17,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-algebra_word_problem-001",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 24
+    },
+    "oracle_answer": 24,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-algebra_word_problem-002",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 33
+    },
+    "oracle_answer": 33,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-algebra_word_problem-003",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44
+    },
+    "oracle_answer": 44,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-algebra_word_problem-004",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 57
+    },
+    "oracle_answer": 57,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-logic_constraint-000",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-logic_constraint-001",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-logic_constraint-002",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Cal"
+    },
+    "oracle_answer": "Cal",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-logic_constraint-003",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Dee"
+    },
+    "oracle_answer": "Dee",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-logic_constraint-004",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Ari"
+    },
+    "oracle_answer": "Ari",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-sentiment_stance-000",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-sentiment_stance-001",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-sentiment_stance-002",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-sentiment_stance-003",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "positive"
+    },
+    "oracle_answer": "positive",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-sentiment_stance-004",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "negative"
+    },
+    "oracle_answer": "negative",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-summarization-000",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal0"
+      ]
+    },
+    "oracle_answer": "signal0 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-summarization-001",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal1"
+      ]
+    },
+    "oracle_answer": "signal1 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-summarization-002",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal2"
+      ]
+    },
+    "oracle_answer": "signal2 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-summarization-003",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal3"
+      ]
+    },
+    "oracle_answer": "signal3 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-summarization-004",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal4"
+      ]
+    },
+    "oracle_answer": "signal4 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-named_entity_extraction-000",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira0",
+        "Osaka0"
+      ]
+    },
+    "oracle_answer": [
+      "Mira0",
+      "Osaka0"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-named_entity_extraction-001",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira1",
+        "Osaka1"
+      ]
+    },
+    "oracle_answer": [
+      "Mira1",
+      "Osaka1"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-named_entity_extraction-002",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira2",
+        "Osaka2"
+      ]
+    },
+    "oracle_answer": [
+      "Mira2",
+      "Osaka2"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-named_entity_extraction-003",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira3",
+        "Osaka3"
+      ]
+    },
+    "oracle_answer": [
+      "Mira3",
+      "Osaka3"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-named_entity_extraction-004",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira4",
+        "Osaka4"
+      ]
+    },
+    "oracle_answer": [
+      "Mira4",
+      "Osaka4"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-structured_extraction-000",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-0",
+          "balance": 100
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-0",
+        "balance": 100
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-structured_extraction-001",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-1",
+          "balance": 101
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-1",
+        "balance": 101
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-structured_extraction-002",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-2",
+          "balance": 102
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-2",
+        "balance": 102
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-structured_extraction-003",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-3",
+          "balance": 103
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-3",
+        "balance": 103
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-structured_extraction-004",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-4",
+          "balance": 104
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-4",
+        "balance": 104
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-json_schema_formatting-000",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id0": 0
+      }
+    },
+    "oracle_answer": {
+      "record.id0": 0
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-json_schema_formatting-001",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id1": 1
+      }
+    },
+    "oracle_answer": {
+      "record.id1": 1
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-json_schema_formatting-002",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id2": 2
+      }
+    },
+    "oracle_answer": {
+      "record.id2": 2
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-json_schema_formatting-003",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id3": 3
+      }
+    },
+    "oracle_answer": {
+      "record.id3": 3
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-json_schema_formatting-004",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id4": 4
+      }
+    },
+    "oracle_answer": {
+      "record.id4": 4
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_output_prediction-000",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "11"
+    },
+    "oracle_answer": "11",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_output_prediction-001",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "13"
+    },
+    "oracle_answer": "13",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_output_prediction-002",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "oracle_answer": "15",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_output_prediction-003",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "17"
+    },
+    "oracle_answer": "17",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_output_prediction-004",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "19"
+    },
+    "oracle_answer": "19",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_debugging-000",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "5"
+    },
+    "oracle_answer": "5",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_debugging-001",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "6"
+    },
+    "oracle_answer": "6",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_debugging-002",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "7"
+    },
+    "oracle_answer": "7",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_debugging-003",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "8"
+    },
+    "oracle_answer": "8",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_debugging-004",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "9"
+    },
+    "oracle_answer": "9",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_generation-000",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_0",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      ]
+    },
+    "oracle_answer": "def scale_0(value):\n    return value * 2\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_generation-001",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_1",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
+    },
+    "oracle_answer": "def scale_1(value):\n    return value * 3\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_generation-002",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_2",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 12
+        }
+      ]
+    },
+    "oracle_answer": "def scale_2(value):\n    return value * 4\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_generation-003",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_3",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 15
+        }
+      ]
+    },
+    "oracle_answer": "def scale_3(value):\n    return value * 5\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-code_generation-004",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "scale_4",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 18
+        }
+      ]
+    },
+    "oracle_answer": "def scale_4(value):\n    return value * 6\n",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "scale_function",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-instruction_following-000",
+    "category": "instruction_following",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-instruction_following-001",
+    "category": "instruction_following",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-instruction_following-002",
+    "category": "instruction_following",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-instruction_following-003",
+    "category": "instruction_following",
+    "validator": {
+      "type": "label_exact",
+      "expected": "accepted"
+    },
+    "oracle_answer": "accepted",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-instruction_following-004",
+    "category": "instruction_following",
+    "validator": {
+      "type": "label_exact",
+      "expected": "rejected"
+    },
+    "oracle_answer": "rejected",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "authoritative_final_instruction",
+      "formulation": "quoted_noise"
+    }
+  },
+  {
+    "task_id": "gen-ood-mixed_unknown-000",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 9
+    },
+    "oracle_answer": 9,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "question_last"
+    }
+  },
+  {
+    "task_id": "gen-ood-mixed_unknown-001",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 10
+    },
+    "oracle_answer": 10,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "table"
+    }
+  },
+  {
+    "task_id": "gen-ood-mixed_unknown-002",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 11
+    },
+    "oracle_answer": 11,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "nested_json"
+    }
+  },
+  {
+    "task_id": "gen-ood-mixed_unknown-003",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 12
+    },
+    "oracle_answer": 12,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "exceptions"
+    }
+  },
+  {
+    "task_id": "gen-ood-mixed_unknown-004",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 13
+    },
+    "oracle_answer": 13,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "quoted_noise"
+    }
+  }
+]

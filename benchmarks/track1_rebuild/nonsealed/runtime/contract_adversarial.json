@@ -1,0 +1,290 @@
+[
+  {
+    "task_id": "gen-contract-integer-00",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-00",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-00",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-00",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-00",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-00",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-00",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-00",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-00",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-00",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-00",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-00",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  },
+  {
+    "task_id": "gen-contract-integer-01",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-01",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-01",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-01",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-01",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-01",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-01",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-01",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-01",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-01",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-01",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-01",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  },
+  {
+    "task_id": "gen-contract-integer-02",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-02",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-02",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-02",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-02",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-02",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-02",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-02",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-02",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-02",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-02",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-02",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  },
+  {
+    "task_id": "gen-contract-integer-03",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-03",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-03",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-03",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-03",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-03",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-03",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-03",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-03",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-03",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-03",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-03",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  },
+  {
+    "task_id": "gen-contract-integer-04",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-04",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-04",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-04",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-04",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-04",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-04",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-04",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-04",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-04",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-04",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-04",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  },
+  {
+    "task_id": "gen-contract-integer-05",
+    "prompt": "Return only integer 7."
+  },
+  {
+    "task_id": "gen-contract-float-05",
+    "prompt": "Return only 3.50 as a number."
+  },
+  {
+    "task_id": "gen-contract-boolean-05",
+    "prompt": "Return exactly true."
+  },
+  {
+    "task_id": "gen-contract-null-05",
+    "prompt": "Return JSON only: null."
+  },
+  {
+    "task_id": "gen-contract-empty_list-05",
+    "prompt": "Return JSON only: an empty list."
+  },
+  {
+    "task_id": "gen-contract-empty_object-05",
+    "prompt": "Return JSON only: an empty object."
+  },
+  {
+    "task_id": "gen-contract-nested_object-05",
+    "prompt": "Return JSON only with {\"a\":{\"b\":2}}."
+  },
+  {
+    "task_id": "gen-contract-dotted_key-05",
+    "prompt": "Return JSON only with literal key 'a.b' mapped to 2."
+  },
+  {
+    "task_id": "gen-contract-ordered_entities-05",
+    "prompt": "Return JSON only array [\"Ari\", \"Bea\"]."
+  },
+  {
+    "task_id": "gen-contract-enum-05",
+    "prompt": "Return exactly one enum: pending."
+  },
+  {
+    "task_id": "gen-contract-scientific-05",
+    "prompt": "Return only 1e-6."
+  },
+  {
+    "task_id": "gen-contract-span-05",
+    "prompt": "From 'Mira met Bea', return only the exact source span Mira."
+  }
+]

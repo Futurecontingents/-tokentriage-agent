@@ -1,0 +1,1142 @@
+[
+  {
+    "task_id": "gen-long-summarization-000",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal0"
+      ]
+    },
+    "oracle_answer": "signal0 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-001",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira1",
+        "Osaka1"
+      ]
+    },
+    "oracle_answer": [
+      "Mira1",
+      "Osaka1"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-structured_extraction-002",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-2",
+          "balance": 102
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-2",
+        "balance": 102
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-factual_qa-003",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_output_prediction-004",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "19"
+    },
+    "oracle_answer": "19",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-logic_constraint-005",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-multi_step_arithmetic-006",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 150
+    },
+    "oracle_answer": 150,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-algebra_word_problem-007",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 30
+    },
+    "oracle_answer": 30,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-sentiment_stance-008",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-json_schema_formatting-009",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id9": 9
+      }
+    },
+    "oracle_answer": {
+      "record.id9": 9
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_debugging-010",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "15"
+    },
+    "oracle_answer": "15",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-mixed_unknown-011",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 20
+    },
+    "oracle_answer": 20,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-012",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal12"
+      ]
+    },
+    "oracle_answer": "signal12 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-013",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira13",
+        "Osaka13"
+      ]
+    },
+    "oracle_answer": [
+      "Mira13",
+      "Osaka13"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-structured_extraction-014",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-14",
+          "balance": 114
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-14",
+        "balance": 114
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-factual_qa-015",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_output_prediction-016",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "43"
+    },
+    "oracle_answer": "43",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-logic_constraint-017",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-multi_step_arithmetic-018",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 198
+    },
+    "oracle_answer": 198,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-algebra_word_problem-019",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 78
+    },
+    "oracle_answer": 78,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-sentiment_stance-020",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-json_schema_formatting-021",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id21": 21
+      }
+    },
+    "oracle_answer": {
+      "record.id21": 21
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_debugging-022",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "27"
+    },
+    "oracle_answer": "27",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-mixed_unknown-023",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 32
+    },
+    "oracle_answer": 32,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-024",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal24"
+      ]
+    },
+    "oracle_answer": "signal24 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-025",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira25",
+        "Osaka25"
+      ]
+    },
+    "oracle_answer": [
+      "Mira25",
+      "Osaka25"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-structured_extraction-026",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-26",
+          "balance": 126
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-26",
+        "balance": 126
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-factual_qa-027",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_output_prediction-028",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "67"
+    },
+    "oracle_answer": "67",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-logic_constraint-029",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-multi_step_arithmetic-030",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 203
+    },
+    "oracle_answer": 203,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-algebra_word_problem-031",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 60
+    },
+    "oracle_answer": 60,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-sentiment_stance-032",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-json_schema_formatting-033",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id33": 33
+      }
+    },
+    "oracle_answer": {
+      "record.id33": 33
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_debugging-034",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "39"
+    },
+    "oracle_answer": "39",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-mixed_unknown-035",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 44
+    },
+    "oracle_answer": 44,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-036",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal36"
+      ]
+    },
+    "oracle_answer": "signal36 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-037",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira37",
+        "Osaka37"
+      ]
+    },
+    "oracle_answer": [
+      "Mira37",
+      "Osaka37"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-structured_extraction-038",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-38",
+          "balance": 138
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-38",
+        "balance": 138
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-factual_qa-039",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_output_prediction-040",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "91"
+    },
+    "oracle_answer": "91",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-logic_constraint-041",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-multi_step_arithmetic-042",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 155
+    },
+    "oracle_answer": 155,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-algebra_word_problem-043",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 74
+    },
+    "oracle_answer": 74,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-sentiment_stance-044",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-json_schema_formatting-045",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id45": 45
+      }
+    },
+    "oracle_answer": {
+      "record.id45": 45
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_debugging-046",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "51"
+    },
+    "oracle_answer": "51",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-mixed_unknown-047",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 56
+    },
+    "oracle_answer": 56,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-048",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal48"
+      ]
+    },
+    "oracle_answer": "signal48 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-049",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira49",
+        "Osaka49"
+      ]
+    },
+    "oracle_answer": [
+      "Mira49",
+      "Osaka49"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-structured_extraction-050",
+    "category": "structured_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record": {
+          "id": "account-50",
+          "balance": 150
+        }
+      }
+    },
+    "oracle_answer": {
+      "record": {
+        "id": "account-50",
+        "balance": 150
+      }
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "nested_record",
+      "formulation": "nested_json",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-factual_qa-051",
+    "category": "factual_qa",
+    "validator": {
+      "type": "exact_string_normalized",
+      "expected": "Ottawa"
+    },
+    "oracle_answer": "Ottawa",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "stable_capital",
+      "formulation": "exceptions",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_output_prediction-052",
+    "category": "code_output_prediction",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "115"
+    },
+    "oracle_answer": "115",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "integer_expression",
+      "formulation": "quoted_noise",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-logic_constraint-053",
+    "category": "logic_constraint",
+    "validator": {
+      "type": "label_exact",
+      "expected": "Bea"
+    },
+    "oracle_answer": "Bea",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "single_constraint_elimination",
+      "formulation": "bullets",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-multi_step_arithmetic-054",
+    "category": "multi_step_arithmetic",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 514
+    },
+    "oracle_answer": 514,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "product_offset",
+      "formulation": "question_last",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-algebra_word_problem-055",
+    "category": "algebra_word_problem",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 84
+    },
+    "oracle_answer": 84,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "precedence_word_problem",
+      "formulation": "table",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-sentiment_stance-056",
+    "category": "sentiment_stance",
+    "validator": {
+      "type": "label_exact",
+      "expected": "neutral"
+    },
+    "oracle_answer": "neutral",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "direct_sentiment",
+      "formulation": "nested_json",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-json_schema_formatting-057",
+    "category": "json_schema_formatting",
+    "validator": {
+      "type": "json_contains",
+      "required": {
+        "record.id57": 57
+      }
+    },
+    "oracle_answer": {
+      "record.id57": 57
+    },
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "literal_dotted_key",
+      "formulation": "exceptions",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-code_debugging-058",
+    "category": "code_debugging",
+    "validator": {
+      "type": "code_output_exact",
+      "expected": "63"
+    },
+    "oracle_answer": "63",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "off_by_two_fix",
+      "formulation": "quoted_noise",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-mixed_unknown-059",
+    "category": "mixed_unknown",
+    "validator": {
+      "type": "numeric_exact",
+      "expected": 68
+    },
+    "oracle_answer": 68,
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "mixed_math_noise",
+      "formulation": "bullets",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  }
+]

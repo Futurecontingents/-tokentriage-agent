@@ -50,7 +50,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-042 | blocked | P0 | Codex | Target Track 1 Gemma via Fireworks prize | Official prize wording is verified, but the authenticated endpoint exposes no Gemma ID and three public candidate IDs return 404; no compliant paired baseline can run until endpoint and runtime allowlist configuration changes. |
 | TASK-043 | done | P0 | Codex | Discover endpoint models and assemble a policy-safe multi-model candidate | Authenticated catalog/probes, matched reasoning and corrected-77 tournaments, allowlist-intersected registry, fresh-64 stress/regression, 77/77 final Docker grade, tests, reports, and constrained validation are complete without push or submission. |
 | TASK-044 | doing | P0 | Codex | Final M9 deadline recovery and release certification | Adaptive primary coverage scheduler is implemented and pre-cert Kimi-only/full image gates have zero deadline fallbacks; complete failure-matrix, security, archive, and publication gates remain. |
-| TASK-045 | doing | P0 | Codex | Repair M9 zero-score runtime integration | Reproduce the exact allowlist parsing failure, normalize supported runner formats before registry intersection, finalize pending rows, verify source/clean-image/registry canaries, then publish only after all release gates pass. |
+| TASK-045 | blocked | P0 | Codex | Repair M9 zero-score runtime integration | Code-level allowlist failure is reproduced and repaired; source and clean-image mocked canaries pass. Live Fireworks credentials, registry publication, anonymous pull, and registry-copy canary are unavailable and remain mandatory release gates. |
 
 ## Backlog notes
 

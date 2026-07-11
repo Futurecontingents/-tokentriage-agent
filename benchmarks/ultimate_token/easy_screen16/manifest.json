@@ -1,0 +1,14 @@
+{
+  "difficulty": "easy",
+  "counts": {
+    "factual": 2,
+    "math": 2,
+    "sentiment": 2,
+    "summarization": 2,
+    "ner": 2,
+    "code_debug": 2,
+    "logic": 2,
+    "code_generation": 2
+  },
+  "total": 16
+}

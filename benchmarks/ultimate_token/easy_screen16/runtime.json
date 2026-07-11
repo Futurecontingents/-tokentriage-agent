@@ -1,0 +1,66 @@
+[
+  {
+    "task_id": "rubric-dev-v2-factual-000",
+    "prompt": "Answer the task below.\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "rubric-dev-v2-math-000",
+    "prompt": "Answer the task below.\nAn account starts with 900 credits, spends 10% of them, then receives 120 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-dev-v2-sentiment-000",
+    "prompt": "Answer the task below.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-dev-v2-summarization-000",
+    "prompt": "Answer the task below.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-62584 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-dev-v2-ner-000",
+    "prompt": "Answer the task below.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 10 2025, Mira Vale said Northstar Research would open a lab in Lakeport."
+  },
+  {
+    "task_id": "rubric-dev-v2-code_debug-000",
+    "prompt": "Answer the task below.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=5? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-dev-v2-logic-000",
+    "prompt": "Answer the task below.\nCandidates are Ari0, Bea0, Cal0. Exactly one candidate is selected. Bea0 is not selected and Cal0 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-dev-v2-code_generation-000",
+    "prompt": "Answer the task below.\nReturn Python code only defining shift_values_0(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-dev-v2-factual-003",
+    "prompt": "Compare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "rubric-dev-v2-math-003",
+    "prompt": "An account starts with 951 credits, spends 13% of them, then receives 129 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-dev-v2-sentiment-003",
+    "prompt": "Classify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-dev-v2-summarization-003",
+    "prompt": "Summarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-67353 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-dev-v2-ner-003",
+    "prompt": "Extract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 13 2025, Lina Park said Blue Harbor Institute would open a lab in Lisbon."
+  },
+  {
+    "task_id": "rubric-dev-v2-code_debug-003",
+    "prompt": "The function should double x but uses addition incorrectly. What output should corrected code return for x=8? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-dev-v2-logic-003",
+    "prompt": "Candidates are Ari3, Bea3, Cal3. Exactly one candidate is selected. Bea3 is not selected and Cal3 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-dev-v2-code_generation-003",
+    "prompt": "Return Python code only defining shift_values_3(items) to return a new list with 5 added to each item. Use only the standard language."
+  }
+]

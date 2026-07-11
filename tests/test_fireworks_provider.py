@@ -233,6 +233,29 @@ def test_track1_actual_prompt_profiles_are_model_family_specific() -> None:
     assert kimi[1]["content"] == task.prompt
 
 
+def test_ultimate_p0_prompt_is_minimal_and_model_independent() -> None:
+    task = Task(id="x", prompt="Explain both requested parts.", task_type="factual_qa")
+
+    minimax = build_messages(
+        task,
+        model="accounts/fireworks/models/minimax-m3",
+        prompt_style="ultimate_p0",
+        response_mode="plain_text",
+    )
+    kimi = build_messages(
+        task,
+        model="accounts/fireworks/models/kimi-k2p7-code",
+        prompt_style="ultimate_p0",
+        response_mode="plain_text",
+    )
+
+    assert minimax == kimi
+    assert minimax == [
+        {"role": "system", "content": "Solve the task exactly as requested."},
+        {"role": "user", "content": task.prompt},
+    ]
+
+
 def test_direct_completion_rejects_invalid_sampling_temperature_without_network(monkeypatch):
     settings = configured_settings()
 

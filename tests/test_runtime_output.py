@@ -387,10 +387,12 @@ def test_production_dockerfile_bakes_actual_model_winner_without_submission_flag
         "ENABLE_ADJUDICATION=false",
         "ENABLE_ADAPTIVE_RESAMPLING=false",
         "ENABLE_ALTERNATE_MODEL_REPAIR=false",
-        "FIREWORKS_PROMPT_STYLE=track1_actual",
+        "FIREWORKS_PROMPT_STYLE=ultimate_p0",
         "FIREWORKS_REASONING_MODE=none",
         "FIREWORKS_RESPONSE_MODE=plain_text",
         "PRESERVE_REMOTE_CANDIDATE=true",
+        "FIREWORKS_MAX_TOKENS_DEFAULT=220",
+        "FIREWORKS_MAX_TOKENS_CODE=220",
     }
 
     assert all(item in dockerfile for item in expected)

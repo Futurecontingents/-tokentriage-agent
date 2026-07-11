@@ -1,0 +1,2514 @@
+[
+  {
+    "task_id": "code-dev-codegen-000",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_000",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-001",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_001",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-002",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_002",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-003",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_003",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-004",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_004",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-005",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_005",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-006",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_006",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-007",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_007",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-008",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_008",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-009",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_009",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-010",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_010",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-011",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_011",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-012",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_012",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-013",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_013",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-014",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_014",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-015",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_015",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-016",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_016",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-017",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_017",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-018",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_018",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-019",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_019",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-020",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_020",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-021",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_021",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-022",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_022",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-023",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_023",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-024",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_024",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-025",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_025",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-026",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_026",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-027",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_027",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-028",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_028",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-029",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_029",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-030",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_030",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-031",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_031",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-032",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_032",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-033",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_033",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-034",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_034",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-035",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_035",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-036",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_036",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-037",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_037",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-038",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_038",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-039",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_039",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-040",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_040",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-041",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_041",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-042",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_042",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-043",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_043",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-044",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_044",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-045",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_045",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-046",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_046",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-047",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_047",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-048",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_048",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-049",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_049",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-050",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_050",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-051",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_051",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-052",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_052",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-053",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_053",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-054",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_054",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-055",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_055",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-056",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_056",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-057",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_057",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-058",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_058",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-059",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_059",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-060",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_060",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-061",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_061",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-062",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_062",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-dev-codegen-063",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_dev_063",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  }
+]

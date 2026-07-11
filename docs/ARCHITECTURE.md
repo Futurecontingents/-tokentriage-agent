@@ -1,5 +1,27 @@
 # Architecture
 
+## TASK-047 gate-optimized winner
+
+```text
+official prompt-only input
+-> durable ordered fallback checkpoint
+-> prompt-only task/contract inference
+-> existing proof-backed deterministic whitelist
+-> Kimi K2P7 Code for code_debug/code_generation
+-> MiniMax M3 otherwise
+-> minimal P0 instruction, reasoning none, plain text, 220-token cap
+-> conservative parse and atomic task_id/answer checkpoint
+```
+
+No generative local model is enabled: fresh easy-task accuracy peaked at 11/16,
+far below the 99% selective-precision gate. Python accepted none of the 200 new
+rubric tasks, preserving zero false accepts but saving no calls on that suite.
+The fresh 96-task seal selected the hybrid at 86/96 versus 72/96 for the control.
+It is the observed <=4,000 aggregate Pareto winner, while some 19-task mixtures
+exceed 4,000 tokens. Existing runtime allowlist authorization, provider
+centralization, proof gates, deadlines, and public-output durability are
+unchanged.
+
 ## Track 1 actual-model winner
 
 ```text

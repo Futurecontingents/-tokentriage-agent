@@ -410,6 +410,8 @@ def build_messages(
                 "Solve the task exactly as requested. Return only the final answer in the "
                 "requested format. Do not include explanations, reasoning, Markdown, or extra fields."
             )
+    elif prompt_style == "ultimate_p0":
+        system = "Solve the task exactly as requested."
     elif prompt_style == "strict_final":
         system = (
             "Solve the task carefully and reason internally. " + output_instruction
@@ -433,7 +435,7 @@ def build_messages(
     )
     user = (
         task.prompt
-        if prompt_style == "track1_actual"
+        if prompt_style in {"track1_actual", "ultimate_p0"}
         else "\n".join(
             part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
         )

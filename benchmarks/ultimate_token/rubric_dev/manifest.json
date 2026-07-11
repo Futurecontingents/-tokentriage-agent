@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-07-11T19:36:44.055257+00:00",
+  "phase": "rubric-dev-v2",
+  "seed": 4711001,
+  "count": 96,
+  "categories": [
+    "factual",
+    "math",
+    "sentiment",
+    "summarization",
+    "ner",
+    "code_debug",
+    "logic",
+    "code_generation"
+  ],
+  "per_category": 12,
+  "generator": "generate_ultimate_rubric_suites.py:v2",
+  "candidate_outputs_seen": false,
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "d6c3078211c3154309fcfc2a5e1f9bd0e83f3e9c30124736f6a84022f14018fb",
+  "rubric_sha256": "9085ea183ad33a3f24dd1eff497a129d19b2e710fcff837a610162f4084d0ec1"
+}

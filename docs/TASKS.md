@@ -52,6 +52,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-044 | doing | P0 | Codex | Final M9 deadline recovery and release certification | Adaptive primary coverage scheduler is implemented and pre-cert Kimi-only/full image gates have zero deadline fallbacks; complete failure-matrix, security, archive, and publication gates remain. |
 | TASK-045 | blocked | P0 | Codex | Repair M9 zero-score runtime integration | Code-level allowlist failure is reproduced and repaired; source and clean-image mocked canaries pass. Live Fireworks credentials, registry publication, anonymous pull, and registry-copy canary are unavailable and remain mandatory release gates. |
 | TASK-046 | done | P0 | Codex | Rebuild Track 1 around actual runtime models | Dynamic runtime authorization, current-model probes, corrected nonsealed controls, prompt/model/architecture tournaments, fresh sealed evaluation, winning runtime implementation, full certification, and local immutable image are complete without push or submission. |
+| TASK-047 | done | P0 | Codex | Ultimate token-efficiency architecture search | Reconstructed nonsealed evidence, calibrated retired public rubrics, ran staged local/Python/remote tournaments, froze three finalists, measured hybrid P0 at 86/96 versus control 72/96 on one fresh seal, implemented the winner, passed tests and local linux/amd64 certification, and stopped before push or submission. |
 
 ## Backlog notes
 

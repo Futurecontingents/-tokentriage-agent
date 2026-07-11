@@ -1,0 +1,56 @@
+[
+  {
+    "candidate_id": "CONTROL_MM_KIMI_V1",
+    "roles": ["immutable_control"],
+    "source_commit": "b43833c99adb40be0d1ec5067a134d4eda0a8f04",
+    "routing": "prompt-only classifier; Kimi for code_debug/code_generation; MiniMax otherwise",
+    "models": {
+      "general": "accounts/fireworks/models/minimax-m3",
+      "code": "accounts/fireworks/models/kimi-k2p7-code"
+    },
+    "prompts": {
+      "general": "CONTROL",
+      "code": "CONTROL_KIMI"
+    },
+    "temperature": 0,
+    "reasoning": "none",
+    "response_mode": "plain_text",
+    "max_completion_tokens": 220,
+    "deterministic_policy": "existing proof-backed whitelist only",
+    "local_model": null
+  },
+  {
+    "candidate_id": "ZERO_PYTHON_LOCAL_V1",
+    "roles": ["best_zero_token"],
+    "source_commit": "b43833c99adb40be0d1ec5067a134d4eda0a8f04",
+    "routing": "existing proof-backed deterministic whitelist; otherwise abstain",
+    "models": {},
+    "prompts": {},
+    "temperature": 0,
+    "reasoning": "none",
+    "response_mode": "none",
+    "max_completion_tokens": 0,
+    "deterministic_policy": "safe_proof plus full consumption plus verified contract",
+    "local_model": null
+  },
+  {
+    "candidate_id": "HYBRID_P0_GATE_V1",
+    "roles": ["best_under_4000", "maximum_accuracy_finalist"],
+    "source_commit": "b43833c99adb40be0d1ec5067a134d4eda0a8f04",
+    "routing": "proof-backed deterministic whitelist; Kimi for code_debug/code_generation; MiniMax otherwise",
+    "models": {
+      "general": "accounts/fireworks/models/minimax-m3",
+      "code": "accounts/fireworks/models/kimi-k2p7-code"
+    },
+    "prompts": {
+      "general": "P0",
+      "code": "P0"
+    },
+    "temperature": 0,
+    "reasoning": "none",
+    "response_mode": "plain_text",
+    "max_completion_tokens": 220,
+    "deterministic_policy": "existing proof-backed whitelist only; no generative local acceptance",
+    "local_model": null
+  }
+]

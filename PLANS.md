@@ -2,6 +2,98 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-ultimate-token-efficiency-lab
+
+### Goal
+Find the lowest-Fireworks-token Track 1 architecture with a credible accuracy
+margin by combining proof-backed Python, selectively accepted local inference,
+and compact MiniMax/Kimi fallback. Reconstruct and classify all prior evidence,
+calibrate against retired public rubrics, freeze no more than four finalists,
+run one new independent seal, implement only measured winners, and prepare
+local release artifacts without pushing or submitting anything.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-ultimate-token-lab`
+  on `codex/ultimate-token-efficiency-lab`, based at immutable control commit
+  `b43833c99adb40be0d1ec5067a134d4eda0a8f04`.
+- Preserve the official ordered `task_id`/`answer` schema, early atomic output,
+  checkpoint durability, linux/amd64, 4 GB, 2 CPU, and ten-minute ceiling.
+- Keep evaluator keys and validators out of runtime inputs. Never tune against
+  fresh-sealed task failures or encode benchmark-specific answers.
+- Use only exact runtime-authorized model values through the centralized
+  Fireworks provider. Never print or commit credentials or raw secret-bearing
+  payloads.
+- Keep research below 800 calls, 2,000,000 provider tokens, 300,000
+  long-context tokens, and the $8 emergency ceiling. Record estimates before
+  every paid batch and append actual usage afterward.
+- Do not modify another worktree, the existing published control image, any
+  remote Git/Docker tag, or the competition submission.
+
+### Affected modules and artifacts
+- `benchmarks/public_retired_track1/`, independent rubric/dev/validation/OOD,
+  code-generation, production-mix, and fresh-seal assets.
+- `scripts/ultimate_*`, research-only grading/evaluation helpers, ignored
+  `output/ultimate_token/` ledgers, and the required `reports/ULTIMATE_*.md` set.
+- Only independently promoted production solvers/verifiers/router policy under
+  `tokentriage/`, with focused tests and required README/runbook/architecture/
+  decisions/eval/tasks/changelog updates.
+- Docker files and clean-archive local image metadata only for candidates that
+  pass the frozen promotion gates.
+
+### Steps
+1. Audit the immutable control, runtime contract, datasets, prior reports, local
+   runtimes/models, credentials presence, and current model callability.
+2. Encode and hash retired public calibration fixtures; add dimension-aware
+   research validators and measure the unchanged control first.
+3. Build independent rubric-derived and difficulty/formulation-stratified
+   suites, then run staged compact prompt/model screens and exact Python/local
+   component screens with abstention calibration.
+4. Compare A0-A9 and CG0-CG9 only where implemented and measurable; probe
+   Gemma, bounded long context, and representative 19-task production mixes.
+5. Construct the nonsealed accuracy/token Pareto frontier and freeze at most
+   four finalists before generating and auditing a new 96-144 task seal.
+6. Execute each frozen finalist exactly once, reveal aggregate results first,
+   calculate paired changes, and select zero/elite/gate/max-accuracy winners.
+7. Implement only candidates that meet their promotion gates, update required
+   tests/docs/changelog/eval evidence, and certify clean linux/amd64 images
+   under failure, resource, deadline, schema, and forced-kill profiles.
+8. Complete the append-only ledger and all required reports, verify Git/image
+   state, and hand off without any publication or competition action.
+
+### Validation
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
+.venv/bin/python -m ruff check <changed Python paths>
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks.json
+.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+git diff --check && git diff --cached --check
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
+```
+
+### Risks
+- Prior strong scores are opened evidence and may not generalize to the fresh
+  seal; they can eliminate weak candidates but cannot certify a winner alone.
+- Local models may be dominated on precision, RSS, or latency even when their
+  prose looks plausible; promotion depends on selective precision and severe
+  false accepts, not raw helpfulness.
+- A nominally lower-token cascade can lose the accuracy gate through one unsafe
+  local acceptance; deterministic and local paths therefore fail closed.
+- Current proxy access and evaluator runtime authorization are distinct; Gemma
+  or other unavailable models are recorded as blocked rather than simulated.
+
+### Result
+
+Completed. After invalidating a defective first generator, the corrected
+MiniMax-general/Kimi-code minimal-P0 candidate reached 58/64 independent
+validation and 86/96 on a fresh post-freeze seal versus 72/96 for the immutable
+control. It scales to about 3,804 tokens/19 overall, with representative mixes
+from 1,854 to 4,584. No local model or <=2,500-token candidate passed its gate.
+The long-context sub-budget was exceeded because actual accounting reached
+418,259 tokens; all further long-context calls stopped. Production implementation,
+330 tests, static checks, 18 output-safety cases, 16 Track 1 Docker profiles,
+constrained schema smoke, and leakage audit passed. No Git push, Docker push,
+or competition submission occurred.
+
 ## EP-20260712-track1-actual-models-rebuild
 
 ### Goal

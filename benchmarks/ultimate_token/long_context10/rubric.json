@@ -1,0 +1,222 @@
+[
+  {
+    "task_id": "gen-long-summarization-000",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal0"
+      ]
+    },
+    "oracle_answer": "signal0 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-001",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira1",
+        "Osaka1"
+      ]
+    },
+    "oracle_answer": [
+      "Mira1",
+      "Osaka1"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "250_500",
+      "estimated_input_tokens": 350,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-012",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal12"
+      ]
+    },
+    "oracle_answer": "signal12 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-013",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira13",
+        "Osaka13"
+      ]
+    },
+    "oracle_answer": [
+      "Mira13",
+      "Osaka13"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "1000_2000",
+      "estimated_input_tokens": 1400,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-024",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal24"
+      ]
+    },
+    "oracle_answer": "signal24 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-025",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira25",
+        "Osaka25"
+      ]
+    },
+    "oracle_answer": [
+      "Mira25",
+      "Osaka25"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "3000_5000",
+      "estimated_input_tokens": 3800,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-036",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal36"
+      ]
+    },
+    "oracle_answer": "signal36 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-037",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira37",
+        "Osaka37"
+      ]
+    },
+    "oracle_answer": [
+      "Mira37",
+      "Osaka37"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "8000_12000",
+      "estimated_input_tokens": 9000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-summarization-048",
+    "category": "summarization",
+    "validator": {
+      "type": "summary_constraints",
+      "max_words": 10,
+      "max_sentences": 1,
+      "must_include_all": [
+        "signal48"
+      ]
+    },
+    "oracle_answer": "signal48 reduced failures.",
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "bounded_summary",
+      "formulation": "question_last",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  },
+  {
+    "task_id": "gen-long-named_entity_extraction-049",
+    "category": "named_entity_extraction",
+    "validator": {
+      "type": "json_contains",
+      "required": [
+        "Mira49",
+        "Osaka49"
+      ]
+    },
+    "oracle_answer": [
+      "Mira49",
+      "Osaka49"
+    ],
+    "benchmark_meta": {
+      "suite": "generalization_lab_v1",
+      "template_family": "person_place_span",
+      "formulation": "table",
+      "length_bucket": "15000_25000",
+      "estimated_input_tokens": 16000,
+      "key_instruction_position": "end"
+    }
+  }
+]

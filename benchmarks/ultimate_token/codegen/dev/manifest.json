@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-07-11T19:54:33.430587+00:00",
+  "phase": "code-dev",
+  "count": 64,
+  "families": 8,
+  "candidate_outputs_seen": false,
+  "runtime_sha256": "a5053e8ec9537fb9cac026a1bdfe39c6fe72573be92acdc1cedab9560c592c51",
+  "rubric_sha256": "383cd44691d0c638b246768481fb64274017bfc959ce0b54eb5e686a6a814c04"
+}

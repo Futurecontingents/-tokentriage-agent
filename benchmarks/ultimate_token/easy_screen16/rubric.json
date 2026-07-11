@@ -1,0 +1,430 @@
+[
+  {
+    "task_id": "rubric-dev-v2-factual-000",
+    "category": "factual",
+    "required": [
+      "http",
+      "https",
+      "encryption",
+      "tls",
+      "security"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_factual_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-math-000",
+    "category": "math",
+    "required_numbers": [
+      "930",
+      "90"
+    ],
+    "require_calculation": true,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation",
+      "unit"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_math_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-sentiment-000",
+    "category": "sentiment",
+    "allowed_labels": [
+      "neutral",
+      "positive"
+    ],
+    "required": [
+      "late shipment",
+      "fast refund"
+    ],
+    "sentence_count": 1,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_sentiment_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-summarization-000",
+    "category": "summarization",
+    "required": [
+      "signal-62584"
+    ],
+    "required_any_groups": [
+      [
+        "reduced",
+        "improved",
+        "benefit"
+      ],
+      [
+        "privacy",
+        "training",
+        "risk"
+      ]
+    ],
+    "sentence_count": 2,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_summarization_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-ner-000",
+    "category": "ner",
+    "entities": [
+      [
+        "April 10 2025",
+        "DATE"
+      ],
+      [
+        "Mira Vale",
+        "PERSON"
+      ],
+      [
+        "Northstar Research",
+        "ORGANIZATION"
+      ],
+      [
+        "Lakeport",
+        "LOCATION"
+      ]
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "entity"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_ner_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-code_debug-000",
+    "category": "code_debug",
+    "required_numbers": [
+      "10"
+    ],
+    "required_any_groups": [
+      [
+        "multiply",
+        "double",
+        "x + x"
+      ]
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_code_debug_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-logic-000",
+    "category": "logic",
+    "required": [
+      "Ari0",
+      "not selected"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_logic_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-code_generation-000",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "shift_values_0",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              5
+            ]
+          ],
+          "expected": [
+            3,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "ultimate_code_generation_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-factual-003",
+    "category": "factual",
+    "required": [
+      "http",
+      "https",
+      "encryption",
+      "tls",
+      "security"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_factual_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-math-003",
+    "category": "math",
+    "required_numbers": [
+      "956.37",
+      "123.63"
+    ],
+    "require_calculation": true,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation",
+      "unit"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_math_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-sentiment-003",
+    "category": "sentiment",
+    "allowed_labels": [
+      "neutral",
+      "positive"
+    ],
+    "required": [
+      "late shipment",
+      "fast refund"
+    ],
+    "sentence_count": 1,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_sentiment_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-summarization-003",
+    "category": "summarization",
+    "required": [
+      "signal-67353"
+    ],
+    "required_any_groups": [
+      [
+        "reduced",
+        "improved",
+        "benefit"
+      ],
+      [
+        "privacy",
+        "training",
+        "risk"
+      ]
+    ],
+    "sentence_count": 2,
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_summarization_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-ner-003",
+    "category": "ner",
+    "entities": [
+      [
+        "April 13 2025",
+        "DATE"
+      ],
+      [
+        "Lina Park",
+        "PERSON"
+      ],
+      [
+        "Blue Harbor Institute",
+        "ORGANIZATION"
+      ],
+      [
+        "Lisbon",
+        "LOCATION"
+      ]
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "entity"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_ner_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-code_debug-003",
+    "category": "code_debug",
+    "required_numbers": [
+      "16"
+    ],
+    "required_any_groups": [
+      [
+        "multiply",
+        "double",
+        "x + x"
+      ]
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_code_debug_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-logic-003",
+    "category": "logic",
+    "required": [
+      "Ari3",
+      "not selected"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format",
+      "explanation"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_logic_v1"
+    }
+  },
+  {
+    "task_id": "rubric-dev-v2-code_generation-003",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "shift_values_3",
+      "tests": [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              5
+            ]
+          ],
+          "expected": [
+            6,
+            3,
+            10
+          ]
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "ultimate_code_generation_v1"
+    }
+  }
+]

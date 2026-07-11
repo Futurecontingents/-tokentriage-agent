@@ -1,0 +1,258 @@
+[
+  {
+    "task_id": "rubric-validation-v2-factual-000",
+    "prompt": "Answer the task below.\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-000",
+    "prompt": "Answer the task below.\nAn account starts with 900 credits, spends 10% of them, then receives 120 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-000",
+    "prompt": "Answer the task below.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-000",
+    "prompt": "Answer the task below.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-45098 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-000",
+    "prompt": "Answer the task below.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 10 2025, Mira Vale said Northstar Research would open a lab in Lakeport."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-000",
+    "prompt": "Answer the task below.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=5? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-000",
+    "prompt": "Answer the task below.\nCandidates are Ari0, Bea0, Cal0. Exactly one candidate is selected. Bea0 is not selected and Cal0 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-000",
+    "prompt": "Answer the task below.\nReturn Python code only defining shift_values_0(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-001",
+    "prompt": "Background note: the archive is informational.\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-001",
+    "prompt": "Background note: the archive is informational.\nAn account starts with 917 credits, spends 11% of them, then receives 123 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-001",
+    "prompt": "Background note: the archive is informational.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-001",
+    "prompt": "Background note: the archive is informational.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-35805 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-001",
+    "prompt": "Background note: the archive is informational.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 11 2025, Noah Reed said Amber Labs would open a lab in Redwood City."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-001",
+    "prompt": "Background note: the archive is informational.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=6? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-001",
+    "prompt": "Background note: the archive is informational.\nCandidates are Ari1, Bea1, Cal1. Exactly one candidate is selected. Ari1 is not selected and Cal1 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-001",
+    "prompt": "Background note: the archive is informational.\nReturn Python code only defining shift_values_1(items) to return a new list with 3 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nAn account starts with 934 credits, spends 12% of them, then receives 126 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-75593 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 12 2025, Priya Sen said Cedar Analytics would open a lab in Busan."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=7? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nCandidates are Ari2, Bea2, Cal2. Exactly one candidate is selected. Ari2 is not selected and Bea2 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nReturn Python code only defining shift_values_2(items) to return a new list with 4 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-003",
+    "prompt": "Compare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-003",
+    "prompt": "An account starts with 951 credits, spends 13% of them, then receives 129 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-003",
+    "prompt": "Classify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-003",
+    "prompt": "Summarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-94667 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-003",
+    "prompt": "Extract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 13 2025, Lina Park said Blue Harbor Institute would open a lab in Lisbon."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-003",
+    "prompt": "The function should double x but uses addition incorrectly. What output should corrected code return for x=8? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-003",
+    "prompt": "Candidates are Ari3, Bea3, Cal3. Exactly one candidate is selected. Bea3 is not selected and Cal3 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-003",
+    "prompt": "Return Python code only defining shift_values_3(items) to return a new list with 5 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nAn account starts with 968 credits, spends 14% of them, then receives 132 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-46015 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 14 2025, Omar Hale said Orchid Systems would open a lab in Calgary."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=9? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nCandidates are Ari4, Bea4, Cal4. Exactly one candidate is selected. Ari4 is not selected and Cal4 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nReturn Python code only defining shift_values_4(items) to return a new list with 6 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nAn account starts with 985 credits, spends 15% of them, then receives 135 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-31375 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 15 2025, Zoe Quinn said Lumen Works would open a lab in Osaka."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=10? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nCandidates are Ari5, Bea5, Cal5. Exactly one candidate is selected. Ari5 is not selected and Bea5 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nReturn Python code only defining shift_values_5(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nAn account starts with 1002 credits, spends 10% of them, then receives 138 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-81450 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 16 2025, Iris Cole said Atlas Computing would open a lab in Tallinn."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=11? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nCandidates are Ari6, Bea6, Cal6. Exactly one candidate is selected. Bea6 is not selected and Cal6 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nReturn Python code only defining shift_values_6(items) to return a new list with 3 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "rubric-validation-v2-factual-007",
+    "prompt": "## Authoritative task\n\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "rubric-validation-v2-math-007",
+    "prompt": "## Authoritative task\n\nAn account starts with 1019 credits, spends 11% of them, then receives 141 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "rubric-validation-v2-sentiment-007",
+    "prompt": "## Authoritative task\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "rubric-validation-v2-summarization-007",
+    "prompt": "## Authoritative task\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-45102 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "rubric-validation-v2-ner-007",
+    "prompt": "## Authoritative task\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 17 2025, Theo Grant said Riverstone Group would open a lab in Valencia."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_debug-007",
+    "prompt": "## Authoritative task\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=12? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "rubric-validation-v2-logic-007",
+    "prompt": "## Authoritative task\n\nCandidates are Ari7, Bea7, Cal7. Exactly one candidate is selected. Ari7 is not selected and Cal7 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "rubric-validation-v2-code_generation-007",
+    "prompt": "## Authoritative task\n\nReturn Python code only defining shift_values_7(items) to return a new list with 4 added to each item. Use only the standard language."
+  }
+]

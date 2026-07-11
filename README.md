@@ -4,9 +4,24 @@ A router-first AI agent that solves structured tasks locally and escalates to Fi
 
 TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
 
-## Track 1 actual-model release candidate
+## Ultimate gate-optimized local candidate
 
-The current production candidate treats runtime `ALLOWED_MODELS` as the
+The TASK-047 research branch selects `HYBRID_P0_GATE_V1`: keep the existing
+proof-backed deterministic whitelist, use MiniMax M3 for general/uncertain
+prompts and Kimi K2P7 Code for prompt-classified code, and give both models the
+minimal instruction `Solve the task exactly as requested.` One 220-token
+primary call is used per unresolved task; no generative local model is bundled.
+
+On a new 96-task seal generated only after finalist freeze, the candidate scored
+86/96 versus 72/96 for immutable `CONTROL_MM_KIMI_V1`, with 21
+wrong-to-correct and seven correct-to-wrong changes. It used 19,220 provider
+tokens, or about 3,804 per 19-task aggregate mix. Representative mixes ranged
+from 1,854 to 4,584 tokens, so this is a competitive gate-optimized candidate,
+not a uniform <=4,000 guarantee or hidden leaderboard claim.
+
+## Track 1 actual-model release candidate (immutable control)
+
+The immutable b43833c control treats runtime `ALLOWED_MODELS` as the
 authorization source of truth. It preserves supplied IDs and applies only two
 competition-proxy compatibility pairs proven by direct probes:
 `minimax-m3` ↔ `accounts/fireworks/models/minimax-m3` and
@@ -293,7 +308,7 @@ Variables for credentialed Fireworks runs:
 | `ALLOWED_MODELS` | Authoritative runtime model list. Plain, comma/space/newline-separated, JSON-array, Python-list, and quoted-scalar representations are normalized without adding authorization. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
 | `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
-| `FIREWORKS_PROMPT_STYLE` | `track1_actual` in the release candidate; applies measured MiniMax P0 and Kimi P3 prompts. |
+| `FIREWORKS_PROMPT_STYLE` | `ultimate_p0` in the TASK-047 candidate; applies the frozen minimal P0 instruction to both model families. |
 | `FIREWORKS_RESPONSE_MODE` | `plain_text` in the release candidate. |
 | `FIREWORKS_REASONING_MODE` | `none` in the release candidate. |
 | `ENABLE_CATEGORY_PROMPTS` | `false` by default; enables the opt-in, versioned N0 eight-domain specialist prompts for paired validation. |

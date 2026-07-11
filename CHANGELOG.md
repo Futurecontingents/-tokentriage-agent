@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Selected the frozen `HYBRID_P0_GATE_V1` candidate after a new 96-task sealed
+  comparison: 86/96 rubric passes versus 72/96 for the immutable control, with
+  21 wrong-to-correct and seven correct-to-wrong changes. The candidate uses a
+  minimal P0 instruction for MiniMax-general and Kimi-code calls, one 220-token
+  attempt per unresolved task, no generative local model, and the existing
+  proof-backed deterministic whitelist. This is local sealed evidence, not a
+  hidden leaderboard claim.
+- Added retired-public rubric calibration, difficulty/formulation suites,
+  local/Python/code-generation screens, current Gemma probes, bounded
+  long-context evidence, an append-only budget ledger, and a fresh finalist
+  freeze. The long-context batch exceeded its 300k sub-budget because the
+  provider counted 418,259 tokens; no further long-context calls were made.
+
 - Rebuilt production authorization around runtime `ALLOWED_MODELS`, with exact
   ID preservation, conservative non-chat filtering, and only two directly
   proven short/full compatibility pairs for MiniMax M3 and Kimi K2P7 Code.

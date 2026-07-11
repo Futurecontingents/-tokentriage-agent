@@ -1,0 +1,130 @@
+[
+  {
+    "task_id": "code-fresh-seal-codegen-000",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_000(text) to return text reversed."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-001",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_001(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-002",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_002(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-003",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_003(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-004",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_004(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-005",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_005(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-006",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_006(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-007",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_007(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-008",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_008(text) to return text reversed."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-009",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_009(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-010",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_010(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-011",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_011(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-012",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_012(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-013",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_013(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-014",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_014(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-015",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_015(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-016",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_016(text) to return text reversed."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-017",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_017(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-018",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_018(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-019",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_019(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-020",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_020(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-021",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_021(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-022",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_022(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-023",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_023(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-024",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_024(text) to return text reversed."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-025",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_025(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-026",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_026(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-027",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_027(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-028",
+    "prompt": "Return Python code only defining cg_code_fresh_seal_028(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-029",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_fresh_seal_029(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-030",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_fresh_seal_030(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-fresh-seal-codegen-031",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_fresh_seal_031(items) to return a new list sorted by string length, preserving order among ties."
+  }
+]

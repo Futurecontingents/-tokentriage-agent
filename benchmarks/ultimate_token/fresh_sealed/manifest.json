@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-07-11T19:57:27.464377+00:00",
+  "phase": "ultimate-fresh-sealed-v1",
+  "seed": 4711999,
+  "count": 96,
+  "categories": [
+    "factual",
+    "math",
+    "sentiment",
+    "summarization",
+    "ner",
+    "code_debug",
+    "logic",
+    "code_generation"
+  ],
+  "per_category": 12,
+  "generator": "generate_ultimate_rubric_suites.py:v2",
+  "candidate_outputs_seen": false,
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "75f9ed9a2460aeffcffead1f63bc6c33a250179fb96c26bf468f22ffd9b5e6d5",
+  "rubric_sha256": "41136712c66dcc1f8afdedab6818a6089e161c5832d9de2aedc883060a54c38b",
+  "finalists_sha256": "f29a27a2f5595af8d5aa6f64f0f1f0ff6798d553a0389422ad38a4f1e967f34a"
+}

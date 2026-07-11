@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-07-11T19:54:33.489850+00:00",
+  "phase": "code-fresh-seal",
+  "count": 32,
+  "families": 8,
+  "candidate_outputs_seen": false,
+  "runtime_sha256": "44f05a8be8d6e34607f63214619e2294d5daaa56ae46f2454ad2f799dd13cc57",
+  "rubric_sha256": "82dca290fb0de4bd400879dad2386d918b95f011f690c32623769b92bc827b93"
+}

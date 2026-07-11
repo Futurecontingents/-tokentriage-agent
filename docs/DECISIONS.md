@@ -1,5 +1,28 @@
 # Architecture Decision Record
 
+## ADR-030 — Promote minimal P0 as the gate-optimized local candidate
+
+**Status:** accepted for local release candidate
+**Date:** 2026-07-12
+
+Retired-public calibration showed that the immutable strict-final control can
+omit requested explanations. After correcting and invalidating one defective
+generated logic screen, minimal P0 led the corrected focused tournament. The
+MiniMax-general/Kimi-code P0 router reached 58/64 independent validation and
+86/96 on a fresh seal, versus 72/96 for the unchanged control, with 21
+wrong-to-correct and seven correct-to-wrong changes.
+
+The production candidate therefore uses `FIREWORKS_PROMPT_STYLE=ultimate_p0`
+and a frozen 220-token cap for every category. It retains the current model
+router and proof-backed deterministic whitelist. No generative local model,
+Gemma, blind voting, or untriggered repair is added. Aggregate usage scales to
+about 3,804 tokens per 19 tasks, but public-rubric-like mixes reached 4,584, so
+the candidate is gate-optimized rather than uniformly <=4,000.
+
+The 10-task long-context screen exceeded its 300,000-token sub-budget because
+provider accounting reached 418,259 after a 222,200-token estimate. Further
+long-context calls stopped; the incident is part of the release evidence.
+
 ## ADR-029 — Promote the MiniMax-general / Kimi-code actual-model router
 
 **Status:** accepted for local release candidate

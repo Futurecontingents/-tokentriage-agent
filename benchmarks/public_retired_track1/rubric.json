@@ -1,0 +1,12 @@
+[
+  {"task_id":"T01","category":"factual","required":["red","green","blue","emit light","additive","pigment","subtractive"],"dimensions":["semantic","completeness","explanation"]},
+  {"task_id":"T01b","category":"factual","required":["patterns from data","subset","multilayer neural","automatically","manually"],"dimensions":["semantic","completeness","explanation"]},
+  {"task_id":"T01c","category":"factual","required":["volatile","temporary","nonvolatile","firmware"],"dimensions":["semantic","completeness","explanation"]},
+  {"task_id":"T02","category":"math","required_numbers":["1672"],"require_calculation":true,"dimensions":["semantic","completeness","explanation","unit"]},
+  {"task_id":"T02b","category":"math","required_numbers":["1.875","4.50"],"require_calculation":true,"dimensions":["semantic","completeness","explanation","unit"]},
+  {"task_id":"T03","category":"sentiment","allowed_labels":["neutral","positive"],"required":["late","damaged","worked","support"],"sentence_count":1,"dimensions":["semantic","completeness","format"]},
+  {"task_id":"T03b","category":"sentiment","allowed_labels":["neutral","positive"],"required":["dented","missing","flawless","5 minutes"],"sentence_count":1,"dimensions":["semantic","completeness","format"]},
+  {"task_id":"T04","category":"summarization","required_any_groups":[["diagnosis","treatment","monitoring","medical"],["interpretability","privacy","liability","bias","regulatory"]],"sentence_count":2,"dimensions":["semantic","completeness","format"]},
+  {"task_id":"T04b","category":"summarization","required_any_groups":[["flexibility","work-life","commute"],["collaboration","culture","boundaries"],["tools","office"]],"bullet_count":3,"max_words_per_bullet":15,"dimensions":["semantic","completeness","format","constraint"]},
+  {"task_id":"T05","category":"ner","entities":[["March 15 2023","DATE"],["Sundar Pichai","PERSON"],["Google","ORGANIZATION"],["Zurich","LOCATION"],["ETH Zurich","ORGANIZATION"]],"dimensions":["semantic","completeness","format","entity"]}
+]

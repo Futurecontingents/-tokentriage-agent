@@ -2,6 +2,29 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-047 ultimate token-efficiency lab — 2026-07-12
+
+The immutable control passed 5/10 retired-public rubric cases. A first
+112-call generated screen was invalidated after audit found its logic prompts
+excluded the keyed answer. Corrected v2 evidence selected the MiniMax-general /
+Kimi-code P0 router: 30/32 focused development and 58/64 independent validation
+at 12,836 tokens. Seven fresh local models peaked at 11/16 easy tasks, and no
+generative local acceptance was promoted. The code lab measured Kimi P0 at
+48/48 hidden execution validators with 4,707 tokens and no repair trigger.
+
+Three finalists were frozen before a new 96-task seal. Results were zero-token
+0/96, immutable control 72/96 at 19,010 tokens, and hybrid P0 86/96 at 19,220
+tokens. The hybrid made 21 wrong-to-correct and seven correct-to-wrong changes;
+per-domain results were factual 11/12, math 10/12, sentiment 11/12, summary
+12/12, NER 12/12, code debugging 12/12, logic 6/12, and code generation 12/12.
+It scales to about 3,804 tokens/19 overall; measured 19-task mixes ranged from
+1,854 to 4,584 tokens.
+
+The bounded long-context screen was 10/10 but consumed 418,259 provider tokens,
+exceeding its 300,000-token sub-ceiling by 118,259 after an underestimated
+preflight. No further long-context calls occurred. Overall accounting remained
+below 800 calls, 2,000,000 provider tokens, and the $8 conservative ceiling.
+
 ## TASK-046 Track 1 actual-model rebuild — 2026-07-12
 
 Sanitized proxy probes confirmed full-path MiniMax M3 and Kimi K2P7 Code chat

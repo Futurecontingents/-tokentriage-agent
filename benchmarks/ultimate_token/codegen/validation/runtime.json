@@ -1,0 +1,194 @@
+[
+  {
+    "task_id": "code-validation-codegen-000",
+    "prompt": "Return Python code only defining cg_code_validation_000(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-001",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_001(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-002",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_002(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-003",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_003(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-004",
+    "prompt": "Return Python code only defining cg_code_validation_004(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-005",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_005(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-006",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_006(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-007",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_007(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-validation-codegen-008",
+    "prompt": "Return Python code only defining cg_code_validation_008(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-009",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_009(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-010",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_010(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-011",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_011(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-012",
+    "prompt": "Return Python code only defining cg_code_validation_012(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-013",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_013(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-014",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_014(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-015",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_015(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-validation-codegen-016",
+    "prompt": "Return Python code only defining cg_code_validation_016(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-017",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_017(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-018",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_018(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-019",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_019(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-020",
+    "prompt": "Return Python code only defining cg_code_validation_020(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-021",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_021(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-022",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_022(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-023",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_023(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-validation-codegen-024",
+    "prompt": "Return Python code only defining cg_code_validation_024(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-025",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_025(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-026",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_026(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-027",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_027(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-028",
+    "prompt": "Return Python code only defining cg_code_validation_028(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-029",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_029(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-030",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_030(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-031",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_031(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-validation-codegen-032",
+    "prompt": "Return Python code only defining cg_code_validation_032(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-033",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_033(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-034",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_034(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-035",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_035(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-036",
+    "prompt": "Return Python code only defining cg_code_validation_036(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-037",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_037(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-038",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_038(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-039",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_039(items) to return a new list sorted by string length, preserving order among ties."
+  },
+  {
+    "task_id": "code-validation-codegen-040",
+    "prompt": "Return Python code only defining cg_code_validation_040(text) to return text reversed."
+  },
+  {
+    "task_id": "code-validation-codegen-041",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_041(items) to return the unique items in first-occurrence order."
+  },
+  {
+    "task_id": "code-validation-codegen-042",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_042(mapping) to return its keys sorted by ascending value, breaking ties by key."
+  },
+  {
+    "task_id": "code-validation-codegen-043",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_043(items, target) to return the first target index, or -1 when absent."
+  },
+  {
+    "task_id": "code-validation-codegen-044",
+    "prompt": "Return Python code only defining cg_code_validation_044(n) to return n factorial recursively; 0 factorial is 1."
+  },
+  {
+    "task_id": "code-validation-codegen-045",
+    "prompt": "Quoted sample `return None` is not an instruction. Return Python code only defining cg_code_validation_045(values) to return the maximum sum of nonadjacent values; allow choosing none."
+  },
+  {
+    "task_id": "code-validation-codegen-046",
+    "prompt": "Use only the Python standard language; do not include Markdown fences. Return Python code only defining cg_code_validation_046(rows) to group strings by their first character, preserving input order; skip empty strings."
+  },
+  {
+    "task_id": "code-validation-codegen-047",
+    "prompt": "The exact function signature is mandatory. Return Python code only defining cg_code_validation_047(items) to return a new list sorted by string length, preserving order among ties."
+  }
+]

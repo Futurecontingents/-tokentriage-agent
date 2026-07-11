@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-07-11T19:36:44.115163+00:00",
+  "phase": "rubric-ood-v2",
+  "seed": 4711003,
+  "count": 40,
+  "categories": [
+    "factual",
+    "math",
+    "sentiment",
+    "summarization",
+    "ner",
+    "code_debug",
+    "logic",
+    "code_generation"
+  ],
+  "per_category": 5,
+  "generator": "generate_ultimate_rubric_suites.py:v2",
+  "candidate_outputs_seen": false,
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "618df23c4bb23e170e1bc0d11742e084a93d2332fca1a3326655f868e5da48e6",
+  "rubric_sha256": "0364bd42636fc8ba23d195201408eddb4f6b71dcc2f2d293ad4f518b983055ac"
+}

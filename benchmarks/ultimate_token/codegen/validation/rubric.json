@@ -1,0 +1,1886 @@
+[
+  {
+    "task_id": "code-validation-codegen-000",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_000",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-001",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_001",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-002",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_002",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-003",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_003",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-004",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_004",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-005",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_005",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-006",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_006",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-007",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_007",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-008",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_008",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-009",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_009",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-010",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_010",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-011",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_011",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-012",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_012",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-013",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_013",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-014",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_014",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-015",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_015",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-016",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_016",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-017",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_017",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-018",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_018",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-019",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_019",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-020",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_020",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-021",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_021",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-022",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_022",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-023",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_023",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-024",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_024",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-025",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_025",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-026",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_026",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-027",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_027",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-028",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_028",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-029",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_029",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-030",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_030",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-031",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_031",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-032",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_032",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-033",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_033",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-034",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_034",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-035",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_035",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-036",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_036",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-037",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_037",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-038",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_038",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-039",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_039",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-040",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_040",
+      "tests": [
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "cba"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 0,
+      "formulation": 0,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-041",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_041",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 1,
+      "formulation": 1,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-042",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_042",
+      "tests": [
+        {
+          "args": [
+            {
+              "b": 2,
+              "a": 2,
+              "c": 1
+            }
+          ],
+          "expected": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 2,
+      "formulation": 2,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-043",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_043",
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              4
+            ],
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            3
+          ],
+          "expected": -1
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 3,
+      "formulation": 3,
+      "difficulty": "easy"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-044",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_044",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 4,
+      "formulation": 0,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-045",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_045",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              9,
+              3,
+              1
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 5,
+      "formulation": 1,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-046",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_046",
+      "tests": [
+        {
+          "args": [
+            [
+              "ant",
+              "ape",
+              "bee",
+              ""
+            ]
+          ],
+          "expected": {
+            "a": [
+              "ant",
+              "ape"
+            ],
+            "b": [
+              "bee"
+            ]
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 6,
+      "formulation": 2,
+      "difficulty": "medium"
+    }
+  },
+  {
+    "task_id": "code-validation-codegen-047",
+    "category": "code_generation",
+    "validator": {
+      "type": "python_function_tests",
+      "function_name": "cg_code_validation_047",
+      "tests": [
+        {
+          "args": [
+            [
+              "bbb",
+              "a",
+              "cc",
+              "dd"
+            ]
+          ],
+          "expected": [
+            "a",
+            "cc",
+            "dd",
+            "bbb"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    "dimensions": [
+      "semantic",
+      "format",
+      "constraint"
+    ],
+    "benchmark_meta": {
+      "family": 7,
+      "formulation": 3,
+      "difficulty": "hard"
+    }
+  }
+]

@@ -47,3 +47,7 @@ source commit.
 
 No credentials, model downloads, GGUF files, cached provider responses, or
 benchmark expected answers are eligible for staging.
+
+On 2026-07-11, all classified research-only files were preserved outside this
+repository under `/tmp/tokentriage-m9-research-archive-20260711211216` before
+the clean Git-archive build. The archive is not part of the release candidate.

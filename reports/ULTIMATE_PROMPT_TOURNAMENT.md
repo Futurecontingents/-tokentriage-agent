@@ -10,9 +10,9 @@ calls remain in the cost ledger but not in selection evidence.
 |---|---:|---:|
 | minimax-P0 | 5/10 | 2793 |
 | minimax-P1 | 6/10 | 2851 |
-| minimax-P2 | 6/10 | 2781 |
+| minimax-P2 | 7/10 | 2781 |
 | minimax-P3 | 5/10 | 2781 |
-| minimax-P4 | 6/10 | 2711 |
+| minimax-P4 | 7/10 | 2711 |
 
 ## Corrected 32-task focused screen
 

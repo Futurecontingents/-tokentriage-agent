@@ -16,8 +16,10 @@ The new proof-backed quantity solver accepted 4/77 oracle-free corrected tasks,
 all strictly correct. The fresh integrated H1 run reached 69/77 (89.61%) with
 73 provider calls, 6,413 prompt tokens, 1,446 completion tokens, 7,859 total
 tokens, and 61.13 seconds. Fresh frozen C0 was 68/77, 77 calls, 8,245 tokens,
-and 82.99 seconds; historical C0 was 70/77. H1 is the promoted local safe-token
-candidate, pending final Docker/resource checks. No GGUF route is promoted.
+and 82.99 seconds; historical C0 was 70/77. The 46.6 MB linux/amd64 image
+reproduced 69/77 under 4 GB/2 CPU with 73 calls and 7,846 tokens; recorded task
+latencies summed to 85.45 seconds and sampled memory was 37.89 MiB. The 18-case
+output-safe matrix had zero failures. No GGUF route is promoted.
 
 ## TASK-038 C0 output-safe direct reproduction — 2026-07-11
 

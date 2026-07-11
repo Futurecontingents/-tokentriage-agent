@@ -69,7 +69,16 @@ git diff --check
   stress accuracy through contract or routing interactions.
 
 ### Result
-In progress.
+Completed. Granite 4.0 1B was the best typed local component, but disjoint role
+accuracy and confidence calibration were insufficient for semantic acceptance.
+The role harness's whole-file hashing RSS defect was corrected. Only the
+proof-backed quantity whitelist was promoted: 4/77 corrected tasks accepted,
+4/4 strict, zero false accepts. Integrated H1 reached 69/77 with 73 calls and
+7,859 host tokens; the constrained linux/amd64 image reproduced 69/77 with
+7,846 tokens. Full pytest passed 208 tests, changed-path Ruff and diff checks
+passed, the 18-case output-safe matrix had zero failures, sampled container
+memory was 37.89 MiB, and no model was bundled. No push, publication, or
+submission occurred. `LOCAL_PARTIAL_IMPROVEMENT`.
 
 ## EP-20260711-c0-output-safe
 

@@ -16,7 +16,7 @@ an integrated run; it is not presented as an implemented architecture.
 | H7 | accuracy-first local/remote | same measured route as H1 | 69/77, zero local false accepts | promote as H1 |
 | H8 | maximum safe token reduction | same measured route as H1 | four calls and 386 tokens saved vs fresh C0 | best safe token route |
 | H9 | emergency zero-Fireworks | fresh corrected-77 local-only | 4/77 with quantity proof; all other tasks abstain | diagnostic only |
-| H10 | best submission candidate | H1 assembly | 69/77, 7,859 tokens | local candidate, pending linux Docker gate |
+| H10 | best submission candidate | H1 plus constrained image | 69/77, 7,846 Docker tokens | passes local release gates |
 
 No oracle committee or unimplemented design is counted as tested. Fine-tuning
 was not started: a classifier fine-tune cannot improve on directly trying cheap

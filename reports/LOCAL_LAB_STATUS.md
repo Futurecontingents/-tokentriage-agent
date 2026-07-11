@@ -17,8 +17,8 @@ resource limits.
 
 ## Current phase
 
-Final candidate validation. H1 quantity proof to one-shot C0 scored 69/77 with
-73 calls, 7,859 provider tokens, and 61.13 seconds.
+Complete. H1 quantity proof to one-shot C0 scored 69/77 on host and in the
+constrained linux/amd64 image. Docker used 73 calls and 7,846 provider tokens.
 
 ## Frozen control
 
@@ -38,4 +38,4 @@ Final candidate validation. H1 quantity proof to one-shot C0 scored 69/77 with
 
 - Promote: `deterministic_quantity_v1` (4/4 accepted corrected tasks).
 - Reject: all generative local-model acceptance routes.
-- Candidate: H1/H7/H8, pending full and Docker gates.
+- Candidate: H1/H7/H8; full and Docker gates passed.

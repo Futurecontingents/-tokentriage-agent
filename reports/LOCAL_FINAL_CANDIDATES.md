@@ -13,8 +13,10 @@ strict input and early output checkpoint
 -> atomic checkpoint
 ```
 
-Measured corrected-77 result: 69/77, 73 calls, 7,859 provider tokens, 61.13
-seconds, four local accepts, zero local false accepts. No local model is bundled.
+The host corrected-77 result was 69/77, 73 calls, 7,859 provider tokens, and
+61.13 seconds. The constrained linux/amd64 image reproduced 69/77 with 73 calls
+and 7,846 provider tokens; recorded task latencies summed to 85.45 seconds.
+Four local answers were accepted with zero false accepts. No model is bundled.
 The Docker profile bakes `RUN_MODE=router` and `ACCURACY_MODE=true`; no custom
 submission flag is required.
 
@@ -27,6 +29,6 @@ point is H9 local-only at 4/77.
 ## Decision
 
 `LOCAL_PARTIAL_IMPROVEMENT`. The quantity component is independently promoted;
-all generative local-model components are rejected. Final release eligibility
-depends on full regression, Ruff, diff checks, and constrained linux/amd64
-Docker validation.
+all generative local-model components are rejected. Full regression,
+changed-path Ruff, diff checks, linux/amd64 packaging, 4 GB/2 CPU smoke, the
+output-safe matrix, and corrected-77 container reproduction pass.

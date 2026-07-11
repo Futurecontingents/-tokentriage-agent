@@ -35,6 +35,45 @@ def test_explicit_answer_contract_beats_prompt_inference():
     assert infer_answer_contract(task).kind == "list_of_strings"
 
 
+def test_python_print_question_infers_scalar_output_not_source_code():
+    task = Task(
+        id="code-output",
+        prompt="What does this Python code print?\n```python\nprint(2 + 2)\n```",
+        task_type="code_debug",
+    )
+
+    assert infer_answer_contract(task).kind == "scalar_string"
+
+
+def test_explicit_json_field_request_infers_object_contract():
+    task = Task("json", "Return JSON with keys record.id and record.score. id=x, score=1.")
+
+    assert infer_answer_contract(task).kind == "json_object"
+
+
+def test_structured_ner_json_under_prompt_infers_object_contract():
+    task = Task(
+        "ner-json",
+        (
+            "Extract entities into JSON under entities.people, entities.organizations, "
+            "entities.locations, and entities.dates. Return JSON only."
+        ),
+        task_type="ner",
+    )
+
+    assert infer_answer_contract(task).kind == "json_object"
+
+
+def test_summary_contract_infers_explicit_required_phrase():
+    task = Task(
+        "summary-required",
+        "Summarize in 10 words or fewer and include stop sequence: Source text.",
+        task_type="summarization",
+    )
+
+    assert infer_answer_contract(task).required_words == ("stop sequence",)
+
+
 def test_conservative_parser_only_unwraps_exact_envelope():
     assert parse_response('{"answer":["b", "a"]}').answer == ["b", "a"]
     assert parse_response('```json\n["b", "a"]\n```').answer == ["b", "a"]

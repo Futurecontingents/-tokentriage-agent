@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from tokentriage.features import classify_task
 from tokentriage.local_solvers.code_solver import try_code
 from tokentriage.local_solvers.factual_solver import try_factual
@@ -49,6 +51,18 @@ def test_math_solver_declines_relative_percent_word_problem():
     )
 
     assert answer is None
+
+
+def test_classifier_recognizes_multi_relation_dependency_ordering():
+    task = Task(
+        id="logic-order",
+        prompt=(
+            "Build happens after Test. Deploy happens after Build. "
+            "Which stage happens second? Return one word only."
+        ),
+    )
+
+    assert classify_task(task) == "logic"
 
 
 def test_sentiment_solver_positive():
@@ -170,3 +184,32 @@ def test_logic_solver_handles_simple_patterns():
 def test_classifier_detects_math():
     task = Task(id="x", prompt="Calculate 7 * 6", task_type="unknown")
     assert classify_task(task) == "math"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "expected"),
+    [
+        (
+            "What does this Python code print?\n```python\nvalues=[1,2]\nprint(sum(values))\n```",
+            "code_debug",
+        ),
+        (
+            "A warehouse has 240 boxes. It ships 15% and then 60 more. "
+            "How many boxes remain?",
+            "math",
+        ),
+        (
+            "An association has 84 members. Three sevenths pay first, then 18 more pay. "
+            "How many members have paid?",
+            "math",
+        ),
+        (
+            "Dana sits immediately right of Eli, Fran sits left of Dana, and Eli is not at "
+            "an end. Who is far left?",
+            "logic",
+        ),
+        ("Who wrote the novel published in 1984?", "factual_qa"),
+    ],
+)
+def test_label_blind_hidden_style_classification(prompt: str, expected: str) -> None:
+    assert classify_task(Task(id="blind", prompt=prompt)) == expected

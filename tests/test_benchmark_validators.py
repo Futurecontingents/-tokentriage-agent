@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from tokentriage.benchmark_validators import validate_answer
 
@@ -19,6 +20,19 @@ def test_json_contains_nested_and_list_values():
     result = validate_answer(answer, {"type": "json_contains", "required": {"user.name": "Mina", "items": "beta"}})
 
     assert result.passed
+
+
+def test_json_contains_accepts_literal_or_nested_dotted_keys():
+    validator = {
+        "type": "json_contains",
+        "required": {"record.id": "R-22", "record.score": 97},
+    }
+
+    literal = validate_answer({"record.id": "R-22", "record.score": 97}, validator)
+    nested = validate_answer({"record": {"id": "R-22", "score": 97}}, validator)
+
+    assert literal.passed
+    assert nested.passed
 
 
 def test_summary_constraints_accept_multiple_phrasings():
@@ -75,7 +89,9 @@ def test_any_of_validator_accepts_first_passing_nested_validator():
 
 
 def test_local_model_benchmark_dataset_has_required_size_and_validators():
-    payload = json.loads(open("benchmarks/local_model_benchmark_tasks.json", encoding="utf-8").read())
+    payload = json.loads(
+        Path("benchmarks/local_model_benchmark_tasks.json").read_text(encoding="utf-8")
+    )
     validator_types = {item["validator"]["type"] for item in payload}
 
     assert len(payload) >= 120

@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-07-11 — Endpoint-verified multi-model accuracy architecture
+
+- Added authenticated endpoint catalog auditing and a versioned Fireworks model
+  registry whose production candidates are intersected with `ALLOWED_MODELS`.
+- Added domain-role selection for GLM 5.1 logic, Kimi K2P6 default solving, and
+  one verifier-triggered DeepSeek V4 Pro constrained-summary repair.
+- Added proof-backed explicit JSON extraction, expanded dilution/number-word
+  coverage, structured-NER JSON contract inference, and dependency-order logic
+  classification.
+- Preserved every remote attempt's model/token telemetry and disabled broad
+  repair after it rewrote externally correct NER and code answers.
+- Added direct/reasoning tournaments and a transparent 64-task synthetic stress
+  suite with external validators; no Gemma candidate is claimed.
+
+## 2026-07-11 — Emergency prompt-only accuracy recovery
+
+- Added label-blind classification for quantitative, Python-output, and
+  relation-logic prompts supplied through the official `task_id`/`prompt` input.
+- Added a seventh fully consumed quantity grammar with non-integral and overflow
+  abstention.
+- Added isolated, timeout-bounded Python-output execution behind an AST
+  allowlist; unsafe code never runs and falls through to Fireworks.
+- Corrected the research grader's literal dotted-key handling and added
+  family-disjoint exact-tool fixtures.
+- Recorded the unavailable Gemma allowlist state and kept the prize candidate
+  disabled rather than calling an unauthorized public model.
+
 ## 2026-07-11 — C0 output-safe accuracy probe
 
 - Added a separate direct C0 image profile: one generic strict-final,

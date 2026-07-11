@@ -75,6 +75,10 @@ def infer_answer_contract(task: Task) -> AnswerContract:
         lower,
     ):
         return AnswerContract("json_object", 0.9, "prompt")
+    if re.search(r"\breturn\s+json\s+with\s+keys?\b", lower):
+        return AnswerContract("json_object", 0.95, "explicit_json_fields")
+    if re.search(r"\b(?:into|as)\s+json\s+under\b", lower):
+        return AnswerContract("json_object", 0.95, "structured_json_prompt")
     if re.search(
         r"\b(return|output|respond with|answer with)\s+(?:only\s+)?(?:a\s+)?(?:json\s+)?(?:array|list)\b",
         lower,
@@ -93,6 +97,12 @@ def infer_answer_contract(task: Task) -> AnswerContract:
         return AnswerContract("numeric", 0.8, "category_or_prompt")
     if re.search(r"\b(true|false)\b", lower) and re.search(r"\b(return|answer|respond)\b", lower):
         return AnswerContract("boolean", 0.7, "prompt")
+    if task.task_type == "code_debug" and re.search(
+        r"\b(?:what\s+(?:does|will).+\bprint|what\s+is\s+the\s+output)\b",
+        lower,
+        flags=re.DOTALL,
+    ):
+        return AnswerContract("scalar_string", 0.95, "code_output_prompt")
     if task.task_type in {"code_debug", "code_generation"} or "code only" in lower:
         return AnswerContract("code", 0.75, "category_or_prompt")
     if task.task_type == "summarization" or any(
@@ -104,10 +114,20 @@ def infer_answer_contract(task: Task) -> AnswerContract:
             "category",
             max_words=_number_constraint(lower, "words?"),
             max_sentences=_number_constraint(lower, "sentences?"),
+            required_words=_summary_required_words(prompt),
         )
     if "one word" in lower or "single string" in lower:
         return AnswerContract("scalar_string", 0.7, "prompt")
     return AnswerContract()
+
+
+def _summary_required_words(prompt: str) -> tuple[str, ...]:
+    match = re.search(
+        r"\band\s+include\s+(?:the\s+word\s+)?(?P<phrase>[A-Za-z][A-Za-z0-9_-]*(?:\s+[A-Za-z][A-Za-z0-9_-]*){0,2})\s*:",
+        prompt,
+        flags=re.IGNORECASE,
+    )
+    return (match.group("phrase").strip(),) if match else ()
 
 
 def _explicit_contract(task: Task) -> AnswerContract | None:

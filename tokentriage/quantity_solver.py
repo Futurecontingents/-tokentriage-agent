@@ -8,10 +8,45 @@ from tokentriage.schemas import CandidateAnswer, Task
 _FRACTIONS = {"quarter": Decimal("0.25"), "fifth": Decimal("0.2"), "eighth": Decimal("0.125")}
 _NUMBER_WORDS = {word: Decimal(index) for index, word in enumerate(("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"))}
 _NUMBER_WORDS.update({"twenty": Decimal(20), "thirty": Decimal(30)})
+_NUMBER_WORDS.update(
+    {
+        "eleven": Decimal(11),
+        "twelve": Decimal(12),
+        "thirteen": Decimal(13),
+        "fourteen": Decimal(14),
+        "fifteen": Decimal(15),
+        "sixteen": Decimal(16),
+        "seventeen": Decimal(17),
+        "eighteen": Decimal(18),
+        "nineteen": Decimal(19),
+    }
+)
+_DENOMINATOR_WORDS = {
+    "half": Decimal(2),
+    "halves": Decimal(2),
+    "third": Decimal(3),
+    "thirds": Decimal(3),
+    "quarter": Decimal(4),
+    "quarters": Decimal(4),
+    "fourth": Decimal(4),
+    "fourths": Decimal(4),
+    "fifth": Decimal(5),
+    "fifths": Decimal(5),
+    "sixth": Decimal(6),
+    "sixths": Decimal(6),
+    "seventh": Decimal(7),
+    "sevenths": Decimal(7),
+    "eighth": Decimal(8),
+    "eighths": Decimal(8),
+    "ninth": Decimal(9),
+    "ninths": Decimal(9),
+    "tenth": Decimal(10),
+    "tenths": Decimal(10),
+}
 
 
 def solve_quantity_task(task: Task) -> CandidateAnswer | None:
-    """Return a proof-marked candidate for six fully consumed quantity grammars."""
+    """Return a proof-marked candidate for seven fully consumed quantity grammars."""
     prompt = " ".join(task.prompt.split())
     candidate = (
         _inventory_change(prompt)
@@ -20,6 +55,7 @@ def solve_quantity_task(task: Task) -> CandidateAnswer | None:
         or _present_population(prompt)
         or _dilution(prompt)
         or _segmented_trip(prompt)
+        or _fraction_paid_then_more(prompt)
     )
     if candidate is None:
         return None
@@ -97,7 +133,11 @@ def _present_population(prompt: str) -> str | None:
 
 def _dilution(prompt: str) -> str | None:
     lower = prompt.lower()
-    if not ("water" in lower and "added" in lower and ("solution" in lower or "brine" in lower)):
+    if not (
+        "water" in lower
+        and re.search(r"\badd(?:ed|ing)\b", lower)
+        and ("solution" in lower or "brine" in lower)
+    ):
         return None
     initial = re.search(r"(?:a\s+)?(\d+(?:\.\d+)?)-liter", lower)
     percent = re.search(r"(\d+(?:\.\d+)?)%", lower)
@@ -124,6 +164,33 @@ def _segmented_trip(prompt: str) -> str | None:
     if not speed_one or not speed_two:
         return None
     return _format_number(distance_one / speed_one + stop_minutes / 60 + distance_two / speed_two)
+
+
+def _fraction_paid_then_more(prompt: str) -> str | None:
+    match = re.fullmatch(
+        r"(?:an?|the)\s+(?:association|organization|club|group)\s+(?:has|contains)\s+"
+        r"(?P<total>\d+)\s+(?:members|people)\.\s+"
+        r"(?P<numerator>one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+        r"(?P<denominator>half|halves|third|thirds|quarter|quarters|fourth|fourths|fifth|fifths|"
+        r"sixth|sixths|seventh|sevenths|eighth|eighths|ninth|ninths|tenth|tenths)\s+"
+        r"(?:pay|register|respond)(?:\s+first|\s+initially)?,\s+then\s+"
+        r"(?P<later>\d+)\s+more\s+(?:pay|register|respond)(?:\s+later)?\.\s+"
+        r"how\s+many\s+(?:members|people)\s+have\s+(?:paid|registered|responded)\?",
+        prompt,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        return None
+    total = Decimal(match.group("total"))
+    numerator = _NUMBER_WORDS[match.group("numerator").lower()]
+    denominator = _DENOMINATOR_WORDS[match.group("denominator").lower()]
+    first = total * numerator / denominator
+    if first != first.to_integral():
+        return None
+    answer = first + Decimal(match.group("later"))
+    if answer > total:
+        return None
+    return _format_number(answer)
 
 
 def _format_number(value: Decimal) -> str:

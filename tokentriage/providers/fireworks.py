@@ -8,6 +8,11 @@ import requests
 
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.config import Settings, select_ranked_model
+from tokentriage.model_registry import (
+    load_model_registry,
+    production_intersection,
+    select_registry_model,
+)
 from tokentriage.prompts.specialists import (
     N0_SPECIALIST_PROMPT_VERSION,
     SpecialistSelection,
@@ -42,6 +47,10 @@ class RemoteUnavailable(RemoteFailure):
 class FireworksProvider:
     def __init__(self, settings: Settings, timeout_seconds: int | None = None) -> None:
         self.settings = settings
+        self.registry_records = load_model_registry(settings.model_registry_path)
+        self.production_allowed_models = production_intersection(
+            settings.allowed_models, self.registry_records
+        )
         self.timeout = (
             settings.remote_connect_timeout_s,
             float(timeout_seconds)
@@ -116,6 +125,51 @@ class FireworksProvider:
             },
         )
 
+    def list_models(self) -> list[dict[str, Any]]:
+        """Return sanitized endpoint model metadata for explicit research audits."""
+        self._ensure_base_configured()
+        url = self.settings.fireworks_base_url.rstrip("/") + "/models"
+        headers = {"Authorization": f"Bearer {self.settings.fireworks_api_key}"}
+        try:
+            response = requests.get(url, headers=headers, timeout=self._bounded_timeout())
+        except requests.Timeout as exc:
+            raise RemoteFailure("timeout", "Fireworks model listing timed out", True) from exc
+        except requests.ConnectionError as exc:
+            raise RemoteFailure("connection_error", "Fireworks model listing failed", True) from exc
+        except requests.RequestException as exc:
+            raise RemoteFailure(
+                "request_error", f"Fireworks model listing failed: {type(exc).__name__}", True
+            ) from exc
+        status = getattr(response, "status_code", 200)
+        if status >= 400:
+            raise self._http_failure(status, getattr(response, "headers", {}))
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise RemoteFailure("malformed_response", "Model listing was not JSON") from exc
+        rows = payload.get("data", []) if isinstance(payload, dict) else []
+        if not isinstance(rows, list):
+            raise RemoteFailure("malformed_response", "Model listing data was not a list")
+        sanitized: list[dict[str, Any]] = []
+        for row in rows:
+            if not isinstance(row, dict) or not str(row.get("id", "")).strip():
+                continue
+            sanitized.append(
+                {
+                    key: row[key]
+                    for key in (
+                        "id",
+                        "object",
+                        "owned_by",
+                        "display_name",
+                        "context_length",
+                        "status",
+                    )
+                    if key in row
+                }
+            )
+        return sanitized
+
     def chat_completion(
         self,
         model: str,
@@ -126,7 +180,7 @@ class FireworksProvider:
         temperature: float = 0.0,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         self._ensure_base_configured()
-        if model not in self.settings.allowed_models:
+        if model not in self.production_allowed_models:
             raise RemoteUnavailable(
                 "Fireworks model is not in ALLOWED_MODELS", category="invalid_model"
             )
@@ -210,8 +264,16 @@ class FireworksProvider:
     def select_model_for(self, task_type: str, override: str = "") -> str:
         self._ensure_base_configured()
         explicit = override or self.settings.fireworks_model
+        if not explicit and self.registry_records:
+            selected = select_registry_model(
+                task_type,
+                self.production_allowed_models,
+                self.registry_records,
+            )
+            if selected:
+                return selected
         model, error = select_ranked_model(
-            self.settings.allowed_models,
+            self.production_allowed_models,
             self.settings.fireworks_model_ranking,
             explicit,
             self.settings.strict_allowed_models,
@@ -263,6 +325,11 @@ class FireworksProvider:
         if self.settings.remote_configuration_error:
             raise RemoteUnavailable(
                 self.settings.remote_configuration_error, category="invalid_model"
+            )
+        if self.registry_records and not self.production_allowed_models:
+            raise RemoteUnavailable(
+                "No endpoint-confirmed production model intersects ALLOWED_MODELS",
+                category="invalid_model",
             )
 
     @staticmethod
@@ -329,6 +396,11 @@ def build_messages(
     contract_line = (
         f"Expected output: {active_contract.describe()}." if active_contract.known else ""
     )
+    if active_contract.kind == "constrained_prose":
+        contract_line += (
+            " Preserve only claims supported by the source; do not add rankings, "
+            "comparisons, or causal claims."
+        )
     category_line = (
         specialist_instruction(active_specialist, active_contract)
         if enable_category_prompts and active_specialist.specialized

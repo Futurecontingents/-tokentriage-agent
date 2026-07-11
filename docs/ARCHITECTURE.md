@@ -1,5 +1,60 @@
 # Architecture
 
+## Endpoint-verified multi-model candidate
+
+```text
+normalize prompt and infer contract
+-> exact quantity / isolated Python output / explicit JSON
+-> intersect endpoint registry with runtime ALLOWED_MODELS
+-> GLM 5.1 for unresolved logic, Kimi K2P6 otherwise
+-> DeepSeek V4 Pro only for objective constrained-summary repair
+-> preserve original candidate for every other invalid coarse contract
+-> output-safe checkpoint
+```
+
+`tokentriage/model_registry.py` loads the versioned registry and fails closed
+when no endpoint-confirmed production record intersects `ALLOWED_MODELS`.
+Solvers never call providers. A task-local model override is created only by
+the router for the bounded summary-repair attempt. `FIREWORKS_MODEL`, when
+explicitly supplied, still pins selection and must itself be allowed.
+
+Generic format repair remains disabled. The M4 experiment proved that coarse
+internal contracts can reject externally correct objects/code and destructively
+rewrite them. Two attempts are enabled only so a constrained-summary verifier
+can invoke the configured alternate; all other paths preserve the first
+nonempty candidate or fail safely.
+
+The endpoint registry is capability evidence, not policy. Production model
+selection always remains inside runtime-injected `ALLOWED_MODELS`.
+
+## Emergency prompt-only exact-tools candidate
+
+The emergency candidate preserves the durable output lifecycle and uses only
+prompt-derived evidence:
+
+```text
+strict prompt-only input -> prompt classifier and typed contract
+-> exact quantity proof or bounded Python-output child
+-> structural verifier -> one strict-final/no-reasoning Kimi fallback
+-> preserve sole nonempty candidate -> atomic checkpoint
+```
+
+`tokentriage/code_execution.py` recognizes only an exact Python-output question
+with one fenced program. It rejects imports, I/O, dynamic evaluation, private
+attributes, classes, asynchronous constructs, exceptions, `while`, unknown
+calls, empty output, stderr, nonzero exit, timeout, and output overflow. Safe
+programs run under `python -I -S` in a separate process with a sanitized
+environment and a 1.5-second timeout; code is never evaluated in the router.
+
+`tokentriage/features.py` now distinguishes print-output debugging from code
+generation and identifies high-precision quantitative and relation-logic prompt
+patterns without benchmark category labels. Exact acceptance still requires
+`safe_proof`, `entire_input_consumed`, a known contract, and verifier validity.
+
+This historical emergency profile was superseded by the endpoint-verified
+candidate above. The exact tools remain promoted; its Kimi-only and one-attempt
+assumptions no longer describe the current local image.
+
 ## Local safe-token candidate
 
 The local architecture lab preserves the complete C0/output-safe lifecycle and

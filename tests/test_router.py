@@ -7,7 +7,7 @@ from tokentriage.cache import ExactAnswerCache
 from tokentriage.config import Settings
 from tokentriage.io_contract import write_results
 from tokentriage.providers import RemoteFailure, RemoteUnavailable
-from tokentriage.router import TokenEfficientRouter
+from tokentriage.router import TokenEfficientRouter, _repair_task
 from tokentriage.schemas import CandidateAnswer, Task
 
 
@@ -143,6 +143,106 @@ def test_c0_preserves_single_nonempty_remote_candidate_without_caching():
     assert result.metadata["candidate_preserved_after_validation"] is True
     assert len(result.metadata["remote_attempts"]) == 1
     assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
+
+
+def test_preserve_mode_allows_objective_repair_before_final_preservation():
+    settings = Settings()
+    settings.run_mode = "router"
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = True
+    settings.preserve_remote_candidate = True
+    remote = SequenceRemote(
+        [
+            CandidateAnswer("too many words for cap", 1.0, "remote_fireworks"),
+            CandidateAnswer("short answer", 1.0, "remote_fireworks"),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: a long source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert remote.calls == 2
+    assert result.answer == "short answer"
+    assert result.route == "remote_fireworks"
+    assert result.metadata["repair_attempted"] is True
+
+
+def test_failed_objective_repair_preserves_original_candidate():
+    settings = Settings()
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = True
+    settings.preserve_remote_candidate = True
+    remote = SequenceRemote(
+        [
+            CandidateAnswer("original has too many words", 1.0, "remote_fireworks"),
+            CandidateAnswer("repair still has far too many words", 1.0, "remote_fireworks"),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: a long source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert remote.calls == 2
+    assert result.answer == "original has too many words"
+    assert result.route == "remote_fireworks_preserved"
+
+
+def test_summary_repair_prompt_uses_one_word_safety_margin():
+    task = Task("summary", "Summarize in at most 8 words: source", "summarization")
+    contract = infer_answer_contract(task)
+
+    repaired = _repair_task(task, contract, "nine words in the prior answer here now", "too_many")
+
+    assert "Use at most 7 whitespace-delimited words" in repaired.prompt
+    assert "hard limit of 8" in repaired.prompt
+
+
+class CapturingSequenceRemote(SequenceRemote):
+    def __init__(self, outcomes: list[CandidateAnswer | Exception]) -> None:
+        super().__init__(outcomes)
+        self.tasks: list[Task] = []
+
+    def solve(self, task: Task) -> CandidateAnswer:
+        self.tasks.append(task)
+        return super().solve(task)
+
+
+def test_constrained_summary_repair_uses_configured_alternate_model():
+    settings = Settings()
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = False
+    settings.enable_alternate_model_repair = True
+    settings.preserve_remote_candidate = True
+    settings.fireworks_secondary_model = "model-deepseek"
+    remote = CapturingSequenceRemote(
+        [
+            CandidateAnswer(
+                "original summary has too many words",
+                1.0,
+                "remote_fireworks",
+                metadata={"model": "model-kimi"},
+            ),
+            CandidateAnswer(
+                "short summary",
+                1.0,
+                "remote_fireworks",
+                metadata={"model": "model-deepseek"},
+            ),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert result.answer == "short summary"
+    assert remote.tasks[1].metadata["_fireworks_model_override"] == "model-deepseek"
+    assert result.metadata["alternate_model_repair"] == "model-deepseek"
 
 
 def test_cache_identity_includes_c0_behavior_settings():

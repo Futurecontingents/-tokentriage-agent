@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ALLOW_REMOTE=true \
     ACCURACY_MODE=true \
     STRICT_ALLOWED_MODELS=true \
-    MAX_REMOTE_ATTEMPTS=1 \
+    MAX_REMOTE_ATTEMPTS=2 \
     REMOTE_CONNECT_TIMEOUT_S=5 \
     REMOTE_READ_TIMEOUT_S=45 \
     TASK_DEADLINE_S=110 \
@@ -18,6 +18,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     LOCAL_MODEL_ROLE=disabled \
     LOCAL_MODEL_PROVIDER=disabled \
     ENABLE_FORMAT_REPAIR=false \
+    ENABLE_ALTERNATE_MODEL_REPAIR=true \
     ENABLE_ADAPTIVE_RESAMPLING=false \
     ENABLE_ADJUDICATION=false \
     PRESERVE_REMOTE_CANDIDATE=true \
@@ -30,14 +31,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ENABLE_LOCAL_GGUF=false \
     GEMMA_JUDGE_ENABLED=false
 
+ENV FIREWORKS_SECONDARY_MODEL=accounts/fireworks/models/deepseek-v4-pro \
+    MODEL_REGISTRY_PATH=/app/configs/fireworks_model_registry.json
+
 WORKDIR /app
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY tokentriage/__init__.py tokentriage/answer_contract.py tokentriage/cache.py \
-    tokentriage/config.py tokentriage/diagnostics.py tokentriage/features.py \
+    tokentriage/code_execution.py tokentriage/config.py tokentriage/diagnostics.py tokentriage/features.py \
     tokentriage/io_contract.py tokentriage/main.py tokentriage/response_parser.py \
+    tokentriage/model_registry.py \
     tokentriage/risk.py tokentriage/route_policy.py tokentriage/router.py \
     tokentriage/runtime.py tokentriage/schemas.py tokentriage/semantic.py \
     tokentriage/semantic_ner.py tokentriage/token_accounting.py \
@@ -47,6 +52,7 @@ COPY tokentriage/local_solvers ./tokentriage/local_solvers
 COPY tokentriage/models/__init__.py tokentriage/models/local_llm.py ./tokentriage/models/
 COPY tokentriage/prompts ./tokentriage/prompts
 COPY tokentriage/providers ./tokentriage/providers
+COPY configs/fireworks_model_registry.json ./configs/fireworks_model_registry.json
 
 RUN mkdir -p /input /output
 

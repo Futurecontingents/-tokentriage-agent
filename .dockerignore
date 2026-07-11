@@ -10,6 +10,9 @@ output
 tests
 benchmarks
 configs
+!configs/
+configs/*
+!configs/fireworks_model_registry.json
 docs
 examples
 reports

@@ -119,6 +119,17 @@ def test_ambiguous_prompt_uses_generic_message_even_when_specialists_are_enabled
     assert "sentiment label" not in messages[1]["content"]
 
 
+def test_constrained_summary_prompt_forbids_unsupported_comparisons():
+    task = Task(
+        id="summary",
+        prompt="Summarize in one sentence: Alpha and Beta were evaluated.",
+        task_type="summarization",
+    )
+    messages = build_messages(task, response_mode="contract_native")
+
+    assert "do not add rankings, comparisons, or causal claims" in messages[1]["content"]
+
+
 def test_provider_records_specialist_prompt_provenance(monkeypatch):
     settings = Settings()
     settings.allow_remote = True

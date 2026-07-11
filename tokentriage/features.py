@@ -113,8 +113,18 @@ def classify_task(task: Task) -> str:
     lower = prompt.lower()
     features = extract_features(prompt)
 
-    if features.has_code and any(
-        word in lower for word in ("bug", "debug", "fix", "traceback", "error", "syntax", "output")
+    if features.has_code and (
+        any(
+            word in lower
+            for word in ("bug", "debug", "fix", "traceback", "error", "syntax", "output")
+        )
+        or bool(
+            re.search(
+                r"\bwhat\s+(?:does|will)\s+(?:this|the).+\bprint\b",
+                lower,
+                flags=re.DOTALL,
+            )
+        )
     ):
         return "code_debug"
     if features.has_code or features.asks_for_generation:
@@ -130,9 +140,10 @@ def classify_task(task: Task) -> str:
     if features.has_numbers and (
         features.has_equation_operator
         or any(w in lower for w in ("calculate", "compute", "what is"))
+        or _looks_like_quantity_question(lower)
     ):
         return "math"
-    if features.asks_for_logic:
+    if features.asks_for_logic or _looks_like_logic_question(lower):
         return "logic"
     if "?" in prompt or any(
         lower.startswith(prefix) for prefix in ("who ", "what ", "when ", "where ", "why ", "how ")
@@ -147,3 +158,68 @@ def normalize_type(task_type: str | None) -> str:
     normalized = task_type.strip().lower().replace("-", "_").replace(" ", "_")
     normalized = CANONICAL_CATEGORY_ALIASES.get(normalized, normalized)
     return normalized if normalized in KNOWN_TASK_TYPES else "unknown"
+
+
+def _looks_like_quantity_question(lower: str) -> bool:
+    question_target = bool(
+        re.search(
+            r"\b(?:how\s+(?:many|much)|what\s+is\s+(?:the\s+)?(?:final|new|total))\b",
+            lower,
+        )
+    )
+    if not question_target:
+        return False
+    numeric_mentions = len(re.findall(r"\d+(?:\.\d+)?", lower))
+    explicit_fraction = bool(
+        re.search(
+            r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+            r"(?:half|halves|third|thirds|quarter|quarters|fourth|fourths|fifth|fifths|"
+            r"sixth|sixths|seventh|sevenths|eighth|eighths|ninth|ninths|tenth|tenths)\b",
+            lower,
+        )
+    )
+    arithmetic_context = any(
+        marker in lower
+        for marker in (
+            "%",
+            " percent",
+            "discount",
+            "coupon",
+            "fraction",
+            " half",
+            " third",
+            " quarter",
+            " fifth",
+            " sixth",
+            " seventh",
+            " eighth",
+            " ninth",
+            " tenth",
+            " remain",
+            " paid",
+            " absent",
+            " deducted",
+            " concentration",
+            " km/h",
+            " liters",
+            " salary",
+            " price",
+        )
+    )
+    return (numeric_mentions >= 2 or (numeric_mentions >= 1 and explicit_fraction)) and arithmetic_context
+
+
+def _looks_like_logic_question(lower: str) -> bool:
+    return bool(
+        re.search(
+            r"\b(?:sits?|stands?|placed?)\b.+\b(?:left|right|middle|between|end)\b|"
+            r"\b(?:must\s+be\s+true|cannot\s+be\s+true|which\s+(?:option|statement))\b|"
+            r"\bexactly\s+(?:one|two|three)\b.+\b(?:assigned|selected|placed|sits?)\b",
+            lower,
+            flags=re.DOTALL,
+        )
+        or (
+            len(re.findall(r"\b(?:before|after|depends?\s+on)\b", lower)) >= 2
+            and bool(re.search(r"\b(?:who|which|what)\b", lower))
+        )
+    )

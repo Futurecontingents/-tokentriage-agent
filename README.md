@@ -17,6 +17,31 @@ retry for transient, truncated, or invalid-format output. Set
 
 License: MIT. See `LICENSE`.
 
+## Emergency multi-model accuracy candidate
+
+The current local candidate discovers Fireworks models through the provider,
+records endpoint-confirmed capabilities in `configs/fireworks_model_registry.json`,
+and intersects that registry with runtime-injected `ALLOWED_MODELS`. It never
+treats endpoint visibility as production authorization.
+
+The selected prompt-only route uses proof-backed quantity, isolated Python
+output, and explicit-JSON solvers; GLM 5.1 handles unresolved logic when
+allowed; Kimi K2P6 is the default remote; and DeepSeek V4 Pro is used only for
+an objectively invalid constrained summary. Generic repair is disabled because
+it can rewrite externally correct NER/code answers. Missing alternates safely
+degrade to the authorized default.
+
+The final container assembly reached 77/77 on the consumed corrected diagnostic
+with 53 calls and 6,143 provider tokens.
+On a newly generated 64-task, eight-domain synthetic stress suite, the frozen
+first pass was 55/64 and the labeled post-stress regression was 61/64 with 46
+calls and 4,756 provider tokens. Neither suite predicts the hidden score.
+
+The authenticated endpoint listed DeepSeek V4 Pro, GLM 5.1/5.2, GPT-OSS 120B,
+Kimi K2P5/K2P6, and FLUX. It listed no Gemma model; three public Gemma candidate
+IDs returned HTTP 404. The ignored local `.env` is participant state, not
+official allowlist evidence.
+
 ## C0 output-safe candidate
 
 This branch packages a separate direct accuracy probe on the durable output
@@ -48,6 +73,27 @@ bundled in the candidate image.
 
 The local safe-token image bakes `RUN_MODE=router` and `ACCURACY_MODE=true`;
 the official runner still supplies only its normal Fireworks environment.
+
+## Emergency accuracy candidate
+
+The emergency branch keeps the output-safe local-safe-token route and adds two
+proof-backed capabilities for official prompt-only input: a seven-grammar exact
+quantity whitelist and an isolated, AST-allowlisted Python-output executor. It
+also corrects prompt-only classification for quantitative word problems, Python
+print questions, and common relation-logic wording. Imports, filesystem/network
+access, dynamic evaluation, private attributes, classes, and unbounded loops
+abstain before a child process starts.
+
+On the consumed corrected-77 diagnostic, with runtime rows stripped to only
+`task_id` and `prompt`, the candidate reached 76/77 with 62 Kimi calls and 6,816
+provider tokens. The matched no-reasoning direct control was 68/77 with 77 calls
+and 8,198 tokens; global reasoning was 67/77 with 48,463 tokens and ten
+truncations. These are stress-suite results, not hidden-score predictions.
+
+The earlier one-model `.env` observation is participant-created local state,
+not proof of the organizer evaluator's allowlist. The authenticated endpoint
+catalog exposes several chat models but no Gemma, so no Gemma prize candidate
+is claimed.
 
 ## N0 specialist-prompt candidate
 

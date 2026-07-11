@@ -2,6 +2,43 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-m9-release-preparation
+
+### Goal
+Convert the dirty emergency-accuracy M9 candidate into a clean, reproducible,
+output-safe release candidate without changing its frozen routing architecture:
+proof-backed local tools, GLM 5.1 for logic, Kimi K2.6 for general work, and
+DeepSeek V4 Pro only for objective summary-repair failures.
+
+### Constraints
+- Work only on `codex/emergency-accuracy-architecture`; do not reset, clean,
+  discard, push, publish, or submit.
+- Keep benchmark labels, provider responses, credentials, model downloads, and
+  research-only artifacts outside the release commit and image.
+- Do not tune prompts or broaden the architecture after frozen validation.
+- Require runtime registry intersection with `ALLOWED_MODELS`; preserve
+  output initialization, atomic checkpoints, task isolation, and typed public
+  `task_id`/`answer` rows under every failure mode.
+
+### Steps
+1. Classify all dirty paths and reconstruct M9 evidence without changing suites.
+2. Audit and complete the production registry, route/repair gates, exact tools,
+   tests, documentation, and image-copy boundary.
+3. Run endpoint compatibility checks, unit/static checks, matched allowlist
+   evaluations, output-safety/failure tests, and constrained Docker validation.
+4. Create release reports, stage only required production/test/docs files,
+   verify staged source, commit, tag locally, and build a clean-archive image.
+5. Produce owner publication commands and a binary release gate; stop before
+   any push, image publication, or submission.
+
+### Validation
+```bash
+PYTHONDONTWRITEBYTECODE=1 /Users/namem/Documents/tokentriage-agent/.venv/bin/python -m pytest -q -p no:cacheprovider
+/Users/namem/Documents/tokentriage-agent/.venv/bin/python -m ruff check <changed production/test paths>
+git diff --check
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
+```
+
 ## EP-20260711-local-architecture-lab
 
 ### Goal
@@ -1016,3 +1053,86 @@ git diff --check
 
 ### Result
 Pending.
+## EP-20260711-emergency-accuracy-architecture
+
+### Goal
+Recover hidden-evaluation accuracy after the 63.2% C0 public result by auditing
+benchmark and grader assumptions, testing bounded domain-native verifier and
+Fireworks-agent assemblies, and preparing the strongest independently supported
+output-safe candidate without pushing or submitting it.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-emergency-accuracy` on
+  `codex/emergency-accuracy-architecture`; preserve all other worktrees.
+- Preserve early initialization, atomic replacement, per-task checkpoints,
+  task/top-level isolation, typed answers, and deadline reserve.
+- Use only remote model IDs present in `ALLOWED_MODELS`; never print secrets.
+- Keep public output strictly `task_id` plus typed `answer`; keep graders and
+  expected answers outside runtime inputs.
+- Treat the corrected-77 and generated suites as diagnostics, not hidden-score
+  predictors; do not infer or hardcode hidden answers from the 63.2% score.
+- Cap research at 1,000 calls and 1,500,000 provider tokens and stop at 90%.
+- Do not push, publish, edit the competition website, or submit.
+
+### Affected modules and docs
+- `tokentriage/providers/fireworks.py`, `tokentriage/router.py`, prompt/contract
+  and verifier modules, and any new sandboxed/domain-native tools.
+- benchmark materialization, grading, experiment-ledger, and architecture
+  comparison scripts under `scripts/` and `benchmarks/`.
+- `README.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`,
+  `docs/EVAL_REPORT.md`, `docs/RUNBOOK.md`, `docs/TASKS.md`, and the required
+  `reports/EMERGENCY_*.md` handoff set.
+
+### Steps
+1. Verify repository/worktree state, runtime guarantees, safe environment
+   presence, allowlisted model IDs, preserved organizer evidence, and official
+   public sources.
+2. Audit all benchmark families, validators, oracle boundaries, template
+   overlap, ambiguity, and hidden-distribution assumptions; freeze corrected
+   runtime-only controls and family-disjoint validation.
+3. Reproduce available C0, adaptive-reasoning, local-safe-token, V6, and
+   deterministic baselines using a common external grader.
+4. Test local models only in typed, verifier-bounded roles; do not promote a
+   generative local answer without near-zero false accepts.
+5. Implement and compare domain-specific Fireworks roles, adaptive test-time
+   compute, objective verification, and targeted repair through the centralized
+   provider and router.
+6. Promote only components meeting the stated net-gain and regression gates;
+   compare integrated candidates across corrected, family-disjoint, public,
+   and domain-balanced stress sets.
+7. Run focused/full tests, Ruff, IO and failure smokes, diff/leakage checks, and
+   linux/amd64 constrained Docker checks where the local runtime permits.
+8. Freeze the best conservative, max-accuracy, local-assisted, emergency, and
+   safe-token candidates; create reports, local commits/tags/images only when
+   evidence supports them, and write exact owner commands without publishing.
+
+### Validation commands
+```bash
+.venv/bin/python -m pytest
+.venv/bin/ruff check <changed Python paths>
+.venv/bin/python -m tokentriage.eval.run_eval --input examples/tasks.json
+.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+git diff --check
+```
+
+### Risks
+- Public score granularity supports but does not prove a 19-task hidden set;
+  category composition and grading semantics remain unknown.
+- Reusing one allowlisted Kimi model for multiple roles creates correlated
+  errors; selectors must beat the strongest constituent before promotion.
+- Benchmarks can reward template recognition or flawed validators; expected
+  answers remain evaluator-only and family-disjoint validation is mandatory.
+- Extra remote calls can exhaust the 10-minute budget even when token cost is
+  acceptable; adaptive calls require measurable triggers and timeout reserve.
+- A local model may fit macOS memory yet fail the linux/amd64 4 GB/2 CPU limit.
+
+### Result
+Complete locally. Authenticated discovery replaced the one-model assumption with
+an allowlist-intersected registry; direct and reasoning tournaments selected
+Kimi default, GLM 5.1 logic, and DeepSeek summary repair. The final linux/amd64
+container scored 77/77 on the consumed corrected diagnostic with 53 calls and
+6,143 provider tokens, while the transparent fresh-64 stress pass/regression
+were 55/64 and 61/64. Host tests, changed-path Ruff, docs sync, diff check,
+4 GB/2 CPU no-network smoke, and the 19-case output-safe matrix passed. No push,
+publication, or submission occurred; actual evaluator model authorization and
+Gemma endpoint availability remain external blockers.

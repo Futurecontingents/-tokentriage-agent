@@ -153,6 +153,7 @@ class TokenEfficientRouter:
             return self._empty_result(task, metadata, "remote_disabled")
         attempts: list[dict[str, object]] = []
         retry_task = task
+        preserved_remote: tuple[CandidateAnswer, VerificationResult] | None = None
         for attempt in range(1, self.settings.max_remote_attempts + 1):
             remaining = self._remaining_time()
             required_call_budget = (
@@ -194,6 +195,7 @@ class TokenEfficientRouter:
                 record: dict[str, object] = {
                     "attempt": attempt,
                     "model": remote.metadata.get("model", ""),
+                    "usage": remote.metadata.get("usage", {}),
                     "validation_valid": verification.is_valid,
                     "validation_reasons": verification.reasons,
                     "parse_method": provider_diagnostics.get("parse_method", "")
@@ -234,20 +236,45 @@ class TokenEfficientRouter:
                     self._cache_accepted(task, remote, contract)
                     metadata["remote_attempts"] = attempts
                     return self._result(task, remote, remote.source, verification, metadata)
-                if self.settings.preserve_remote_candidate and remote.answer not in ("", None):
+                can_use_alternate_summary_repair = (
+                    self.settings.enable_alternate_model_repair
+                    and contract.kind == "constrained_prose"
+                    and bool(self.settings.fireworks_secondary_model)
+                    and self.settings.fireworks_secondary_model
+                    != str(remote.metadata.get("model", ""))
+                )
+                can_attempt_objective_repair = (
+                    attempt < self.settings.max_remote_attempts
+                    and (
+                        self.settings.enable_format_repair
+                        or can_use_alternate_summary_repair
+                    )
+                )
+                if (
+                    self.settings.preserve_remote_candidate
+                    and remote.answer not in ("", None)
+                    and preserved_remote is None
+                ):
+                    preserved_remote = (remote, verification)
+                if (
+                    self.settings.preserve_remote_candidate
+                    and remote.answer not in ("", None)
+                    and not can_attempt_objective_repair
+                ):
+                    selected_remote, selected_verification = preserved_remote or (
+                        remote,
+                        verification,
+                    )
                     metadata["remote_attempts"] = attempts
                     metadata["candidate_preserved_after_validation"] = True
                     return self._result(
                         task,
-                        remote,
+                        selected_remote,
                         "remote_fireworks_preserved",
-                        verification,
+                        selected_verification,
                         metadata,
                     )
-                if (
-                    attempt >= self.settings.max_remote_attempts
-                    or not self.settings.enable_format_repair
-                ):
+                if not can_attempt_objective_repair:
                     break
                 metadata["repair_attempted"] = True
                 retry_task = _repair_task(
@@ -257,6 +284,12 @@ class TokenEfficientRouter:
                     "; ".join(verification.reasons),
                     semantic_feedback=semantic_feedback,
                 )
+                if can_use_alternate_summary_repair:
+                    retry_task = _task_with_model_override(
+                        retry_task,
+                        self.settings.fireworks_secondary_model,
+                    )
+                    metadata["alternate_model_repair"] = self.settings.fireworks_secondary_model
             except RemoteFailure as exc:
                 attempts.append(
                     {
@@ -297,6 +330,17 @@ class TokenEfficientRouter:
                     }
                 )
                 break
+        if preserved_remote is not None:
+            selected_remote, selected_verification = preserved_remote
+            metadata["remote_attempts"] = attempts
+            metadata["candidate_preserved_after_validation"] = True
+            return self._result(
+                task,
+                selected_remote,
+                "remote_fireworks_preserved",
+                selected_verification,
+                metadata,
+            )
         metadata["remote_attempts"] = attempts
         metadata["fallback_reason"] = "remote_attempts_exhausted"
         if attempts and attempts[-1].get("error_category") in {
@@ -482,6 +526,13 @@ def _repair_task(
     semantic_line = (
         f"Semantic NER verification failures: {semantic_feedback}\n" if semantic_feedback else ""
     )
+    prose_margin = ""
+    if contract.kind == "constrained_prose" and contract.max_words is not None:
+        conservative_target = max(1, contract.max_words - 1)
+        prose_margin = (
+            f"Use at most {conservative_target} whitespace-delimited words so the "
+            f"hard limit of {contract.max_words} is not exceeded. Count before returning.\n"
+        )
     prompt = (
         "The previous response did not satisfy the required output contract.\n"
         f"Original task:\n{task.prompt}\n"
@@ -489,6 +540,7 @@ def _repair_task(
         f"Previous response:\n{response}\n"
         f"Validation error:\n{error}\n"
         f"{semantic_line}"
+        f"{prose_margin}"
         "Return only a corrected final answer in the required format. Do not include explanation or Markdown."
     )
     return Task(

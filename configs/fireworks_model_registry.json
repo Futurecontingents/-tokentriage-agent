@@ -1,0 +1,84 @@
+{
+  "generated_from": "authenticated competition FIREWORKS_BASE_URL /models plus minimal chat probes on 2026-07-11",
+  "production_policy": "registry intersection runtime-injected ALLOWED_MODELS",
+  "models": [
+    {
+      "model_id": "accounts/fireworks/models/deepseek-v4-pro",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": true,
+      "roles": [],
+      "reasoning_support": "optional",
+      "structured_output_support": true,
+      "prompt_profile": "strict_final",
+      "token_caps": {"simple": 256, "reasoning": 1024, "code": 1536, "structured": 512},
+      "fallback_priority": 20
+    },
+    {
+      "model_id": "accounts/fireworks/models/glm-5p1",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": true,
+      "roles": ["logic"],
+      "reasoning_support": "optional",
+      "structured_output_support": true,
+      "prompt_profile": "strict_final",
+      "token_caps": {"simple": 256, "reasoning": 1024, "code": 1536, "structured": 512},
+      "fallback_priority": 30
+    },
+    {
+      "model_id": "accounts/fireworks/models/glm-5p2",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "optional",
+      "structured_output_support": true,
+      "prompt_profile": "strict_final",
+      "token_caps": {"simple": 256, "reasoning": 1024, "code": 1536, "structured": 512},
+      "fallback_priority": 10
+    },
+    {
+      "model_id": "accounts/fireworks/models/kimi-k2p6",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": true,
+      "roles": ["all"],
+      "reasoning_support": "optional",
+      "structured_output_support": true,
+      "prompt_profile": "strict_final",
+      "token_caps": {"simple": 256, "reasoning": 1024, "code": 1536, "structured": 512},
+      "fallback_priority": 100
+    },
+    {
+      "model_id": "accounts/fireworks/models/gpt-oss-120b",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "required",
+      "structured_output_support": false,
+      "prompt_profile": "compatibility_pending",
+      "token_caps": {"reasoning": 2048},
+      "fallback_priority": 200
+    },
+    {
+      "model_id": "accounts/fireworks/models/kimi-k2p5",
+      "provider": "fireworks",
+      "endpoint_confirmed": false,
+      "allowed_for_research": true,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "unknown",
+      "structured_output_support": false,
+      "prompt_profile": "http_500_probe",
+      "token_caps": {},
+      "fallback_priority": 300
+    }
+  ]
+}

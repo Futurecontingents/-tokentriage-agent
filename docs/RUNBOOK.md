@@ -1,5 +1,48 @@
 # Runbook
 
+## Multi-model accuracy image
+
+The image includes an endpoint-evidence registry but never expands runtime
+authorization. The actual `ALLOWED_MODELS` value must come from the organizer
+harness. Leave `FIREWORKS_MODEL` empty to permit registry role selection; an
+explicit value pins all calls to that allowed model.
+
+```bash
+docker build --platform linux/amd64 --provenance=false --sbom=false \
+  -t tokentriage-agent:multi-model-accuracy-local .
+docker run --rm --platform linux/amd64 --memory=4g --cpus=2 \
+  -v "$PWD/input:/input:ro" -v "$PWD/output:/output" \
+  -e FIREWORKS_API_KEY -e FIREWORKS_BASE_URL -e ALLOWED_MODELS \
+  -e FIREWORKS_MODEL= \
+  tokentriage-agent:multi-model-accuracy-local
+```
+
+If only Kimi is present in `ALLOWED_MODELS`, GLM/DeepSeek roles are unavailable
+and the router degrades to Kimi. Do not replace the harness allowlist with the
+endpoint catalog. See `reports/MULTI_MODEL_RELEASE_HANDOFF.md`.
+
+## Emergency accuracy image
+
+The local emergency image keeps its baked one-call Kimi profile and requires
+only the official Fireworks variables. Do not pass benchmark category labels.
+
+```bash
+docker build --platform linux/amd64 --provenance=false --sbom=false \
+  -t tokentriage-agent:emergency-accuracy-local .
+docker run --rm --platform linux/amd64 --memory=4g --cpus=2 \
+  -v "$PWD/input:/input:ro" -v "$PWD/output:/output" \
+  -e FIREWORKS_API_KEY -e FIREWORKS_BASE_URL -e ALLOWED_MODELS \
+  tokentriage-agent:emergency-accuracy-local
+```
+
+The Python-output exact path starts a separate `python -I -S` child. A missing
+child interpreter, unsafe AST, nonzero exit, stderr, timeout, or oversized output
+causes abstention and normal Kimi fallback; it must never crash the batch.
+
+Gemma is not available on the currently authenticated endpoint. Do not hardcode
+public Gemma model IDs or claim the partner-prize candidate. Refresh instructions
+are in `reports/GEMMA_RELEASE_HANDOFF.md`.
+
 ## C0 output-safe image
 
 The C0 candidate bakes its non-secret behavior controls. A production run should

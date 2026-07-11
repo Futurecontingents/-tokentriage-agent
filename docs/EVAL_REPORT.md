@@ -2,6 +2,73 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-043 endpoint model discovery and multi-model assembly — 2026-07-11
+
+Authenticated `GET /models` returned seven IDs. Minimal probes confirmed chat
+responses from DeepSeek V4 Pro, GLM 5.1, GLM 5.2, GPT-OSS 120B under its default
+reasoning profile, and Kimi K2P6. Kimi K2P5 returned an unconfirmed HTTP 500;
+FLUX is not a chat model. No Gemma ID was listed, and three candidate Gemma IDs
+returned HTTP 404.
+
+Corrected-77 direct no-reasoning results were Kimi 68/77 (8,198 tokens),
+DeepSeek 67/77 (8,021), GLM 5.1 67/77 (7,677), and GLM 5.2 66/77 (7,803).
+The matched-12 default-reasoning run regressed every optional-reasoning model
+and produced 32 truncations across 60 calls; GPT-OSS was 8/12 only under its
+required default profile.
+
+M4 exposed destructive generic repair and scored 64/77. M5 disabled broad
+repair, retained alternate summary repair only, and scored 76/77. M6 added a
+general dilution grammar and scored 77/77 with 52 calls: six exact quantity,
+ten isolated Python output, ten explicit JSON, 49 Kimi calls, two GLM 5.1 calls,
+and one DeepSeek call. Per-attempt provider token telemetry was then added.
+
+The final linux/amd64 container added source-grounded summary instructions and
+inferred explicit `and include ...:` phrases into the verifier contract. It
+reproduced 77/77 with 53 calls and 6,143 exact provider tokens: six exact
+quantity, ten isolated Python output, ten explicit JSON, 45 Kimi calls, six GLM
+5.1 logic calls, and two DeepSeek repairs. Public output retained only
+`task_id`/`answer`; the 19-case failure matrix and 4 GB/2 CPU no-network exact
+smoke passed.
+
+The new 64-task synthetic post-selection suite is balanced across eight domains
+and strips category/validator data from runtime. Frozen M6 was 55/64 with 48
+calls and 5,053 tokens. After general number-word, dependency-ordering, and
+structured-JSON contract fixes, the labeled M7 regression was 61/64 with 46
+calls and 4,756 tokens. Three remaining strict failures have documented
+validator/fixture caveats but remain counted as failures.
+
+## TASK-041 emergency accuracy recovery — 2026-07-11
+
+The public C0 result was 63.2% and failed the accuracy gate, so corrected-77 is
+now diagnostic only. Its grader was fixed to accept literal dotted JSON keys
+before path traversal. Fresh matched controls after corrected grading were:
+
+| Candidate | Correct | Calls | Provider tokens | Decision |
+|---|---:|---:|---:|---|
+| B0 direct Kimi, no reasoning | 68/77 | 77 | 8,198 | control |
+| B1 direct Kimi, default reasoning | 67/77 | 77 | 48,463 | reject; 10 truncations |
+| B2 domain-adaptive reasoning counterfactual | 72/77 | 77 | 26,058 | dominated |
+| B5 prompt-only deterministic | 15/77 | 0 | 0 | exact tier, not complete system |
+| E3 exact quantity/Python then Kimi | 76/77 | 62 | 6,816 | selected diagnostic candidate |
+
+E3 received runtime rows containing only `task_id` and `prompt`; validators,
+expected answers, and category labels remained external. Routes were 5 exact
+quantity, 10 isolated Python output, and 62 Kimi. Every local acceptance was
+strictly correct. Per-domain results were 10/10 code debugging, 10/10 code
+generation, 10/10 formatting, 9/9 logic, 9/9 math, 10/10 NER, 9/10 constrained
+summary, and 9/9 unknown/mixed. The only failure was the explicit eight-word
+summary cap. Two targeted-repair trials remained nine words and were rejected.
+
+The exact-tool development and family-disjoint validation fixtures each contain
+16 decisions across eight concrete templates per family. Both passed 16/16:
+supported answers were exact and non-integral, overflow, wrong-target,
+approximate, import, filesystem, network, dynamic-eval, class, private-attribute,
+unbounded-loop, and no-print cases abstained.
+
+This evidence supports a release candidate but not a hidden-score prediction;
+the forensics report documents benchmark overlap, category leakage, and missing
+factual/sentiment coverage.
+
 ## TASK-039 local architecture lab — 2026-07-11
 
 The role harness was corrected to stream model hashing; the prior whole-file

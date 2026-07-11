@@ -160,6 +160,11 @@ class Settings:
     allowed_models: tuple[str, ...] = field(
         default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", ""))
     )
+    model_registry_path: Path | None = field(
+        default_factory=lambda: Path(os.environ["MODEL_REGISTRY_PATH"])
+        if os.getenv("MODEL_REGISTRY_PATH", "").strip()
+        else None
+    )
     fireworks_model_ranking: tuple[str, ...] = field(
         default_factory=lambda: parse_allowed_models(os.getenv("FIREWORKS_MODEL_RANKING", ""))
     )
@@ -228,6 +233,9 @@ class Settings:
     )
     enable_adjudication: bool = field(
         default_factory=lambda: env_bool("ENABLE_ADJUDICATION", False)
+    )
+    enable_alternate_model_repair: bool = field(
+        default_factory=lambda: env_bool("ENABLE_ALTERNATE_MODEL_REPAIR", False)
     )
     preserve_remote_candidate: bool = field(
         default_factory=lambda: env_bool("PRESERVE_REMOTE_CANDIDATE", False)

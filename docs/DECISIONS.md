@@ -1,5 +1,62 @@
 # Architecture Decision Record
 
+## ADR-025 — Use an allowlist-intersected model registry and narrow heterogeneous roles
+
+**Status:** accepted for local maximum-accuracy candidate
+**Date:** 2026-07-11
+
+Authenticated discovery exposed multiple chat-capable endpoint models, so the
+Kimi-only architecture assumption was rejected. Endpoint visibility does not
+establish evaluator permission: runtime selection is the intersection of the
+versioned endpoint registry and injected `ALLOWED_MODELS`, with a closed failure
+when the intersection is empty.
+
+Direct corrected-77 results were Kimi 68, DeepSeek 67, GLM 5.1 67, and GLM 5.2
+66. Complementarity justified GLM 5.1 for unresolved logic and DeepSeek only
+after an objective Kimi summary failure. GLM 5.2's raw math advantage was not
+promoted because exact interception removed its winning cases and it missed the
+remaining dilution case. Default reasoning was rejected after the matched-12
+experiment introduced 32 truncations and increased provider tokens from 4,510
+to 16,390.
+
+The M6 assembled host diagnostic reached 77/77 with 52 calls. After explicit
+summary-phrase verification and grounded-summary prompting, the final container
+reached 77/77 with 53 calls and 6,143 provider tokens. Fresh synthetic stress
+was 55/64 before general fixes and 61/64 afterward; the latter is explicitly a
+post-stress regression, not independent evidence. No Gemma candidate is built
+because the current endpoint lists no Gemma and three candidate IDs return 404.
+
+## ADR-024 — Do not target the Gemma prize without an approved model
+
+**Status:** accepted
+**Date:** 2026-07-11
+
+The Track 1 partner prize is officially “Best Use of Gemma via Fireworks.” The
+authenticated competition endpoint returned seven IDs and no Gemma model; three
+public candidate IDs returned 404. The ignored local `.env` contains only Kimi,
+but participant state is not official evaluator policy. Public Fireworks model
+pages and endpoint visibility are not production authorization. No Gemma
+inference, benchmark, candidate, or prize claim is made until the exact model is
+both callable and present in runtime `ALLOWED_MODELS`.
+
+## ADR-023 — Promote label-blind exact quantity and Python-output tools
+
+**Status:** accepted for local emergency release candidate
+**Date:** 2026-07-11
+
+The public 63.2% result invalidates the corrected-77 suite as a hidden-score
+predictor, but it remains useful for paired failure diagnosis. The prompt-only
+emergency candidate reached 76/77 with 62 calls and 6,816 tokens versus fresh C0
+at 68/77, 77 calls, and 8,198 tokens. All 15 local acceptances were correct;
+32 family-disjoint development/validation decisions across quantity and Python
+output paths had no false accepts or false rejects.
+
+Global Kimi reasoning is rejected: it reached 67/77 with 48,463 tokens and ten
+truncations. A domain-adaptive counterfactual reached 72/77 at 26,058 tokens and
+is dominated. Constraint-repair retries did not fix the remaining summary and
+remain disabled. The promoted route adds only narrow prompt classification,
+one fully consumed quantity grammar, and bounded child-process Python execution.
+
 ## ADR-022 — Promote exact quantity bypass; reject generative local acceptance
 
 **Status:** accepted for local safe-token candidate

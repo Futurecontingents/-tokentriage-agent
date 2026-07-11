@@ -72,8 +72,15 @@ Exit codes:
   error rather than a provider failure.
 
 Production input is stricter than legacy local fixture loading: it must be a
-top-level list, each row must have a non-empty `task_id`, IDs must be unique, and
-each row must contain a prompt. `[]` is valid and writes `[]`.
+top-level list, each row must have a non-empty `task_id`, and each row must
+contain a prompt. Duplicate IDs are preserved in input order; the runtime never
+uses an ID-keyed dictionary to construct output. `[]` is valid and writes `[]`.
+
+`ALLOWED_MODELS` may be a plain/quoted scalar, comma/space/newline-separated
+list, JSON array, or Python-style string list. Normalization only produces
+exact strings; the frozen registry still rejects every unknown or
+non-production ID. Set `DIAGNOSTICS_PATH` only when aggregate, prompt-free
+runtime telemetry is desired.
 
 Runtime bounds default to:
 

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixed M9 runtime allowlist normalization so supported evaluator list formats
+  reach the existing closed production registry intersection instead of
+  suppressing all remote calls.
+- Finalize initialized pending rows as internal safe failures before normal
+  exit, preserve duplicate task IDs in order, and emit only aggregate runtime
+  diagnostics outside the public result schema.
+
 - Fixed M9 batch deadline scheduling so primary remote coverage is reserved
   ahead of optional repair work while preserving atomic output checkpoints and
   the finalization reserve.

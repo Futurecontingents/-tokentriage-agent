@@ -243,9 +243,10 @@ provider error, parser/verifier/local-tool exception, global deadline, forced
 termination, or OOM after initialization therefore leaves the latest valid JSON
 checkpoint instead of waiting for a single end-of-batch write.
 
-Production input must be a top-level JSON list whose rows have unique, non-empty
-`task_id` values and prompts. Invalid JSON, wrapper objects, missing IDs, and
-duplicate IDs exit with code 2 and do not create corrupted output. Output
+Production input must be a top-level JSON list whose rows have non-empty
+`task_id` values and prompts. Duplicate IDs are retained in input order so the
+runner never collapses or remaps evaluator rows. Invalid JSON, wrapper objects,
+and missing IDs exit with code 2 and do not create corrupted output. Output
 filesystem failures exit with code 3; unexpected top-level runtime failures exit
 with code 1 while preserving the last completed atomic checkpoint.
 
@@ -267,7 +268,7 @@ Variables for credentialed Fireworks runs:
 |---|---|
 | `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
 | `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
-| `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
+| `ALLOWED_MODELS` | Runtime model list. Plain, comma/space/newline-separated, JSON-array, Python-list, and quoted-scalar representations are normalized before production-registry intersection. |
 | `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
 | `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
 | `FIREWORKS_PROMPT_STYLE` | `strict_final` in the C0 image. |

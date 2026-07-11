@@ -504,12 +504,14 @@ class TokenEfficientRouter:
         metadata: dict[str, object],
     ) -> Result:
         metadata["verification_reasons"] = verification.reasons
+        metadata["runtime_state"] = "REMOTE_FINAL" if route.startswith("remote_") else "LOCAL_FINAL"
         return Result(task.id, candidate.answer, route, verification.score, metadata)
 
     def _empty_result(
         self, task: Task, metadata: dict[str, object], reason: str, route: str = "no_answer"
     ) -> Result:
         metadata["verification_reasons"] = [reason]
+        metadata["runtime_state"] = "SAFE_FAILURE"
         return Result(task.id, _empty_answer(self._answer_contract(task)), route, 0.0, metadata)
 
     def _answer_contract(self, task: Task) -> AnswerContract:

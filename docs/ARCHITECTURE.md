@@ -27,6 +27,13 @@ nonempty candidate or fail safely.
 The endpoint registry is capability evidence, not policy. Production model
 selection always remains inside runtime-injected `ALLOWED_MODELS`.
 
+`ALLOWED_MODELS` normalization accepts only runner representations that resolve
+to exact IDs (plain/quoted scalar, comma/space/newline list, JSON array, or
+Python-style string list), then deduplicates in order before registry
+intersection. Unknown IDs are never promoted. Runtime rows have an internal
+`PENDING`, `LOCAL_FINAL`, `REMOTE_FINAL`, or `SAFE_FAILURE` state; only the
+public `task_id`/`answer` projection is written to `results.json`.
+
 ## Emergency prompt-only exact-tools candidate
 
 The emergency candidate preserves the durable output lifecycle and uses only

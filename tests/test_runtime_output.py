@@ -288,7 +288,7 @@ def test_router_does_not_start_remote_call_without_full_call_budget():
                     {"task_id": "same", "prompt": "two"},
                 ]
             ),
-            "Duplicate task_id",
+            None,
         ),
     ],
 )
@@ -299,10 +299,37 @@ def test_production_main_rejects_invalid_input_without_corrupted_output(
     output_path = tmp_path / "output" / "results.json"
     input_path.write_text(payload, encoding="utf-8")
 
-    assert main(["--input", str(input_path), "--output", str(output_path)]) == 2
-    assert message in capsys.readouterr().err
-    assert not output_path.exists()
-    assert not output_path.with_name("results.json.tmp").exists()
+    if message is None:
+        assert main(["--input", str(input_path), "--output", str(output_path), "--no-remote"]) == 0
+        payload = json.loads(output_path.read_text(encoding="utf-8"))
+        assert [row["task_id"] for row in payload] == ["same", "same"]
+    else:
+        assert main(["--input", str(input_path), "--output", str(output_path)]) == 2
+        assert message in capsys.readouterr().err
+        assert not output_path.exists()
+        assert not output_path.with_name("results.json.tmp").exists()
+
+
+def test_pending_rows_become_safe_failures_and_diagnostics_are_aggregate_only(tmp_path):
+    output = tmp_path / "results.json"
+    diagnostics = tmp_path / "diagnostics.json"
+    settings = _settings(output)
+    settings.diagnostics_path = diagnostics
+
+    run_tasks(
+        [Task("first", "first task"), Task("second", "second task")],
+        settings,
+        router_factory=RecordingRouter,  # type: ignore[arg-type]
+        clock=lambda: 541.0,
+        started_at=0.0,
+    )
+
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert payload == [{"task_id": "first", "answer": ""}, {"task_id": "second", "answer": ""}]
+    diagnostic = json.loads(diagnostics.read_text(encoding="utf-8"))
+    assert diagnostic["pending_count"] == 0
+    assert diagnostic["safe_failure_count"] == 2
+    assert "first" not in diagnostics.read_text(encoding="utf-8")
 
 
 def test_submission_safe_configuration_defaults(monkeypatch):

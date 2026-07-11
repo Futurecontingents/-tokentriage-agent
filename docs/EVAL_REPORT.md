@@ -2,6 +2,22 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-045 M9 zero-score integration repair — 2026-07-11
+
+The exact submitted source at `43443be` was reproduced with its original
+comma-only parser. A whitespace-separated or JSON-array `ALLOWED_MODELS` value
+became noncanonical text, so the M9 production registry intersection was empty
+and no Fireworks primary could be selected. The controlled zero-score harness
+shows that this produces evaluator-readable `task_id`/`answer` output with 0/N
+strict matches when initialized fallbacks remain unchanged.
+
+The repair normalizes scalar, comma/space/newline, JSON-array, Python-list, and
+quoted values before the unchanged production-registry intersection. The
+mocked Kimi canary passes for each supported representation: one request,
+nonempty response, ordered answer replacement, original ID, and exact public
+schema. Focused unit/integration tests: 98 passed. Clean-image and registry
+validation are recorded in the M9 zero-score reports and remain release gates.
+
 ## M9 deadline scheduler pre-certification — 2026-07-11
 
 The pre-certification linux/amd64 image ran the frozen runtime-only 77-task

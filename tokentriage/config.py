@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from ast import literal_eval
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
@@ -60,7 +61,42 @@ def env_int(name: str, default: int) -> int:
 
 
 def parse_allowed_models(raw: str) -> tuple[str, ...]:
-    return tuple(item.strip() for item in raw.split(",") if item.strip())
+    """Normalize runner-provided model lists without expanding the allowlist.
+
+    The evaluator/runner owns the allowlist representation.  This adapter only
+    accepts documented scalar and list syntax; registry intersection still
+    removes every unknown or non-production model before a provider call.
+    """
+    text = raw.strip()
+    if not text or text.lower() in {"null", "none", "[]", "\"\"", "''"}:
+        return ()
+
+    values: object = text
+    try:
+        values = json.loads(text)
+    except json.JSONDecodeError:
+        if text[:1] in {"[", "(", "\"", "'"}:
+            try:
+                values = literal_eval(text)
+            except (SyntaxError, ValueError):
+                values = text
+
+    if isinstance(values, str):
+        raw_values = re.split(r"[\s,]+", values.strip())
+    elif isinstance(values, (list, tuple)):
+        raw_values = [item for item in values if isinstance(item, str)]
+    else:
+        return ()
+
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for value in raw_values:
+        model = value.strip()
+        if not model or model.lower() in {"null", "none"} or model in seen:
+            continue
+        seen.add(model)
+        normalized.append(model)
+    return tuple(normalized)
 
 
 def select_ranked_model(

@@ -2,6 +2,45 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-m9-zero-score-runtime-audit
+
+### Goal
+Reproduce the public 0.0% outcome from the exact M9 submission image and repair
+only a confirmed integration/runtime defect. Preserve the frozen M9 routing and
+model roles while proving the repaired runtime can make a Kimi call, replace
+initialized output rows, preserve IDs/order, and write the public schema.
+
+### Constraints
+- Use only `/Users/namem/Documents/tokentriage-agent-m9-zero-audit` on
+  `codex/m9-zero-score-audit`, based at `43443be`.
+- Do not edit parallel worktrees, `main`, submission settings, prompts, or model
+  assignments. Do not expose prompts, answers, provider payloads, or secrets.
+- Treat `ALLOWED_MODELS` parsing as a hypothesis until its zero-score effect is
+  reproduced or the published image directly demonstrates it.
+- Do not publish until the source, clean image, and freshly pulled image all
+  pass the canary and output-safety gates.
+
+### Steps
+1. Audit the submitted registry image, exact source/runtime contract, prior
+   scoring integration path, and all zero-score failure modes.
+2. Reproduce every candidate defect with a sanitized fixture and rank causes
+   from demonstrated evidence.
+3. Implement the smallest repair plus explicit pending-state finalization and
+   sanitized aggregate diagnostics when required by the demonstrated path.
+4. Add exhaustive unit/integration tests for allowlists, parser/serialization,
+   ID/order alignment, checkpoints, stale output, deadline, and provider calls.
+5. Build/archive/publish only after source, clean Docker, and registry-copy
+   validation pass; create required reports, commit, tag, and hand off exact
+   immutable values.
+
+### Validation
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
+.venv/bin/ruff check <changed production and test paths>
+git diff --check && git diff --cached --check
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
+```
+
 ## EP-20260711-m9-release-preparation
 
 ### Goal

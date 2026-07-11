@@ -136,14 +136,14 @@ def test_extended_fixture_writes_calibration_reports_without_public_output_pollu
     assert "ext-mixed-004" in failures["incorrect_task_ids"]
 
 
-def test_eval_detects_duplicate_task_ids(tmp_path):
+def test_eval_preserves_duplicate_task_rows(tmp_path):
     input_path = tmp_path / "duplicate.json"
     input_path.write_text(
         '[{"task_id":"same","prompt":"What is 2 + 2?"},{"task_id":"same","prompt":"What is 3 + 3?"}]',
         encoding="utf-8",
     )
 
-    assert eval_main(["--input", str(input_path), "--mode", "local_only"]) == 2
+    assert eval_main(["--input", str(input_path), "--mode", "local_only"]) == 0
 
 
 def test_hidden_style_fixture_covers_required_categories():

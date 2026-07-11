@@ -87,13 +87,9 @@ def normalize_task(raw: Any, index: int, *, require_task_id: bool = False) -> Ta
 
 
 def validate_tasks(tasks: list[Task]) -> None:
-    seen: set[str] = set()
     for index, task in enumerate(tasks):
         if not task.id.strip():
             raise IOContractError(f"Task #{index} has an empty task_id")
-        if task.id in seen:
-            raise IOContractError(f"Duplicate task_id: {task.id}")
-        seen.add(task.id)
 
 
 def first_present(raw: dict[str, Any], keys: tuple[str, ...], default: Any = None) -> Any:
@@ -111,7 +107,10 @@ def initialize_results(tasks: list[Task]) -> list[Result]:
             answer=fallback_answer(task),
             route="pending",
             confidence=0.0,
-            metadata={"fallback_reason": "runtime_initialization"},
+            metadata={
+                "fallback_reason": "runtime_initialization",
+                "runtime_state": "PENDING",
+            },
         )
         for task in tasks
     ]
@@ -146,16 +145,12 @@ def write_results(path: Path, results: list[Result], include_debug: bool = False
 
 
 def _validate_result_payload(payload: list[dict[str, Any]], *, include_debug: bool) -> None:
-    seen: set[str] = set()
     for index, row in enumerate(payload):
         if not include_debug and set(row) != {"task_id", "answer"}:
             raise IOContractError(f"Result #{index} has invalid public keys")
         task_id = row.get("task_id")
         if not isinstance(task_id, str) or not task_id.strip():
             raise IOContractError(f"Result #{index} has an invalid task_id")
-        if task_id in seen:
-            raise IOContractError(f"Duplicate result task_id: {task_id}")
-        seen.add(task_id)
         if "answer" not in row:
             raise IOContractError(f"Result #{index} is missing answer")
         try:

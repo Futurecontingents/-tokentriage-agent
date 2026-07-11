@@ -1,6 +1,36 @@
 from __future__ import annotations
 
-from tokentriage.config import Settings, parse_stop_sequences
+import pytest
+
+from tokentriage.config import Settings, parse_allowed_models, parse_stop_sequences
+
+M9_KIMI = "accounts/fireworks/models/kimi-k2p6"
+M9_GLM = "accounts/fireworks/models/glm-5p1"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (M9_KIMI, (M9_KIMI,)),
+        (f"{M9_KIMI},{M9_GLM}", (M9_KIMI, M9_GLM)),
+        (f"{M9_KIMI}, {M9_GLM}", (M9_KIMI, M9_GLM)),
+        (f"{M9_KIMI} {M9_GLM}", (M9_KIMI, M9_GLM)),
+        (f"{M9_KIMI}\n{M9_GLM}", (M9_KIMI, M9_GLM)),
+        (f'["{M9_KIMI}", "{M9_GLM}"]', (M9_KIMI, M9_GLM)),
+        (f"['{M9_KIMI}', '{M9_GLM}']", (M9_KIMI, M9_GLM)),
+        (f'"{M9_KIMI}"', (M9_KIMI,)),
+        (f"'{M9_KIMI}'", (M9_KIMI,)),
+        (f" {M9_KIMI}, ", (M9_KIMI,)),
+        (f"{M9_KIMI},{M9_KIMI}", (M9_KIMI,)),
+        ("", ()),
+        ("null", ()),
+        ("None", ()),
+        ("[]", ()),
+        ('""', ()),
+    ],
+)
+def test_parse_allowed_models_normalizes_supported_runner_representations(raw, expected):
+    assert parse_allowed_models(raw) == expected
 
 
 def test_parse_stop_sequences_supports_json_and_delimited_inputs():

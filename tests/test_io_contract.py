@@ -50,6 +50,24 @@ def test_write_results_debug_keeps_official_task_id_key(tmp_path):
     assert payload[0]["route"] == "test"
 
 
+def test_duplicate_ids_and_order_are_preserved_without_dictionary_collapse(tmp_path):
+    path = tmp_path / "tasks.json"
+    ids = ["001", "uuid:abc", "same", "same", "한글 / id"]
+    path.write_text(
+        json.dumps([{"task_id": task_id, "prompt": "x"} for task_id in ids]),
+        encoding="utf-8",
+    )
+
+    tasks = load_tasks(path, allow_legacy_wrappers=False, require_task_id=True)
+    output = tmp_path / "results.json"
+    write_results(
+        output,
+        [Result(id=task.id, answer=index, route="test", confidence=1.0) for index, task in enumerate(tasks)],
+    )
+
+    assert [row["task_id"] for row in json.loads(output.read_text(encoding="utf-8"))] == ids
+
+
 def test_extended_fixture_loads_and_covers_required_task_types():
     tasks = load_tasks(Path("examples/tasks_extended.json"))
     raw_distribution = Counter(task.raw["task_type"] for task in tasks)

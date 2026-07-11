@@ -5,6 +5,7 @@ import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from time import monotonic
+from typing import Any
 
 from tokentriage.config import Settings
 from tokentriage.io_contract import initialize_results, write_results
@@ -136,10 +137,19 @@ def run_tasks(
             include_debug=settings.include_debug_metadata,
         )
 
+    _finalize_pending_results(results)
     write_results(
         settings.output_path,
         results,
         include_debug=settings.include_debug_metadata,
+    )
+    _write_runtime_diagnostics(
+        settings,
+        tasks,
+        results,
+        verified_intersection=tuple(
+            getattr(getattr(router, "remote_provider", None), "production_allowed_models", ())
+        ),
     )
     return results
 
@@ -153,16 +163,91 @@ def _record_runtime_event(
     if settings.diagnostics_path is None:
         return
     record = {
-        "task_id": task.id,
         "runtime_category": category,
         "detail": detail,
-        "final_route": "runtime_fallback",
     }
     try:
         settings.diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
         with settings.diagnostics_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
             handle.flush()
+    except OSError as exc:
+        print(
+            f"Diagnostics write failed ({type(exc).__name__})",
+            file=sys.stderr,
+            flush=True,
+        )
+
+
+def _finalize_pending_results(results: list[Result]) -> None:
+    """Never exit successfully while an initialized placeholder is still pending."""
+    for index, result in enumerate(results):
+        if result.route != "pending":
+            continue
+        metadata = dict(result.metadata)
+        metadata["fallback_reason"] = "runtime_pending_finalized"
+        metadata["runtime_state"] = "SAFE_FAILURE"
+        results[index] = Result(result.id, result.answer, "safe_failure", 0.0, metadata)
+
+
+def _write_runtime_diagnostics(
+    settings: Settings,
+    tasks: list[Task],
+    results: list[Result],
+    *,
+    verified_intersection: tuple[str, ...],
+) -> None:
+    """Write one sanitized aggregate record outside the public result file."""
+    if settings.diagnostics_path is None:
+        return
+    route_counts: dict[str, int] = {}
+    answer_type_counts: dict[str, int] = {}
+    calls_attempted: dict[str, int] = {}
+    calls_completed: dict[str, int] = {}
+    for result in results:
+        route_counts[result.route] = route_counts.get(result.route, 0) + 1
+        answer_type = type(result.answer).__name__
+        answer_type_counts[answer_type] = answer_type_counts.get(answer_type, 0) + 1
+        attempts = result.metadata.get("remote_attempts", [])
+        if not isinstance(attempts, list):
+            continue
+        for attempt in attempts:
+            if not isinstance(attempt, dict):
+                continue
+            model = str(attempt.get("model", "unknown"))
+            if attempt.get("model"):
+                calls_attempted[model] = calls_attempted.get(model, 0) + 1
+                if not attempt.get("error_category"):
+                    calls_completed[model] = calls_completed.get(model, 0) + 1
+    prompt_lengths = [len(task.prompt) for task in tasks]
+    record: dict[str, Any] = {
+        "task_count": len(tasks),
+        "input_schema_variant": "official_top_level_list",
+        "id_count": len(tasks),
+        "prompt_length_buckets": {
+            "empty": sum(length == 0 for length in prompt_lengths),
+            "1_256": sum(0 < length <= 256 for length in prompt_lengths),
+            "257_4096": sum(256 < length <= 4096 for length in prompt_lengths),
+            "over_4096": sum(length > 4096 for length in prompt_lengths),
+        },
+        "parsed_allowlist_count": len(settings.allowed_models),
+        "verified_intersection_count": len(verified_intersection),
+        "route_counts": route_counts,
+        "calls_attempted_by_model": calls_attempted,
+        "calls_completed_by_model": calls_completed,
+        "pending_count": sum(result.route == "pending" for result in results),
+        "safe_failure_count": route_counts.get("safe_failure", 0),
+        "nonempty_answer_count": sum(
+            result.answer not in (None, "", [], {}) for result in results
+        ),
+        "answer_type_counts": answer_type_counts,
+        "checkpoint_count": len(results) + 2,
+    }
+    try:
+        settings.diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
+        settings.diagnostics_path.write_text(
+            json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
+        )
     except OSError as exc:
         print(
             f"Diagnostics write failed ({type(exc).__name__})",

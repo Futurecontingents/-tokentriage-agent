@@ -1,5 +1,22 @@
 # Architecture Decision Record
 
+## ADR-027 — Normalize the evaluator allowlist before registry intersection
+
+**Status:** accepted
+**Date:** 2026-07-11
+
+The submitted M9 runtime split `ALLOWED_MODELS` on commas only. A valid
+space-separated or JSON-array runner value therefore became one or more
+noncanonical strings, producing an empty production-registry intersection and
+preventing every remote call. The parser now accepts documented scalar/list
+representations, removes null-like and duplicate entries, and preserves exact
+IDs for the existing closed registry intersection. It adds no aliases and does
+not broaden model authorization.
+
+The runtime also finalizes every initialized `PENDING` row as an internal
+`SAFE_FAILURE` before a normal exit. Aggregate diagnostics are separate from
+the public output and contain no task IDs, prompts, answers, headers, or keys.
+
 ## ADR-026 — Reserve primary coverage before optional M9 repair
 
 **Status:** accepted

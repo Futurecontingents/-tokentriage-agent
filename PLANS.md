@@ -50,7 +50,13 @@ runtime, then prepare a local-only commit, tag, image, and owner handoff.
   offline tests pass; that is a release-gate failure, not evidence to impute.
 
 ### Result
-Pending.
+Completed on runtime commit `d2fa608`. The frozen production-path reproduction
+scored 68/77 with 77 calls, 8,245 provider tokens, and 82.99 seconds wall time;
+the same-suite historical direct artifact was 70/77 and V6 was 50/77. Full
+pytest passed 195 tests, changed-path Ruff and diff checks passed, and the clean
+Git-archive `linux/amd64` image passed all 19 inherited output-safe cases with
+zero expectation failures. The annotated tag and immutable local image were
+created; no push, publish, or submission occurred. `C0_OUTPUT_SAFE_PASSED`.
 
 ## EP-20260711-output-missing-runtime-repair
 

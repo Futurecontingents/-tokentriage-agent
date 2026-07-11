@@ -449,9 +449,10 @@ def render_status(docker_status: str) -> None:
 Research complete. Winner: `HYBRID_P0_GATE_V1`. Fresh sealed result: 86/96
 versus control 72/96. Provider budget ledger: {budget['actual_calls']} accounted
 experiment calls, {budget['actual_provider_tokens']} provider tokens, conservative
-estimated cost ${budget['estimated_cost_usd']:.4f}; final capability probes add
-20 short access attempts whose failed 404s report no usage. Hard monetary and
-overall token ceilings passed. Long-context sub-ceiling exceeded and is recorded.
+estimated cost ${budget['estimated_cost_usd']:.4f}. Minimal access probes are
+included with a conservative token charge where exact usage was not retained.
+Hard monetary and overall token ceilings passed. Long-context sub-ceiling
+exceeded and is recorded.
 
 Docker status: {docker_status}.
 """,
@@ -469,7 +470,13 @@ competition submission has occurred.
     )
 
 
-def render_release(docker_status: str, image: str, image_id: str, image_size: str) -> None:
+def render_release(
+    docker_status: str,
+    image: str,
+    image_id: str,
+    image_size: str,
+    commit: str,
+) -> None:
     cert = f"""# Ultimate Docker Certification
 
 Status: {docker_status}.
@@ -505,7 +512,7 @@ mixtures exceed 4,000. Keep the currently published b43833c image immutable.
     handoff = f"""# Ultimate Local Release Handoff
 
 - Branch: `codex/ultimate-token-efficiency-lab`
-- Commit: recorded after final local commit
+- Production source commit: `{commit or 'pending'}`
 - Image: `{image}`
 - Image ID: `{image_id or 'pending'}`
 - Platform: `linux/amd64`
@@ -524,6 +531,7 @@ def main() -> int:
     parser.add_argument("--image", default="futurecontingents/tokentriage-agent:gate-optimized-local-pending-single-amd64")
     parser.add_argument("--image-id", default="")
     parser.add_argument("--image-size", default="")
+    parser.add_argument("--commit", default="")
     args = parser.parse_args()
     render_dataset_audit()
     render_public()
@@ -536,7 +544,7 @@ def main() -> int:
     render_simulations()
     render_sealed_pareto()
     render_status(args.docker_status)
-    render_release(args.docker_status, args.image, args.image_id, args.image_size)
+    render_release(args.docker_status, args.image, args.image_id, args.image_size, args.commit)
     print("rendered ultimate reports")
     return 0
 

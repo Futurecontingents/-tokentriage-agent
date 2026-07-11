@@ -1,14 +1,14 @@
 # Ultimate Docker Certification
 
-Status: passed: 330 tests; 18/18 output-safety; 16/16 Track 1 profiles; linux/amd64 4 GB/2 CPU schema smoke.
+Status: passed final clean archive: 330 tests; 18/18 output-safety; 16/16 Track 1 profiles; linux/amd64 4 GB/2 CPU schema and leakage smoke.
 
-Local image: `tokentriage-agent:ultimate-precert`
+Local image: `futurecontingents/tokentriage-agent:gate-optimized-959e1af-single-amd64`
 
-Image ID: `sha256:4c2c1ec35ed021be60f7ee8b528bb4a064cb0297c1a98be3715020d2ebbd68f1`
+Image ID: `sha256:d5b20f66ba9efe34156b37a7ac15ac3352451db1115aacacf6d1b94877ed9aad`
 
 Platform: `linux/amd64`
 
-Size: `46655293 bytes`
+Size: `46617724 bytes`
 Entrypoint: `python -m tokentriage.main`
 
 Full test, static, public-schema, missing credentials, missing/empty allowlist,

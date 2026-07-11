@@ -1,11 +1,11 @@
 # Ultimate Local Release Handoff
 
 - Branch: `codex/ultimate-token-efficiency-lab`
-- Commit: recorded after final local commit
-- Image: `tokentriage-agent:ultimate-precert`
-- Image ID: `sha256:4c2c1ec35ed021be60f7ee8b528bb4a064cb0297c1a98be3715020d2ebbd68f1`
+- Production source commit: `959e1aff7a3bb7c4f1d8f5b44f763e4009a83f81`
+- Image: `futurecontingents/tokentriage-agent:gate-optimized-959e1af-single-amd64`
+- Image ID: `sha256:d5b20f66ba9efe34156b37a7ac15ac3352451db1115aacacf6d1b94877ed9aad`
 - Platform: `linux/amd64`
-- Size: `46655293 bytes`
+- Size: `46617724 bytes`
 - Entrypoint: `python -m tokentriage.main`
 - Git status: research branch contains the documented TASK-047 result
 

@@ -45,6 +45,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-037 | done | P0 | Codex | Repair `OUTPUT_MISSING` runtime and harden release image | Initial ordered fallback output is written before router/network work; writes are atomic and checkpointed per task; task failures and deadlines preserve valid public output; malformed input and output permission failures are explicit; 19-case evaluator-like Docker matrix, reports, and local-only `linux/amd64` release preparation pass. |
 | TASK-038 | done | P0 | Codex | Build output-safe C0 direct accuracy probe | Minimal official environment activates one generic strict-final/no-reasoning/contract-native Kimi request per task at temperature zero; corrected-77 reached 68/77 with 77 calls and 8,245 tokens; 195 tests and the 19-case Docker matrix pass; local commit/tag/image and reports are prepared without push or submission. |
 | TASK-039 | done | P0 | Codex | Deep local-model architecture and selective-routing lab | H1 reached 69/77 with 73 calls and 7,846 Docker tokens; 208 tests, changed-path Ruff, diff check, linux/amd64 build, 4 GB/2 CPU smokes, and the 18-case output-safe matrix pass. Generative local routes are rejected. |
+| TASK-040 | done | P0 | Codex | Publish the frozen local safe-token release | Clean-archive image, corrected-77 reproduction, 19-case output-safe matrix, route/schema probes, leakage audit, immutable Git refs, Docker push, remote manifest, and fresh-pull smoke pass; the competition website remains untouched. |
 
 ## Backlog notes
 

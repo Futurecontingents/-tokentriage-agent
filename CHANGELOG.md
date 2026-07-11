@@ -28,6 +28,11 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Published the frozen local safe-token branch, annotated Git tag, and
+  single-manifest linux/amd64 Docker image after a clean rebuild, corrected-77
+  reproduction, complete output-safe failure matrix, leakage inspection, and
+  fresh registry-pull smoke. No runtime architecture changed.
+
 - Added a proof-backed deterministic quantity whitelist for six fully consumed
   math grammars. It accepts only numeric candidates carrying safe-proof and
   complete-input metadata; every unsupported prompt falls through to the

@@ -15,8 +15,10 @@ The repair normalizes scalar, comma/space/newline, JSON-array, Python-list, and
 quoted values before the unchanged production-registry intersection. The
 mocked Kimi canary passes for each supported representation: one request,
 nonempty response, ordered answer replacement, original ID, and exact public
-schema. Focused unit/integration tests: 98 passed. Clean-image and registry
-validation are recorded in the M9 zero-score reports and remain release gates.
+schema. Focused unit/integration tests: 98 passed. The final `306`-test suite,
+live source and clean-image Kimi canaries, anonymous pull, registry-copy
+canaries, alignment, and security gates passed for the published
+`m9-zero-fix-49d5e5b` release. See `reports/M9_ZERO_SCORE_RELEASE_HANDOFF.md`.
 
 ## M9 deadline scheduler pre-certification — 2026-07-11
 

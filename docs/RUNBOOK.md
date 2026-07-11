@@ -1,5 +1,48 @@
 # Runbook
 
+## Output-safe runtime contract
+
+The production module validates `/input/tasks.json`, creates ordered fallback
+rows, and atomically writes `/output/results.json` before constructing the router
+or making a provider call. It checkpoints after every task. Public rows contain
+only `task_id` and `answer`; typed JSON answers are preserved. Diagnostics are
+optional and never required for startup.
+
+Exit codes:
+
+- `0`: valid input was processed and a final checkpoint was written, including
+  controlled provider/task fallbacks;
+- `1`: unexpected top-level runtime failure; the last completed checkpoint is
+  preserved;
+- `2`: invalid or unreadable input; no result is fabricated;
+- `3`: output directory or atomic replacement failure, reported as an output
+  error rather than a provider failure.
+
+Production input is stricter than legacy local fixture loading: it must be a
+top-level list, each row must have a non-empty `task_id`, IDs must be unique, and
+each row must contain a prompt. `[]` is valid and writes `[]`.
+
+Runtime bounds default to:
+
+```text
+REMOTE_CONNECT_TIMEOUT_S=5
+REMOTE_READ_TIMEOUT_S=45
+TASK_DEADLINE_S=110
+GLOBAL_DEADLINE_S=570
+FINALIZATION_RESERVE_S=30
+MAX_REMOTE_ATTEMPTS=2
+```
+
+The work deadline is the global deadline minus the reserve. A new provider call
+is skipped unless the complete connect-plus-read budget remains. Do not set the
+global value to the evaluator's full kill limit; retain at least 30 seconds for
+checkpointing and clean exit.
+
+The minimal production image uses
+`ENTRYPOINT ["python", "-m", "tokentriage.main"]`. It includes the runtime
+package and Python dependency manifest only: benchmarks, expected answers,
+reports, docs, scripts, tests, caches, `.env`, and Git metadata are excluded.
+
 ## V3 accuracy-single image
 
 The primary image uses `ACCURACY_MODE=true`, `STRICT_ALLOWED_MODELS=true`,

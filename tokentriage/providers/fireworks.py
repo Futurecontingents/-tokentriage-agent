@@ -48,6 +48,10 @@ class FireworksProvider:
             if timeout_seconds is not None
             else settings.remote_read_timeout_s,
         )
+        self.deadline: float | None = None
+
+    def set_deadline(self, deadline: float | None) -> None:
+        self.deadline = deadline
 
     def solve(self, task: Task) -> CandidateAnswer:
         model = self.select_model_for(
@@ -145,8 +149,9 @@ class FireworksProvider:
         }
         url = self.settings.fireworks_base_url.rstrip("/") + "/chat/completions"
         started = perf_counter()
+        timeout = self._bounded_timeout()
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=self.timeout)
+            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
         except requests.Timeout as exc:
             raise RemoteFailure("timeout", "Fireworks request timed out", retryable=True) from exc
         except requests.ConnectionError as exc:
@@ -191,6 +196,16 @@ class FireworksProvider:
             else type(data).__name__,
         }
         return str(content), data.get("usage", {}) if isinstance(data, dict) else {}, diagnostics
+
+    def _bounded_timeout(self) -> tuple[float, float]:
+        if self.deadline is None:
+            return self.timeout
+        remaining = self.deadline - perf_counter()
+        if remaining <= 0:
+            raise RemoteFailure("timeout", "Task deadline reached before provider call")
+        connect = min(self.timeout[0], max(0.1, remaining / 2))
+        read = min(self.timeout[1], max(0.1, remaining - connect))
+        return connect, read
 
     def select_model_for(self, task_type: str, override: str = "") -> str:
         self._ensure_base_configured()

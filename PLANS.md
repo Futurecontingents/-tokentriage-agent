@@ -2,6 +2,77 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260711-output-missing-runtime-repair
+
+### Goal
+Repair the failed `OUTPUT_MISSING` submission from exact source commit
+`67cf3ab9d1cd` by making `/output/results.json` valid before any model or network
+work, atomically checkpointing after every task, isolating task failures, and
+enforcing a global deadline with finalization reserve. Produce a minimal
+single-platform `linux/amd64` image and local-only release handoff; do not push
+or submit.
+
+### Confirmed baseline failures
+- The submitted runner writes results only after the full task list completes.
+- A controlled slow-provider container stopped during task two exited `137` and
+  left diagnostics but no `results.json`.
+- Malformed JSON escapes as an uncaught `JSONDecodeError` and writes no result.
+- A diagnostics/output permission error occurs before the final write and leaves
+  no result.
+
+### Implementation map
+- `tokentriage/io_contract.py`: strict input validation, centralized placeholder
+  initialization, public-schema validation, and durable atomic replacement.
+- `tokentriage/runtime.py`, `tokentriage/main.py`: early initialization,
+  per-task exception isolation, checkpoints, top-level preservation, monotonic
+  global deadline, and finalization reserve.
+- `tokentriage/config.py`, `tokentriage/router.py`,
+  `tokentriage/providers/fireworks.py`: bounded call budgets and deadline-aware
+  attempts without moving provider ownership out of the router.
+- `Dockerfile`, `.dockerignore`: explicit production entrypoint, safe defaults,
+  minimal runtime-only image, and leakage checks.
+- `tests/`: output lifecycle, malformed input, failure isolation, deadlines,
+  typed answers, exact public schema, and release-content regressions.
+- `README.md`, `docs/*`, `CHANGELOG.md`, `reports/*`: runtime contract,
+  task/decision/eval evidence, root cause, design, failure matrix, and owner
+  handoff.
+
+### Validation
+1. Run focused runtime/IO/provider tests, then the full pytest suite and
+   changed-path Ruff.
+2. Run local CLI cases for empty/malformed/duplicate/missing-ID input, missing
+   output parent, read-only output, forced task/parser/provider failures, and
+   deadline behavior.
+3. Build from a clean Git archive for `linux/amd64` with provenance and SBOM
+   disabled; run normal, no-network, missing/invalid credentials, unreachable
+   endpoint, forced exception, parser failure, empty, kill, and reduced-memory
+   cases under the requested resource bounds.
+4. Inspect image config/history/filesystem for entrypoint, architecture, public
+   schema, secrets, benchmark labels, research files, caches, and Git metadata.
+5. Only after every gate passes, create a local commit, annotated local tag, and
+   final clean-archive image. Never push or submit.
+
+### Risks
+- The platform did not expose container logs, so the precise external kill or
+  exception behind submission 333 may remain unobservable. Reports must call
+  only reproduced code paths confirmed and label the platform trigger unresolved.
+- No placeholder can guarantee benchmark accuracy; it is a contract-resilience
+  fallback and must preserve typed answers and task order without hidden answers.
+- `SIGKILL` and kernel OOM cannot run cleanup code, so durability depends on the
+  initial write and last completed checkpoint.
+
+### Result
+Confirmed the old end-only write failure with an exact-image slow-provider stop:
+exit 137, diagnostics present, `results.json` absent. Implemented strict official
+input validation, ordered contract-shaped initialization, durable atomic writes,
+per-task isolation, non-fatal diagnostics, deadline-aware provider attempts, and
+an explicit runtime-only entrypoint/image. Full regression passed 189 tests,
+changed-path Ruff and diff checks passed, and the clean-archive `linux/amd64`
+candidate passed all 19 evaluator-like cases. The repaired forced-termination
+case also exited 137 but retained a valid two-row exact-schema checkpoint.
+Security inspection found no secrets, expected answers, research artifacts,
+caches, model files, or Git metadata in the image.
+
 ## EP-20260711-semantic-ner-source-spans
 
 ### Goal

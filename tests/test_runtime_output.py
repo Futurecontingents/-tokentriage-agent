@@ -1,0 +1,266 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from tokentriage.config import Settings
+from tokentriage.io_contract import IOContractError, initialize_results, write_results
+from tokentriage.main import main
+from tokentriage.router import TokenEfficientRouter
+from tokentriage.runtime import run_tasks
+from tokentriage.schemas import CandidateAnswer, Result, Task
+
+
+class RecordingRouter:
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+        self.calls: list[str] = []
+        self.deadline: float | None = None
+
+    def set_deadline(self, deadline: float | None) -> None:
+        self.deadline = deadline
+
+    def solve_task(self, task: Task, mode: str | None = None) -> Result:
+        self.calls.append(task.id)
+        if task.id == "fails":
+            raise RuntimeError("forced task failure")
+        answer: object = {"ok": True} if task.id == "typed" else f"answer-{task.id}"
+        return Result(task.id, answer, "test", 1.0)
+
+
+def _settings(output: Path) -> Settings:
+    settings = Settings()
+    settings.output_path = output
+    settings.diagnostics_path = None
+    settings.include_debug_metadata = False
+    settings.global_deadline_s = 570
+    settings.finalization_reserve_s = 30
+    settings.task_deadline_s = 110
+    return settings
+
+
+def test_output_exists_before_router_initialization(tmp_path):
+    output = tmp_path / "nested" / "results.json"
+    tasks = [Task("a", "Solve this", raw={"task_id": "a", "prompt": "Solve this"})]
+
+    def factory(settings: Settings) -> RecordingRouter:
+        assert json.loads(settings.output_path.read_text(encoding="utf-8")) == [
+            {"task_id": "a", "answer": ""}
+        ]
+        return RecordingRouter(settings)
+
+    run_tasks(tasks, _settings(output), router_factory=factory)  # type: ignore[arg-type]
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "a", "answer": "answer-a"}
+    ]
+
+
+def test_empty_tasks_write_empty_list(tmp_path):
+    output = tmp_path / "output" / "results.json"
+
+    run_tasks([], _settings(output), router_factory=RecordingRouter)  # type: ignore[arg-type]
+
+    assert json.loads(output.read_text(encoding="utf-8")) == []
+
+
+def test_initial_results_preserve_order_and_contract_shaped_non_null_fallbacks():
+    tasks = [
+        Task("scalar", "Return a short answer"),
+        Task("array", "Return a JSON array of names"),
+        Task(
+            "object",
+            'Return JSON matching {"name": "value"}',
+            raw={"answer_contract": "json_object"},
+        ),
+    ]
+
+    rows = [item.to_public_dict() for item in initialize_results(tasks)]
+
+    assert [row["task_id"] for row in rows] == ["scalar", "array", "object"]
+    assert rows[0]["answer"] == ""
+    assert rows[1]["answer"] == []
+    assert rows[2]["answer"] == {}
+    assert all(set(row) == {"task_id", "answer"} for row in rows)
+
+
+def test_atomic_write_preserves_existing_file_on_serialization_failure(tmp_path):
+    output = tmp_path / "results.json"
+    previous = [Result("previous", "valid", "test", 1.0)]
+    write_results(output, previous)
+
+    with pytest.raises(IOContractError, match="not JSON-serializable"):
+        write_results(output, [Result("bad", object(), "test", 0.0)])
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "previous", "answer": "valid"}
+    ]
+
+
+def test_stale_temporary_file_cannot_corrupt_replacement(tmp_path):
+    output = tmp_path / "results.json"
+    stale = tmp_path / "results.json.tmp"
+    stale.write_text("{broken", encoding="utf-8")
+
+    write_results(output, [Result("typed", [1, True, {"x": 2}], "test", 1.0)])
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "typed", "answer": [1, True, {"x": 2}]}
+    ]
+    assert not stale.exists()
+
+
+def test_one_task_exception_keeps_fallback_and_later_task_completes(tmp_path, capsys):
+    output = tmp_path / "results.json"
+    tasks = [Task("fails", "fail"), Task("typed", "continue")]
+
+    run_tasks(tasks, _settings(output), router_factory=RecordingRouter)  # type: ignore[arg-type]
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "fails", "answer": ""},
+        {"task_id": "typed", "answer": {"ok": True}},
+    ]
+    assert "RuntimeError" in capsys.readouterr().err
+
+
+def test_top_level_router_initialization_failure_preserves_initial_checkpoint(tmp_path):
+    output = tmp_path / "results.json"
+    tasks = [Task("a", "task")]
+
+    def raising_factory(settings: Settings) -> RecordingRouter:
+        raise MemoryError("forced initialization failure")
+
+    with pytest.raises(MemoryError):
+        run_tasks(tasks, _settings(output), router_factory=raising_factory)  # type: ignore[arg-type]
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "a", "answer": ""}
+    ]
+
+
+def test_finalization_reserve_stops_new_tasks_and_keeps_valid_output(tmp_path):
+    output = tmp_path / "results.json"
+    router: RecordingRouter | None = None
+
+    def factory(settings: Settings) -> RecordingRouter:
+        nonlocal router
+        router = RecordingRouter(settings)
+        return router
+
+    settings = _settings(output)
+    run_tasks(
+        [Task("late", "task")],
+        settings,
+        router_factory=factory,  # type: ignore[arg-type]
+        clock=lambda: 541.0,
+        started_at=0.0,
+    )
+
+    assert router is not None and router.calls == []
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "late", "answer": ""}
+    ]
+
+
+def test_router_does_not_start_remote_call_without_full_call_budget():
+    class Remote:
+        calls = 0
+
+        def solve(self, task: Task) -> CandidateAnswer:
+            self.calls += 1
+            return CandidateAnswer("answer", 1.0, "remote")
+
+    settings = Settings()
+    settings.accuracy_mode = True
+    settings.remote_connect_timeout_s = 5
+    settings.remote_read_timeout_s = 45
+    remote = Remote()
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+    router.set_deadline(__import__("time").perf_counter() + 49)
+
+    result = router.solve_task(Task("late", "Resolve an unknown benchmark task"))
+
+    assert remote.calls == 0
+    assert result.answer == ""
+    assert result.metadata["fallback_reason"] == "deadline_before_remote_call"
+
+
+@pytest.mark.parametrize(
+    ("payload", "message"),
+    [
+        ("{invalid", "malformed"),
+        (json.dumps({"tasks": []}), "top-level list"),
+        (json.dumps([{"prompt": "missing id"}]), "missing task_id"),
+        (
+            json.dumps(
+                [
+                    {"task_id": "same", "prompt": "one"},
+                    {"task_id": "same", "prompt": "two"},
+                ]
+            ),
+            "Duplicate task_id",
+        ),
+    ],
+)
+def test_production_main_rejects_invalid_input_without_corrupted_output(
+    tmp_path, capsys, payload, message
+):
+    input_path = tmp_path / "tasks.json"
+    output_path = tmp_path / "output" / "results.json"
+    input_path.write_text(payload, encoding="utf-8")
+
+    assert main(["--input", str(input_path), "--output", str(output_path)]) == 2
+    assert message in capsys.readouterr().err
+    assert not output_path.exists()
+    assert not output_path.with_name("results.json.tmp").exists()
+
+
+def test_submission_safe_configuration_defaults(monkeypatch):
+    for name in (
+        "INPUT_PATH",
+        "OUTPUT_PATH",
+        "INCLUDE_DEBUG_METADATA",
+        "ENABLE_CATEGORY_PROMPTS",
+        "GLOBAL_DEADLINE_S",
+        "FINALIZATION_RESERVE_S",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    settings = Settings()
+
+    assert settings.input_path == Path("/input/tasks.json")
+    assert settings.output_path == Path("/output/results.json")
+    assert settings.include_debug_metadata is False
+    assert settings.enable_category_prompts is False
+    assert settings.global_deadline_s == 570
+    assert settings.finalization_reserve_s >= 30
+
+
+def test_production_dockerfile_is_runtime_only_and_has_explicit_entrypoint():
+    dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
+
+    assert 'ENTRYPOINT ["python", "-m", "tokentriage.main"]' in dockerfile
+    assert "COPY benchmarks" not in dockerfile
+    assert "COPY docs" not in dockerfile
+    assert "COPY scripts" not in dockerfile
+    assert "COPY tests" not in dockerfile
+    assert "tokentriage/eval" not in dockerfile
+    assert "tokentriage/benchmark_validators.py" not in dockerfile
+
+
+def test_production_runtime_has_no_task_id_answer_hardcoding_or_expected_answer_import():
+    production_files = [
+        Path("tokentriage/main.py"),
+        Path("tokentriage/runtime.py"),
+        Path("tokentriage/router.py"),
+        Path("tokentriage/io_contract.py"),
+        Path("tokentriage/providers/fireworks.py"),
+    ]
+    source = "\n".join(path.read_text(encoding="utf-8") for path in production_files)
+
+    assert "task.id ==" not in source
+    assert "expected_answer" not in source
+    assert "tokentriage.eval" not in source
+    assert "tokentriage.benchmark_validators" not in source

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-07-11 — Output-safe runtime repair
+
+- Write an ordered, valid fallback `/output/results.json` before router/model or
+  network work and atomically checkpoint after every task.
+- Isolate task failures, preserve typed answers and exact public keys, and keep
+  optional diagnostics failures from blocking public output.
+- Add strict production input validation, explicit input/output/runtime exit
+  codes, global/per-task/provider deadlines, and a 30-second finalization reserve.
+- Replace the broad research image with an explicit-entrypoint, runtime-only
+  `linux/amd64` production image that enables the intended source-span semantic
+  NER path without requiring optional feature flags or diagnostics.
+
 All notable user-visible changes should be documented here.
 
 ## Unreleased

@@ -1,5 +1,39 @@
 # Architecture
 
+## Output-safe production runtime
+
+The production entrypoint treats `/output/results.json` as a durable checkpoint,
+not a final report written after the batch:
+
+```text
+strictly read and validate official task list
+-> initialize one ordered contract-shaped fallback row per task
+-> atomic initial write before router/model/network work
+-> solve one task inside an exception boundary
+-> replace that row only after a complete result exists
+-> atomic checkpoint of the full ordered list
+-> stop new work at the finalization reserve
+-> final atomic write
+```
+
+`tokentriage/runtime.py` owns this lifecycle. `tokentriage/io_contract.py` owns
+input validation, fallback initialization, public-schema validation, and durable
+atomic replacement through `results.json.tmp`, file flush/fsync, `os.replace`,
+and best-effort parent-directory fsync. A failed replacement never deletes the
+last valid public file. Stale temporary files are overwritten and removed.
+
+The global budget defaults to 570 seconds with a 30-second finalization reserve.
+Each task receives at most 110 seconds. A remote attempt needs the complete
+configured connect-plus-read budget (5 + 45 seconds by default) before it can
+start. These limits bound provider stalls while leaving the latest checkpoint
+valid under `SIGTERM`, `SIGKILL`, or OOM; cleanup cannot run after `SIGKILL`, so
+the early and per-task checkpoints are the resilience mechanism.
+
+Production input is a top-level list with unique non-empty task IDs. Legacy
+wrapper objects remain supported by library/eval callers for old local fixtures,
+but not by `tokentriage.main`. Invalid input does not create a misleading result
+file. Output permission errors are reported separately from provider failures.
+
 ## N0 specialist-prompt candidate
 
 The first staged N8 component is implemented behind

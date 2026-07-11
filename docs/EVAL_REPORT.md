@@ -2,6 +2,31 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## TASK-037 output-missing reproduction and runtime repair — 2026-07-11
+
+The exact submitted image
+`futurecontingents/tokentriage-agent:v6-semantic-ner-probe-67cf3ab9d1cd-single-amd64`
+(`sha256:8d3ef5db565803ef346062c876a32ed090ab5601d2d6656e1d85fb1246c97b49`)
+was inspected as `linux/amd64`, 46,706,453 bytes, `/app`, default user, no
+entrypoint, and `CMD ["python", "-m", "tokentriage.main"]`.
+
+Three pre-repair missing-output paths were reproduced. Malformed input raised an
+uncaught `JSONDecodeError` and exited 1 without a result. A read-only output mount
+caused diagnostics to raise before the final public write and exited 1 without a
+result. Most importantly, a controlled provider that held the second task was
+stopped after the first task completed; the container exited 137 with
+`OOMKilled=false`, diagnostics existed, and `results.json` was absent. Missing
+credentials and an empty list both wrote valid files, so neither is sufficient
+to explain the submission alone. Platform logs are unavailable, so the exact
+external trigger remains unresolved even though the vulnerable code path is
+confirmed.
+
+The repair adds early fallback initialization, atomic per-task checkpoints,
+task and top-level failure boundaries, strict production input validation, and
+deadline-aware provider calls. Focused tests passed 49/49 and the final full
+regression passed 189/189; final Docker matrix evidence is recorded in
+`reports/OUTPUT_SAFE_FAILURE_MATRIX.md`.
+
 ## Semantic NER source-span offline validation — 2026-07-11
 
 The post-N0 selected component is an opt-in exact source-span NER tool, not a

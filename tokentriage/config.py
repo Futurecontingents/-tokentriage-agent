@@ -200,12 +200,20 @@ class Settings:
         default_factory=lambda: min(2, max(1, env_int("MAX_REMOTE_ATTEMPTS", 2)))
     )
     remote_connect_timeout_s: float = field(
-        default_factory=lambda: env_float("REMOTE_CONNECT_TIMEOUT_S", 10.0)
+        default_factory=lambda: max(0.1, env_float("REMOTE_CONNECT_TIMEOUT_S", 5.0))
     )
     remote_read_timeout_s: float = field(
-        default_factory=lambda: env_float("REMOTE_READ_TIMEOUT_S", 60.0)
+        default_factory=lambda: max(0.1, env_float("REMOTE_READ_TIMEOUT_S", 45.0))
     )
-    task_deadline_s: float = field(default_factory=lambda: env_float("TASK_DEADLINE_S", 90.0))
+    task_deadline_s: float = field(
+        default_factory=lambda: max(1.0, env_float("TASK_DEADLINE_S", 110.0))
+    )
+    global_deadline_s: float = field(
+        default_factory=lambda: max(60.0, env_float("GLOBAL_DEADLINE_S", 570.0))
+    )
+    finalization_reserve_s: float = field(
+        default_factory=lambda: max(30.0, env_float("FINALIZATION_RESERVE_S", 30.0))
+    )
     enable_category_prompts: bool = field(
         default_factory=lambda: env_bool("ENABLE_CATEGORY_PROMPTS", False)
     )

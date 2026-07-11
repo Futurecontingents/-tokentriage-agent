@@ -156,6 +156,25 @@ Public output JSON contains only `task_id` and `answer` unless debug/report outp
 
 Debug metadata is opt-in with `--debug` or `INCLUDE_DEBUG_METADATA=true`. Eval diagnostics are written to separate requested files such as metrics JSON, decision JSONL, failure reports, and calibration reports.
 
+### Output resilience
+
+The production runner writes an ordered fallback `results.json` immediately
+after validating the official input list, before router construction or network
+access. It then atomically checkpoints the complete list after every task. A
+provider error, parser/verifier/local-tool exception, global deadline, forced
+termination, or OOM after initialization therefore leaves the latest valid JSON
+checkpoint instead of waiting for a single end-of-batch write.
+
+Production input must be a top-level JSON list whose rows have unique, non-empty
+`task_id` values and prompts. Invalid JSON, wrapper objects, missing IDs, and
+duplicate IDs exit with code 2 and do not create corrupted output. Output
+filesystem failures exit with code 3; unexpected top-level runtime failures exit
+with code 1 while preserving the last completed atomic checkpoint.
+
+Default runtime bounds are 5 seconds to connect, 45 seconds for provider reads,
+110 seconds per task, and 570 seconds globally with a 30-second finalization
+reserve. Override them only with evaluator limits in mind.
+
 ## Fireworks Setup
 
 Create a local `.env` if needed, but do not commit it.

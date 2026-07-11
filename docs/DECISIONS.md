@@ -1,5 +1,32 @@
 # Architecture Decision Record
 
+## ADR-020 — Make the public output a durable runtime checkpoint
+
+**Status:** accepted
+**Date:** 2026-07-11
+
+Submission 333 returned `OUTPUT_MISSING` even though its image passed a local
+happy path. The submitted runner wrote `/output/results.json` only after every
+task completed. A reproduced slow-provider termination after one completed task
+left diagnostics but no public file; malformed JSON and a diagnostics/output
+permission failure also reproduced uncaught pre-write exits.
+
+The production runner now validates the official top-level task list and unique
+non-empty IDs, initializes ordered contract-shaped fallback rows, and durably
+writes them before router construction or network access. It atomically replaces
+the public file after every task and once at finalization. Task exceptions keep
+their existing fallback row and do not block later tasks. A monotonic 570-second
+global budget reserves the final 30 seconds; remote calls use explicit 5-second
+connect and 45-second read bounds and do not start without the full call budget.
+Malformed input exits 2 without corrupted JSON; output failures exit 3 and name
+the real filesystem error; unexpected top-level failures exit 1 while the last
+completed atomic checkpoint remains intact.
+
+The production image uses an explicit Python module entrypoint and contains only
+runtime package files plus its dependency manifest. Semantic NER remains enabled
+for this intended candidate because it is standard-library-only, performs no
+startup model initialization, and is enclosed by the task failure boundary.
+
 ## ADR-019 — Keep exact source-span semantic NER opt-in pending paired evidence
 
 **Status:** accepted — do not promote yet

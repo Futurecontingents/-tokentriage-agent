@@ -42,6 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-034 | blocked | P0 | Codex | V4 maximum-accuracy architecture search | Benchmark integrity audit and direct local/Kimi measurements are recorded. The near-perfect generated-suite result falls to 47/80 on hard stress, and the single-model allowlist does not support evidence-backed independent adjudication. A broader independent allowlist or a stronger manually authored holdout is required before a V4 production architecture is selected. |
 | TASK-035 | done | P0 | Codex | Validate N0 prompt-only Kimi specialists | Authorized frozen 44-task Kimi A/B completed: generic and N0 each scored 36/44 strict-correct, for net zero and `N0_GATE_FAILED`. Default remains disabled; do not start Phase 2. See `reports/N0_SPECIALIST_AB_EVALUATION.md`. |
 | TASK-036 | done | P0 | Codex | Add source-grounded semantic NER verifier | Disabled-by-default exact-span component, 24/16 manual development/validation fixtures, zero observed semantic false accepts, and owner-run sealed-final procedure are complete. No new credentialed A/B or sealed result exists; do not promote. |
+| TASK-037 | done | P0 | Codex | Repair `OUTPUT_MISSING` runtime and harden release image | Initial ordered fallback output is written before router/network work; writes are atomic and checkpointed per task; task failures and deadlines preserve valid public output; malformed input and output permission failures are explicit; 19-case evaluator-like Docker matrix, reports, and local-only `linux/amd64` release preparation pass. |
 
 ## Backlog notes
 

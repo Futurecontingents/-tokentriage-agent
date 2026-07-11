@@ -13,7 +13,7 @@ from tokentriage.eval.reports import (
     build_failure_report,
     write_json_report,
 )
-from tokentriage.io_contract import load_tasks
+from tokentriage.io_contract import IOContractError, load_tasks
 from tokentriage.route_policy import load_route_policy_file
 from tokentriage.router import TokenEfficientRouter
 
@@ -69,12 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.route_policy is not None:
         settings.route_policy = load_route_policy_file(args.route_policy, settings.route_policy)
 
-    tasks = load_tasks(args.input)
-    duplicate_ids = sorted(
-        {task.id for task in tasks if sum(item.id == task.id for item in tasks) > 1}
-    )
-    if duplicate_ids:
-        print(f"Eval input error: duplicate task IDs: {', '.join(duplicate_ids)}", file=sys.stderr)
+    try:
+        tasks = load_tasks(args.input)
+    except IOContractError as exc:
+        print(f"Eval input error: {exc}", file=sys.stderr)
         return 2
     remote_requested = args.allow_remote or args.mode == "remote_all"
     if remote_requested and not settings.remote_enabled:

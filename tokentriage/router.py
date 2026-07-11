@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 import time
 from time import perf_counter
 
@@ -10,7 +11,7 @@ from tokentriage.diagnostics import write_diagnostic
 from tokentriage.features import classify_task
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.local_solvers.deterministic import solve_safe_deterministic
-from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
+from tokentriage.models.local_llm import LocalLLMSolver
 from tokentriage.prompts.specialists import (
     N0_SPECIALIST_PROMPT_VERSION,
     apply_specialist_contract,
@@ -36,7 +37,7 @@ class TokenEfficientRouter:
         settings: Settings,
         cache: ExactAnswerCache | None = None,
         usage: TokenUsageTracker | None = None,
-        local_llm: LocalGGUFSolver | LocalLLMSolver | None = None,
+        local_llm: LocalLLMSolver | None = None,
         remote_provider: FireworksProvider | None = None,
         gemma_judge: object
         | None = None,  # Kept only for constructor compatibility with old experiments.
@@ -48,6 +49,13 @@ class TokenEfficientRouter:
             provider="disabled" if settings.accuracy_mode else settings.local_model_provider
         )
         self.remote_provider = remote_provider or FireworksProvider(settings)
+        self.deadline: float | None = None
+
+    def set_deadline(self, deadline: float | None) -> None:
+        self.deadline = deadline
+        setter = getattr(self.remote_provider, "set_deadline", None)
+        if callable(setter):
+            setter(deadline)
 
     def solve_task(self, task: Task, mode: RunMode | None = None) -> Result:
         started = perf_counter()
@@ -57,7 +65,7 @@ class TokenEfficientRouter:
         semantic_bypass = self._semantic_exact_bypass(task, active_mode, semantic)
         if semantic_bypass is not None:
             semantic_bypass.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
-            write_diagnostic(self.settings.diagnostics_path, task, semantic_bypass)
+            self._write_diagnostic(task, semantic_bypass)
             return semantic_bypass
         if self.settings.accuracy_mode:
             result = self._solve_accuracy(task, active_mode, semantic)
@@ -70,7 +78,7 @@ class TokenEfficientRouter:
         if semantic is not None:
             result.metadata.setdefault("semantic_ner", semantic.diagnostic_metadata())
         result.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
-        write_diagnostic(self.settings.diagnostics_path, task, result)
+        self._write_diagnostic(task, result)
         return result
 
     def _solve_accuracy(
@@ -146,6 +154,23 @@ class TokenEfficientRouter:
         attempts: list[dict[str, object]] = []
         retry_task = task
         for attempt in range(1, self.settings.max_remote_attempts + 1):
+            remaining = self._remaining_time()
+            required_call_budget = (
+                self.settings.remote_connect_timeout_s + self.settings.remote_read_timeout_s
+            )
+            if remaining is not None and remaining < required_call_budget:
+                attempts.append(
+                    {
+                        "attempt": attempt,
+                        "error_category": "deadline",
+                        "error": "insufficient time for bounded remote call",
+                        "remaining_s": round(max(0.0, remaining), 3),
+                        "required_call_budget_s": round(required_call_budget, 3),
+                    }
+                )
+                metadata["remote_attempts"] = attempts
+                metadata["fallback_reason"] = "deadline_before_remote_call"
+                return self._empty_result(task, metadata, "deadline_before_remote_call")
             try:
                 remote = self.remote_provider.solve(retry_task)
                 self.usage.record_remote_call(task.prompt, remote.answer)
@@ -244,7 +269,15 @@ class TokenEfficientRouter:
                         task, self.settings.fireworks_secondary_model
                     )
                 if exc.retry_after_s:
-                    time.sleep(min(60.0, exc.retry_after_s))
+                    remaining = self._remaining_time()
+                    sleep_budget = min(60.0, exc.retry_after_s)
+                    if remaining is not None:
+                        sleep_budget = min(
+                            sleep_budget,
+                            max(0.0, remaining - required_call_budget),
+                        )
+                    if sleep_budget > 0:
+                        time.sleep(sleep_budget)
             except Exception as exc:  # noqa: BLE001 - a provider must never break a task batch
                 attempts.append(
                     {
@@ -409,6 +442,19 @@ class TokenEfficientRouter:
             return contract
         specialist = classify_specialist_category(task)
         return apply_specialist_contract(specialist, contract) if specialist.specialized else contract
+
+    def _remaining_time(self) -> float | None:
+        return None if self.deadline is None else self.deadline - perf_counter()
+
+    def _write_diagnostic(self, task: Task, result: Result) -> None:
+        try:
+            write_diagnostic(self.settings.diagnostics_path, task, result)
+        except OSError as exc:
+            print(
+                f"Diagnostics write failed for task {task.id!r} ({type(exc).__name__})",
+                file=sys.stderr,
+                flush=True,
+            )
 
 
 def _repair_task(

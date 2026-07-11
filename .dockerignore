@@ -8,6 +8,17 @@ __pycache__
 *.pyc
 output
 tests
+benchmarks
+configs
+docs
+examples
+reports
+scripts
+PLANS.md
+README.md
+AGENTS.md
+CHANGELOG.md
+.env.example
 .codex
 /models
 benchmarks/tmp/

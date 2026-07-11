@@ -11,7 +11,7 @@ complete.
 
 The production validation reproduction completed 112/112 remote calls and
 scored 110/112 after the adaptive task allowance was raised to cover measured
-Kimi tail latency. Gemma is `GEMMA_RUNTIME_BLOCKED`. Source tests and Docker
-certification are green; only the immutable Git-archive image and final local
-handoff record remain. No Git push, Docker push, website change, or competition
-submission has occurred.
+Kimi tail latency. Gemma is `GEMMA_RUNTIME_BLOCKED`. Source tests, Docker
+certification, the immutable Git-archive image, and the local handoff are
+complete. No Git push, Docker push, website change, or competition submission
+has occurred.

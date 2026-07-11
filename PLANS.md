@@ -60,6 +60,15 @@ eligibility, or public output behavior.
 5. Commit, tag, build from Git archive, publish only after every gate passes,
    re-pull and smoke the immutable registry image, then write the handoff.
 
+### Completion evidence
+
+The scheduler repair commit `43443be489b7894668e6166dba3c163ba16d588f` was
+certified on its exact local linux/amd64 image. The frozen 25-case matrix,
+full 277-test suite, changed-path Ruff, diff check, image-boundary inspection,
+and preserved 77-task runtime artifacts passed. The result is
+`certified_with_documented_accuracy_drift`: the preserved strict grade is
+75/77, not 100%. Publication is intentionally pending an explicit owner action.
+
 ## EP-20260711-local-architecture-lab
 
 ### Goal

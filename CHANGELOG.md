@@ -5,6 +5,10 @@
 - Fixed M9 batch deadline scheduling so primary remote coverage is reserved
   ahead of optional repair work while preserving atomic output checkpoints and
   the finalization reserve.
+- Completed the frozen 25-case M9 clean-image certification matrix, including
+  six runtime allowlist configurations and explicit outside-allowlist rejection.
+  The candidate is certified with documented provider-answer drift (75/77
+  strict), without a tag, Git push, Docker push, or external submission.
 
 ## 2026-07-11 — Endpoint-verified multi-model accuracy architecture
 

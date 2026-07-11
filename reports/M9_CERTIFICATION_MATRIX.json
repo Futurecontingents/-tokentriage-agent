@@ -1,0 +1,38 @@
+{
+  "matrix_id": "M9-43443be-25",
+  "frozen_at": "2026-07-11",
+  "commit": "43443be489b7894668e6166dba3c163ba16d588f",
+  "image": "futurecontingents/tokentriage-agent:m9-multi-model-accuracy-43443be-single-amd64",
+  "freeze_basis": [
+    "EP-20260711-m9-final-release-recovery step 4",
+    "reports/M9_OUTPUT_SAFE_FAILURE_MATRIX.md incomplete-case list",
+    "scripts/run_output_safe_docker_matrix.py existing clean-image safety cases"
+  ],
+  "cases": [
+    {"case_id": "M9-01", "case_name": "no_network", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-02", "case_name": "missing_credentials", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-03", "case_name": "invalid_credentials", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-04", "case_name": "missing_base_url", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-05", "case_name": "unreachable_endpoint", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-06", "case_name": "forced_task", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-07", "case_name": "forced_parser_error", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-08", "case_name": "forced_timeout", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-09", "case_name": "empty_input", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-10", "case_name": "malformed_json", "runner": "output_safe", "expected_exit": 2},
+    {"case_id": "M9-11", "case_name": "top_level_object", "runner": "output_safe", "expected_exit": 2},
+    {"case_id": "M9-12", "case_name": "missing_task_id", "runner": "output_safe", "expected_exit": 2},
+    {"case_id": "M9-13", "case_name": "duplicate_task_id", "runner": "output_safe", "expected_exit": 2},
+    {"case_id": "M9-14", "case_name": "invalid_task_structure", "runner": "output_safe", "expected_exit": 2},
+    {"case_id": "M9-15", "case_name": "missing_output_parent", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-16", "case_name": "read_only_output", "runner": "output_safe", "expected_exit": 3},
+    {"case_id": "M9-17", "case_name": "reduced_memory_48m", "runner": "output_safe", "expected_exit": 0},
+    {"case_id": "M9-18", "case_name": "kill_checkpoint", "runner": "output_safe", "expected_exit": 137},
+    {"case_id": "M9-19", "case_name": "allowlist_kimi_glm", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-20", "case_name": "allowlist_kimi_deepseek", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-21", "case_name": "allowlist_glm_only", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-22", "case_name": "allowlist_deepseek_only", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-23", "case_name": "allowlist_empty", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-24", "case_name": "allowlist_missing", "runner": "allowlist", "expected_exit": 0},
+    {"case_id": "M9-25", "case_name": "explicit_model_outside_allowlist", "runner": "allowlist", "expected_exit": 0}
+  ]
+}

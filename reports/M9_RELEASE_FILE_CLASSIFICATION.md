@@ -36,6 +36,10 @@ source commit.
   `docs/DECISIONS.md`, `docs/EVAL_REPORT.md`, `docs/RUNBOOK.md`, and
   `docs/TASKS.md`
 - This report and all `reports/M9_*.md` reports created for release review.
+- `reports/M9_CERTIFICATION_MATRIX.json` is the frozen machine-readable
+  25-case specification. `scripts/run_m9_allowlist_matrix.py` is the
+  credential-free harness for its seven allowlist/rejection cases; both are
+  release-evidence tooling and are excluded from the runtime image.
 
 ## Research-only or generated; remain untracked
 
@@ -53,3 +57,5 @@ benchmark expected answers are eligible for staging.
 On 2026-07-11, all classified research-only files were preserved outside this
 repository under `/tmp/tokentriage-m9-research-archive-20260711211216` before
 the clean Git-archive build. The archive is not part of the release candidate.
+The executed matrix's raw case inputs, public outputs, and diagnostics remain
+outside Git under `/tmp/m9-43443be-certification-20260711214105`.

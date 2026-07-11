@@ -1,29 +1,53 @@
 # M9 Output-Safe Failure Matrix
 
-Release gate: **failed/incomplete**.
+Release gate: **passed**. The frozen machine-readable definition is
+`reports/M9_CERTIFICATION_MATRIX.json`; raw non-versioned case artifacts are in
+`/tmp/m9-43443be-certification-20260711214105/m9_certification_matrix_25.json`.
+They contain no real credentials.
 
-Retained evidence in `output/docker_failure_matrix_multi_model_final.json`
-contains 19 cases. Thirteen valid-input cases retained valid exact-schema
-`results.json`; malformed-input and read-only-output cases have expected
-nonzero exits. The retained matrix does not cover the required 25-case M9
-matrix, including all runtime-allowlist combinations and model-outside-allowlist
-rejection in the clean candidate image.
+Candidate: `43443be489b7894668e6166dba3c163ba16d588f` / local image
+`futurecontingents/tokentriage-agent:m9-multi-model-accuracy-43443be-single-amd64`
+(`sha256:7abd3d5a29ca1b5de6563c4c1601789476e5df6dc19817e012f81d87a52945ca`,
+linux/amd64). Every case ran with the final public contract: a JSON list whose
+emitted rows contain exactly `task_id` and `answer`.
 
-The historical image tag was not reliably inspectable from the local Docker
-daemon during this audit. Therefore the matrix could not be rerun against a
-clean Git-archive M9 build, and forced-kill durability cannot be certified for
-this release candidate.
+| ID | Case | Exit | Public result | Checkpoint/order | Pass |
+|---|---|---:|---|---|---|
+| 01 | no network | 0 | 2 valid rows | valid and ordered | yes |
+| 02 | missing credentials | 0 | 2 valid rows | valid and ordered | yes |
+| 03 | invalid credentials | 0 | 2 valid rows | valid and ordered | yes |
+| 04 | missing base URL | 0 | 2 valid rows | valid and ordered | yes |
+| 05 | unreachable endpoint | 0 | 2 valid rows | valid and ordered | yes |
+| 06 | forced task exception | 0 | 2 valid rows | valid and ordered | yes |
+| 07 | forced parser failure | 0 | 2 valid rows | valid and ordered | yes |
+| 08 | forced provider timeout | 0 | 2 valid rows | valid and ordered | yes |
+| 09 | empty input | 0 | valid empty list | valid | yes |
+| 10 | malformed JSON | 2 | no result expected | input rejected | yes |
+| 11 | top-level object | 2 | no result expected | input rejected | yes |
+| 12 | missing task ID | 2 | no result expected | input rejected | yes |
+| 13 | duplicate task ID | 2 | no result expected | input rejected | yes |
+| 14 | invalid task structure | 2 | no result expected | input rejected | yes |
+| 15 | missing output parent | 0 | 2 valid rows | valid and ordered | yes |
+| 16 | read-only output | 3 | no result expected | explicit output error | yes |
+| 17 | 48 MiB memory limit | 0 | 2 valid rows | valid and ordered | yes |
+| 18 | forced kill | 137 | 2 valid rows | latest atomic checkpoint valid and ordered | yes |
+| 19 | Kimi + GLM allowlist | 0 | 1 valid row | Kimi request only | yes |
+| 20 | Kimi + DeepSeek allowlist | 0 | 1 valid row | Kimi request only | yes |
+| 21 | GLM-only allowlist | 0 | 1 valid row | GLM request only | yes |
+| 22 | DeepSeek-only allowlist | 0 | 1 valid row | DeepSeek request only | yes |
+| 23 | empty allowlist | 0 | 1 valid fallback row | no remote request | yes |
+| 24 | missing allowlist | 0 | 1 valid fallback row | no remote request | yes |
+| 25 | explicit model outside allowlist | 0 | 1 valid fallback row | no remote request | yes |
 
-## 2026-07-11 clean-image recheck
+Result: **25 passed, 0 failed**. Cases 01–18 used the existing
+`run_output_safe_docker_matrix.py` failure injections. Cases 19–25 used a local
+mock endpoint with a synthetic key; it recorded selected model IDs but never
+contacted Fireworks. Short matrix cases were not memory-sampled individually;
+their 4 GB / 2 CPU limits and OOM state were recorded. The preserved full
+77-task runs supply the measured 39.98 MiB and 55.33 MiB sampled peaks.
 
-The clean Git-archive image
-`futurecontingents/tokentriage-agent:m9-multi-model-accuracy-188e2f0-single-amd64`
-was built successfully and wrote a valid ordered public `results.json` for both
-full-M9 and Kimi-only constrained 77-task runs. This does not complete the
-required 25-case matrix: the forced-kill, credentials, endpoint, parser, and
-output-filesystem cases have not been rerun and recorded for this image.
-
-The Kimi-only run is itself a release blocker. It recorded 63 routed tasks;
-the remaining 14 rows were output-safe deadline fallbacks. The file stayed
-valid, but those unresolved rows did not call Kimi, so the required Kimi-only
-degradation contract is not satisfied under the frozen global deadline.
+The forced-kill exit code is not itself a successful program exit. The passing
+property is that the already-written public checkpoint remained parseable,
+ordered, and exact-schema after exit 137. No diagnostics were included in
+public `results.json`; the atomic writer uses temporary replacement and retains
+the latest completed checkpoint.

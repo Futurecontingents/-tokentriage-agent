@@ -1,5 +1,17 @@
 # Architecture Decision Record
 
+## ADR-027 — Certify M9 runtime safety separately from provider-answer drift
+
+**Status:** accepted
+**Date:** 2026-07-11
+
+The exact `43443be` candidate passed its frozen clean-image safety, output,
+allowlist, resource-limit, and scheduler gates. Its preserved external strict
+score is 75/77, with two provider-answer-drift misses. This supports the precise
+classification `certified_with_documented_accuracy_drift`; it does not support a
+100% accuracy claim or an inference that the provider is stable. Tagging,
+Git/Docker push, and external submission remain separate owner-authorized acts.
+
 ## ADR-026 — Reserve primary coverage before optional M9 repair
 
 **Status:** accepted

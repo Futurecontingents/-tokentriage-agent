@@ -2,6 +2,26 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## M9 final certification — 2026-07-11
+
+The exact linux/amd64 image built from scheduler-fix commit
+`43443be489b7894668e6166dba3c163ba16d588f` passed the frozen 25-case
+clean-image matrix: 25 passed, 0 failed. This covers output-safe startup and
+per-task checkpoints, malformed and filesystem failures, forced termination,
+48 MiB initialization, provider/configuration failures, six allowlist
+combinations, and explicit outside-allowlist rejection. The full local suite
+passed 277 tests; changed-path Ruff and `git diff --check` passed.
+
+The retained Kimi-only 77-task constrained run had 77 public rows, 51 Kimi
+calls, zero deadline fallbacks, 5,774 provider tokens, a 55.33 MiB sampled
+peak, and strict external score 75/77. The retained full-M9 run likewise had
+77 rows and zero deadline fallbacks (about 41 s, 39.98 MiB sampled peak), with
+strict score 75/77. These are distinct runtime-coverage and provider-drift
+observations, not a claim of 100% answer accuracy. Full per-case evidence is in
+`reports/M9_CERTIFICATION_MATRIX.json`,
+`reports/M9_OUTPUT_SAFE_FAILURE_MATRIX.md`, and the local raw artifact noted
+there; no raw outputs are tracked.
+
 ## M9 deadline scheduler pre-certification — 2026-07-11
 
 The pre-certification linux/amd64 image ran the frozen runtime-only 77-task

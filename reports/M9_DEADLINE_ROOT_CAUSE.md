@@ -46,3 +46,8 @@ The linux/amd64 4 GB / 2 CPU pre-cert Kimi-only run completed all 77 rows with
 51 Kimi calls, 26 exact local routes, zero deadline fallbacks, valid public
 schema, 5,774 provider tokens, and a sampled 55.33 MiB peak. External frozen
 grading was 75/77; the two misses were provider-answer drift, not scheduling.
+
+The release continuation independently reran the deterministic 19-, 64-, 77-,
+100-task, mixed-latency, and 10-second-outlier simulations through the full
+277-test suite. All passed; the 25-case clean-image matrix also recorded zero
+runtime deadline fallback failures in its credential-free safety cases.

@@ -7,6 +7,8 @@
 - public output: exactly `task_id` and `answer`
 - remote boundary: unchanged centralized Fireworks provider
 - local model in image: none
+- baked runtime profile: `RUN_MODE=router`, `ACCURACY_MODE=true`, one remote
+  attempt, C0 strict-final/no-reasoning/contract-native fallback
 
 ## Owner constraints
 

@@ -250,11 +250,11 @@ def test_production_dockerfile_is_runtime_only_and_has_explicit_entrypoint():
     assert "tokentriage/benchmark_validators.py" not in dockerfile
 
 
-def test_production_dockerfile_bakes_c0_without_submission_feature_flags():
+def test_production_dockerfile_bakes_safe_token_router_without_submission_feature_flags():
     dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
     expected = {
-        "RUN_MODE=remote_all",
-        "ACCURACY_MODE=false",
+        "RUN_MODE=router",
+        "ACCURACY_MODE=true",
         "MAX_REMOTE_ATTEMPTS=1",
         "ENABLE_CATEGORY_PROMPTS=false",
         "ENABLE_SEMANTIC_NER=false",

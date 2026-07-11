@@ -15,6 +15,8 @@ strict input and early output checkpoint
 
 Measured corrected-77 result: 69/77, 73 calls, 7,859 provider tokens, 61.13
 seconds, four local accepts, zero local false accepts. No local model is bundled.
+The Docker profile bakes `RUN_MODE=router` and `ACCURACY_MODE=true`; no custom
+submission flag is required.
 
 ## LOCAL_AGGRESSIVE_TOKEN
 

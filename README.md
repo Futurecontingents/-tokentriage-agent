@@ -46,6 +46,9 @@ formalizers, extractors, and direct answerers. Granite 4.0 1B was the strongest
 typed component but did not meet the semantic acceptance gate, so no GGUF is
 bundled in the candidate image.
 
+The local safe-token image bakes `RUN_MODE=router` and `ACCURACY_MODE=true`;
+the official runner still supplies only its normal Fireworks environment.
+
 ## N0 specialist-prompt candidate
 
 `ENABLE_CATEGORY_PROMPTS=true` enables the first staged N8 experiment. It

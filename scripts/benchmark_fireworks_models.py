@@ -370,11 +370,14 @@ def run_real_benchmark(
 ) -> tuple[dict[str, Any], bool]:
     records = list(existing_records or [])
     usage = usage_from_records(records)
-    completed_task_ids = {str(record.get("task_id", "")) for record in records}
+    completed_calls = {
+        (str(record.get("model", "")), str(record.get("task_id", ""))) for record in records
+    }
     budget_stopped = False
     for model in models:
         for raw in tasks:
-            if str(raw.get("task_id", "")) in completed_task_ids:
+            call_key = (model, str(raw.get("task_id", "")))
+            if call_key in completed_calls:
                 continue
             category = task_category(raw)
             canonical_type = normalize_type(category)
@@ -466,7 +469,7 @@ def run_real_benchmark(
             except Exception as exc:  # noqa: BLE001 - one benchmark call should not kill the whole budget run
                 record.update(failure_record(type(exc).__name__, type(exc).__name__))
             records.append(record)
-            completed_task_ids.add(task.id)
+            completed_calls.add(call_key)
             usage.remote_calls += 1
             usage.estimated_tokens += estimated
             if on_record is not None:
@@ -543,7 +546,12 @@ def load_resume_records(
         raise ValueError("cannot resume: existing records are invalid")
     task_ids = [str(raw.get("task_id", "")) for raw in tasks]
     record_ids = [str(record.get("task_id", "")) for record in records]
-    if len(record_ids) != len(set(record_ids)) or any(task_id not in task_ids for task_id in record_ids):
+    record_keys = [
+        (str(record.get("model", "")), str(record.get("task_id", ""))) for record in records
+    ]
+    if len(record_keys) != len(set(record_keys)) or any(
+        task_id not in task_ids for task_id in record_ids
+    ):
         raise ValueError("cannot resume: existing task IDs do not match the frozen benchmark")
     return records
 

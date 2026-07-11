@@ -156,8 +156,11 @@ class TokenEfficientRouter:
         preserved_remote: tuple[CandidateAnswer, VerificationResult] | None = None
         for attempt in range(1, self.settings.max_remote_attempts + 1):
             remaining = self._remaining_time()
-            required_call_budget = (
-                self.settings.remote_connect_timeout_s + self.settings.remote_read_timeout_s
+            required_call_budget = float(
+                task.metadata.get(
+                    "_deadline_primary_budget_s",
+                    self.settings.remote_connect_timeout_s + self.settings.remote_read_timeout_s,
+                )
             )
             if remaining is not None and remaining < required_call_budget:
                 attempts.append(
@@ -240,11 +243,17 @@ class TokenEfficientRouter:
                     self.settings.enable_alternate_model_repair
                     and contract.kind == "constrained_prose"
                     and bool(self.settings.fireworks_secondary_model)
+                    and (
+                        getattr(self.remote_provider, "production_allowed_models", None) is None
+                        or self.settings.fireworks_secondary_model
+                        in self.remote_provider.production_allowed_models
+                    )
                     and self.settings.fireworks_secondary_model
                     != str(remote.metadata.get("model", ""))
                 )
                 can_attempt_objective_repair = (
                     attempt < self.settings.max_remote_attempts
+                    and bool(task.metadata.get("_deadline_optional_allowed", True))
                     and (
                         self.settings.enable_format_repair
                         or can_use_alternate_summary_repair
@@ -303,8 +312,12 @@ class TokenEfficientRouter:
                 can_failover_model = exc.model_specific and bool(
                     self.settings.fireworks_secondary_model
                 )
-                if attempt >= self.settings.max_remote_attempts or (
+                if (
+                    attempt >= self.settings.max_remote_attempts
+                    or not bool(task.metadata.get("_deadline_optional_allowed", True))
+                    or (
                     not exc.retryable and not can_failover_model
+                    )
                 ):
                     break
                 if can_failover_model:

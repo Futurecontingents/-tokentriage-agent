@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed M9 batch deadline scheduling so primary remote coverage is reserved
+  ahead of optional repair work while preserving atomic output checkpoints and
+  the finalization reserve.
+
 ## 2026-07-11 — Endpoint-verified multi-model accuracy architecture
 
 - Added authenticated endpoint catalog auditing and a versioned Fireworks model

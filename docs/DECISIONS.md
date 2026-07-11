@@ -1,5 +1,17 @@
 # Architecture Decision Record
 
+## ADR-026 — Reserve primary coverage before optional M9 repair
+
+**Status:** accepted
+**Date:** 2026-07-11
+
+The M9 scheduler preserves its 30-second atomic-output finalization reserve,
+but no longer allocates the full 50-second provider timeout to every remaining
+task. It starts from a bounded measured primary-call estimate, reserves a small
+minimum opportunity for future primaries, and disables optional repair first.
+This changes scheduling only; model assignments, prompt templates, solvers,
+parsing, repair eligibility, and public schema remain frozen.
+
 ## ADR-025 — Use an allowlist-intersected model registry and narrow heterogeneous roles
 
 **Status:** accepted for local maximum-accuracy candidate

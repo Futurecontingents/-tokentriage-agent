@@ -616,6 +616,14 @@ docker run --rm \
 
 ## Troubleshooting
 
+### M9 deadline diagnostics
+
+Set `DIAGNOSTICS_PATH=/output/diagnostics.jsonl` during a controlled run to
+record selected models, remote usage, and any preserved fallback. Do not mount
+validators or expected answers into the production container. The scheduler
+retains a 30-second finalization reserve and sheds optional repair before it
+stops primary calls.
+
 ### Output file is missing
 
 Check that the output directory exists and is writable:

@@ -21,6 +21,10 @@ No path was reset, cleaned, restored, or discarded.
   `tests/test_specialist_prompts.py`
 - New: `tests/test_code_execution.py`, `tests/test_emergency_exact_tools.py`,
   `tests/test_explicit_json_fields.py`, `tests/test_model_registry.py`
+- `scripts/benchmark_fireworks_models.py` and
+  `benchmarks/emergency_accuracy/*.json`: test-only replay fixtures and the
+  harness asserted by the tracked suite. They are excluded by `.dockerignore`
+  and must never enter the runtime image.
 
 `tokentriage/benchmark_validators.py` is evaluator-only support and must not be
 copied into the image, even though its modified test coverage may remain in a
@@ -35,10 +39,8 @@ source commit.
 
 ## Research-only or generated; remain untracked
 
-- `benchmarks/emergency_accuracy/*.json`: labeled development/validation
-  fixtures; do not include in the image.
-- `scripts/audit_fireworks_endpoint.py`, `scripts/benchmark_fireworks_models.py`,
-  and `scripts/generate_fresh_hidden_like_suite.py`: research harnesses.
+- `scripts/audit_fireworks_endpoint.py` and
+  `scripts/generate_fresh_hidden_like_suite.py`: research harnesses.
 - `reports/COMPETITOR_*`, `reports/EMERGENCY_*`, `reports/FIREWORKS_*`,
   `reports/FRESH_HIDDEN_LIKE_VALIDATION.md`, `reports/GEMMA_*`, and
   `reports/MULTI_MODEL_*`: experiment ledgers and historical evidence.

@@ -39,6 +39,27 @@ git diff --check
 docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
 ```
 
+## EP-20260711-m9-final-release-recovery
+
+### Goal
+Correct only the M9 deadline scheduling defect that starved Kimi-only primary
+calls, then complete clean-image certification, publication, and handoff
+without changing frozen routing, prompts, model roles, solvers, parsing, repair
+eligibility, or public output behavior.
+
+### Steps
+1. Trace the global/task/provider deadline gates and document the exact
+   Kimi-only starvation condition.
+2. Add a bounded adaptive primary-call scheduler that preserves the
+   finalization reserve, consumes optional repair capacity first, and lets the
+   remaining tasks retain primary-call capacity under measured latency.
+3. Add deterministic 19/64/77/100-task scheduler simulations and regression
+   coverage for deadline fallback, output safety, and allowlist isolation.
+4. Run full tests, clean-image Kimi-only/full/partial gates, the 25-case
+   matrix, resource and forced-kill checks, and the clean-image security audit.
+5. Commit, tag, build from Git archive, publish only after every gate passes,
+   re-pull and smoke the immutable registry image, then write the handoff.
+
 ## EP-20260711-local-architecture-lab
 
 ### Goal

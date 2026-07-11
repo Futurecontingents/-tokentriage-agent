@@ -564,3 +564,12 @@ Risk-aware metrics now include:
 - `risk_breakdown` in aggregate metrics;
 - `high_risk_success` in aggregate metrics;
 - `per_risk_accuracy` and `high_risk_task_success` in calibration reports.
+
+## M9 deadline coverage scheduling
+
+The output-safe runtime reserves final serialization time first, then schedules
+one adaptive primary remote opportunity for each remaining task before allowing
+optional repair. The primary estimate starts from measured C0 latency and uses
+bounded observed p75/rolling-p75 updates. This prevents a worst-case provider
+timeout from being reserved independently for every late task while retaining
+the final checkpoint reserve.

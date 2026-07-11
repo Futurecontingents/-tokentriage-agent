@@ -9,7 +9,7 @@ from tokentriage.config import Settings
 from tokentriage.io_contract import IOContractError, initialize_results, write_results
 from tokentriage.main import main
 from tokentriage.router import TokenEfficientRouter
-from tokentriage.runtime import run_tasks
+from tokentriage.runtime import DeadlineScheduler, run_tasks
 from tokentriage.schemas import CandidateAnswer, Result, Task
 
 
@@ -28,6 +28,37 @@ class RecordingRouter:
             raise RuntimeError("forced task failure")
         answer: object = {"ok": True} if task.id == "typed" else f"answer-{task.id}"
         return Result(task.id, answer, "test", 1.0)
+
+
+class MutableClock:
+    def __init__(self) -> None:
+        self.value = 0.0
+
+    def __call__(self) -> float:
+        return self.value
+
+    def advance(self, seconds: float) -> None:
+        self.value += seconds
+
+
+class TimedPrimaryRouter(RecordingRouter):
+    def __init__(self, settings: Settings, clock: MutableClock, latencies: list[float]) -> None:
+        super().__init__(settings)
+        self.clock = clock
+        self.latencies = latencies
+        self.optional_flags: list[bool] = []
+
+    def solve_task(self, task: Task, mode: str | None = None) -> Result:
+        self.calls.append(task.id)
+        self.optional_flags.append(bool(task.metadata["_deadline_optional_allowed"]))
+        self.clock.advance(self.latencies.pop(0))
+        return Result(
+            task.id,
+            f"answer-{task.id}",
+            "remote_fireworks",
+            1.0,
+            metadata={"selected_model": "accounts/fireworks/models/kimi-k2p6"},
+        )
 
 
 def _settings(output: Path) -> Settings:
@@ -162,6 +193,63 @@ def test_finalization_reserve_stops_new_tasks_and_keeps_valid_output(tmp_path):
     assert json.loads(output.read_text(encoding="utf-8")) == [
         {"task_id": "late", "answer": ""}
     ]
+
+
+@pytest.mark.parametrize(
+    ("count", "latencies"),
+    [
+        (19, [0.5] * 19),
+        (64, [1.0] * 64),
+        (77, [0.5 + (index % 6) * 0.5 for index in range(77)]),
+        (77, [10.0] + [1.0] * 76),
+        (100, [1.0] * 100),
+    ],
+)
+def test_adaptive_scheduler_preserves_primary_coverage_under_normal_profiles(
+    tmp_path, count, latencies
+):
+    output = tmp_path / "results.json"
+    clock = MutableClock()
+    router: TimedPrimaryRouter | None = None
+
+    def factory(settings: Settings) -> TimedPrimaryRouter:
+        nonlocal router
+        router = TimedPrimaryRouter(settings, clock, list(latencies))
+        return router
+
+    settings = _settings(output)
+    run_tasks(
+        [Task(f"task-{index}", "Resolve an unknown task") for index in range(count)],
+        settings,
+        router_factory=factory,  # type: ignore[arg-type]
+        clock=clock,
+        started_at=0.0,
+    )
+
+    assert router is not None
+    assert len(router.calls) == count
+    assert all(set(row) == {"task_id", "answer"} for row in json.loads(output.read_text()))
+    assert clock.value < settings.global_deadline_s - settings.finalization_reserve_s
+
+
+def test_optional_work_is_disabled_before_primary_coverage_is_sacrificed():
+    scheduler = DeadlineScheduler(work_deadline=540.0, total_tasks=77)
+
+    assert scheduler.primary_allowed(200.0, 77)
+    assert not scheduler.optional_allowed(200.0, 77)
+
+
+def test_adaptive_estimate_moves_down_and_up_without_one_outlier_starvation():
+    scheduler = DeadlineScheduler(work_deadline=540.0, total_tasks=77)
+
+    scheduler.record_primary_latency(0.5, "kimi")
+    assert scheduler.estimate_primary_s("kimi") == 0.5
+    scheduler.record_primary_latency(10.0, "kimi")
+    assert scheduler.estimate_primary_s("kimi") == 0.5
+    scheduler.record_primary_latency(5.0, "kimi")
+    scheduler.record_primary_latency(5.0, "kimi")
+    scheduler.record_primary_latency(5.0, "kimi")
+    assert scheduler.estimate_primary_s("kimi") == 5.0
 
 
 def test_router_does_not_start_remote_call_without_full_call_budget():

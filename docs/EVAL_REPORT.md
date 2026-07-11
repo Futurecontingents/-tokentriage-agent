@@ -2,6 +2,16 @@
 
 Use this file to record every meaningful router/verifier change.
 
+## M9 deadline scheduler pre-certification — 2026-07-11
+
+The pre-certification linux/amd64 image ran the frozen runtime-only 77-task
+input under 4 GB RAM and 2 CPU. Kimi-only completed 77 ordered public rows with
+51 Kimi calls, 26 exact local routes, zero deadline fallbacks, 5,774 provider
+tokens, and a sampled 55.33 MiB peak; external grading was 75/77. Full M9 also
+completed 77 rows with zero deadline fallbacks in 41 seconds, 5,597 provider
+tokens, and sampled 39.98 MiB peak; external grading was 75/77. These are
+runtime-coverage checks, not hidden-score claims.
+
 ## TASK-043 endpoint model discovery and multi-model assembly — 2026-07-11
 
 Authenticated `GET /models` returned seven IDs. Minimal probes confirmed chat

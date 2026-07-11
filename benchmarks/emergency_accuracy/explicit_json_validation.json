@@ -1,0 +1,10 @@
+[
+  {"task_id":"val-j-01","template":"record-values","prompt":"Return JSON with keys record.id, record.score, and record.ready. id=Z-9, score=0.75, ready=true. Return JSON only.","expected_answer":{"record":{"id":"Z-9","score":0.75,"ready":true}},"expected_supported":true},
+  {"task_id":"val-j-02","template":"config-values","prompt":"Return JSON with keys config.policy, config.retries, and config.enabled. policy=strict, retries=2, enabled=false. Return JSON only.","expected_answer":{"config":{"policy":"strict","retries":2,"enabled":false}},"expected_supported":true},
+  {"task_id":"val-j-03","template":"ordered-include","prompt":"Return JSON with keys name and stages. name=Pipeline, stages should include parse and verify. Return JSON only.","expected_answer":{"name":"Pipeline","stages":["parse","verify"]},"expected_supported":true},
+  {"task_id":"val-j-04","template":"required-mention","prompt":"Return JSON with keys summary.sentences and summary.notes. sentences=1, notes should mention hidden risk. Return JSON only.","expected_answer":{"summary":{"sentences":1,"notes":"hidden risk"}},"expected_supported":true},
+  {"task_id":"val-j-05","template":"omitted-negative","prompt":"Return JSON with keys id and score. score=5. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"val-j-06","template":"approximate-negative","prompt":"Return JSON with keys score. score is about 5. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"val-j-07","template":"path-conflict-negative","prompt":"Return JSON with keys item and item.value. item=x, value=2. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"val-j-08","template":"nonjson-negative","prompt":"Return JSON with keys status. status=ready. Also explain why.","expected_answer":null,"expected_supported":false}
+]

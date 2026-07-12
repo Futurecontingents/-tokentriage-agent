@@ -4,6 +4,17 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added the isolated proof-carrying local super router with prompt-only multi-label
+  classification, rich contract inference, exact local engines, domain verification,
+  calibrated abstention, and router-owned escalation behind explicit feature flags.
+- Added a reproducible 98,309-canonical-fact SQLite knowledge database from seven
+  licensed sources; canonical facts, aliases, entities, predicates, sources, and index
+  rows are counted separately and raw dumps remain untracked.
+- Added a 19,000-task family-disjoint benchmark, independent validators, integrity audit,
+  acceptance calibration, and S0-S10 configuration framework. Generated validation
+  reached 96.36% local coverage at 100% accepted precision and zero provider tokens;
+  this is explicitly not hidden-evaluation evidence.
+
 - Reconstructed the verified gate-optimized `53c4f85` runtime on `main`,
   restored the exact string-answer public contract, and documented the one-call
   MiniMax/Kimi release policy.

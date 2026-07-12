@@ -59,3 +59,26 @@ transfer reliably enough to justify promotion.
   This is an access probe, not a Gemma quality evaluation.
 
 Complete rows, sources, and limitations are in the two append-only registries.
+
+## Local super-router research evidence
+
+The independently generated super-router framework contains 19,000 tasks with 40
+family IDs per domain and disjoint development/validation/sealed family ranges. The
+integrity audit found no duplicate prompts, family overlap, runtime answer fields,
+task-ID leakage, invalid expected answers, ambiguous tasks, or production-code imports
+from validators.
+
+| Candidate | Split | Correct/total | Local coverage | Accepted precision | False accepts | Provider tokens | Evidence |
+|---|---|---:|---:|---:|---:|---:|---|
+| S2 knowledge + exact | development | 11,199/11,416 | 98.10% | 100% | 0 | 0 | synthetic family-disjoint development |
+| S2 knowledge + exact | validation | 3,654/3,792 | 96.36% | 100% | 0 | 0 | synthetic family-disjoint validation |
+
+Validation coverage/precision by domain: factual 77%/100%, math 100%/100%,
+logic 100%/100%, code 100%/100%, NER 100%/100%, sentiment 100%/100%, summary
+100%/100%, formatting 100%/100%, and explicit mixed-choice 100%/100%. The
+classifier reached 100% macro precision, recall, and F1 on validation.
+
+These figures are generator-specific and not directly comparable to the stable fresh96
+seal or competition observation. No Fireworks credential or runtime allowlist was
+injected into the isolated worktree, so remote S3-S10 experiments are not reported as
+executed.

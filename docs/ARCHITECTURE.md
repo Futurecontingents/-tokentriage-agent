@@ -6,6 +6,46 @@ Production is frozen to commit `53c4f850b91378719264cc04c40ee6361cf8a3ea`
 and image `futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`.
 Later A6/A6.1 code is not part of this architecture.
 
+## Isolated super-router research profile
+
+The `codex/local-super-router` branch does not change stable production identity. When
+`SUPER_ROUTER_ENABLED=true`, accuracy mode inserts a new local tier before the legacy
+safe deterministic whitelist:
+
+```text
+prompt normalization
+  -> prompt-only multi-label domain classification
+  -> rich contract inference
+  -> exact local engines and optional exact knowledge lookup
+  -> immutable proof-carrying candidate
+  -> side-effect-free domain verifier
+  -> accept only EXACT/CHECKED/STRUCTURAL with full input consumption
+  -> existing proof whitelist if unresolved
+  -> one allowlisted Fireworks fallback if configured
+  -> existing output-safe normalization and atomic checkpoint
+```
+
+The current promoted research tier includes bounded arithmetic, unique finite ordering,
+bounded Python output interpretation, narrow verified code repairs/templates, exact
+email/URL source spans, conservative sentiment, literal extractive summaries, literal
+JSON, explicit closed choices, and contradiction-aware knowledge retrieval. Engines
+return candidates only; the router still owns acceptance and escalation.
+
+The packaged knowledge database contains 98,309 canonical facts from GeoNames, IANA,
+CLDR, ITIS, NIST, Wikidata, and QUDT. It is opened read-only. Exact/alias retrieval
+requires a unique entity and predicate with one nonconflicting object; fuzzy retrieval is
+disabled.
+
+Feature flags:
+
+- `SUPER_ROUTER_ENABLED` controls the entire research tier;
+- `SUPER_ROUTER_EXACT_ENABLED` controls exact engines;
+- `SUPER_ROUTER_KNOWLEDGE_ENABLED` controls SQLite lookup;
+- `SUPER_ROUTER_KNOWLEDGE_PATH` identifies the normalized database.
+
+Source defaults keep this tier disabled. The research Dockerfile enables exact and
+knowledge tiers while leaving GGUF and optional repair paths disabled.
+
 ## Runtime flow
 
 ```text

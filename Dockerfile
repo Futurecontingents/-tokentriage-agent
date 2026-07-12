@@ -35,7 +35,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ENABLE_CATEGORY_PROMPTS=false \
     ENABLE_SEMANTIC_NER=false \
     ENABLE_LOCAL_GGUF=false \
-    GEMMA_JUDGE_ENABLED=false
+    GEMMA_JUDGE_ENABLED=false \
+    SUPER_ROUTER_ENABLED=true \
+    SUPER_ROUTER_EXACT_ENABLED=true \
+    SUPER_ROUTER_KNOWLEDGE_ENABLED=true \
+    SUPER_ROUTER_KNOWLEDGE_PATH=/app/knowledge/normalized/super_router.sqlite
 
 WORKDIR /app
 
@@ -52,9 +56,17 @@ COPY tokentriage/__init__.py tokentriage/answer_contract.py tokentriage/cache.py
     tokentriage/quantity_solver.py tokentriage/validators.py \
     tokentriage/verifier.py ./tokentriage/
 COPY tokentriage/local_solvers ./tokentriage/local_solvers
+COPY tokentriage/local_engines ./tokentriage/local_engines
+COPY tokentriage/knowledge ./tokentriage/knowledge
+COPY tokentriage/calibration ./tokentriage/calibration
+COPY tokentriage/verification ./tokentriage/verification
 COPY tokentriage/models/__init__.py tokentriage/models/local_llm.py ./tokentriage/models/
 COPY tokentriage/prompts ./tokentriage/prompts
 COPY tokentriage/providers ./tokentriage/providers
+COPY knowledge/normalized/super_router.sqlite ./knowledge/normalized/super_router.sqlite
+COPY knowledge/manifests/sources.json knowledge/manifests/build_report.json ./knowledge/manifests/
+COPY knowledge/LICENSES.md knowledge/ATTRIBUTION.md ./knowledge/
+COPY knowledge/licenses ./knowledge/licenses
 RUN mkdir -p /input /output
 
 ENTRYPOINT ["python", "-m", "tokentriage.main"]

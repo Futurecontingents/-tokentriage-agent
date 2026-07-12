@@ -22,6 +22,21 @@ Post-release A6 and A6.1 candidates improved local evaluations, but A6.1 did
 not pass the competition evaluation gate. They are research-only and did not
 supersede the stable image.
 
+## Local super-router research branch
+
+`codex/local-super-router` is an isolated, non-production research architecture.
+It adds a prompt-only multi-label classifier, proof-carrying candidate interface,
+domain verifiers, exact local engines, and a 98,309-fact provenance-tracked SQLite
+knowledge database built from seven licensed sources. The database, aliases, entities,
+predicates, sources, and index rows are counted separately.
+
+On the 3,792-task family-disjoint synthetic validation split, the exact local tier
+accepted 3,654 tasks (96.36% coverage) at 100% accepted precision and zero provider
+tokens. This is generated-suite evidence, not competition accuracy. Remote S3-S10
+tournament candidates cannot be measured without an injected credential and runtime
+`ALLOWED_MODELS`; the branch must not replace the stable image unless the full sealed,
+remote, Docker, licensing, and security gates pass.
+
 ## Stable architecture
 
 The stable system reconstructs the image at `53c4f85`:
@@ -123,6 +138,16 @@ make -C paper all
 See [the runbook](docs/RUNBOOK.md), [architecture](docs/ARCHITECTURE.md),
 [evaluation report](docs/EVAL_REPORT.md), and
 [stable reconstruction](reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md).
+
+For the super-router research profile:
+
+```bash
+python3 scripts/build_knowledge_base.py --download --verify
+python3 scripts/generate_super_router_benchmarks.py --verify
+python3 scripts/audit_benchmark_integrity.py
+python3 scripts/calibrate_local_acceptance.py
+python3 scripts/evaluate_super_router.py
+```
 
 ## Research status and limitations
 

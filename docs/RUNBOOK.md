@@ -63,3 +63,33 @@ smoke checks IO and failure behavior, not remote accuracy.
 
 A6, A6.1, M9, local GGUF, Gemma probes, dynamic caps, and multi-call candidates
 are research records only. Do not enable or describe them as the stable release.
+
+## Local super-router research workflow
+
+Builds must keep upstream raw data out of Git and Docker:
+
+```bash
+python3 scripts/build_knowledge_base.py --download --verify
+python3 scripts/generate_super_router_benchmarks.py --verify
+python3 scripts/audit_benchmark_integrity.py
+python3 scripts/calibrate_local_acceptance.py
+python3 scripts/evaluate_super_router.py
+```
+
+Runtime flags are:
+
+```text
+SUPER_ROUTER_ENABLED=true
+SUPER_ROUTER_EXACT_ENABLED=true
+SUPER_ROUTER_KNOWLEDGE_ENABLED=true
+SUPER_ROUTER_KNOWLEDGE_PATH=/app/knowledge/normalized/super_router.sqlite
+```
+
+The research Dockerfile includes only the normalized SQLite file, source manifest,
+license notices, attribution, and runtime code. It excludes raw data, benchmarks,
+expected answers, tests, reports, output, Git metadata, and credentials.
+
+Do not run sealed evaluation with `scripts/evaluate_super_router.py`. The sealed bundle
+requires a frozen candidate manifest and the dedicated one-pass runner. If credentials or
+`ALLOWED_MODELS` are absent, record remote candidates as unavailable; never substitute an
+endpoint-visible or hard-coded model.

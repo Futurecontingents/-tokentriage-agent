@@ -277,6 +277,23 @@ class Settings:
         default_factory=lambda: env_bool("PRESERVE_REMOTE_CANDIDATE", False)
     )
     disable_cache: bool = field(default_factory=lambda: env_bool("DISABLE_CACHE", False))
+    super_router_enabled: bool = field(
+        default_factory=lambda: env_bool("SUPER_ROUTER_ENABLED", False)
+    )
+    super_router_exact_enabled: bool = field(
+        default_factory=lambda: env_bool("SUPER_ROUTER_EXACT_ENABLED", True)
+    )
+    super_router_knowledge_enabled: bool = field(
+        default_factory=lambda: env_bool("SUPER_ROUTER_KNOWLEDGE_ENABLED", True)
+    )
+    super_router_knowledge_path: Path = field(
+        default_factory=lambda: Path(
+            os.getenv(
+                "SUPER_ROUTER_KNOWLEDGE_PATH",
+                "knowledge/normalized/super_router.sqlite",
+            )
+        )
+    )
     diagnostics_path: Path | None = field(
         default_factory=lambda: (
             Path(os.environ["DIAGNOSTICS_PATH"]) if os.getenv("DIAGNOSTICS_PATH") else None

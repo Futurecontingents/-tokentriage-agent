@@ -1,5 +1,34 @@
 # Architecture Decision Record
 
+## ADR-021 — Isolate the proof-carrying local super router
+
+**Status:** accepted for research; not production-promoted
+**Date:** 2026-07-12
+
+The local super router is implemented behind explicit feature flags on an isolated
+branch. It uses prompt-only classification, immutable candidates with enumerated proof
+levels, full-input-consumption evidence, side-effect-free domain verification, and exact
+SQLite retrieval. The router remains the only escalation owner.
+
+The knowledge release gate is at least 25,000 valid provenance-complete canonical facts
+from at least five licensed sources. The current build contains 98,309 canonical facts
+from seven sources, plus 60,210 separately counted aliases and 98,309 FTS rows. Missing
+science/chemistry breadth is reported rather than filled synthetically.
+
+Generated development/validation evidence can promote a local route only at at least 99%
+accepted precision with no severe false accepts. It cannot promote the overall release
+without remote candidate comparison, a frozen one-pass seal, and Docker certification.
+The stable `53c4f85` source/image remain the rollback and production identity.
+
+Consequences:
+
+- source defaults keep the super router disabled; the research Docker profile enables it;
+- public output remains exactly `task_id` plus string `answer`;
+- benchmark keys, raw data, reports, and tests remain outside the runtime image;
+- local model roles remain disabled until positive paired evidence and resource gates exist;
+- absent credentials or a runtime allowlist block remote S3-S10 evidence rather than
+  authorizing a substitute model.
+
 ## ADR-019 — Stable gate-optimized release remains production
 
 **Status:** accepted

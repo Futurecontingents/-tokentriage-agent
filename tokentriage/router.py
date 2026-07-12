@@ -9,6 +9,8 @@ from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
 from tokentriage.config import RunMode, Settings
 from tokentriage.diagnostics import write_diagnostic
 from tokentriage.features import classify_task
+from tokentriage.local_engines.candidate import ProofLevel
+from tokentriage.local_engines.super_router import SuperRouterLocalEngine
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.local_solvers.deterministic import solve_safe_deterministic
 from tokentriage.models.local_llm import LocalLLMSolver
@@ -41,6 +43,7 @@ class TokenEfficientRouter:
         remote_provider: FireworksProvider | None = None,
         gemma_judge: object
         | None = None,  # Kept only for constructor compatibility with old experiments.
+        super_router_local: SuperRouterLocalEngine | None = None,
     ) -> None:
         self.settings = settings
         self.cache = cache or ExactAnswerCache()
@@ -49,6 +52,15 @@ class TokenEfficientRouter:
             provider="disabled" if settings.accuracy_mode else settings.local_model_provider
         )
         self.remote_provider = remote_provider or FireworksProvider(settings)
+        self.super_router_local = super_router_local
+        if self.super_router_local is None and settings.super_router_enabled:
+            knowledge_path = (
+                settings.super_router_knowledge_path
+                if settings.super_router_knowledge_enabled
+                and settings.super_router_knowledge_path.is_file()
+                else None
+            )
+            self.super_router_local = SuperRouterLocalEngine(knowledge_path)
         self.deadline: float | None = None
 
     def set_deadline(self, deadline: float | None) -> None:
@@ -93,6 +105,53 @@ class TokenEfficientRouter:
         if cached:
             verification = verify_candidate(task, cached, contract)
             return self._result(task, cached, "cache", verification, metadata)
+
+        if (
+            self.settings.super_router_enabled
+            and self.settings.super_router_exact_enabled
+            and self.super_router_local is not None
+        ):
+            local_result = self.super_router_local.solve(task.prompt)
+            candidate = local_result.candidate
+            metadata["super_router"] = {
+                "domains": local_result.classification.domains,
+                "classifier_confidence": local_result.classification.confidence,
+                "contract": local_result.contract.kind,
+                "candidate_source": candidate.source,
+                "proof_level": candidate.proof_level.value,
+                "evidence": candidate.evidence,
+                "verifier_reasons": local_result.verification.reasons,
+            }
+            accepted_proof = candidate.proof_level in {
+                ProofLevel.EXACT,
+                ProofLevel.CHECKED,
+                ProofLevel.STRUCTURAL,
+            }
+            if (
+                not candidate.is_abstention
+                and candidate.consumed_input
+                and accepted_proof
+                and local_result.verification.is_valid
+            ):
+                routed = CandidateAnswer(
+                    answer=candidate.answer,
+                    confidence=candidate.confidence,
+                    source=f"super_router_{candidate.source}",
+                    rationale="proof-carrying super-router local candidate",
+                    metadata={
+                        "safe_proof": candidate.proof_level is ProofLevel.EXACT,
+                        "entire_input_consumed": candidate.consumed_input,
+                        "proof_level": candidate.proof_level.value,
+                    },
+                )
+                verification = VerificationResult(
+                    score=local_result.verification.score,
+                    is_valid=local_result.verification.is_valid,
+                    reasons=list(local_result.verification.reasons),
+                    metadata={"super_router_domain": candidate.domain},
+                )
+                return self._result(task, routed, routed.source, verification, metadata)
+            metadata["super_router_reason"] = candidate.abstain_reason or "verification_rejected"
 
         deterministic = solve_safe_deterministic(task, contract)
         metadata["deterministic_solver_attempted"] = deterministic is not None
@@ -469,6 +528,7 @@ class TokenEfficientRouter:
             else "generic",
             "remote_configured": self.settings.remote_enabled,
             "local_model_role": self.settings.local_model_role,
+            "super_router_enabled": self.settings.super_router_enabled,
             "local_llm_skipped": "accuracy_mode_disabled" if self.settings.accuracy_mode else "",
             "risk_level": risk.level if risk else "",
             "risk_reasons": risk.reasons if risk else [],

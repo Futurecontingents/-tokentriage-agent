@@ -1,0 +1,124 @@
+{
+  "aggregate": {
+    "development": {
+      "false_accepts": 0,
+      "local_accepted_precision": 1.0,
+      "local_coverage": 0.9809915907498248,
+      "task_count": 11416
+    },
+    "validation": {
+      "false_accepts": 0,
+      "local_accepted_precision": 1.0,
+      "local_coverage": 0.9636075949367089,
+      "task_count": 3792
+    }
+  },
+  "evidence_splits": [
+    "development",
+    "validation"
+  ],
+  "family_disjoint": true,
+  "policies": {
+    "code": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "factual": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "formatting_JSON": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "logic": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "math": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "mixed_unknown": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "ner": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "sentiment": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    },
+    "summarization": {
+      "minimum_candidate_confidence": 1.0,
+      "minimum_observed_precision": 1.0,
+      "minimum_verifier_score": 1.0,
+      "promoted": true,
+      "required_proof_levels": [
+        "EXACT",
+        "CHECKED",
+        "STRUCTURAL"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "target_precision": 0.99
+}

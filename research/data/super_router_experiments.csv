@@ -1,0 +1,3 @@
+experiment_id,date,candidate,suite,tasks,strict_correct,accuracy,local_accepted,local_coverage,accepted_precision,false_accepts,remote_calls,provider_tokens,p50_latency_ms,p95_latency_ms,evidence_type,status,notes
+SR001,2026-07-12,S2,development,11416,11199,0.980992,11199,0.980992,1.000000,0,0,0,0.045,0.063,SYNTHETIC_FAMILY_DISJOINT_DEVELOPMENT,PASS_LOCAL_PRECISION,"Generated independent-validator suite; not hidden-eval evidence"
+SR002,2026-07-12,S2,validation,3792,3654,0.963608,3654,0.963608,1.000000,0,0,0,0.045,0.065,SYNTHETIC_FAMILY_DISJOINT_VALIDATION,PASS_LOCAL_PRECISION,"Family-disjoint validation; synthetic distribution remains a limitation"

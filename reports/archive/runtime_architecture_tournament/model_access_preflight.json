@@ -1,0 +1,529 @@
+{
+  "budget": {
+    "estimated_usd_per_1k_tokens": 0.001,
+    "max_estimated_cost_usd": 0.1,
+    "max_remote_calls": 6,
+    "max_total_tokens": 4000
+  },
+  "experiment": {
+    "max_tokens_code": 128,
+    "max_tokens_default": 128,
+    "max_tokens_reasoning": 128,
+    "max_tokens_simple": 64,
+    "max_tokens_structured": 128,
+    "max_tokens_summarization": 128,
+    "prompt_style": "strict_final",
+    "reasoning_mode": "none",
+    "response_mode": "contract_native",
+    "temperature": 0.0,
+    "variant": "runtime-access-preflight"
+  },
+  "mode": "real",
+  "records": [
+    {
+      "answer": 153,
+      "answer_contract": {
+        "allowed_labels": [],
+        "confidence": 0.8,
+        "kind": "numeric",
+        "max_sentences": null,
+        "max_words": null,
+        "source": "category_or_prompt"
+      },
+      "category": "multi_step_word_problem",
+      "completion_tokens": 2,
+      "contract_valid": true,
+      "contract_validation": {
+        "is_valid": true,
+        "reasons": [
+          "numeric_json_scalar"
+        ],
+        "score": 1.0
+      },
+      "error": "",
+      "error_category": "",
+      "estimated_tokens": 90,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "http_status_class": "2xx",
+      "latency_seconds": 2.8447,
+      "max_tokens": 64,
+      "model": "accounts/fireworks/models/minimax-m3",
+      "nonempty": true,
+      "parse_error": "",
+      "parse_method": "complete_json",
+      "parse_success": true,
+      "prompt_style": "strict_final",
+      "prompt_tokens": 181,
+      "provider_called": true,
+      "raw_content_length": 3,
+      "reasoning_content_length": 0,
+      "reasoning_content_present": false,
+      "reasoning_mode": "none",
+      "response_mode": "contract_native",
+      "retry_number": 0,
+      "retry_or_repair_status": "not_applicable_direct_benchmark",
+      "run_attempt": 1,
+      "run_completion_state": "completed_call",
+      "strict_correct": false,
+      "strict_validation": {
+        "passed": false,
+        "reasons": [
+          "numeric_mismatch"
+        ]
+      },
+      "task_id": "hard-mswp-01",
+      "total_tokens": 183,
+      "usage": {
+        "input": 181,
+        "output": 2,
+        "total": 183
+      },
+      "variant": "runtime-access-preflight"
+    },
+    {
+      "answer": 138,
+      "answer_contract": {
+        "allowed_labels": [],
+        "confidence": 0.8,
+        "kind": "numeric",
+        "max_sentences": null,
+        "max_words": null,
+        "source": "category_or_prompt"
+      },
+      "category": "multi_step_word_problem",
+      "completion_tokens": 2,
+      "contract_valid": true,
+      "contract_validation": {
+        "is_valid": true,
+        "reasons": [
+          "numeric_json_scalar"
+        ],
+        "score": 1.0
+      },
+      "error": "",
+      "error_category": "",
+      "estimated_tokens": 90,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "http_status_class": "2xx",
+      "latency_seconds": 1.1313,
+      "max_tokens": 64,
+      "model": "accounts/fireworks/models/kimi-k2p7-code",
+      "nonempty": true,
+      "parse_error": "",
+      "parse_method": "complete_json",
+      "parse_success": true,
+      "prompt_style": "strict_final",
+      "prompt_tokens": 86,
+      "provider_called": true,
+      "raw_content_length": 3,
+      "reasoning_content_length": 0,
+      "reasoning_content_present": false,
+      "reasoning_mode": "none",
+      "response_mode": "contract_native",
+      "retry_number": 0,
+      "retry_or_repair_status": "not_applicable_direct_benchmark",
+      "run_attempt": 1,
+      "run_completion_state": "completed_call",
+      "strict_correct": false,
+      "strict_validation": {
+        "passed": false,
+        "reasons": [
+          "numeric_mismatch"
+        ]
+      },
+      "task_id": "hard-mswp-01",
+      "total_tokens": 88,
+      "usage": {
+        "input": 86,
+        "output": 2,
+        "total": 88
+      },
+      "variant": "runtime-access-preflight"
+    },
+    {
+      "answer": "",
+      "answer_contract": {
+        "allowed_labels": [],
+        "confidence": 0.8,
+        "kind": "numeric",
+        "max_sentences": null,
+        "max_words": null,
+        "source": "category_or_prompt"
+      },
+      "category": "multi_step_word_problem",
+      "completion_tokens": 0,
+      "contract_valid": false,
+      "contract_validation": {
+        "is_valid": false,
+        "reasons": [
+          "RemoteFailure"
+        ],
+        "score": 0.0
+      },
+      "error": "RemoteFailure",
+      "error_category": "RemoteFailure",
+      "estimated_tokens": 90,
+      "finish_reason": "",
+      "http_status": null,
+      "http_status_class": "",
+      "latency_seconds": null,
+      "max_tokens": 64,
+      "model": "accounts/fireworks/models/gemma-4-e4b",
+      "nonempty": false,
+      "parse_error": "",
+      "parse_method": "",
+      "parse_success": false,
+      "prompt_style": "strict_final",
+      "prompt_tokens": 0,
+      "provider_called": false,
+      "raw_content_length": 0,
+      "reasoning_content_length": 0,
+      "reasoning_content_present": false,
+      "reasoning_mode": "none",
+      "response_mode": "contract_native",
+      "retry_number": 0,
+      "retry_or_repair_status": "not_applicable_direct_benchmark",
+      "run_attempt": 1,
+      "run_completion_state": "completed_call",
+      "strict_correct": false,
+      "strict_validation": {
+        "passed": false,
+        "reasons": [
+          "RemoteFailure"
+        ]
+      },
+      "task_id": "hard-mswp-01",
+      "total_tokens": 0,
+      "variant": "runtime-access-preflight"
+    },
+    {
+      "answer": "",
+      "answer_contract": {
+        "allowed_labels": [],
+        "confidence": 0.8,
+        "kind": "numeric",
+        "max_sentences": null,
+        "max_words": null,
+        "source": "category_or_prompt"
+      },
+      "category": "multi_step_word_problem",
+      "completion_tokens": 0,
+      "contract_valid": false,
+      "contract_validation": {
+        "is_valid": false,
+        "reasons": [
+          "RemoteFailure"
+        ],
+        "score": 0.0
+      },
+      "error": "RemoteFailure",
+      "error_category": "RemoteFailure",
+      "estimated_tokens": 90,
+      "finish_reason": "",
+      "http_status": null,
+      "http_status_class": "",
+      "latency_seconds": null,
+      "max_tokens": 64,
+      "model": "accounts/fireworks/models/gemma-4-31b-it",
+      "nonempty": false,
+      "parse_error": "",
+      "parse_method": "",
+      "parse_success": false,
+      "prompt_style": "strict_final",
+      "prompt_tokens": 0,
+      "provider_called": false,
+      "raw_content_length": 0,
+      "reasoning_content_length": 0,
+      "reasoning_content_present": false,
+      "reasoning_mode": "none",
+      "response_mode": "contract_native",
+      "retry_number": 0,
+      "retry_or_repair_status": "not_applicable_direct_benchmark",
+      "run_attempt": 1,
+      "run_completion_state": "completed_call",
+      "strict_correct": false,
+      "strict_validation": {
+        "passed": false,
+        "reasons": [
+          "RemoteFailure"
+        ]
+      },
+      "task_id": "hard-mswp-01",
+      "total_tokens": 0,
+      "variant": "runtime-access-preflight"
+    },
+    {
+      "answer": "",
+      "answer_contract": {
+        "allowed_labels": [],
+        "confidence": 0.8,
+        "kind": "numeric",
+        "max_sentences": null,
+        "max_words": null,
+        "source": "category_or_prompt"
+      },
+      "category": "multi_step_word_problem",
+      "completion_tokens": 0,
+      "contract_valid": false,
+      "contract_validation": {
+        "is_valid": false,
+        "reasons": [
+          "RemoteFailure"
+        ],
+        "score": 0.0
+      },
+      "error": "RemoteFailure",
+      "error_category": "RemoteFailure",
+      "estimated_tokens": 90,
+      "finish_reason": "",
+      "http_status": null,
+      "http_status_class": "",
+      "latency_seconds": null,
+      "max_tokens": 64,
+      "model": "accounts/fireworks/models/gemma-4-26b-a4b-it",
+      "nonempty": false,
+      "parse_error": "",
+      "parse_method": "",
+      "parse_success": false,
+      "prompt_style": "strict_final",
+      "prompt_tokens": 0,
+      "provider_called": false,
+      "raw_content_length": 0,
+      "reasoning_content_length": 0,
+      "reasoning_content_present": false,
+      "reasoning_mode": "none",
+      "response_mode": "contract_native",
+      "retry_number": 0,
+      "retry_or_repair_status": "not_applicable_direct_benchmark",
+      "run_attempt": 1,
+      "run_completion_state": "completed_call",
+      "strict_correct": false,
+      "strict_validation": {
+        "passed": false,
+        "reasons": [
+          "RemoteFailure"
+        ]
+      },
+      "task_id": "hard-mswp-01",
+      "total_tokens": 0,
+      "variant": "runtime-access-preflight"
+    }
+  ],
+  "summary": {
+    "budget_stopped": false,
+    "contract_valid": 2,
+    "estimated_cost_usd": 0.00045,
+    "estimated_tokens": 450,
+    "per_model": {
+      "accounts/fireworks/models/gemma-4-26b-a4b-it": {
+        "completion_tokens": 0,
+        "contract_valid": 0,
+        "contract_validity_rate": 0.0,
+        "error_categories": {
+          "RemoteFailure": 1
+        },
+        "failure_rate": 1.0,
+        "failures": 1,
+        "finish_reasons": {
+          "missing": 1
+        },
+        "nonempty": 0,
+        "nonempty_rate": 0.0,
+        "p50_latency_seconds": null,
+        "p95_latency_seconds": null,
+        "parse_failure_rate": 0.0,
+        "parse_failures": 0,
+        "per_category": {
+          "multi_step_word_problem": {
+            "contract_valid": 0,
+            "contract_validity_rate": 0.0,
+            "nonempty": 0,
+            "nonempty_rate": 0.0,
+            "parse_failure_rate": 0.0,
+            "parse_failures": 0,
+            "strict_correct": 0,
+            "strict_exact_match_accuracy": 0.0,
+            "total": 1
+          }
+        },
+        "prompt_tokens": 0,
+        "strict_correct": 0,
+        "strict_exact_match_accuracy": 0.0,
+        "successful_calls": 0,
+        "total": 1,
+        "total_tokens": 0,
+        "truncated": 0,
+        "truncation_rate": 0.0
+      },
+      "accounts/fireworks/models/gemma-4-31b-it": {
+        "completion_tokens": 0,
+        "contract_valid": 0,
+        "contract_validity_rate": 0.0,
+        "error_categories": {
+          "RemoteFailure": 1
+        },
+        "failure_rate": 1.0,
+        "failures": 1,
+        "finish_reasons": {
+          "missing": 1
+        },
+        "nonempty": 0,
+        "nonempty_rate": 0.0,
+        "p50_latency_seconds": null,
+        "p95_latency_seconds": null,
+        "parse_failure_rate": 0.0,
+        "parse_failures": 0,
+        "per_category": {
+          "multi_step_word_problem": {
+            "contract_valid": 0,
+            "contract_validity_rate": 0.0,
+            "nonempty": 0,
+            "nonempty_rate": 0.0,
+            "parse_failure_rate": 0.0,
+            "parse_failures": 0,
+            "strict_correct": 0,
+            "strict_exact_match_accuracy": 0.0,
+            "total": 1
+          }
+        },
+        "prompt_tokens": 0,
+        "strict_correct": 0,
+        "strict_exact_match_accuracy": 0.0,
+        "successful_calls": 0,
+        "total": 1,
+        "total_tokens": 0,
+        "truncated": 0,
+        "truncation_rate": 0.0
+      },
+      "accounts/fireworks/models/gemma-4-e4b": {
+        "completion_tokens": 0,
+        "contract_valid": 0,
+        "contract_validity_rate": 0.0,
+        "error_categories": {
+          "RemoteFailure": 1
+        },
+        "failure_rate": 1.0,
+        "failures": 1,
+        "finish_reasons": {
+          "missing": 1
+        },
+        "nonempty": 0,
+        "nonempty_rate": 0.0,
+        "p50_latency_seconds": null,
+        "p95_latency_seconds": null,
+        "parse_failure_rate": 0.0,
+        "parse_failures": 0,
+        "per_category": {
+          "multi_step_word_problem": {
+            "contract_valid": 0,
+            "contract_validity_rate": 0.0,
+            "nonempty": 0,
+            "nonempty_rate": 0.0,
+            "parse_failure_rate": 0.0,
+            "parse_failures": 0,
+            "strict_correct": 0,
+            "strict_exact_match_accuracy": 0.0,
+            "total": 1
+          }
+        },
+        "prompt_tokens": 0,
+        "strict_correct": 0,
+        "strict_exact_match_accuracy": 0.0,
+        "successful_calls": 0,
+        "total": 1,
+        "total_tokens": 0,
+        "truncated": 0,
+        "truncation_rate": 0.0
+      },
+      "accounts/fireworks/models/kimi-k2p7-code": {
+        "completion_tokens": 2,
+        "contract_valid": 1,
+        "contract_validity_rate": 1.0,
+        "error_categories": {
+          "none": 1
+        },
+        "failure_rate": 0.0,
+        "failures": 0,
+        "finish_reasons": {
+          "stop": 1
+        },
+        "nonempty": 1,
+        "nonempty_rate": 1.0,
+        "p50_latency_seconds": 1.1313,
+        "p95_latency_seconds": 1.1313,
+        "parse_failure_rate": 0.0,
+        "parse_failures": 0,
+        "per_category": {
+          "multi_step_word_problem": {
+            "contract_valid": 1,
+            "contract_validity_rate": 1.0,
+            "nonempty": 1,
+            "nonempty_rate": 1.0,
+            "parse_failure_rate": 0.0,
+            "parse_failures": 0,
+            "strict_correct": 0,
+            "strict_exact_match_accuracy": 0.0,
+            "total": 1
+          }
+        },
+        "prompt_tokens": 86,
+        "strict_correct": 0,
+        "strict_exact_match_accuracy": 0.0,
+        "successful_calls": 1,
+        "total": 1,
+        "total_tokens": 88,
+        "truncated": 0,
+        "truncation_rate": 0.0
+      },
+      "accounts/fireworks/models/minimax-m3": {
+        "completion_tokens": 2,
+        "contract_valid": 1,
+        "contract_validity_rate": 1.0,
+        "error_categories": {
+          "none": 1
+        },
+        "failure_rate": 0.0,
+        "failures": 0,
+        "finish_reasons": {
+          "stop": 1
+        },
+        "nonempty": 1,
+        "nonempty_rate": 1.0,
+        "p50_latency_seconds": 2.8447,
+        "p95_latency_seconds": 2.8447,
+        "parse_failure_rate": 0.0,
+        "parse_failures": 0,
+        "per_category": {
+          "multi_step_word_problem": {
+            "contract_valid": 1,
+            "contract_validity_rate": 1.0,
+            "nonempty": 1,
+            "nonempty_rate": 1.0,
+            "parse_failure_rate": 0.0,
+            "parse_failures": 0,
+            "strict_correct": 0,
+            "strict_exact_match_accuracy": 0.0,
+            "total": 1
+          }
+        },
+        "prompt_tokens": 181,
+        "strict_correct": 0,
+        "strict_exact_match_accuracy": 0.0,
+        "successful_calls": 1,
+        "total": 1,
+        "total_tokens": 183,
+        "truncated": 0,
+        "truncation_rate": 0.0
+      }
+    },
+    "provider_calls_confirmed": 2,
+    "provider_tokens": 271,
+    "remote_calls": 5,
+    "run_state": "complete",
+    "strict_correct": 0,
+    "total": 5,
+    "truncated": 0
+  }
+}

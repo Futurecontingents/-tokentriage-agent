@@ -4,13 +4,15 @@ This repository is AI-first. Codex should treat documentation, tasks, evaluation
 
 ## Mission
 
-Build a Track 1 hybrid token-efficient routing agent:
+Maintain the submitted Track 1 A2 agent:
 
 ```text
-solve task locally when safe -> verify -> call Fireworks only when local confidence is too low
+runtime registry -> semantic parser -> deterministic execution -> verification -> output
 ```
 
-The objective is **accuracy above threshold with the fewest remote tokens**. Never optimize token count in a way that silently damages correctness.
+The competition implementation is frozen. Documentation and maintenance must describe the
+submitted image exactly; do not redesign prompts, routing, thresholds, model roles, or runtime
+behavior unless a later task explicitly reopens implementation work.
 
 ## Read these files before any code change
 
@@ -26,8 +28,8 @@ For long tasks, create or update an ExecPlan in `PLANS.md` before broad edits.
 
 ## Non-negotiable architecture rules
 
-1. **Local-first, deterministic-first.** Try deterministic solvers before local LLM. Try local LLM before remote.
-2. **Remote is a fallback, not the default.** Remote calls must go through `tokentriage/providers/fireworks.py` and the router gate.
+1. **A2 is production.** Use the runtime-selected semantic parser followed by deterministic local execution.
+2. **Centralize remote access.** Remote calls must go through `tokentriage/providers/fireworks.py` and the router.
 3. **No hidden hardcoding of benchmark answers.** Generalize by task type and validation logic.
 4. **No direct API calls from solvers.** Solvers return candidates; router decides escalation.
 5. **No API keys in code, docs, tests, examples, or git history.** Use env vars only.
@@ -84,19 +86,18 @@ For each Codex task:
 
 ## Router design constraints
 
-The router owns all decisions. Use this flow:
+The router owns all decisions. The submitted flow is:
 
 ```text
 normalize task
 classify task
-exact cache lookup
-deterministic solver
-verify deterministic answer
-local LLM / local heuristic
-verify local answer
-remote Fireworks fallback if allowed and needed
-final verify/write result
-cache accepted answer
+build runtime ALLOWED_MODELS registry
+select semantic parser by capability
+request structured A2 graph
+execute safe deterministic operations
+normalize explicit output contracts
+verify and write result
+retry one parser only after retryable provider failure
 ```
 
 Never let a solver call Fireworks directly.

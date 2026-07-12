@@ -1,20 +1,21 @@
-# Submission Security Workflow
+# Submission Security Record
 
-This workflow keeps competition iteration honest, reproducible, and safe.
+The submitted image and public repository follow these release controls:
 
-1. Keep experiments local until they are stable.
-2. Do not push every intermediate benchmark idea.
-3. Do not commit model weights, generated outputs, caches, `.env`, or credentials.
-4. Keep the public repository honest and sufficient for judging.
-5. Before final submission, push the stable code that corresponds to the submitted Docker image.
-6. Do not submit a Docker image whose behavior materially differs from public source if public source is required.
-7. Use explicit git tags: `submission-v1`, `submission-v2`, and `submission-final`.
-8. Use explicit Docker tags: `futurecontingents/tokentriage-agent:v1`,
-   `futurecontingents/tokentriage-agent:v2`, and
-   `futurecontingents/tokentriage-agent:final`.
-9. Do not rely only on `latest` when comparing submissions.
-10. During active competition, avoid pushing experimental half-finished
-    architecture. Push stable, tested submission candidates.
+1. Credentials, `.env`, authorization headers, and private keys are never committed.
+2. `ALLOWED_MODELS` is injected at runtime and is not baked into the image.
+3. The image contains no exact Fireworks model ID, model weight, benchmark key, report,
+   generated output, Git metadata, or developer filesystem dependency.
+4. Every remote call passes through `tokentriage/providers/fireworks.py`.
+5. Model authorization comes only from runtime `ALLOWED_MODELS`.
+6. Public output contains only `task_id` and `answer`.
+7. The final Docker tag is immutable by recorded digest even though the human-readable
+   `final` tag could be moved later.
+8. The submitted image was pulled anonymously from a clean daemon and matched the verified
+   digest.
 
-This is release discipline, not secrecy. The repository should show the real
-submission behavior, the limitations, and the evidence behind each candidate.
+Submitted image:
+
+```text
+futurecontingents/tokentriage-agent:final@sha256:7aa408f8e39d4559ca69ca71b83e75d04f3b4f01ab24ce38e2191004bd8909fc
+```

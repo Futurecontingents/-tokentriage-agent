@@ -1,0 +1,115 @@
+{
+  "status": "ready",
+  "configuration_class": "ANNOUNCED_RUNTIME_RECONSTRUCTION_ACCESS_CONFIRMED",
+  "runtime_models": [
+    {
+      "id": "accounts/fireworks/models/minimax-m3",
+      "family": "minimax",
+      "capabilities": [
+        "general",
+        "minimax",
+        "strong"
+      ]
+    },
+    {
+      "id": "accounts/fireworks/models/kimi-k2p7-code",
+      "family": "kimi",
+      "capabilities": [
+        "code",
+        "general",
+        "kimi",
+        "reasoning",
+        "strong"
+      ]
+    }
+  ],
+  "provisional_role_assignment": {
+    "direct_answer": "accounts/fireworks/models/minimax-m3",
+    "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code",
+    "critic": "accounts/fireworks/models/minimax-m3",
+    "verifier": "accounts/fireworks/models/kimi-k2p7-code",
+    "repair": "accounts/fireworks/models/kimi-k2p7-code",
+    "fallback": "accounts/fireworks/models/kimi-k2p7-code"
+  },
+  "stage": "pilot",
+  "candidate_count": 8,
+  "candidates": [
+    {
+      "candidate_id": "A0",
+      "architecture": "stable_production",
+      "roles": {
+        "direct_answer": "accounts/fireworks/models/minimax-m3",
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code",
+        "critic": "accounts/fireworks/models/minimax-m3",
+        "verifier": "accounts/fireworks/models/kimi-k2p7-code",
+        "repair": "accounts/fireworks/models/kimi-k2p7-code",
+        "fallback": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A1-M0",
+      "architecture": "direct",
+      "roles": {
+        "direct_answer": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A2-M0",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A4-M0",
+      "architecture": "hybrid",
+      "roles": {
+        "fallback": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A1-M1",
+      "architecture": "direct",
+      "roles": {
+        "direct_answer": "accounts/fireworks/models/minimax-m3"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A2-M1",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/minimax-m3"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A4-M1",
+      "architecture": "hybrid",
+      "roles": {
+        "fallback": "accounts/fireworks/models/minimax-m3"
+      },
+      "probe_role": ""
+    },
+    {
+      "candidate_id": "A3-provisional",
+      "architecture": "parser_critic",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code",
+        "critic": "accounts/fireworks/models/minimax-m3",
+        "verifier": "accounts/fireworks/models/kimi-k2p7-code",
+        "repair": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "probe_role": ""
+    }
+  ],
+  "budget": {
+    "max_calls": 500,
+    "max_provider_tokens": 300000,
+    "max_estimated_usd": 3.0
+  }
+}

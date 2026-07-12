@@ -21,14 +21,14 @@ class DeadlineScheduler:
 
     The scheduler deliberately uses a low, bounded reservation for *future*
     primary attempts.  Reserving the provider's whole read timeout for every
-    remaining task made a normal Kimi-only batch abandon serviceable work.
+    remaining task made a normal single-model batch abandon serviceable work.
     Optional repair instead needs a full adaptive primary budget for every
     remaining task and is disabled first when that capacity disappears.
     """
 
     work_deadline: float
     total_tasks: int
-    default_primary_s: float = 4.5
+    default_primary_s: float = 6.25
     minimum_primary_s: float = 0.5
     maximum_estimate_s: float = 8.0
     recent_window: int = 12
@@ -58,7 +58,7 @@ class DeadlineScheduler:
 
     def task_deadline(self, now: float, task_deadline_s: float, model: str = "") -> float:
         estimate = self.estimate_primary_s(model)
-        # Keep enough headroom for measured Kimi tail latency without allowing
+        # Keep enough headroom for measured remote tail latency without allowing
         # one request to exceed the Track 1 30-second request boundary. Global
         # primary-coverage checks still stop new work before batch starvation.
         allowance = min(25.0, max(12.0, estimate * 4.0))

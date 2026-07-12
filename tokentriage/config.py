@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
+from tokentriage.model_registry import RuntimeModelRegistry
 from tokentriage.route_policy import RoutePolicy, route_policy_from_thresholds
 
 RunMode = Literal["router", "local_only", "remote_all"]
@@ -61,12 +62,7 @@ def env_int(name: str, default: int) -> int:
 
 
 def parse_allowed_models(raw: str) -> tuple[str, ...]:
-    """Normalize runner-provided model lists without expanding the allowlist.
-
-    The evaluator/runner owns the allowlist representation.  This adapter only
-    accepts documented scalar and list syntax; registry intersection still
-    removes every unknown or non-production model before a provider call.
-    """
+    """Normalize the evaluator-provided list without filtering or expanding it."""
     text = raw.strip()
     if not text or text.lower() in {"null", "none", "[]", "\"\"", "''"}:
         return ()
@@ -97,28 +93,6 @@ def parse_allowed_models(raw: str) -> tuple[str, ...]:
         seen.add(model)
         normalized.append(model)
     return tuple(normalized)
-
-
-def select_ranked_model(
-    allowed_models: tuple[str, ...],
-    ranking: tuple[str, ...],
-    explicit_model: str = "",
-    strict_allowed_models: bool = False,
-) -> tuple[str, str]:
-    """Return a model that is allowlisted, plus a sanitized configuration error."""
-    explicit = explicit_model.strip()
-    if explicit:
-        if strict_allowed_models and explicit not in allowed_models:
-            return "", "FIREWORKS_MODEL is not in ALLOWED_MODELS"
-        if allowed_models and explicit not in allowed_models:
-            return "", "FIREWORKS_MODEL is not in ALLOWED_MODELS"
-        return explicit, ""
-    for model in ranking:
-        if model in allowed_models:
-            return model, ""
-    if allowed_models:
-        return allowed_models[0], ""
-    return "", "missing ALLOWED_MODELS or FIREWORKS_MODEL"
 
 
 def parse_stop_sequences(
@@ -189,23 +163,15 @@ class Settings:
         )
     )
     accuracy_mode: bool = field(default_factory=lambda: env_bool("ACCURACY_MODE", False))
+    production_architecture: str = field(
+        default_factory=lambda: os.getenv("PRODUCTION_ARCHITECTURE", "a2").strip().lower()
+    )
+    a2_max_tokens: int = field(default_factory=lambda: max(64, env_int("A2_MAX_TOKENS", 384)))
     allow_remote: bool = field(default_factory=lambda: env_bool("ALLOW_REMOTE", True))
     fireworks_api_key: str = field(default_factory=lambda: os.getenv("FIREWORKS_API_KEY", ""))
     fireworks_base_url: str = field(default_factory=lambda: os.getenv("FIREWORKS_BASE_URL", ""))
-    fireworks_model: str = field(default_factory=lambda: os.getenv("FIREWORKS_MODEL", ""))
     allowed_models: tuple[str, ...] = field(
         default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", ""))
-    )
-    model_registry_path: Path | None = field(
-        default_factory=lambda: Path(os.environ["MODEL_REGISTRY_PATH"])
-        if os.getenv("MODEL_REGISTRY_PATH", "").strip()
-        else None
-    )
-    fireworks_model_ranking: tuple[str, ...] = field(
-        default_factory=lambda: parse_allowed_models(os.getenv("FIREWORKS_MODEL_RANKING", ""))
-    )
-    fireworks_secondary_model: str = field(
-        default_factory=lambda: os.getenv("FIREWORKS_SECONDARY_MODEL", "")
     )
     fireworks_max_tokens_simple: int = field(
         default_factory=lambda: env_int("FIREWORKS_MAX_TOKENS_SIMPLE", 256)
@@ -233,9 +199,6 @@ class Settings:
     )
     fireworks_reasoning_mode: str = field(
         default_factory=lambda: os.getenv("FIREWORKS_REASONING_MODE", "default").strip().lower()
-    )
-    strict_allowed_models: bool = field(
-        default_factory=lambda: env_bool("STRICT_ALLOWED_MODELS", False)
     )
     max_remote_attempts: int = field(
         default_factory=lambda: min(2, max(1, env_int("MAX_REMOTE_ATTEMPTS", 2)))
@@ -325,7 +288,7 @@ class Settings:
     local_gguf_stop_sequences: tuple[str, ...] = field(
         default_factory=lambda: parse_stop_sequences(os.getenv("LOCAL_GGUF_STOP_SEQUENCES", ""))
     )
-    gemma_judge_enabled: bool = field(default_factory=lambda: env_bool("GEMMA_JUDGE_ENABLED", True))
+    model_judge_enabled: bool = field(default_factory=lambda: env_bool("MODEL_JUDGE_ENABLED", True))
     thresholds: dict[str, float] = field(default_factory=load_thresholds)
     route_policy: RoutePolicy = field(
         default_factory=lambda: route_policy_from_thresholds(load_thresholds())
@@ -333,23 +296,13 @@ class Settings:
 
     @property
     def remote_model_name(self) -> str:
-        model, _ = select_ranked_model(
-            self.allowed_models,
-            self.fireworks_model_ranking,
-            self.fireworks_model,
-            self.strict_allowed_models,
+        return RuntimeModelRegistry.from_allowed_models(self.allowed_models).select_for_task(
+            "unknown"
         )
-        return model
 
     @property
     def remote_configuration_error(self) -> str:
-        _, error = select_ranked_model(
-            self.allowed_models,
-            self.fireworks_model_ranking,
-            self.fireworks_model,
-            self.strict_allowed_models,
-        )
-        return error
+        return "" if self.allowed_models else "missing ALLOWED_MODELS"
 
     @property
     def remote_enabled(self) -> bool:

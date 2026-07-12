@@ -49,7 +49,7 @@ def classify_specialist_category(task: Task) -> SpecialistSelection:
     """Infer one official semantic category from prompt text alone.
 
     The classifier intentionally ignores task labels. Multiple independent
-    semantic requests are ambiguous and use the generic Kimi prompt instead of
+    semantic requests are ambiguous and use the generic remote prompt instead of
     forcing a specialist. Output-format words such as JSON are not categories.
     """
 

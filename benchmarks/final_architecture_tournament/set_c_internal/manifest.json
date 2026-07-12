@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-12T17:57:16.815508+00:00",
+  "set": "set_c_internal",
+  "count": 64,
+  "categories": {
+    "mixed": 8,
+    "code": 8,
+    "formatting": 8,
+    "summarization": 8,
+    "ner": 8,
+    "sentiment": 8,
+    "math": 8,
+    "factual": 8
+  },
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "e611ce23556244ee14c1add4115d39f8c1b4e274ef593f1a85a48f68fbb273e0",
+  "key_sha256": "3b99cd32f30cf458b4b8e460a31eccee0c6d096f5ddaece12174f154edbb9fcc",
+  "candidate_outputs_seen": false,
+  "evidence_class": "INDEPENDENT_INTERNAL_SEAL",
+  "generator": "sealed_row:v2_compositional",
+  "seed": 991773,
+  "selection_use": "post_finalist_freeze_only",
+  "generation_difference": "category-major ordering, docket/memo composition, distinct vocabularies and contracts"
+}

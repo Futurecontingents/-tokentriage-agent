@@ -10,8 +10,8 @@ from tokentriage.providers.fireworks import FireworksProvider
 from tokentriage.runtime import run_tasks
 from tokentriage.schemas import Result, Task
 
-M9_KIMI = "accounts/fireworks/models/kimi-k2p6"
-M9_GLM = "accounts/fireworks/models/glm-5p1"
+PRIMARY_MODEL = "runtime/models/reasoning-pro"
+GENERAL_MODEL = "runtime/models/general-large"
 
 
 class FakeResponse:
@@ -48,12 +48,12 @@ def _settings(output_path, diagnostics_path) -> Settings:
 @pytest.mark.parametrize(
     "raw_allowlist",
     [
-        M9_KIMI,
-        f"{M9_KIMI},{M9_GLM}",
-        f"{M9_KIMI} {M9_GLM}",
-        f'["{M9_KIMI}", "{M9_GLM}"]',
-        f"['{M9_KIMI}', '{M9_GLM}']",
-        f"\n{M9_KIMI}\n{M9_GLM}\n",
+        PRIMARY_MODEL,
+        f"{PRIMARY_MODEL},{GENERAL_MODEL}",
+        f"{PRIMARY_MODEL} {GENERAL_MODEL}",
+        f'["{PRIMARY_MODEL}", "{GENERAL_MODEL}"]',
+        f"['{PRIMARY_MODEL}', '{GENERAL_MODEL}']",
+        f"\n{PRIMARY_MODEL}\n{GENERAL_MODEL}\n",
     ],
 )
 def test_m9_remote_canary_replaces_pending_row_and_preserves_task_id(
@@ -77,17 +77,17 @@ def test_m9_remote_canary_replaces_pending_row_and_preserves_task_id(
     results = run_tasks([task], settings)
 
     assert len(calls) == 1
-    assert calls[0]["payload"]["model"] == M9_KIMI
+    assert calls[0]["payload"]["model"] == PRIMARY_MODEL
     assert calls[0]["payload"]["messages"][-1]["content"].endswith(task.prompt)
-    assert results[0].route == "remote_fireworks"
+    assert results[0].route == "remote_a2"
     assert results[0].metadata["runtime_state"] == "REMOTE_FINAL"
     assert json.loads(output.read_text(encoding="utf-8")) == [
         {"task_id": "Case Sensitive / 001", "answer": "canary-response"}
     ]
     aggregate = json.loads(diagnostics.read_text(encoding="utf-8"))
     assert aggregate["verified_intersection_count"] >= 1
-    assert aggregate["calls_attempted_by_model"] == {M9_KIMI: 1}
-    assert aggregate["calls_completed_by_model"] == {M9_KIMI: 1}
+    assert aggregate["calls_attempted_by_model"] == {PRIMARY_MODEL: 1}
+    assert aggregate["calls_completed_by_model"] == {PRIMARY_MODEL: 1}
 
 
 @pytest.mark.parametrize(
@@ -109,7 +109,7 @@ def test_m9_provider_response_parsing_keeps_json_answer_types(
     monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
     output = tmp_path / "results.json"
     settings = _settings(output, tmp_path / "diagnostics.json")
-    settings.allowed_models = (M9_KIMI,)
+    settings.allowed_models = (PRIMARY_MODEL,)
 
     answer = FireworksProvider(settings).solve(Task("typed", "Return a JSON answer.")).answer
     write_results(output, [Result("typed", answer, "remote_fireworks", 1.0)])

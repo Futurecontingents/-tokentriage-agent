@@ -1,52 +1,35 @@
-# Prompting Policy
+# Production Prompting Policy
 
-## Remote prompt shape
+The submitted image uses the frozen A2 prompt in `tokentriage/a2.py`. Do not edit it when
+reproducing the competition submission.
 
-Remote prompts must be concise and schema-oriented:
+## Contract
 
-```text
-System: You are a concise benchmark solver. Return only JSON matching {"answer": ...}.
-User: Task type, one short task-type instruction, and the task prompt.
-```
+The semantic parser returns one compact JSON object with:
 
-Task-type instructions are bounded. Examples:
+- `task_type`;
+- `obligations`;
+- `output_contract`;
+- `calculation_steps`; and
+- `final_answer`.
 
-- math: final value only unless a unit is requested;
-- code generation: code only, no markdown;
-- NER: preserve requested schema or use a compact list/object;
-- summarization: obey requested length and format exactly.
+The prompt requires compact output, preserves explicit constraints and source evidence,
+caps ordinary final answers unless the user requests more, and asks arithmetic steps to
+use a locally executable numeric expression subset.
 
-## Gemma judge prompt shape
+## Runtime settings
 
-The optional Gemma judge/repair/arbitration layer uses the same compact style
-and only runs through the centralized Fireworks provider. It returns strict JSON
-such as:
+- temperature: `0`;
+- reasoning effort: `none`;
+- response mode: JSON object;
+- maximum completion: 384 tokens; and
+- model: dynamically selected from runtime `ALLOWED_MODELS`.
 
-```json
-{"decision":"accept","answer":"...","confidence":0.8,"reason":"short"}
-```
+There is no chain-of-thought request, model-family-specific prompt, critic prompt, judge
+prompt, or remote repair prompt in production.
 
-Malformed judge output is treated as an escalation signal, not as an accepted
-answer.
+## Local rendering
 
-## Why short prompts
-
-Track 1 scoring penalizes remote token usage. Long roleplay prompts, verbose reasoning requests, and repeated instructions increase cost.
-
-## Output parsing
-
-Preferred remote response:
-
-```json
-{"answer": "..."}
-```
-
-Fallback behavior:
-
-1. Try JSON parse.
-2. Try extracting the first JSON object from text.
-3. If parse fails, use stripped content as answer and mark route metadata in debug mode.
-
-## No chain-of-thought in final output
-
-The final `answer` should be compact. Do not ask remote models to return long reasoning unless a specific benchmark task requires an explanation.
+The provider response is not written directly. The deterministic renderer unwraps the
+graph, preserves direct JSON, safely executes supported arithmetic, normalizes explicit
+contracts, and guarantees a non-empty string. See [ARCHITECTURE.md](ARCHITECTURE.md).

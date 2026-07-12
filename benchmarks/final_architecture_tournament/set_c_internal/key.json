@@ -1,0 +1,1163 @@
+[
+  {
+    "task_id": "C-00-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "n.r.l"
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-01-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "total": 24,
+          "approved": false
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-02-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "comite"
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-03-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 4
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-04-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "4,9,16"
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-05-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": [
+          8,
+          6
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-06-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "moon"
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-07-mixed",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 43
+      }
+    ],
+    "generator_family": "sealed_composition_mixed_v2"
+  },
+  {
+    "task_id": "C-00-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "middle_c",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            "expected": 2
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": null
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-01-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "run_lengths_c",
+        "tests": [
+          {
+            "args": [
+              "aaabbc"
+            ],
+            "expected": [
+              3,
+              2,
+              1
+            ]
+          },
+          {
+            "args": [
+              ""
+            ],
+            "expected": []
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-02-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "bounded_sum_c",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                3,
+                5,
+                8
+              ],
+              3,
+              5
+            ],
+            "expected": 8
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-03-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "title_c",
+        "tests": [
+          {
+            "args": [
+              [
+                "red",
+                "BLUE"
+              ]
+            ],
+            "expected": "Red Blue"
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": ""
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-04-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "drop_none_c",
+        "tests": [
+          {
+            "args": [
+              [
+                null,
+                0,
+                false,
+                "",
+                2
+              ]
+            ],
+            "expected": [
+              0,
+              false,
+              "",
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-05-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "windows_c",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              3
+            ],
+            "expected": [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "args": [
+              [
+                1
+              ],
+              0
+            ],
+            "expected": []
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-06-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "digit_sum_c",
+        "tests": [
+          {
+            "args": [
+              -507
+            ],
+            "expected": 12
+          },
+          {
+            "args": [
+              0
+            ],
+            "expected": 0
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-07-code",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "invert_c",
+        "tests": [
+          {
+            "args": [
+              {
+                "a": 1,
+                "b": 2
+              }
+            ],
+            "expected": {
+              "1": "a",
+              "2": "b"
+            }
+          }
+        ]
+      }
+    ],
+    "generator_family": "sealed_composition_code_v2"
+  },
+  {
+    "task_id": "C-00-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "north",
+          "value": 12,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-01-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "south",
+          "value": 17,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-02-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "east",
+          "value": 23,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-03-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "west",
+          "value": 29,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-04-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "red",
+          "value": 34,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-05-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "blue",
+          "value": 41,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-06-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "gold",
+          "value": 46,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-07-formatting",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "label": "gray",
+          "value": 53,
+          "tags": [
+            "sealed",
+            "v2"
+          ]
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_formatting_v2"
+  },
+  {
+    "task_id": "C-00-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "willow"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-01-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "cobalt"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-02-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "lantern"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-03-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "meadow"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-04-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "quartz"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-05-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "raven"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-06-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "summit"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-07-summarization",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 20,
+        "max_sentences": 1,
+        "must_include_all": [
+          "tundra"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "recycl|participation|success|increase",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cost",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "rural|collection|unreliable",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_summarization_v2"
+  },
+  {
+    "task_id": "C-00-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Amir Doss",
+          "ORG": "Silver Arc",
+          "PLACE": "Lima",
+          "WHEN": "2028-01-09"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-01-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Keiko Mori",
+          "ORG": "Maple Union",
+          "PLACE": "Sapporo",
+          "WHEN": "2029-02-18"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-02-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Lucia Webb",
+          "ORG": "Nimbus Energy",
+          "PLACE": "Madrid",
+          "WHEN": "2030-03-27"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-03-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Peter Ahn",
+          "ORG": "Clearwater Museum",
+          "PLACE": "Boston",
+          "WHEN": "2031-04-05"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-04-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Nia Ford",
+          "ORG": "Aster Group",
+          "PLACE": "Accra",
+          "WHEN": "2032-05-14"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-05-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Ravi Mehta",
+          "ORG": "Kite Systems",
+          "PLACE": "Chennai",
+          "WHEN": "2033-06-23"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-06-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Eva Lund",
+          "ORG": "Polar Clinic",
+          "PLACE": "Oslo",
+          "WHEN": "2034-07-02"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-07-ner",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "PERSON": "Tom Reyes",
+          "ORG": "Mosaic Media",
+          "PLACE": "Monterrey",
+          "WHEN": "2035-08-11"
+        }
+      }
+    ],
+    "generator_family": "sealed_composition_ner_v2"
+  },
+  {
+    "task_id": "C-00-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "positive"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-01-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-02-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "negative"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-03-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-04-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-05-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "negative"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-06-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-07-sentiment",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "positive"
+      }
+    ],
+    "generator_family": "sealed_composition_sentiment_v2"
+  },
+  {
+    "task_id": "C-00-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 917
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-01-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1837
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-02-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 3324
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-03-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1725
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-04-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1440
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-05-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 2188
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-06-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 3500
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-07-math",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1665
+      }
+    ],
+    "generator_family": "sealed_composition_math_v2"
+  },
+  {
+    "task_id": "C-00-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "troposphere",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "water vapor|air|cloud",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-01-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "interface",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "communicat|interact|request",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-02-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "evaporation",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "sun|solar|heat",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-03-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "mass.*matter|matter.*mass",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "weight.*gravity|gravity.*weight",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-04-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "memory",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "antigen|pathogen|immune",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-05-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "change|history|version",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "collaborat|rollback|revert",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-06-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "Jupiter",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "storm",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  },
+  {
+    "task_id": "C-07-factual",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "sort|ordered",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "sealed_composition_factual_v2"
+  }
+]

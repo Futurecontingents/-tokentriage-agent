@@ -14,7 +14,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         request = json.loads(self.rfile.read(length))
         if self.path != "/v1/chat/completions" or request.get("model") != (
-            "accounts/fireworks/models/kimi-k2p6"
+            "runtime/models/reasoning-pro"
         ):
             self.send_response(400)
             self.end_headers()

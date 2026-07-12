@@ -2,6 +2,163 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+> Release note: `EP-20260713-public-release-sync` records the final repository-sync work.
+> Every earlier experiment plan retained below is historical evidence, not current runtime or
+> submission guidance. In particular, model-specific constraints in those entries describe the
+> local environment observed at that time and do not override runtime `ALLOWED_MODELS` discovery.
+
+## EP-20260713-public-release-sync
+
+### Goal
+Publish one accurate post-submission repository state whose source, landing page,
+architecture, Docker reference, evidence labels, and historical archive match the
+already-submitted A2 image.
+
+### Constraints
+- Do not modify runtime code, prompts, routing, thresholds, or the submitted image.
+- Preserve the frozen A2 implementation exactly as built and submitted.
+- Separate measured, estimated, and historical evidence.
+- Preserve useful research history while removing it from the release landing path.
+- Commit once, fast-forward `main`, and push through the configured SSH remote.
+
+### Steps
+1. Rewrite the README and final architecture/runbook/submission docs around A2.
+2. Add a final reports index and archive obsolete root-level research reports.
+3. Audit links, Docker references, runtime constraints, licenses, requirements, secrets,
+   and the source-to-image file set.
+4. Stage the frozen implementation and documentation explicitly, commit once, fast-forward
+   `main`, push, and verify the public repository URL and commit.
+
+### Result
+Completed documentation and archival synchronization without changing the frozen runtime.
+The final consistency audit covers the submitted Docker tag/digest, public pull, source
+tests, links, secrets, license, requirements, runtime limits, and source-to-image file set.
+
+
+## EP-20260713-a2-final-production
+
+### Goal
+Promote the frozen A2 tournament winner, close all output blockers, and certify one final
+submission image without further architecture research.
+
+### Result
+Completed. A2 is the Docker default; direct JSON, nonempty fallbacks, exact label/evidence
+formatting, safe arithmetic execution, compact generation, and bounded dynamic retry are
+implemented. The suite passes 378 tests and Ruff. The local linux/amd64 image
+`tokentriage-agent:a2-final-20260713` passed the official public container smoke under
+2 CPUs and 4 GB RAM with ten exact-schema nonempty rows, exit 0, no OOM, no hardcoded
+model IDs, and no baked credentials or allowlist. No merge, push, deployment, or
+submission was performed.
+
+
+## EP-20260713-final-submission-architecture-tournament
+
+### Goal
+Select exactly one final-submission architecture using organizer-retired public controls,
+a new independent 64-task development set, and a separately generated 64-task internal
+seal, while preserving the frozen runtime registry and production router.
+
+### Constraints
+- Work only on `codex/generalization-tournament`; do not modify production routing or the
+  runtime model registry, deploy models, submit, merge, push, or expose credentials.
+- Use only exact IDs supplied by the active `ALLOWED_MODELS`; endpoint visibility is not
+  authorization. Every remote call goes through `FireworksProvider`.
+- Freeze candidate prompts, role selection, datasets, graders, budgets, and hashes before
+  inference. Set C is graded only after the finalist decision is written and hashed.
+- Keep public task inputs separate from keys and diagnostics. Record actual provider usage,
+  latency, failures, retries, parser graphs, final answers, and every regression.
+- Hard-stop before 500 calls, 300,000 provider tokens, or a conservative $3.00 estimate,
+  leaving at least half of the user-reported approximately $6 balance untouched.
+
+### Steps
+1. Archive and hash the 10 organizer-retired public controls as Set A.
+2. Generate and integrity-audit balanced, non-overlapping 64-task Sets B and C using
+   distinct template families and deterministic seeds.
+3. Freeze A0 stable, A1 direct, A2 semantic graph plus deterministic renderer, A3 graph
+   plus independent critic plus renderer, and A4 verified-local/direct hybrid.
+4. Run Set A and a 16-task balanced Set B pilot across all five candidates; eliminate
+   candidates that are clearly dominated on accuracy, failures, and token use.
+5. Run surviving candidates on all Set B tasks and repeat a balanced stability slice.
+6. Write and hash the finalist freeze, then execute Set C exactly once for the frozen
+   finalist without using its failures for tuning.
+7. Produce paired metrics, actual-token/cost ledgers, regression records, risks, and one
+   submission recommendation; run deterministic tests and containment checks.
+
+### Result
+Completed. Real access preflight eliminated unreachable Gemma variants without
+deployment. Staged development eliminated A1, A3, A4, MiniMax A2, and the discovered A5.
+The frozen Set C run selected A2 Kimi semantic parsing over A0 by 50/64 versus 41/64 raw
+correct, with 63.18% fewer provider tokens and exact paired p=0.0352. Final decision is
+`DO_NOT_SUBMIT`: the research winner is not packaged and four formatting tasks exposed
+an empty-output renderer failure. No further architecture research is authorized.
+
+## EP-20260713-runtime-allowed-model-registry
+
+### Goal
+Replace every executable static Fireworks model assumption with a dynamic registry built
+only from evaluator-injected `ALLOWED_MODELS`, while preserving routing, IO, failure, and
+resource behavior.
+
+### Constraints
+- Work only on `codex/generalization-tournament`; do not change the stable image, deploy,
+  benchmark, call Fireworks, spend credits, submit, merge, push, or expose secrets.
+- Never add, rewrite, or authorize a model ID outside the parsed runtime allowlist.
+- Infer only soft capabilities from ID tokens. Unknown future IDs remain eligible.
+- Keep one-model, two-model, many-model, empty, duplicate, and reordered inputs safe.
+- Preserve historical evidence as historical; remove it from executable selection logic.
+
+### Steps
+1. Remove the static JSON registry, compatibility ID rewrites, ranked/default model
+   overrides, configured secondary model, and family-specific prompt branch.
+2. Build an immutable runtime registry with general, reasoning, code, cheap, strong, and
+   family capability labels inferred from exact runtime IDs.
+3. Select primary and alternate models by required capability with deterministic
+   order-independent tie-breaking and exact-ID enforcement.
+4. Generalize the optional quality-control layer so it does not require one family.
+5. Add mocked/no-network tests for every required allowlist shape and unknown IDs.
+6. Update architecture, runbook, environment example, decisions, evaluation notes,
+   changelog, task queue, and the two requested reports.
+7. Run focused/full tests, lint, IO/eval smokes, documentation sync, and secret checks.
+
+### Result
+Completed without network calls, deployments, benchmarks, or submission. The static
+Fireworks registry and ID rewrite map were removed; model selection is built only from
+runtime `ALLOWED_MODELS` and uses soft capability inference with exact-ID enforcement.
+The full suite passed 348 tests; repository-wide Ruff, docs sync, whitespace, and local
+public/debug IO smokes passed. The empty-allowlist eval made zero remote calls and returned
+controlled unavailable rows for tasks requiring remote work.
+
+## EP-20260713-fireworks-environment-audit
+
+### Goal
+Audit the real Fireworks configuration and account without exposing secrets or spending
+credits, determine the exact scored model boundary, and redesign the future architecture
+tournament around the models that are actually authorized.
+
+### Constraints
+- Work only in the research worktree. Treat the original repository's untracked `.env`
+  as read-only and never print, copy, persist, package, or commit it or its secret values.
+- Report only configuration presence, non-secret model IDs, and configuration sources.
+- Use read-only management and catalog operations. Do not deploy, benchmark, submit,
+  merge, push, publish, or modify production code.
+- Do not infer authorization from catalog availability or inference visibility. A model is
+  scored-usable only when the runtime allowlist and endpoint both authorize it.
+- Do not infer remaining credits from quota limits; report the balance unavailable unless
+  the authenticated billing surface exposes it.
+
+### Steps
+1. Trace every runtime source and override path for the Fireworks variables.
+2. Inspect endpoint-visible models and account control-plane state without inference calls.
+3. Compare the named Gemma and Kimi models with current `ALLOWED_MODELS`.
+4. Inspect active deployments, quotas, account status, and public deployment pricing.
+5. Attempt a read-only billing-dashboard check without exposing credentials.
+6. Produce the three requested reports and a credit-minimizing future tournament plan.
+
+### Result
+Superseded before promotion or benchmarking. The local `.env` observation was not evidence
+of the organizer-injected scoring value and must not be treated as a fixed runtime model
+list. Its draft reports were removed when the runtime-driven redesign was authorized.
+
 ## EP-20260713-generalization-architecture-tournament
 
 ### Goal

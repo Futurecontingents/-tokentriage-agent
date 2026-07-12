@@ -1,24 +1,32 @@
 # Security
 
-## Secrets
+## Secrets and authorization
 
-- Store Fireworks keys in environment variables only.
-- Never commit `.env`.
-- Never paste real keys into docs, tests, issues, or prompts.
-- Redact provider errors if they include request headers.
+- Keep `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and `ALLOWED_MODELS` in runtime
+  environment variables.
+- Never commit `.env`, API keys, authorization headers, private keys, or model weights.
+- Treat endpoint visibility as discovery only; production authorization comes exclusively
+  from runtime `ALLOWED_MODELS`.
+- Preserve injected model IDs exactly and never add a local fallback ID.
 
-## Remote calls
+## Provider boundary
 
-- Unit tests must not make live remote calls.
-- Use dependency injection and mocks for provider behavior.
-- Keep `ALLOW_REMOTE=false` for local tests unless intentionally running integration tests.
+- All remote calls go through `tokentriage/providers/fireworks.py`.
+- Unit tests use dependency injection and mocks; they do not make live provider calls.
+- Provider errors are sanitized before they reach diagnostics.
+- A retry can use only another ID from the same runtime registry.
 
-## Input handling
+## Input and deterministic execution
 
-- Treat benchmark tasks as untrusted input.
-- Do not execute arbitrary code from tasks in the production router unless a sandbox policy is implemented.
-- Benchmark Python-function validators use AST checks, a small builtins allowlist,
-  and a timeout for synthetic local benchmark candidates. Treat this as benchmark
-  tooling, not a general-purpose security sandbox.
-- The production code solver keeps execution-free syntax and pattern checks unless
-  a stronger sandbox is added and documented.
+- Benchmark input is untrusted.
+- Production arithmetic execution accepts only a bounded AST subset of numeric literals,
+  signs, parentheses, addition, subtraction, multiplication, and division.
+- Calls, names, imports, attributes, non-finite results, division by zero, and oversized
+  expressions are rejected.
+- Benchmark Python validators are test tooling, not a general-purpose sandbox.
+
+## Image boundary
+
+The submitted Docker image excludes credentials, `.env`, static allowlists, exact model
+IDs, benchmark keys, reports, generated output, Git metadata, local paths, and model
+weights. Its public digest is recorded in [SUBMISSION.md](SUBMISSION.md).

@@ -8,8 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     RUN_MODE=router \
     ALLOW_REMOTE=true \
     ACCURACY_MODE=true \
-    STRICT_ALLOWED_MODELS=true \
-    MAX_REMOTE_ATTEMPTS=1 \
+    PRODUCTION_ARCHITECTURE=a2 \
+    A2_MAX_TOKENS=384 \
+    MAX_REMOTE_ATTEMPTS=2 \
     REMOTE_CONNECT_TIMEOUT_S=5 \
     REMOTE_READ_TIMEOUT_S=25 \
     TASK_DEADLINE_S=110 \
@@ -35,8 +36,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ENABLE_CATEGORY_PROMPTS=false \
     ENABLE_SEMANTIC_NER=false \
     ENABLE_LOCAL_GGUF=false \
-    GEMMA_JUDGE_ENABLED=false \
-    SUPER_ROUTER_ENABLED=true \
+    MODEL_JUDGE_ENABLED=false \
+    SUPER_ROUTER_ENABLED=false \
     SUPER_ROUTER_EXACT_ENABLED=true \
     SUPER_ROUTER_KNOWLEDGE_ENABLED=true \
     SUPER_ROUTER_KNOWLEDGE_PATH=/app/knowledge/normalized/super_router.sqlite
@@ -46,7 +47,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY tokentriage/__init__.py tokentriage/answer_contract.py tokentriage/cache.py \
+COPY tokentriage/__init__.py tokentriage/a2.py tokentriage/answer_contract.py tokentriage/cache.py \
     tokentriage/code_execution.py tokentriage/config.py tokentriage/diagnostics.py tokentriage/features.py \
     tokentriage/io_contract.py tokentriage/main.py tokentriage/response_parser.py \
     tokentriage/model_registry.py \
@@ -63,10 +64,6 @@ COPY tokentriage/verification ./tokentriage/verification
 COPY tokentriage/models/__init__.py tokentriage/models/local_llm.py ./tokentriage/models/
 COPY tokentriage/prompts ./tokentriage/prompts
 COPY tokentriage/providers ./tokentriage/providers
-COPY knowledge/normalized/super_router.sqlite ./knowledge/normalized/super_router.sqlite
-COPY knowledge/manifests/sources.json knowledge/manifests/build_report.json ./knowledge/manifests/
-COPY knowledge/LICENSES.md knowledge/ATTRIBUTION.md ./knowledge/
-COPY knowledge/licenses ./knowledge/licenses
 RUN mkdir -p /input /output
 
 ENTRYPOINT ["python", "-m", "tokentriage.main"]

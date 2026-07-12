@@ -1,0 +1,9 @@
+[
+  {
+    "candidate_id": "A2-Kimi",
+    "architecture": "semantic_parser",
+    "roles": {
+      "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+    }
+  }
+]

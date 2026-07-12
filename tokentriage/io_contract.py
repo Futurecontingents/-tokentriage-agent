@@ -122,7 +122,7 @@ def fallback_answer(task: Task) -> object:
         return []
     if contract.kind == "json_object":
         return {}
-    return ""
+    return "Unable to produce a valid answer."
 
 
 def write_results(path: Path, results: list[Result], include_debug: bool = False) -> None:

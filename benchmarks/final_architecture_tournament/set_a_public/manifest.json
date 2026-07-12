@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-12T17:57:16.813972+00:00",
+  "set": "set_a_public",
+  "count": 10,
+  "categories": {
+    "factual": 3,
+    "math": 2,
+    "sentiment": 2,
+    "summarization": 2,
+    "ner": 1
+  },
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "9493268ffe91779485007fceedd0aa5e127364957ea06d6f9b6d91d4c8522d53",
+  "key_sha256": "4e737d4e4605c65949f44d6c0385d420df69707bc26f87bd3eb090455ab2ab1c",
+  "candidate_outputs_seen": false,
+  "evidence_class": "ORGANIZER_RETIRED_PUBLIC_CONTROL",
+  "source_runtime_sha256": "9493268ffe91779485007fceedd0aa5e127364957ea06d6f9b6d91d4c8522d53",
+  "source_rubric_sha256": "a0ca774c6ecf7420349f3625f30ca4382b1348ccfbc4640868bd13279d1fc9e4",
+  "selection_use": "sanity_only"
+}

@@ -57,7 +57,7 @@ class TimedPrimaryRouter(RecordingRouter):
             f"answer-{task.id}",
             "remote_fireworks",
             1.0,
-            metadata={"selected_model": "accounts/fireworks/models/kimi-k2p6"},
+            metadata={"selected_model": "runtime/models/reasoning-pro"},
         )
 
 
@@ -78,7 +78,7 @@ def test_output_exists_before_router_initialization(tmp_path):
 
     def factory(settings: Settings) -> RecordingRouter:
         assert json.loads(settings.output_path.read_text(encoding="utf-8")) == [
-            {"task_id": "a", "answer": ""}
+            {"task_id": "a", "answer": "Unable to produce a valid answer."}
         ]
         return RecordingRouter(settings)
 
@@ -111,7 +111,7 @@ def test_initial_results_preserve_order_and_contract_shaped_non_null_fallbacks()
     rows = [item.to_public_dict() for item in initialize_results(tasks)]
 
     assert [row["task_id"] for row in rows] == ["scalar", "array", "object"]
-    assert rows[0]["answer"] == ""
+    assert rows[0]["answer"] == "Unable to produce a valid answer."
     assert rows[1]["answer"] == []
     assert rows[2]["answer"] == {}
     assert all(set(row) == {"task_id", "answer"} for row in rows)
@@ -173,7 +173,7 @@ def test_one_task_exception_keeps_fallback_and_later_task_completes(tmp_path, ca
     run_tasks(tasks, _settings(output), router_factory=RecordingRouter)  # type: ignore[arg-type]
 
     assert json.loads(output.read_text(encoding="utf-8")) == [
-        {"task_id": "fails", "answer": ""},
+        {"task_id": "fails", "answer": "Unable to produce a valid answer."},
         {"task_id": "typed", "answer": '{"ok":true}'},
     ]
     assert "RuntimeError" in capsys.readouterr().err
@@ -227,7 +227,9 @@ def test_top_level_router_initialization_failure_preserves_initial_checkpoint(tm
     with pytest.raises(MemoryError):
         run_tasks(tasks, _settings(output), router_factory=raising_factory)  # type: ignore[arg-type]
 
-    assert json.loads(output.read_text(encoding="utf-8")) == [{"task_id": "a", "answer": ""}]
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "a", "answer": "Unable to produce a valid answer."}
+    ]
 
 
 def test_finalization_reserve_stops_new_tasks_and_keeps_valid_output(tmp_path):
@@ -249,7 +251,9 @@ def test_finalization_reserve_stops_new_tasks_and_keeps_valid_output(tmp_path):
     )
 
     assert router is not None and router.calls == []
-    assert json.loads(output.read_text(encoding="utf-8")) == [{"task_id": "late", "answer": ""}]
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "late", "answer": "Unable to produce a valid answer."}
+    ]
 
 
 @pytest.mark.parametrize(
@@ -301,7 +305,7 @@ def test_initial_task_deadline_covers_measured_kimi_tail_but_stays_under_30_seco
 
     deadline = scheduler.task_deadline(100.0, 110.0)
 
-    assert deadline == 118.0
+    assert deadline == 125.0
     assert deadline - 100.0 < 30.0
 
 
@@ -337,7 +341,7 @@ def test_router_does_not_start_remote_call_without_full_call_budget():
     result = router.solve_task(Task("late", "Resolve an unknown benchmark task"))
 
     assert remote.calls == 0
-    assert result.answer == ""
+    assert result.answer == "Unable to produce a valid answer."
     assert result.metadata["fallback_reason"] == "deadline_before_remote_call"
 
 
@@ -391,7 +395,10 @@ def test_pending_rows_become_safe_failures_and_diagnostics_are_aggregate_only(tm
     )
 
     payload = json.loads(output.read_text(encoding="utf-8"))
-    assert payload == [{"task_id": "first", "answer": ""}, {"task_id": "second", "answer": ""}]
+    assert payload == [
+        {"task_id": "first", "answer": "Unable to produce a valid answer."},
+        {"task_id": "second", "answer": "Unable to produce a valid answer."},
+    ]
     diagnostic = json.loads(diagnostics.read_text(encoding="utf-8"))
     assert diagnostic["pending_count"] == 0
     assert diagnostic["safe_failure_count"] == 2
@@ -431,16 +438,17 @@ def test_production_dockerfile_is_runtime_only_and_has_explicit_entrypoint():
     assert "tokentriage/benchmark_validators.py" not in dockerfile
 
 
-def test_production_dockerfile_bakes_actual_model_winner_without_submission_flags():
+def test_production_dockerfile_uses_runtime_model_registry_without_submission_flags():
     dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
     expected = {
         "RUN_MODE=router",
         "ACCURACY_MODE=true",
-        "MAX_REMOTE_ATTEMPTS=1",
+        "PRODUCTION_ARCHITECTURE=a2",
+        "MAX_REMOTE_ATTEMPTS=2",
         "ENABLE_CATEGORY_PROMPTS=false",
         "ENABLE_SEMANTIC_NER=false",
         "ENABLE_LOCAL_GGUF=false",
-        "GEMMA_JUDGE_ENABLED=false",
+        "MODEL_JUDGE_ENABLED=false",
         "ENABLE_ADJUDICATION=false",
         "ENABLE_ADAPTIVE_RESAMPLING=false",
         "ENABLE_ALTERNATE_MODEL_REPAIR=false",

@@ -4,24 +4,24 @@ import pytest
 
 from tokentriage.config import Settings, parse_allowed_models, parse_stop_sequences
 
-M9_KIMI = "accounts/fireworks/models/kimi-k2p6"
-M9_GLM = "accounts/fireworks/models/glm-5p1"
+PRIMARY_MODEL = "runtime/models/reasoning-pro"
+SECONDARY_MODEL = "runtime/models/general-large"
 
 
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [
-        (M9_KIMI, (M9_KIMI,)),
-        (f"{M9_KIMI},{M9_GLM}", (M9_KIMI, M9_GLM)),
-        (f"{M9_KIMI}, {M9_GLM}", (M9_KIMI, M9_GLM)),
-        (f"{M9_KIMI} {M9_GLM}", (M9_KIMI, M9_GLM)),
-        (f"{M9_KIMI}\n{M9_GLM}", (M9_KIMI, M9_GLM)),
-        (f'["{M9_KIMI}", "{M9_GLM}"]', (M9_KIMI, M9_GLM)),
-        (f"['{M9_KIMI}', '{M9_GLM}']", (M9_KIMI, M9_GLM)),
-        (f'"{M9_KIMI}"', (M9_KIMI,)),
-        (f"'{M9_KIMI}'", (M9_KIMI,)),
-        (f" {M9_KIMI}, ", (M9_KIMI,)),
-        (f"{M9_KIMI},{M9_KIMI}", (M9_KIMI,)),
+        (PRIMARY_MODEL, (PRIMARY_MODEL,)),
+        (f"{PRIMARY_MODEL},{SECONDARY_MODEL}", (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f"{PRIMARY_MODEL}, {SECONDARY_MODEL}", (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f"{PRIMARY_MODEL} {SECONDARY_MODEL}", (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f"{PRIMARY_MODEL}\n{SECONDARY_MODEL}", (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f'["{PRIMARY_MODEL}", "{SECONDARY_MODEL}"]', (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f"['{PRIMARY_MODEL}', '{SECONDARY_MODEL}']", (PRIMARY_MODEL, SECONDARY_MODEL)),
+        (f'"{PRIMARY_MODEL}"', (PRIMARY_MODEL,)),
+        (f"'{PRIMARY_MODEL}'", (PRIMARY_MODEL,)),
+        (f" {PRIMARY_MODEL}, ", (PRIMARY_MODEL,)),
+        (f"{PRIMARY_MODEL},{PRIMARY_MODEL}", (PRIMARY_MODEL,)),
         ("", ()),
         ("null", ()),
         ("None", ()),
@@ -64,6 +64,26 @@ def test_semantic_ner_is_disabled_by_default_and_explicitly_enableable(monkeypat
     assert Settings().enable_semantic_ner is True
 
 
+def test_a2_is_the_default_production_architecture(monkeypatch):
+    monkeypatch.delenv("PRODUCTION_ARCHITECTURE", raising=False)
+    monkeypatch.delenv("A2_MAX_TOKENS", raising=False)
+
+    settings = Settings()
+
+    assert settings.production_architecture == "a2"
+    assert settings.a2_max_tokens == 384
+
+
+def test_a2_production_settings_are_runtime_configurable(monkeypatch):
+    monkeypatch.setenv("PRODUCTION_ARCHITECTURE", "A2")
+    monkeypatch.setenv("A2_MAX_TOKENS", "512")
+
+    settings = Settings()
+
+    assert settings.production_architecture == "a2"
+    assert settings.a2_max_tokens == 512
+
+
 def test_c0_environment_activates_only_direct_single_remote_path(monkeypatch):
     values = {
         "RUN_MODE": "remote_all",
@@ -82,7 +102,7 @@ def test_c0_environment_activates_only_direct_single_remote_path(monkeypatch):
         "LOCAL_MODEL_ROLE": "disabled",
         "LOCAL_MODEL_PROVIDER": "disabled",
         "ENABLE_LOCAL_GGUF": "false",
-        "GEMMA_JUDGE_ENABLED": "false",
+        "MODEL_JUDGE_ENABLED": "false",
     }
     for name, value in values.items():
         monkeypatch.setenv(name, value)
@@ -105,4 +125,4 @@ def test_c0_environment_activates_only_direct_single_remote_path(monkeypatch):
     assert settings.local_model_role == "disabled"
     assert settings.local_model_provider == "disabled"
     assert settings.enable_local_gguf is False
-    assert settings.gemma_judge_enabled is False
+    assert settings.model_judge_enabled is False

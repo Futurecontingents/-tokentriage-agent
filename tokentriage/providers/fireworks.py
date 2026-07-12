@@ -6,16 +6,10 @@ from typing import Any
 
 import requests
 
+from tokentriage.a2 import A2_PROMPT_VERSION, build_a2_messages, render_a2_response
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
-from tokentriage.config import Settings, select_ranked_model
-from tokentriage.model_registry import (
-    classify_runtime_model,
-    load_model_registry,
-    production_intersection,
-    provider_request_model,
-    select_capability_model,
-    select_registry_model,
-)
+from tokentriage.config import Settings
+from tokentriage.model_registry import SEMANTIC_PARSER, RuntimeModelRegistry
 from tokentriage.prompts.specialists import (
     N0_SPECIALIST_PROMPT_VERSION,
     SpecialistSelection,
@@ -50,10 +44,8 @@ class RemoteUnavailable(RemoteFailure):
 class FireworksProvider:
     def __init__(self, settings: Settings, timeout_seconds: int | None = None) -> None:
         self.settings = settings
-        self.registry_records = load_model_registry(settings.model_registry_path)
-        self.production_allowed_models = production_intersection(
-            settings.allowed_models, self.registry_records
-        )
+        self.model_registry = RuntimeModelRegistry.from_allowed_models(settings.allowed_models)
+        self.production_allowed_models = self.model_registry.model_ids
         self.timeout = (
             settings.remote_connect_timeout_s,
             float(timeout_seconds)
@@ -117,6 +109,7 @@ class FireworksProvider:
             rationale="single Fireworks attempt",
             metadata={
                 "model": model,
+                "model_capabilities": sorted(self.model_registry.capabilities_for(model)),
                 "usage": usage,
                 "remote_diagnostics": diagnostics,
                 "specialist_category": specialist.category,
@@ -126,6 +119,60 @@ class FireworksProvider:
                 "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
                 if specialist_applied
                 else "generic",
+            },
+        )
+
+    def solve_a2(self, task: Task) -> CandidateAnswer:
+        """Run the frozen A2 semantic-parser role and deterministically render its graph."""
+
+        self._ensure_base_configured()
+        raw_excluded = task.metadata.get("_a2_exclude_models", ())
+        excluded = (
+            tuple(str(item) for item in raw_excluded)
+            if isinstance(raw_excluded, (list, tuple, set))
+            else ()
+        )
+        model = self.model_registry.select_for_role(SEMANTIC_PARSER, exclude=excluded)
+        if not model and excluded:
+            model = self.model_registry.select_for_role(SEMANTIC_PARSER)
+        if not model:
+            raise RemoteUnavailable("missing ALLOWED_MODELS", category="invalid_model")
+        try:
+            content, usage, diagnostics = self.chat_completion(
+                model=model,
+                messages=build_a2_messages(task),
+                max_tokens=self.settings.a2_max_tokens,
+                response_format=True,
+                reasoning_effort="none",
+                temperature=0.0,
+            )
+        except RemoteFailure as exc:
+            exc.model_id = model
+            raise
+        rendered = render_a2_response(content, task)
+        diagnostics.update(
+            {
+                "parse_method": rendered.parse_method,
+                "render_mode": rendered.render_mode,
+                "raw_response": content,
+                "a2_prompt_version": A2_PROMPT_VERSION,
+                "a2_execution": rendered.execution,
+            }
+        )
+        return CandidateAnswer(
+            answer=rendered.answer,
+            confidence=1.0,
+            source="remote_a2",
+            rationale="runtime-selected semantic parser plus deterministic renderer",
+            metadata={
+                "model": model,
+                "model_capabilities": sorted(self.model_registry.capabilities_for(model)),
+                "usage": usage,
+                "a2_graph": rendered.graph,
+                "a2_render_mode": rendered.render_mode,
+                "a2_prompt_version": A2_PROMPT_VERSION,
+                "a2_execution": rendered.execution,
+                "remote_diagnostics": diagnostics,
             },
         )
 
@@ -182,7 +229,6 @@ class FireworksProvider:
         response_format: bool = True,
         reasoning_effort: str | None = None,
         temperature: float = 0.0,
-        use_compatibility_mapping: bool = True,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         self._ensure_base_configured()
         if model not in self.production_allowed_models:
@@ -192,7 +238,7 @@ class FireworksProvider:
 
         if not 0.0 <= temperature <= 2.0:
             raise ValueError("temperature must be between 0.0 and 2.0")
-        request_model = provider_request_model(model) if use_compatibility_mapping else model
+        request_model = model
         payload: dict[str, Any] = {
             "model": request_model,
             "messages": messages,
@@ -240,7 +286,7 @@ class FireworksProvider:
         diagnostics = {
             "model": model,
             "request_model": request_model,
-            "compatibility_mapping_applied": request_model != model,
+            "compatibility_mapping_applied": False,
             "attempt_http_status_class": f"{status // 100}xx",
             "http_status": status,
             "latency_ms": round((perf_counter() - started) * 1000, 3),
@@ -271,28 +317,23 @@ class FireworksProvider:
 
     def select_model_for(self, task_type: str, override: str = "") -> str:
         self._ensure_base_configured()
-        explicit = override or self.settings.fireworks_model
-        if not explicit and self.registry_records:
-            selected = select_registry_model(
-                task_type,
-                self.production_allowed_models,
-                self.registry_records,
-            )
-            if selected:
-                return selected
-        if not explicit and not self.settings.fireworks_model_ranking:
-            selected = select_capability_model(task_type, self.production_allowed_models)
-            if selected:
-                return selected
-        model, error = select_ranked_model(
-            self.production_allowed_models,
-            self.settings.fireworks_model_ranking,
-            explicit,
-            self.settings.strict_allowed_models,
-        )
-        if error:
-            raise RemoteUnavailable(error, category="invalid_model")
+        explicit = override.strip()
+        if explicit:
+            if explicit not in self.production_allowed_models:
+                raise RemoteUnavailable(
+                    "Fireworks model is not in ALLOWED_MODELS", category="invalid_model"
+                )
+            return explicit
+        model = self.model_registry.select_for_task(task_type)
+        if not model:
+            raise RemoteUnavailable("missing ALLOWED_MODELS", category="invalid_model")
         return model
+
+    def select_alternate_model_for(self, task_type: str, current_model: str) -> str:
+        """Select a distinct runtime-authorized model by capability, if one exists."""
+
+        self._ensure_base_configured()
+        return self.model_registry.select_for_task(task_type, exclude=(current_model,))
 
     def max_tokens_for(self, task_type: str) -> int:
         if task_type in {"sentiment", "math"}:
@@ -337,11 +378,6 @@ class FireworksProvider:
         if self.settings.remote_configuration_error:
             raise RemoteUnavailable(
                 self.settings.remote_configuration_error, category="invalid_model"
-            )
-        if self.settings.allowed_models and not self.production_allowed_models:
-            raise RemoteUnavailable(
-                "ALLOWED_MODELS contains no chat-eligible model",
-                category="invalid_model",
             )
 
     @staticmethod
@@ -399,17 +435,10 @@ def build_messages(
             "Do not include reasoning, explanation, commentary, prefixes, or Markdown."
         )
     if prompt_style == "track1_actual":
-        family = classify_runtime_model(model).family
-        if family == "kimi":
-            system = (
-                "Solve the task, silently verify the answer against every explicit "
-                "requirement, then return only the final answer with no reasoning or extra text."
-            )
-        else:
-            system = (
-                "Solve the task exactly as requested. Return only the final answer in the "
-                "requested format. Do not include explanations, reasoning, Markdown, or extra fields."
-            )
+        system = (
+            "Solve the task, silently verify the answer against every explicit requirement, "
+            "then return only the final answer in the requested format with no reasoning or extra text."
+        )
     elif prompt_style == "ultimate_p0":
         system = "Solve the task exactly as requested."
     elif prompt_style == "strict_final":

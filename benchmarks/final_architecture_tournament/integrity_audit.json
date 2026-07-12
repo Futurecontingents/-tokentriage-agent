@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "errors": [],
+  "set_counts": {
+    "set_a_public": 10,
+    "set_b_development": 64,
+    "set_c_internal": 64
+  },
+  "pairwise_exact_prompt_overlap": {
+    "set_a_public:set_b_development": 0,
+    "set_a_public:set_c_internal": 0,
+    "set_b_development:set_c_internal": 0
+  }
+}

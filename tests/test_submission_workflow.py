@@ -35,7 +35,7 @@ def test_fireworks_tiny_benchmark_dry_run_does_not_call_network(tmp_path):
         env={
             **os.environ,
             "RUN_REAL_FIREWORKS_BENCH": "",
-            "ALLOWED_MODELS": "accounts/fireworks/models/gemma-test,accounts/fireworks/models/kimi-test",
+            "ALLOWED_MODELS": "runtime/models/general-test,runtime/models/code-test",
             "FIREWORKS_API_KEY": "",
             "FIREWORKS_BASE_URL": "",
         },

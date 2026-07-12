@@ -1,0 +1,1131 @@
+[
+  {
+    "task_id": "B-factual-00",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "freez",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "point",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "dissolv|ion|particle",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-00",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 750.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-00",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "positive"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-00",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Lena Ortiz",
+          "organization": "Quartz Labs",
+          "location": "Porto",
+          "date": "May 6, 2027"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-00",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "amber"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-00",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "AX7",
+          "count": 7,
+          "active": true
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-00",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "clamp_b",
+        "tests": [
+          {
+            "args": [
+              8,
+              0,
+              5
+            ],
+            "expected": 5
+          },
+          {
+            "args": [
+              -2,
+              0,
+              5
+            ],
+            "expected": 0
+          },
+          {
+            "args": [
+              3,
+              0,
+              5
+            ],
+            "expected": 3
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-00",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "nekot"
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-01",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "domain",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "name",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "IP|address",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-01",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 595.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-01",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "negative"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-01",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Haru Sato",
+          "organization": "Northwind Trust",
+          "location": "Kyoto",
+          "date": "June 14, 2028"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-01",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "birch"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-01",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "BM4",
+          "count": 14,
+          "active": false
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-01",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "odd_total_b",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                -5
+              ]
+            ],
+            "expected": -1
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": 0
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-01",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "result": 63,
+          "status": "ok"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-02",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "moon|lunar",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "sun|solar",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-02",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1200.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-02",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-02",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Noor Ibrahim",
+          "organization": "Pine Robotics",
+          "location": "Nairobi",
+          "date": "July 2, 2029"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-02",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "coral"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-02",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "CQ9",
+          "count": 9,
+          "active": true
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-02",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "unique_b",
+        "tests": [
+          {
+            "args": [
+              [
+                2,
+                2,
+                1,
+                2,
+                1
+              ]
+            ],
+            "expected": [
+              2,
+              1
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-02",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "apple|kiwi|pear"
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-03",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "weather.*short|short.*weather",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "climate.*long|long.*climate",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-03",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 420.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-03",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "positive"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-03",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Maya Chen",
+          "organization": "Beacon Health",
+          "location": "Taipei",
+          "date": "August 19, 2030"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-03",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "delta"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-03",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "DR2",
+          "count": 22,
+          "active": false
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-03",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "chunks_b",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              2
+            ],
+            "expected": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-03",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 3
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-04",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "energy|glucose|food",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "carbon dioxide|CO2",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-04",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 678.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-04",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-04",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Eli Novak",
+          "organization": "Delta Works",
+          "location": "Prague",
+          "date": "September 8, 2031"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-04",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "ember"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-04",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "ES8",
+          "count": 18,
+          "active": true
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-04",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "vowels_b",
+        "tests": [
+          {
+            "args": [
+              "ApplE sky"
+            ],
+            "expected": 3
+          },
+          {
+            "args": [
+              "rhythm"
+            ],
+            "expected": 0
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-04",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "^ALPHA\\s*\\nbeta$",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-05",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "encrypt|TLS",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "HTTP",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-05",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 450.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-05",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "negative"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-05",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Asha Rao",
+          "organization": "Orchid Institute",
+          "location": "Pune",
+          "date": "October 11, 2032"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-05",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "fjord"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-05",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "FT5",
+          "count": 5,
+          "active": false
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-05",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "rotate_b",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "expected": [
+              3,
+              1,
+              2
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-05",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": [
+          4,
+          2
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-06",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "mitochond",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "powerhouse",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-06",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 1129.6
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-06",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "neutral"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-06",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Jon Bell",
+          "organization": "Harbor AI",
+          "location": "Dublin",
+          "date": "November 3, 2033"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-06",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "grove"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-06",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "GU3",
+          "count": 31,
+          "active": true
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-06",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "pairs_b",
+        "tests": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "expected": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": []
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-06",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "exact_string_normalized",
+        "expected": "t"
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  },
+  {
+    "task_id": "B-factual-07",
+    "category": "factual",
+    "validators": [
+      {
+        "type": "regex_match",
+        "pattern": "translat|convert",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "machine|executable|code",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_factual_v1"
+  },
+  {
+    "task_id": "B-math-07",
+    "category": "math",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 340.0
+      }
+    ],
+    "generator_family": "independent_dev_math_v1"
+  },
+  {
+    "task_id": "B-sentiment-07",
+    "category": "sentiment",
+    "validators": [
+      {
+        "type": "label_exact",
+        "expected": "positive"
+      }
+    ],
+    "generator_family": "independent_dev_sentiment_v1"
+  },
+  {
+    "task_id": "B-ner-07",
+    "category": "ner",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "person": "Sara Klein",
+          "organization": "Cedar Bank",
+          "location": "Vienna",
+          "date": "December 17, 2034"
+        }
+      }
+    ],
+    "generator_family": "independent_dev_ner_v1"
+  },
+  {
+    "task_id": "B-summarization-07",
+    "category": "summarization",
+    "validators": [
+      {
+        "type": "summary_constraints",
+        "max_words": 24,
+        "max_sentences": 1,
+        "must_include_all": [
+          "harbor"
+        ]
+      },
+      {
+        "type": "regex_match",
+        "pattern": "cut|faster|delivery|30",
+        "ignore_case": true
+      },
+      {
+        "type": "regex_match",
+        "pattern": "privacy|training|risk|gap",
+        "ignore_case": true
+      }
+    ],
+    "generator_family": "independent_dev_summarization_v1"
+  },
+  {
+    "task_id": "B-formatting-07",
+    "category": "formatting",
+    "validators": [
+      {
+        "type": "json_contains",
+        "required": {
+          "code": "HV6",
+          "count": 16,
+          "active": false
+        }
+      }
+    ],
+    "generator_family": "independent_dev_formatting_v1"
+  },
+  {
+    "task_id": "B-code-07",
+    "category": "code",
+    "validators": [
+      {
+        "type": "python_function_tests",
+        "function_name": "prefix_b",
+        "tests": [
+          {
+            "args": [
+              [
+                "Alpha",
+                "beta",
+                "atom"
+              ],
+              "a"
+            ],
+            "expected": [
+              "Alpha",
+              "atom"
+            ]
+          }
+        ]
+      }
+    ],
+    "generator_family": "independent_dev_code_v1"
+  },
+  {
+    "task_id": "B-mixed-07",
+    "category": "mixed",
+    "validators": [
+      {
+        "type": "numeric_exact",
+        "expected": 23
+      }
+    ],
+    "generator_family": "independent_dev_mixed_v1"
+  }
+]

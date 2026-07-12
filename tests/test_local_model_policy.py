@@ -82,8 +82,8 @@ def test_primary_accuracy_mode_keeps_local_model_disabled(tmp_path):
         mode="router",
     )
 
-    assert result.route == "no_answer"
-    assert result.answer == ""
+    assert result.route == "safe_failure"
+    assert result.answer == "Unable to produce a valid answer."
     assert result.metadata["local_llm_skipped"] == "accuracy_mode_disabled"
 
 

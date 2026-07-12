@@ -1,131 +1,169 @@
-# Architecture
+# Final Architecture
 
-## Production identity
+## Release identity
 
-Production is frozen to commit `53c4f850b91378719264cc04c40ee6361cf8a3ea`
-and image `futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`.
-Later A6/A6.1 code is not part of this architecture.
+The submitted production architecture is **A2**.
 
-## Isolated super-router research profile
+- Image: `futurecontingents/tokentriage-agent:final`
+- OCI index digest: `sha256:7aa408f8e39d4559ca69ca71b83e75d04f3b4f01ab24ce38e2191004bd8909fc`
+- Platform: `linux/amd64`
+- Entrypoint: `python -m tokentriage.main`
+- Input: `/input/tasks.json`
+- Output: `/output/results.json`
 
-The `codex/local-super-router` branch does not change stable production identity. When
-`SUPER_ROUTER_ENABLED=true`, accuracy mode inserts a new local tier before the legacy
-safe deterministic whitelist:
+Older A0, A1, A3, A4, A5, A6, M9, local-model, and super-router designs are historical
+records. They are not selectable production architectures in the submitted Docker profile.
 
-```text
-prompt normalization
-  -> prompt-only multi-label domain classification
-  -> rich contract inference
-  -> exact local engines and optional exact knowledge lookup
-  -> immutable proof-carrying candidate
-  -> side-effect-free domain verifier
-  -> accept only EXACT/CHECKED/STRUCTURAL with full input consumption
-  -> existing proof whitelist if unresolved
-  -> one allowlisted Fireworks fallback if configured
-  -> existing output-safe normalization and atomic checkpoint
+## End-to-end flow
+
+```mermaid
+flowchart TD
+    A["Read and validate tasks"] --> B["Initialize one non-empty fallback row per task"]
+    B --> C["Classify task and infer answer contract"]
+    C --> D["Build registry from runtime ALLOWED_MODELS"]
+    D --> E["Select semantic parser by capability"]
+    E --> F["One Fireworks A2 parser call"]
+    F --> G["Parse structured RequestGraph"]
+    G --> H["Deterministic local execution"]
+    H --> I["Contract verification and normalization"]
+    I --> J["Atomic public checkpoint"]
+    F -. retryable failure .-> K["Exclude failed ID and select next allowed parser"]
+    K --> G
+    K -. terminal failure .-> L["Non-empty contract-safe fallback"]
+    L --> J
+    J --> M["Final ordered results.json"]
 ```
 
-The current promoted research tier includes bounded arithmetic, unique finite ordering,
-bounded Python output interpretation, narrow verified code repairs/templates, exact
-email/URL source spans, conservative sentiment, literal extractive summaries, literal
-JSON, explicit closed choices, and contradiction-aware knowledge retrieval. Engines
-return candidates only; the router still owns acceptance and escalation.
+Normal tasks use one remote request. The second remote path is available only after a
+retryable provider failure and remains the same A2 parser architecture.
 
-The packaged knowledge database contains 98,309 canonical facts from GeoNames, IANA,
-CLDR, ITIS, NIST, Wikidata, and QUDT. It is opened read-only. Exact/alias retrieval
-requires a unique entity and predicate with one nonconflicting object; fuzzy retrieval is
-disabled.
+## 1. Runtime registry
 
-Feature flags:
+`Settings.allowed_models` is parsed only from the process-level `ALLOWED_MODELS` value.
+`tokentriage/model_registry.py` then:
 
-- `SUPER_ROUTER_ENABLED` controls the entire research tier;
-- `SUPER_ROUTER_EXACT_ENABLED` controls exact engines;
-- `SUPER_ROUTER_KNOWLEDGE_ENABLED` controls SQLite lookup;
-- `SUPER_ROUTER_KNOWLEDGE_PATH` identifies the normalized database.
+1. removes empty values and exact duplicates;
+2. preserves every remaining ID byte-for-byte;
+3. infers soft capabilities from ID tokens;
+4. assigns every unknown model the general capability;
+5. ranks candidates deterministically and independently of input ordering; and
+6. returns no remote candidate when the runtime list is empty.
 
-Source defaults keep this tier disabled. The research Dockerfile enables exact and
-knowledge tiers while leaving GGUF and optional repair paths disabled.
+Soft capabilities include `general`, `reasoning`, `code`, `cheap`, and `strong`.
+Separator- and case-tolerant family detection recognizes MiniMax, Kimi, and Gemma, but
+family detection never grants authorization. No endpoint listing, local file, static JSON
+registry, default model, configured ranking, or compatibility rewrite can add a model.
 
-## Research-only whole-request obligation layer
+The A2 primary role requests `semantic_parser`. On a retryable model-specific failure,
+the retry excludes the failed ID and asks the same registry for the next parser-capable
+runtime model. If the evaluator supplies only one model, that authorized model is retried.
 
-The generalization-tournament branch adds `tokentriage/research/` without integrating it
-into the production router or Docker image. Its RequestGraph preserves source-linked
-clauses, entities, coreference, numbers, units, operations, conditions, negations,
-exceptions, prohibitions, candidate/primary goals, dependencies, output contracts,
-ambiguities, and residual meaning. A candidate is accepted only when all 12 frozen checks
-pass at score 1.0; confidence cannot override a failed check.
+## 2. Semantic parser
 
-The obligation-led parser intentionally supports only completely matched direct arithmetic
-and one evidence-linked state-change grammar. Its zero source-native external coverage
-blocks promotion. Remote parser, critic, decomposition, and repair paths remain manifest-
-defined but unavailable unless exact runtime authorization is injected. Solvers never own
-remote escalation.
+All remote calls pass through `tokentriage/providers/fireworks.py`. Solvers do not call
+the API directly.
 
-## Runtime flow
+The A2 request uses:
 
-```text
-strict input normalization
-  -> early fallback output initialization
-  -> prompt-only task classification
-  -> proof-backed deterministic solver and verifier
-  -> one authorized Fireworks call when unresolved
-  -> string-answer normalization
-  -> atomic per-task checkpoint
-  -> final schema verification
+- the runtime-selected exact model ID;
+- temperature `0`;
+- reasoning effort `none`;
+- JSON-object response mode;
+- a 384-token completion cap; and
+- one compact schema-constrained instruction.
+
+The expected graph contains:
+
+```json
+{
+  "task_type": "...",
+  "obligations": ["..."],
+  "output_contract": "...",
+  "calculation_steps": [],
+  "final_answer": "..."
+}
 ```
 
-The router owns every escalation. Solvers never call Fireworks. Cache is
-disabled in the release profile, so accepted answers cannot be contaminated by
-prior evaluator tasks.
+The model produces semantic structure and a candidate final answer. It does not control
+authorization, retry policy, public output, checkpointing, or deadline behavior.
 
-## Stable routing policy
+## 3. Deterministic local execution
 
-- Exact deterministic solvers run only when all relevant prompt content is
-  consumed and their verifier accepts the result.
-- Kimi K2P7 Code (`accounts/fireworks/models/kimi-k2p7-code`) handles prompt-
-  classified code debugging and code generation.
-- MiniMax M3 (`accounts/fireworks/models/minimax-m3`) handles general,
-  uncertain, factual, logic, math, NER, sentiment, and summarization work.
-- The desired role is intersected with the runtime `ALLOWED_MODELS`; an unknown
-  or unauthorized ID is never silently substituted.
-- The remote policy is one attempt, temperature zero, minimal P0 instruction,
-  reasoning disabled, plain-text response mode, and a universal 220-token cap.
-- Format repair, alternate-model repair, adaptive resampling, adjudication,
-  semantic NER, local GGUF, and Gemma judging are disabled.
+`tokentriage/a2.py` is the local executor and renderer. It performs no network access.
 
-The provider prompt is intentionally short: `Solve the task exactly as
-requested.` The original task prompt is supplied as user content. Public output
-normalization enforces a string `answer` regardless of provider scalar type.
+It:
 
-## Output-safe lifecycle
+- unwraps `final_answer` and legacy `answer` envelopes;
+- preserves valid direct JSON objects and arrays instead of returning an empty value;
+- evaluates only bounded arithmetic AST nodes containing numeric literals, parentheses,
+  unary signs, addition, subtraction, multiplication, and division;
+- rejects calls, names, attributes, imports, non-finite results, oversized expressions,
+  division by zero, and unsafe magnitudes;
+- corrects a mismatched arithmetic final result when safe execution is available;
+- preserves multi-result and final-only contracts;
+- normalizes explicit one-label-only answers;
+- preserves quoted evidence when a sentiment task requests a reason; and
+- always returns a non-empty string.
 
-`tokentriage/runtime.py` writes an ordered fallback result for every valid input
-before remote work begins. Each successful task replaces one row through an
-atomic temporary-file rename. Per-task exceptions preserve the prior row, while
-task/global deadlines and a 30-second finalization reserve prevent work from
-consuming the output window. The final writer revalidates the `task_id` +
-string-`answer` contract.
+No benchmark task ID or expected answer is embedded in production code.
 
-## Container profile
+## 4. Verification and output normalization
 
-- platform: `linux/amd64`
-- base: `python:3.11-slim`
-- entrypoint: `python -m tokentriage.main`
-- input/output: `/input/tasks.json` and `/output/results.json`
-- evaluation envelope used in certification: 4 GB memory, 2 CPU, 600 seconds
-- task/global/finalization timing: 110 / 570 / 30 seconds
-- Fireworks connect/read timeout: 5 / 25 seconds
+The router infers an `AnswerContract` and runs the local verifier after deterministic
+rendering. Verification records validity, reasons, parse mode, selected model, provider
+usage, and execution diagnostics outside the public schema.
 
-Only runtime Python modules and `requirements.txt` are copied into the stable
-image. Tests, reports, benchmark keys, model files, local output, and `.env` are
-excluded by `.dockerignore` and the explicit Dockerfile copy list.
+A2 preserves a complete non-empty rendered answer even when a general semantic verifier
+cannot prove it. Objective contracts such as JSON shape, exact enum output, numeric form,
+and code syntax are normalized or checked locally. There is no remote critic, judge,
+verifier, or repair call in the production path.
 
-## Research boundary
+Public rows are always normalized to:
 
-A6 added dynamic answer-contract caps and expanded Kimi routing; A6.1 added a
-narrow code-generation classifier correction. Their local results remain
-valuable experiments, but A6.1 failed the competition gate. They are documented
-in registries and the paper and are not enabled in production.
+```json
+{"task_id":"...","answer":"..."}
+```
 
-The whole-request tournament module is likewise research-only and is excluded from the
-explicit Docker copy list after failing the external coverage gate.
+Debug metadata appears only when explicitly enabled and is not part of the evaluator
+output.
+
+## 5. Fallback and reliability
+
+Before router construction, `tokentriage/runtime.py` writes a valid ordered checkpoint
+containing one non-empty fallback for every task. Each completed result atomically replaces
+its row.
+
+Failure behavior:
+
+- malformed input fails before inference;
+- a task exception cannot remove or corrupt other rows;
+- a retryable provider failure receives at most one additional A2 attempt;
+- if both remote attempts fail, a verified safe deterministic candidate is used when
+  available;
+- otherwise a non-empty contract-shaped safe failure is retained;
+- pending rows are finalized before process exit; and
+- provider errors are sanitized before diagnostics are written.
+
+The scheduler uses a 570-second work deadline and reserves 30 seconds for final output.
+Task-level provider calls remain below the competition request boundary.
+
+## Container and security boundary
+
+The Dockerfile copies only runtime Python modules and `requirements.txt`. It does not copy:
+
+- `.env` files or credentials;
+- evaluator allowlists;
+- tests, reports, benchmark keys, or generated output;
+- model weights;
+- local virtual environments; or
+- Git metadata.
+
+Final verification used `--platform linux/amd64 --cpus=2 --memory=4g`. The official
+retired task run completed in 20.628 seconds, used 58 MiB in the observed snapshot,
+produced ten answers with zero retries, and exited successfully.
+
+## Non-production research
+
+Research modules, datasets, and reports remain in the repository for provenance. They are
+excluded from the submitted image and do not affect production selection. See
+[`reports/archive/README.md`](../reports/archive/README.md) for the historical boundary.

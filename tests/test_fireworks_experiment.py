@@ -59,7 +59,7 @@ def test_real_benchmark_propagates_experiment_and_records_telemetry():
                 "validator": {"type": "numeric_exact", "expected": 4},
             }
         ],
-        models=["accounts/fireworks/models/kimi-k2p6"],
+        models=["runtime/models/reasoning-pro"],
         budget=benchmark.Budget(1, 2000, 1.0),
         fail_on_budget_stop=True,
         experiment=experiment(),
@@ -136,7 +136,7 @@ def test_real_benchmark_reports_each_completed_call_before_interruption():
         benchmark.run_real_benchmark(
             provider=InterruptingProvider(),  # type: ignore[arg-type]
             tasks=tasks,
-            models=["accounts/fireworks/models/kimi-k2p6"],
+            models=["runtime/models/reasoning-pro"],
             budget=benchmark.Budget(2, 4000, 1.0),
             fail_on_budget_stop=True,
             experiment=experiment(),
@@ -159,7 +159,7 @@ def test_real_benchmark_resume_skips_completed_tasks():
     first_payload, _ = benchmark.run_real_benchmark(
         provider=FakeProvider(),  # type: ignore[arg-type]
         tasks=tasks[:1],
-        models=["accounts/fireworks/models/kimi-k2p6"],
+        models=["runtime/models/reasoning-pro"],
         budget=benchmark.Budget(2, 4000, 1.0),
         fail_on_budget_stop=True,
         experiment=experiment(),
@@ -168,7 +168,7 @@ def test_real_benchmark_resume_skips_completed_tasks():
     resumed_payload, _ = benchmark.run_real_benchmark(
         provider=provider,  # type: ignore[arg-type]
         tasks=tasks,
-        models=["accounts/fireworks/models/kimi-k2p6"],
+        models=["runtime/models/reasoning-pro"],
         budget=benchmark.Budget(2, 4000, 1.0),
         fail_on_budget_stop=True,
         experiment=experiment(),

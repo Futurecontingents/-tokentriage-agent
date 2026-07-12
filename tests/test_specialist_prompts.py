@@ -199,8 +199,7 @@ def test_router_writes_specialist_provenance_only_to_diagnostics(tmp_path):
 
 def test_cache_identity_includes_model_category_and_prompt_version():
     settings = Settings()
-    settings.allowed_models = ("model-a", "model-b")
-    settings.fireworks_model = "model-a"
+    settings.allowed_models = ("runtime/models/a",)
     settings.enable_category_prompts = True
     math_task = Task(id="math", prompt="Calculate 7 + 5.", task_type="math")
     fact_task = Task(id="fact", prompt="Who wrote Pride and Prejudice?", task_type="factual_qa")
@@ -208,10 +207,10 @@ def test_cache_identity_includes_model_category_and_prompt_version():
 
     math_identity = router._cache_identity(infer_answer_contract(math_task), math_task)
     fact_identity = router._cache_identity(infer_answer_contract(fact_task), fact_task)
-    settings.fireworks_model = "model-b"
+    settings.allowed_models = ("runtime/models/b",)
     second_model_identity = router._cache_identity(infer_answer_contract(math_task), math_task)
 
-    assert "model=model-a" in math_identity
+    assert "model=runtime/models/a" in math_identity
     assert "specialist=math" in math_identity
     assert f"prompt_version={N0_SPECIALIST_PROMPT_VERSION}" in math_identity
     assert math_identity != fact_identity

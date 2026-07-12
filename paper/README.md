@@ -1,10 +1,10 @@
 # TokenTriage scientific paper
 
-This directory contains the independent project report “TokenTriage:
+This directory preserves the historical independent project report “TokenTriage:
 Accuracy–Token Trade-offs and Reliability in Resource-Constrained Multi-Task
-LLM Inference.” It centers the stable `53c4f85` production release. A6 and
-A6.1 are post-release research; A6.1 failed the competition gate and is not
-production.
+LLM Inference.” It centers the retired `53c4f85` release and predates the submitted A2
+architecture. It remains reproducible research, not current production documentation.
+See the repository [README](../README.md) for the submitted system.
 
 Build from the repository root:
 

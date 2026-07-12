@@ -1,0 +1,45 @@
+[
+  {
+    "candidate_id": "A0",
+    "architecture": "stable_production",
+    "roles": {
+      "direct_answer": "accounts/fireworks/models/minimax-m3",
+      "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code",
+      "critic": "accounts/fireworks/models/minimax-m3",
+      "verifier": "accounts/fireworks/models/kimi-k2p7-code",
+      "repair": "accounts/fireworks/models/kimi-k2p7-code",
+      "fallback": "accounts/fireworks/models/kimi-k2p7-code"
+    }
+  },
+  {
+    "candidate_id": "A2-Kimi",
+    "architecture": "semantic_parser",
+    "roles": {
+      "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+    }
+  },
+  {
+    "candidate_id": "A2-MiniMax",
+    "architecture": "semantic_parser",
+    "roles": {
+      "semantic_parser": "accounts/fireworks/models/minimax-m3"
+    }
+  },
+  {
+    "candidate_id": "A5",
+    "architecture": "category_parser",
+    "roles": {
+      "fallback": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:math": "accounts/fireworks/models/minimax-m3",
+      "category:formatting": "accounts/fireworks/models/minimax-m3",
+      "category:unknown": "accounts/fireworks/models/minimax-m3",
+      "category:factual_qa": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:sentiment": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:ner": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:summarization": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:code_generation": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:code_debug": "accounts/fireworks/models/kimi-k2p7-code",
+      "category:logic": "accounts/fireworks/models/minimax-m3"
+    }
+  }
+]

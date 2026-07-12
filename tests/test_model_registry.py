@@ -1,215 +1,171 @@
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
-import pytest
-
-from tokentriage.config import Settings
+from tokentriage.config import Settings, parse_allowed_models
 from tokentriage.model_registry import (
+    CHEAP,
+    CODE,
+    CRITIC,
+    DIRECT_ANSWER,
+    FALLBACK,
+    GENERAL,
+    REASONING,
+    SEMANTIC_PARSER,
+    STRONG,
+    RuntimeModelRegistry,
     classify_runtime_model,
-    compatibility_partner,
-    filter_chat_models,
-    load_model_registry,
     production_intersection,
-    provider_request_model,
     select_capability_model,
-    select_registry_model,
 )
 from tokentriage.providers.fireworks import FireworksProvider
 
-MINIMAX = "accounts/fireworks/models/minimax-m3"
-KIMI = "accounts/fireworks/models/kimi-k2p7-code"
+
+def test_one_runtime_model_is_used_for_every_task_type() -> None:
+    only_model = "runtime/models/future-general-v1"
+    registry = RuntimeModelRegistry.from_allowed_models((only_model,))
+
+    assert registry.model_ids == (only_model,)
+    assert registry.select_for_task("factual_qa") == only_model
+    assert registry.select_for_task("code_generation") == only_model
 
 
-def test_current_registry_contains_only_actual_documented_model_families() -> None:
-    records = load_model_registry(Path("configs/fireworks_model_registry.json"))
+def test_multiple_runtime_models_are_selected_by_capability() -> None:
+    general = "runtime/models/general-large"
+    code = "runtime/models/future-code-pro"
+    reasoning = "runtime/models/reasoning-standard"
+    registry = RuntimeModelRegistry.from_allowed_models((general, code, reasoning))
 
-    production_ids = {
-        record.model_id
-        for record in records
-        if record.endpoint_confirmed and record.allowed_for_production
-    }
-
-    assert production_ids == {
-        "accounts/fireworks/models/minimax-m3",
-        "accounts/fireworks/models/kimi-k2p7-code",
-    }
+    assert registry.select_for_task("code_generation") == code
+    assert registry.select_for_task("math") == code
+    assert registry.select_for_task("factual_qa") == general
 
 
-@pytest.mark.parametrize(
-    "runtime_allowed",
-    [
-        (MINIMAX,),
-        (KIMI,),
-        (MINIMAX, KIMI),
-        ("minimax-m3", "kimi-k2p7-code"),
-        ("runtime-chat-model",),
-        (),
-    ],
-)
-def test_runtime_allowlist_is_authoritative_even_for_models_absent_from_registry(
-    runtime_allowed: tuple[str, ...],
-) -> None:
-    records = load_model_registry(Path("configs/fireworks_model_registry.json"))
+def test_two_runtime_models_support_primary_and_dynamic_alternate() -> None:
+    primary = "runtime/models/reasoning-pro"
+    alternate = "runtime/models/general-large"
+    registry = RuntimeModelRegistry.from_allowed_models((primary, alternate))
 
-    assert production_intersection(runtime_allowed, records) == runtime_allowed
+    assert registry.select_for_task("math") == primary
+    assert registry.select_for_task("math", exclude=(primary,)) == alternate
 
 
-@pytest.mark.parametrize(
-    ("runtime_allowed", "task_type", "expected"),
-    [
-        ((MINIMAX, KIMI), "logic", MINIMAX),
-        ((MINIMAX, KIMI), "code_debug", KIMI),
-        ((MINIMAX, KIMI), "code_generation", KIMI),
-        ((MINIMAX,), "code_generation", MINIMAX),
-        ((KIMI,), "summarization", KIMI),
-    ],
-)
-def test_current_registry_roles_use_only_runtime_authorized_models(
-    runtime_allowed: tuple[str, ...], task_type: str, expected: str
-) -> None:
-    records = load_model_registry(Path("configs/fireworks_model_registry.json"))
-    allowed = production_intersection(runtime_allowed, records)
-
-    assert select_registry_model(task_type, allowed, records) == expected
-
-
-def test_registry_roles_select_only_from_authoritative_runtime_allowlist(tmp_path):
-    path = tmp_path / "registry.json"
-    path.write_text(
-        json.dumps(
-            {
-                "models": [
-                    {
-                        "model_id": "model-math",
-                        "endpoint_confirmed": True,
-                        "allowed_for_research": True,
-                        "allowed_for_production": True,
-                        "roles": ["math"],
-                        "reasoning_support": "optional",
-                        "structured_output_support": True,
-                        "prompt_profile": "strict_final",
-                        "token_caps": {},
-                        "fallback_priority": 1,
-                    },
-                    {
-                        "model_id": "model-fallback",
-                        "endpoint_confirmed": True,
-                        "allowed_for_research": True,
-                        "allowed_for_production": True,
-                        "roles": ["all"],
-                        "reasoning_support": "none",
-                        "structured_output_support": True,
-                        "prompt_profile": "strict_final",
-                        "token_caps": {},
-                        "fallback_priority": 20,
-                    },
-                ]
-            }
-        ),
-        encoding="utf-8",
+def test_ten_runtime_models_are_all_preserved_and_selectable() -> None:
+    allowed = tuple(f"future-provider/models/model-{index}" for index in range(9)) + (
+        "future-provider/models/code-pro",
     )
-    records = load_model_registry(path)
-    allowed = production_intersection(("unverified", "model-fallback", "model-math"), records)
+    registry = RuntimeModelRegistry.from_allowed_models(allowed)
 
-    assert allowed == ("unverified", "model-fallback", "model-math")
-    assert select_registry_model("math", allowed, records) == "model-math"
-    assert select_registry_model("factual_qa", allowed, records) == "model-fallback"
+    assert len(registry.model_ids) == 10
+    assert set(registry.model_ids) == set(allowed)
+    assert registry.select_for_task("code_generation") == "future-provider/models/code-pro"
 
 
-def test_provider_accepts_runtime_model_absent_from_historical_registry(tmp_path):
-    path = tmp_path / "registry.json"
-    path.write_text(
-        json.dumps(
-            {
-                "models": [
-                    {
-                        "model_id": "verified",
-                        "endpoint_confirmed": True,
-                        "allowed_for_research": True,
-                        "allowed_for_production": True,
-                        "roles": ["all"],
-                        "reasoning_support": "none",
-                        "structured_output_support": True,
-                        "prompt_profile": "strict_final",
-                        "token_caps": {},
-                        "fallback_priority": 1,
-                    }
-                ]
-            }
-        ),
-        encoding="utf-8",
+def test_unknown_future_model_remains_eligible() -> None:
+    future = "new-provider/models/alpha-2030"
+    capabilities = classify_runtime_model(future)
+    registry = RuntimeModelRegistry.from_allowed_models((future,))
+
+    assert capabilities.capabilities == frozenset({GENERAL})
+    assert capabilities.chat_eligible is True
+    assert registry.select_for_task("unknown") == future
+
+
+def test_reordered_allowlist_produces_same_capability_selection() -> None:
+    models = (
+        "runtime/models/general-large",
+        "runtime/models/future-code-pro",
+        "runtime/models/reasoning-standard",
     )
+    forward = RuntimeModelRegistry.from_allowed_models(models)
+    reverse = RuntimeModelRegistry.from_allowed_models(reversed(models))
+
+    for task_type in ("code_debug", "math", "factual_qa", "sentiment", "unknown"):
+        assert forward.select_for_task(task_type) == reverse.select_for_task(task_type)
+
+
+def test_empty_allowlist_builds_empty_registry() -> None:
+    registry = RuntimeModelRegistry.from_allowed_models(())
+
+    assert registry.model_ids == ()
+    assert registry.select_for_task("math") == ""
+
+
+def test_duplicate_ids_are_removed_without_reordering_unique_ids() -> None:
+    first = "runtime/models/general-large"
+    second = "runtime/models/future-code-pro"
+    registry = RuntimeModelRegistry.from_allowed_models((first, first, second, first, second))
+
+    assert registry.model_ids == (first, second)
+
+
+def test_family_and_cost_categories_are_soft_id_inferences() -> None:
+    gemma_small = classify_runtime_model("runtime/models/gemma-e4b")
+    kimi_code = classify_runtime_model("runtime/models/kimi-next-code")
+    minimax = classify_runtime_model("runtime/models/minimax-next")
+
+    assert {GENERAL, CHEAP, "gemma"} <= gemma_small.capabilities
+    assert {GENERAL, REASONING, CODE, STRONG, "kimi"} <= kimi_code.capabilities
+    assert {GENERAL, STRONG, "minimax"} <= minimax.capabilities
+
+
+def test_family_detection_tolerates_case_separators_and_version_suffixes() -> None:
+    assert classify_runtime_model("provider/models/Google_Gemma4-E4B").family == "gemma"
+    assert classify_runtime_model("provider/models/moonshot-KIMI2").family == "kimi"
+    assert classify_runtime_model("provider/models/Mini_Max3").family == "minimax"
+    assert classify_runtime_model("provider/models/notgemmatic").family == "unknown"
+
+
+def test_role_assignment_is_runtime_driven_and_uses_distinct_alternates() -> None:
+    models = (
+        "runtime/models/gemma-e4b",
+        "runtime/models/kimi-reasoning-pro",
+        "runtime/models/minimax-large",
+    )
+    registry = RuntimeModelRegistry.from_allowed_models(models)
+    assignment = registry.role_assignment()
+
+    assert set(assignment.values()) <= set(models)
+    assert assignment[DIRECT_ANSWER]
+    assert assignment[SEMANTIC_PARSER]
+    assert assignment[CRITIC] != assignment[SEMANTIC_PARSER]
+    assert assignment[FALLBACK] != assignment[DIRECT_ANSWER]
+
+
+def test_runtime_allowlist_is_never_narrowed_by_static_records() -> None:
+    runtime_allowed = (
+        "new-provider/models/unseen-a",
+        "new-provider/models/unseen-b",
+    )
+
+    assert production_intersection(runtime_allowed, object()) == runtime_allowed
+
+
+def test_compatibility_helper_selects_from_runtime_ids_only() -> None:
+    allowed = (
+        "runtime/models/future-code-pro",
+        "runtime/models/general-large",
+    )
+
+    assert select_capability_model("code_generation", allowed) == allowed[0]
+    assert select_capability_model("factual_qa", allowed) == allowed[1]
+
+
+def test_provider_ignores_legacy_static_registry_environment(monkeypatch) -> None:
+    monkeypatch.setenv("ALLOWED_MODELS", "runtime/models/future-general-v1")
+    monkeypatch.setenv("MODEL_REGISTRY_PATH", "/does/not/exist.json")
+    monkeypatch.setenv("FIREWORKS_MODEL", "not-runtime-authorized")
+    monkeypatch.setenv("FIREWORKS_MODEL_RANKING", "not-runtime-authorized")
     settings = Settings()
     settings.allow_remote = True
-    settings.fireworks_api_key = "secret"
+    settings.fireworks_api_key = "test-key"
     settings.fireworks_base_url = "https://example.invalid/v1"
-    settings.allowed_models = ("runtime-only",)
-    settings.model_registry_path = path
+
     provider = FireworksProvider(settings)
 
-    assert provider.select_model_for("math") == "runtime-only"
+    assert provider.production_allowed_models == ("runtime/models/future-general-v1",)
+    assert provider.select_model_for("math") == "runtime/models/future-general-v1"
 
 
-@pytest.mark.parametrize(
-    ("model_id", "family"),
-    [
-        ("minimax-m3", "minimax"),
-        ("accounts/fireworks/models/minimax-m3", "minimax"),
-        ("kimi-k2p7-code", "kimi"),
-        ("accounts/fireworks/models/kimi-k2p7-code", "kimi"),
-        ("gemma-4-31b-it", "gemma"),
-        ("accounts/fireworks/models/gemma-4-26b-a4b-it", "gemma"),
-    ],
-)
-def test_runtime_capability_classifier_preserves_exact_ids(model_id, family):
-    capability = classify_runtime_model(model_id)
-
-    assert capability.model_id == model_id
-    assert capability.family == family
-    assert capability.chat_eligible is True
-
-
-def test_dynamic_roles_choose_exact_supplied_ids() -> None:
-    allowed = (
-        "minimax-m3",
-        "accounts/fireworks/models/kimi-k2p7-code",
-        "gemma-4-31b-it",
-    )
-
-    assert select_capability_model("code_generation", allowed) == allowed[1]
-    assert select_capability_model("factual_qa", allowed) == allowed[0]
-    assert select_capability_model("formatting", allowed) == allowed[2]
-
-
-def test_filter_removes_only_clearly_non_chat_models() -> None:
-    allowed = (
-        "gemma-4-31b-it",
-        "accounts/fireworks/models/text-embedding-3",
-        "accounts/fireworks/models/flux-1-dev",
-        "custom-vision-language-chat",
-    )
-
-    assert filter_chat_models(allowed) == (allowed[0], allowed[3])
-
-
-@pytest.mark.parametrize(
-    ("short_id", "full_id"),
-    [
-        ("minimax-m3", "accounts/fireworks/models/minimax-m3"),
-        ("kimi-k2p7-code", "accounts/fireworks/models/kimi-k2p7-code"),
-    ],
-)
-def test_proven_compatibility_map_is_bijective(short_id, full_id):
-    assert compatibility_partner(short_id) == full_id
-    assert compatibility_partner(full_id) == short_id
-    assert provider_request_model(short_id) == full_id
-    assert provider_request_model(full_id) == full_id
-
-
-def test_unproven_model_id_is_never_rewritten() -> None:
-    model_id = "gemma-4-31b-it"
-
-    assert compatibility_partner(model_id) == ""
-    assert provider_request_model(model_id) == model_id
+def test_parse_allowed_models_handles_runner_forms_and_duplicates() -> None:
+    assert parse_allowed_models(
+        '["runtime/models/a", "runtime/models/b", "runtime/models/a"]'
+    ) == ("runtime/models/a", "runtime/models/b")

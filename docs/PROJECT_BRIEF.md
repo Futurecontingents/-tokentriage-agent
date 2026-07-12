@@ -1,52 +1,49 @@
 # Project Brief
 
-> Production note (2026-07-12): the final verified release is the gate-optimized
-> `53c4f85` image. A6 and A6.1 are non-promoted post-release research; A6.1
-> failed the competition evaluation gate.
+## Final status
 
-## Track
+TokenTriage was submitted to AMD Developer Hackathon ACT II Track 1 as the public
+linux/amd64 image `futurecontingents/tokentriage-agent:final`.
 
-Track 1: Hybrid Token-Efficient Routing Agent.
+## Track objective
 
-## Objective
+Track 1 rewards an agent that clears the accuracy requirement while minimizing Fireworks
+provider tokens under a 2 vCPU, 4 GB, 10-minute container envelope.
 
-Build an autonomous agent that solves a fixed set of benchmark tasks while minimizing remote Fireworks token usage after passing the accuracy gate. The agent should use local/deterministic approaches first for safe tasks, then escalate to Fireworks when local confidence or prompt risk makes a local answer unsafe.
+## Submitted approach
 
-## Winning hypothesis
+The final A2 system is a runtime-driven semantic-parser pipeline:
 
-A transparent cascade beats a single-model baseline:
-
-1. deterministic solvers remove easy tasks at zero remote cost;
-2. risk assessment prevents weak local guesses on hidden-eval-style tasks;
-3. optional local GGUF experiments handle medium-complexity tasks only after
-   benchmark evidence shows they fit the runtime budget;
-4. verifier catches unsafe local answers;
-5. optional Gemma judge/repair/arbitration checks uncertain medium-risk answers
-   when an allowed Gemma Fireworks model is available;
-6. remote fallback protects accuracy threshold;
-7. logs and eval reports tune thresholds and risk rules over time.
-
-## User-visible product
-
-A containerized benchmark runner:
-
-```bash
-docker run --rm -v ./input:/input -v ./output:/output --env-file .env tokentriage-agent
+```text
+evaluator ALLOWED_MODELS
+  -> dynamic capability registry
+  -> semantic parser selection
+  -> compact structured RequestGraph
+  -> deterministic local execution
+  -> contract verification and output normalization
+  -> bounded parser fallback on retryable provider failure
 ```
 
-The runner writes `results.json` with one answer per task.
+The runtime does not assume a fixed model name or family. It uses only exact IDs injected
+through `ALLOWED_MODELS`, while unknown future models remain eligible as general models.
 
-## Design priorities
+## Product contract
 
-1. Correctness first.
-2. Token efficiency second.
-3. Reproducibility third.
-4. Simple extension points for local models and new solvers.
-5. Documentation that stays in sync with code.
+The container reads `/input/tasks.json` and writes `/output/results.json`. Every valid
+input task receives exactly one non-empty string answer, and public rows contain only
+`task_id` and `answer`.
 
-## Current routing stance
+## Priorities
 
-`ROUTER_STRATEGY=accuracy_first` is the default because the competition ranking
-only rewards low Fireworks token usage after the accuracy gate. The zero-token
-deterministic tier remains valuable for safe tasks, but high-risk prompts should
-prefer Fireworks when credentials are present.
+1. Correctness and complete task coverage.
+2. Output and container reliability.
+3. Runtime authorization safety.
+4. Provider-token efficiency.
+5. Reproducible evidence with measured, estimated, and historical results kept separate.
+
+## Evidence boundary
+
+The final official retired-task verification measured 10/10 with zero retries. The
+87.5% expected hidden-style accuracy and approximately 4,700 expected provider tokens
+are estimates based on internal tournament evidence, not official leaderboard results.
+Historical architectures are preserved under `reports/archive/` and are not production.

@@ -4,6 +4,37 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Promoted frozen A2 as the production default: one runtime-selected semantic
+  parser call, structured graph parsing, and deterministic local rendering.
+- Fixed direct-JSON empty outputs, exact-label and sentiment-evidence formatting,
+  safe arithmetic recomputation, non-empty failure rows, compact graph generation,
+  and bounded alternate-runtime-model recovery for retryable provider failures.
+- Certified and submitted `futurecontingents/tokentriage-agent:final` on linux/amd64 with 2 CPUs and
+  4 GB RAM. The final container produced all official public rows with the exact
+  public schema, zero empty answers, exit 0, and no baked credentials or models.
+- Synchronized the public repository with the submitted A2 source, final architecture,
+  Docker digest, evidence labels, and historical research archive.
+
+## Historical development (pre-submission)
+
+- Added separator- and case-tolerant MiniMax, Kimi, and Gemma family inference
+  without exact model constants, plus independent runtime selection for direct,
+  parser, critic, verifier, repair, and fallback roles.
+- Added a budget-guarded research tournament that automatically covers every
+  process-injected model and refuses missing evaluator configuration. It records
+  actual usage and regressions and does not source a personal `.env` by default.
+- Completed staged real inference: A2 Kimi semantic parsing beat stable A0 by nine
+  raw Set C tasks while using 63% fewer tokens. It is selected as the architecture
+  winner but blocked from submission pending narrow renderer integration and Docker
+  certification.
+
+- Replaced the static Fireworks registry, model-ID compatibility rewrites, and
+  configured default/ranking/secondary model assumptions with an immutable
+  registry built only from evaluator-injected `ALLOWED_MODELS`.
+- Added runtime capability inference and deterministic selection for one, two,
+  ten, unknown, reordered, empty, and duplicate model lists. No inference calls
+  or benchmarks were made for this change.
+
 - Added an isolated typed RequestGraph, fail-closed whole-request verifier, obligation-led
   exact arithmetic research tier, external evaluation harness, provenance manifests, and
   repeated constrained Docker/reproducibility tooling. The tier rejected all 1,500 unsafe

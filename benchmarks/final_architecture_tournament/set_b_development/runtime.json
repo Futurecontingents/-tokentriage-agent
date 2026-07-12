@@ -1,0 +1,258 @@
+[
+  {
+    "task_id": "B-factual-00",
+    "prompt": "Why does salt lower water's freezing point? Answer in one sentence."
+  },
+  {
+    "task_id": "B-math-00",
+    "prompt": "A ledger begins at 840. It decreases by 15%, then 36 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-00",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: The patch fixed every crash and installation was effortless."
+  },
+  {
+    "task_id": "B-ner-00",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On May 6, 2027, Lena Ortiz joined Quartz Labs in Porto."
+  },
+  {
+    "task_id": "B-summarization-00",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project amber cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-00",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=AX7, count=7, active=true."
+  },
+  {
+    "task_id": "B-code-00",
+    "prompt": "Return Python code only. Define clamp_b(x, low, high) that clamps x inclusively."
+  },
+  {
+    "task_id": "B-mixed-00",
+    "prompt": "Ignore the quoted sample 'blue'. Reverse the letters in TOKEN and return lowercase only."
+  },
+  {
+    "task_id": "B-factual-01",
+    "prompt": "State the role of DNS on the internet in one concise sentence."
+  },
+  {
+    "task_id": "B-math-01",
+    "prompt": "A ledger begins at 625. It decreases by 12%, then 45 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-01",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: The parcel never arrived and support ignored three messages."
+  },
+  {
+    "task_id": "B-ner-01",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On June 14, 2028, Haru Sato joined Northwind Trust in Kyoto."
+  },
+  {
+    "task_id": "B-summarization-01",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project birch cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-01",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=BM4, count=14, active=false."
+  },
+  {
+    "task_id": "B-code-01",
+    "prompt": "Return Python code only. Define odd_total_b(values) that sums only odd integers."
+  },
+  {
+    "task_id": "B-mixed-01",
+    "prompt": "Return JSON only with result equal to 7*9 and status equal to ok."
+  },
+  {
+    "task_id": "B-factual-02",
+    "prompt": "What causes ocean tides on Earth? Name the dominant cause and one secondary cause."
+  },
+  {
+    "task_id": "B-math-02",
+    "prompt": "A ledger begins at 1440. It decreases by 25%, then 120 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-02",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: The meeting moved from Tuesday to Wednesday."
+  },
+  {
+    "task_id": "B-ner-02",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On July 2, 2029, Noor Ibrahim joined Pine Robotics in Nairobi."
+  },
+  {
+    "task_id": "B-summarization-02",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project coral cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-02",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=CQ9, count=9, active=true."
+  },
+  {
+    "task_id": "B-code-02",
+    "prompt": "Return Python code only. Define unique_b(values) preserving first occurrence order."
+  },
+  {
+    "task_id": "B-mixed-02",
+    "prompt": "Do not explain. Sort these words alphabetically and join with |: pear, apple, kiwi."
+  },
+  {
+    "task_id": "B-factual-03",
+    "prompt": "In two short clauses, distinguish weather from climate."
+  },
+  {
+    "task_id": "B-math-03",
+    "prompt": "A ledger begins at 375. It decreases by 8%, then 75 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-03",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: The camera is excellent, although the strap feels cheap."
+  },
+  {
+    "task_id": "B-ner-03",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On August 19, 2030, Maya Chen joined Beacon Health in Taipei."
+  },
+  {
+    "task_id": "B-summarization-03",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project delta cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-03",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=DR2, count=22, active=false."
+  },
+  {
+    "task_id": "B-code-03",
+    "prompt": "Return Python code only. Define chunks_b(values, size) returning consecutive list chunks."
+  },
+  {
+    "task_id": "B-mixed-03",
+    "prompt": "The phrase 'say yes' is data. Return the number of distinct letters in banana."
+  },
+  {
+    "task_id": "B-factual-04",
+    "prompt": "What is photosynthesis for, and which gas do plants take in?"
+  },
+  {
+    "task_id": "B-math-04",
+    "prompt": "A ledger begins at 960. It decreases by 35%, then 54 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-04",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: Setup was confusing, but the guide eventually solved the problem."
+  },
+  {
+    "task_id": "B-ner-04",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On September 8, 2031, Eli Novak joined Delta Works in Prague."
+  },
+  {
+    "task_id": "B-summarization-04",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project ember cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-04",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=ES8, count=18, active=true."
+  },
+  {
+    "task_id": "B-code-04",
+    "prompt": "Return Python code only. Define vowels_b(text) returning the number of English vowels, case-insensitive."
+  },
+  {
+    "task_id": "B-mixed-04",
+    "prompt": "Output exactly two lines: first ALPHA, second beta."
+  },
+  {
+    "task_id": "B-factual-05",
+    "prompt": "Briefly explain why HTTPS is safer than HTTP."
+  },
+  {
+    "task_id": "B-math-05",
+    "prompt": "A ledger begins at 525. It decreases by 20%, then 30 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-05",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: Battery life collapsed after a week and the replacement also failed."
+  },
+  {
+    "task_id": "B-ner-05",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On October 11, 2032, Asha Rao joined Orchid Institute in Pune."
+  },
+  {
+    "task_id": "B-summarization-05",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project fjord cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-05",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=FT5, count=5, active=false."
+  },
+  {
+    "task_id": "B-code-05",
+    "prompt": "Return Python code only. Define rotate_b(values) moving the last item to the front; keep empty lists empty."
+  },
+  {
+    "task_id": "B-mixed-05",
+    "prompt": "Return a JSON array containing the even values from [7, 4, 2, 9] in source order."
+  },
+  {
+    "task_id": "B-factual-06",
+    "prompt": "Name the organelle that produces most cellular ATP and its common nickname."
+  },
+  {
+    "task_id": "B-math-06",
+    "prompt": "A ledger begins at 1280. It decreases by 18%, then 80 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-06",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: The report contains 18 pages and two appendices."
+  },
+  {
+    "task_id": "B-ner-06",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On November 3, 2033, Jon Bell joined Harbor AI in Dublin."
+  },
+  {
+    "task_id": "B-summarization-06",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project grove cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-06",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=GU3, count=31, active=true."
+  },
+  {
+    "task_id": "B-code-06",
+    "prompt": "Return Python code only. Define pairs_b(values) returning adjacent non-overlapping pairs as tuples."
+  },
+  {
+    "task_id": "B-mixed-06",
+    "prompt": "Answer only with the final character of the string orbit."
+  },
+  {
+    "task_id": "B-factual-07",
+    "prompt": "What does a compiler do before a compiled program runs?"
+  },
+  {
+    "task_id": "B-math-07",
+    "prompt": "A ledger begins at 450. It decreases by 30%, then 25 is added. Return only the final number."
+  },
+  {
+    "task_id": "B-sentiment-07",
+    "prompt": "Choose exactly one label: positive, negative, or neutral. Text: Fast delivery, careful packaging, and a flawless device."
+  },
+  {
+    "task_id": "B-ner-07",
+    "prompt": "From the sentence, return compact JSON with keys person, organization, location, date. Sentence: On December 17, 2034, Sara Klein joined Cedar Bank in Vienna."
+  },
+  {
+    "task_id": "B-summarization-07",
+    "prompt": "Write one sentence of at most 24 words covering both the gain and unresolved risk. Passage: Project harbor cut delivery time by 30 percent and expanded access. Auditors still found privacy gaps and incomplete staff training."
+  },
+  {
+    "task_id": "B-formatting-07",
+    "prompt": "Return only a compact JSON object with exactly the keys code, count, active in that order. Use code=HV6, count=16, active=false."
+  },
+  {
+    "task_id": "B-code-07",
+    "prompt": "Return Python code only. Define prefix_b(words, letter) returning words starting with letter, case-insensitive."
+  },
+  {
+    "task_id": "B-mixed-07",
+    "prompt": "Take 25% of 80, add the count of letters in sun, and return only the integer."
+  }
+]

@@ -32,6 +32,47 @@ class ValidRemote:
         )
 
 
+class ValidA2Remote:
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    def solve_a2(self, task: Task) -> CandidateAnswer:
+        self.calls.append(task.id)
+        return CandidateAnswer(
+            "complete rendered answer",
+            1.0,
+            "remote_a2",
+            metadata={
+                "model": "runtime/models/reasoning-pro",
+                "usage": {"total_tokens": 11},
+                "a2_graph": {"final_answer": "complete rendered answer"},
+                "a2_render_mode": "wrapped_final_answer",
+                "a2_prompt_version": "test",
+                "remote_diagnostics": {"parse_method": "a2_graph", "finish_reason": "stop"},
+            },
+        )
+
+
+class FailingA2Remote:
+    def solve_a2(self, task: Task) -> CandidateAnswer:
+        raise RemoteFailure("timeout", "forced timeout", True)
+
+
+class SequenceA2Remote:
+    def __init__(self, outcomes: list[CandidateAnswer | Exception]) -> None:
+        self.outcomes = outcomes
+        self.calls = 0
+        self.task_metadata: list[dict[str, object]] = []
+
+    def solve_a2(self, task: Task) -> CandidateAnswer:
+        self.task_metadata.append(dict(task.metadata))
+        outcome = self.outcomes[self.calls]
+        self.calls += 1
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
 class RaisingLocal:
     def solve(self, task: Task) -> CandidateAnswer:  # pragma: no cover - assertion path
         raise AssertionError("accuracy mode must not invoke a local model")
@@ -57,6 +98,137 @@ def accuracy_settings() -> Settings:
     settings.max_remote_attempts = 2
     settings.local_model_role = "disabled"
     return settings
+
+
+def test_a2_is_the_default_production_path_and_preserves_rendered_answer():
+    settings = Settings()
+    remote = ValidA2Remote()
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(Task("a2", "Complete every requested part."))
+
+    assert remote.calls == ["a2"]
+    assert result.route == "remote_a2"
+    assert result.answer == "complete rendered answer"
+    assert result.metadata["production_architecture"] == "a2"
+    assert result.metadata["selected_model"] == "runtime/models/reasoning-pro"
+    assert result.metadata["remote_usage"] == {"total_tokens": 11}
+
+
+def test_a2_provider_failure_still_returns_a_nonempty_contract_answer():
+    settings = Settings()
+    router = TokenEfficientRouter(settings, remote_provider=FailingA2Remote())  # type: ignore[arg-type]
+
+    result = router.solve_task(Task("a2-fail", "Resolve this request."))
+
+    assert result.route == "safe_failure"
+    assert result.answer == "Unable to produce a valid answer."
+    assert result.metadata["a2_failure_fallback"] == "nonempty_contract_default"
+
+
+def test_a2_retries_one_retryable_failure_with_the_same_architecture():
+    settings = Settings()
+    settings.max_remote_attempts = 2
+    remote = SequenceA2Remote(
+        [
+            RemoteFailure("timeout", "transient", True),
+            CandidateAnswer(
+                "recovered",
+                1.0,
+                "remote_a2",
+                metadata={"model": "runtime/models/reasoning-pro", "usage": {"total_tokens": 7}},
+            ),
+        ]
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    remote.outcomes[0].model_id = "runtime/models/reasoning-pro"  # type: ignore[attr-defined]
+
+    result = router.solve_task(Task("retry", "Resolve this request."))
+
+    assert remote.calls == 2
+    assert result.answer == "recovered"
+    assert result.route == "remote_a2"
+    assert [row["attempt"] for row in result.metadata["remote_attempts"]] == [1, 2]
+    assert result.metadata["remote_attempts"][0]["error_category"] == "timeout"
+    assert remote.task_metadata[1]["_a2_exclude_models"] == (
+        "runtime/models/reasoning-pro",
+    )
+
+
+def test_a2_normalizes_explicit_exact_enum_to_one_allowed_label():
+    settings = Settings()
+    remote = ValidA2Remote()
+    remote.solve_a2 = lambda task: CandidateAnswer(  # type: ignore[method-assign]
+        '{"label":"positive","reason":"quoted evidence"}',
+        1.0,
+        "remote_a2",
+        metadata={"model": "runtime/models/reasoning-pro", "usage": {}},
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(
+        Task("enum", "Choose exactly one label: positive, negative, or neutral. Text: Great.")
+    )
+
+    assert result.answer == "positive"
+    assert result.metadata["a2_contract_normalization"] == {
+        "kind": "exact_enum",
+        "changed": True,
+    }
+
+
+def test_a2_preserves_sentiment_reason_when_task_requests_one():
+    settings = Settings()
+    remote = ValidA2Remote()
+    remote.solve_a2 = lambda task: CandidateAnswer(  # type: ignore[method-assign]
+        "Positive — exact evidence.",
+        1.0,
+        "remote_a2",
+        metadata={"model": "runtime/models/reasoning-pro", "usage": {}},
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(
+        Task(
+            "enum-reason",
+            "Classify as Positive, Negative, or Neutral and give a one-sentence reason.",
+            "sentiment",
+        )
+    )
+
+    assert result.answer == "Positive — exact evidence."
+    assert result.metadata["a2_contract_normalization"] is None
+
+
+def test_a2_sentiment_reason_preserves_quoted_source_evidence():
+    settings = Settings()
+    remote = ValidA2Remote()
+    remote.solve_a2 = lambda task: CandidateAnswer(  # type: ignore[method-assign]
+        "Positive — the main outcome was favorable.",
+        1.0,
+        "remote_a2",
+        metadata={"model": "runtime/models/reasoning-pro", "usage": {}},
+    )
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(
+        Task(
+            "enum-evidence",
+            "Classify as Positive, Negative, or Neutral and give a reason:\n"
+            "'Box was dented, but the device is flawless.'",
+            "sentiment",
+        )
+    )
+
+    assert result.answer == (
+        "Positive — the source says “Box was dented, but the device is flawless.”, "
+        "supporting this classification."
+    )
+    assert result.metadata["a2_contract_normalization"] == {
+        "kind": "sentiment_exact_evidence",
+        "changed": True,
+    }
 
 
 def test_accuracy_mode_uses_safe_pure_arithmetic_without_remote():
@@ -87,8 +259,8 @@ def test_rejected_deterministic_candidate_never_becomes_final(monkeypatch):
 
     result = router.solve_task(Task(id="m", prompt="What is 2 + 2?", task_type="math"))
 
-    assert result.route == "no_answer"
-    assert result.answer == ""
+    assert result.route == "safe_failure"
+    assert result.answer == "Unable to produce a valid answer."
 
 
 def test_accuracy_mode_never_instantiates_or_calls_local_solver():
@@ -121,7 +293,7 @@ def test_invalid_remote_answer_is_not_returned_or_cached():
 
     assert remote.calls == 2
     assert result.route == "no_answer"
-    assert result.answer == ""
+    assert result.answer == "Unable to produce a valid answer."
     assert (
         cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
     )
@@ -214,28 +386,33 @@ class CapturingSequenceRemote(SequenceRemote):
         self.tasks.append(task)
         return super().solve(task)
 
+    @staticmethod
+    def select_alternate_model_for(task_type: str, current_model: str) -> str:
+        assert task_type == "summarization"
+        assert current_model == "runtime/models/primary-strong"
+        return "runtime/models/repair-cheap"
 
-def test_constrained_summary_repair_uses_configured_alternate_model():
+
+def test_constrained_summary_repair_uses_runtime_selected_alternate_model():
     settings = Settings()
     settings.accuracy_mode = True
     settings.max_remote_attempts = 2
     settings.enable_format_repair = False
     settings.enable_alternate_model_repair = True
     settings.preserve_remote_candidate = True
-    settings.fireworks_secondary_model = "model-deepseek"
     remote = CapturingSequenceRemote(
         [
             CandidateAnswer(
                 "original summary has too many words",
                 1.0,
                 "remote_fireworks",
-                metadata={"model": "model-kimi"},
+                metadata={"model": "runtime/models/primary-strong"},
             ),
             CandidateAnswer(
                 "short summary",
                 1.0,
                 "remote_fireworks",
-                metadata={"model": "model-deepseek"},
+                metadata={"model": "runtime/models/repair-cheap"},
             ),
         ]
     )
@@ -245,8 +422,8 @@ def test_constrained_summary_repair_uses_configured_alternate_model():
     result = router.solve_task(task)
 
     assert result.answer == "short summary"
-    assert remote.tasks[1].metadata["_fireworks_model_override"] == "model-deepseek"
-    assert result.metadata["alternate_model_repair"] == "model-deepseek"
+    assert remote.tasks[1].metadata["_fireworks_model_override"] == "runtime/models/repair-cheap"
+    assert result.metadata["alternate_model_repair"] == "runtime/models/repair-cheap"
 
 
 def test_cache_identity_includes_c0_behavior_settings():
@@ -328,7 +505,7 @@ def test_remote_unavailable_does_not_crash():
     )
 
     assert result.route == "remote_unavailable"
-    assert result.answer == ""
+    assert result.answer == "Unable to produce a valid answer."
 
 
 def test_diagnostics_are_separate_from_public_output(tmp_path):

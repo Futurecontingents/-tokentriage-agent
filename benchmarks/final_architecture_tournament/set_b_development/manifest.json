@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-12T17:57:16.814905+00:00",
+  "set": "set_b_development",
+  "count": 64,
+  "categories": {
+    "factual": 8,
+    "math": 8,
+    "sentiment": 8,
+    "ner": 8,
+    "summarization": 8,
+    "formatting": 8,
+    "code": 8,
+    "mixed": 8
+  },
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "26c9d68513e3e497fd43f8304ee1ec8d89483d07a577de8b93c6adcb0a3dfdb3",
+  "key_sha256": "51a9a8f140e219f48d576b0b7fe8f5f6e25c973a2eb957934b7a247f9ae2739d",
+  "candidate_outputs_seen": false,
+  "evidence_class": "INDEPENDENT_AUTHORED_DEVELOPMENT",
+  "generator": "development_row:v1",
+  "seed": 731041,
+  "selection_use": "architecture_selection_allowed"
+}

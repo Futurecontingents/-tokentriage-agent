@@ -8,8 +8,9 @@ Codex should operate like a disciplined teammate: inspect context, make a small 
 
 ```text
 Read AGENTS.md, README.md, docs/ARCHITECTURE.md, docs/TASKS.md, docs/DECISIONS.md, and docs/EVAL_REPORT.md.
-Then pick the next highest-priority task from docs/TASKS.md, propose a short plan, implement it, run relevant tests/eval, and update all required docs.
-Do not call Fireworks in tests. Do not change output format unless you update README and tests.
+Treat the submitted A2 implementation as frozen. For maintenance, propose the smallest
+change, preserve the Docker contract, run deterministic tests, and update required docs.
+Do not call Fireworks in tests or change production behavior without explicit authorization.
 ```
 
 ## Suggested Codex prompt for a feature
@@ -33,13 +34,12 @@ Update CHANGELOG.md and docs/TASKS.md.
 Bug: ...
 ```
 
-## Suggested Codex prompt for eval tuning
+## Reopening evaluation work
 
 ```text
-Tune router thresholds using local eval results.
-Do not lower thresholds blindly.
-For every threshold change, record before/after accuracy, remote_call_rate, and failure examples in docs/EVAL_REPORT.md.
-If accuracy risk increases, keep conservative fallback.
+Do not resume architecture, prompt, threshold, or model-role experiments from historical
+TODOs. A new post-competition task must explicitly reopen implementation or evaluation
+work and define a new evidence boundary.
 ```
 
 ## Documentation sync checklist

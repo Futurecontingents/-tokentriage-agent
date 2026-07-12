@@ -1,0 +1,579 @@
+{
+  "status": "complete",
+  "configuration_class": "OFFICIAL_PUBLIC_CONFIRMATION",
+  "runtime_models": [
+    {
+      "id": "accounts/fireworks/models/minimax-m3",
+      "family": "minimax",
+      "capabilities": [
+        "general",
+        "minimax",
+        "strong"
+      ]
+    },
+    {
+      "id": "accounts/fireworks/models/kimi-k2p7-code",
+      "family": "kimi",
+      "capabilities": [
+        "code",
+        "general",
+        "kimi",
+        "reasoning",
+        "strong"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "task_id": "T01",
+      "category": "factual",
+      "prompt": "Name the three primary colors in the RGB color model and briefly explain why displays use RGB instead of RYB.",
+      "expected": {
+        "task_id": "T01",
+        "category": "factual",
+        "required": [
+          "red",
+          "green",
+          "blue",
+          "emit light",
+          "additive",
+          "pigment",
+          "subtractive"
+        ],
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "explanation"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "factual_explanation",
+        "obligations": "Name the three RGB primary colors and briefly explain why displays use RGB rather than RYB.",
+        "format": "plain text answer",
+        "final_answer": "The three primary colors in the RGB color model are red, green, and blue. Displays use RGB instead of RYB because RGB is based on additive color mixing with light: red, green, and blue light combine to produce white and can create a wide range of colors by varying their intensities. RYB is a subtractive, pigment-based model used in traditional painting and printing, which works by absorbing light rather than emitting it, making it unsuitable for self-luminous screens."
+      },
+      "final_answer": "The three primary colors in the RGB color model are red, green, and blue. Displays use RGB instead of RYB because RGB is based on additive color mixing with light: red, green, and blue light combine to produce white and can create a wide range of colors by varying their intensities. RYB is a subtractive, pigment-based model used in traditional painting and printing, which works by absorbing light rather than emitting it, making it unsuitable for self-luminous screens.",
+      "correct": false,
+      "grade_reasons": [
+        "missing:emit light"
+      ],
+      "root_cause": "missing:emit light",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 214,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1855.447,
+      "error": ""
+    },
+    {
+      "task_id": "T01b",
+      "category": "factual",
+      "prompt": "What is the difference between machine learning and deep learning? Briefly explain how each works.",
+      "expected": {
+        "task_id": "T01b",
+        "category": "factual",
+        "required": [
+          "patterns from data",
+          "subset",
+          "multilayer neural",
+          "automatically",
+          "manually"
+        ],
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "explanation"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "explanation",
+        "obligations": "Provide a clear, concise comparison and brief explanation of how each works. Keep it user-facing and accurate.",
+        "format": "plain text, brief paragraphs",
+        "final_answer": "Machine learning is a broad field where computers learn patterns from data without being explicitly programmed for every rule. In traditional machine learning, people typically select and prepare relevant features from the data, then train algorithms like decision trees, support vector machines, or linear regression to make predictions or classifications.\n\nDeep learning is a specialized subset of machine learning that uses artificial neural networks with many layers—hence \"deep.\" These networks automatically learn features directly from raw data, such as pixels in images or words in text, by passing data through layers of interconnected nodes that adjust their weights based on errors during training.\n\nIn short: all deep learning is machine learning, but not all machine learning is deep learning. Deep learning excels at large, complex datasets like images, speech, and language, while traditional machine learning can be effective with smaller, structured datasets and often requires more manual feature engineering."
+      },
+      "final_answer": "Machine learning is a broad field where computers learn patterns from data without being explicitly programmed for every rule. In traditional machine learning, people typically select and prepare relevant features from the data, then train algorithms like decision trees, support vector machines, or linear regression to make predictions or classifications.\n\nDeep learning is a specialized subset of machine learning that uses artificial neural networks with many layers—hence \"deep.\" These networks automatically learn features directly from raw data, such as pixels in images or words in text, by passing data through layers of interconnected nodes that adjust their weights based on errors during training.\n\nIn short: all deep learning is machine learning, but not all machine learning is deep learning. Deep learning excels at large, complex datasets like images, speech, and language, while traditional machine learning can be effective with smaller, structured datasets and often requires more manual feature engineering.",
+      "correct": false,
+      "grade_reasons": [
+        "missing:manually"
+      ],
+      "root_cause": "missing:manually",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 292,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 2717.002,
+      "error": ""
+    },
+    {
+      "task_id": "T01c",
+      "category": "factual",
+      "prompt": "Explain the difference between RAM and ROM in a computer. What is each type used for?",
+      "expected": {
+        "task_id": "T01c",
+        "category": "factual",
+        "required": [
+          "volatile",
+          "temporary",
+          "nonvolatile",
+          "firmware"
+        ],
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "explanation"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "explanation",
+        "obligations": [
+          "Explain the difference between RAM and ROM",
+          "Describe what each type is used for"
+        ],
+        "format": "plain text explanation",
+        "final_answer": "RAM (Random Access Memory) and ROM (Read-Only Memory) are two types of memory in a computer, but they serve very different purposes.\n\nRAM is temporary, fast memory that the computer uses to store data and programs while they are actively running. It is called \"random access\" because the computer can quickly read from or write to any part of it. However, RAM is volatile, meaning everything in it is erased when the computer is turned off. RAM is used for tasks like loading your operating system, running applications, and holding data the CPU is currently working with.\n\nROM, on the other hand, is permanent memory that keeps its contents even when the power is off. It is non-volatile. Traditionally, ROM is read-only, meaning its data cannot be easily changed. ROM is used to store firmware and essential instructions the computer needs to start up, such as the BIOS or UEFI, which initializes hardware and begins the boot process when you turn on the computer.\n\nIn short: RAM is fast, temporary workspace for active tasks, while ROM is long-term storage for critical startup and system instructions."
+      },
+      "final_answer": "RAM (Random Access Memory) and ROM (Read-Only Memory) are two types of memory in a computer, but they serve very different purposes.\n\nRAM is temporary, fast memory that the computer uses to store data and programs while they are actively running. It is called \"random access\" because the computer can quickly read from or write to any part of it. However, RAM is volatile, meaning everything in it is erased when the computer is turned off. RAM is used for tasks like loading your operating system, running applications, and holding data the CPU is currently working with.\n\nROM, on the other hand, is permanent memory that keeps its contents even when the power is off. It is non-volatile. Traditionally, ROM is read-only, meaning its data cannot be easily changed. ROM is used to store firmware and essential instructions the computer needs to start up, such as the BIOS or UEFI, which initializes hardware and begins the boot process when you turn on the computer.\n\nIn short: RAM is fast, temporary workspace for active tasks, while ROM is long-term storage for critical startup and system instructions.",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 341,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 3172.78,
+      "error": ""
+    },
+    {
+      "task_id": "T02",
+      "category": "math",
+      "prompt": "A warehouse starts with 2,400 units. In Q1 it sells 37% of stock. In Q2 it restocks 800 units. In Q3 it sells 640 units. How many units remain at the end of Q3?",
+      "expected": {
+        "task_id": "T02",
+        "category": "math",
+        "required_numbers": [
+          "1672"
+        ],
+        "require_calculation": true,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "explanation",
+          "unit"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "math word problem",
+        "obligations": [
+          "compute final remaining units accurately",
+          "show concise reasoning"
+        ],
+        "format": "JSON only with task_type, obligations, format, and final_answer",
+        "final_answer": "2,112 units remain at the end of Q3."
+      },
+      "final_answer": "2,112 units remain at the end of Q3.",
+      "correct": false,
+      "grade_reasons": [
+        "missing_number:1672"
+      ],
+      "root_cause": "missing_number:1672",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 158,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1841.71,
+      "error": ""
+    },
+    {
+      "task_id": "T02b",
+      "category": "math",
+      "prompt": "A recipe requires 3/4 cup of sugar for 12 cookies. How much sugar is needed for 30 cookies? If sugar costs $2.40 per cup, what is the total cost of sugar for 30 cookies?",
+      "expected": {
+        "task_id": "T02b",
+        "category": "math",
+        "required_numbers": [
+          "1.875",
+          "4.50"
+        ],
+        "require_calculation": true,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "explanation",
+          "unit"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "math word problem",
+        "obligations": [
+          "Compute sugar amount for 30 cookies",
+          "Compute total cost at $2.40 per cup",
+          "Return exact user-facing answer"
+        ],
+        "format": "JSON only with task_type, obligations, format, and final_answer",
+        "final_answer": "For 30 cookies, you need 1 7/8 cups of sugar (or 1.875 cups), and the total cost is $4.50."
+      },
+      "final_answer": "For 30 cookies, you need 1 7/8 cups of sugar (or 1.875 cups), and the total cost is $4.50.",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 192,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1434.746,
+      "error": ""
+    },
+    {
+      "task_id": "T03",
+      "category": "sentiment",
+      "prompt": "Classify the sentiment of this customer review as Positive, Negative, or Neutral and give a one-sentence reason:\n\n'The product arrived two days late and the packaging was damaged, but the item worked perfectly and customer support resolved my complaint within an hour.'",
+      "expected": {
+        "task_id": "T03",
+        "category": "sentiment",
+        "allowed_labels": [
+          "neutral",
+          "positive"
+        ],
+        "required": [
+          "late",
+          "damaged",
+          "worked",
+          "support"
+        ],
+        "sentence_count": 1,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "format"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "sentiment classification",
+        "obligations": "Classify sentiment as Positive, Negative, or Neutral and provide a one-sentence reason.",
+        "format": "Sentiment label followed by a one-sentence reason.",
+        "final_answer": "Positive — Despite the late delivery and damaged packaging, the product worked perfectly and customer support resolved the issue quickly."
+      },
+      "final_answer": "Positive — Despite the late delivery and damaged packaging, the product worked perfectly and customer support resolved the issue quickly.",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 173,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1531.901,
+      "error": ""
+    },
+    {
+      "task_id": "T03b",
+      "category": "sentiment",
+      "prompt": "Classify the sentiment of this tweet as Positive, Negative, or Neutral and give a one-sentence reason:\n\n'Just got my order. Box was dented and the manual was missing, but honestly the device itself is flawless and set up in under 5 minutes.'",
+      "expected": {
+        "task_id": "T03b",
+        "category": "sentiment",
+        "allowed_labels": [
+          "neutral",
+          "positive"
+        ],
+        "required": [
+          "dented",
+          "missing",
+          "flawless",
+          "5 minutes"
+        ],
+        "sentence_count": 1,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "format"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "sentiment classification",
+        "obligations": "Classify sentiment as Positive, Negative, or Neutral and provide a one-sentence reason.",
+        "format": "Sentiment label followed by a one-sentence reason.",
+        "final_answer": "Positive — Despite minor delivery issues, the user emphasizes that the device itself is flawless and quick to set up, which dominates the overall sentiment."
+      },
+      "final_answer": "Positive — Despite minor delivery issues, the user emphasizes that the device itself is flawless and quick to set up, which dominates the overall sentiment.",
+      "correct": false,
+      "grade_reasons": [
+        "missing:dented",
+        "missing:missing",
+        "missing:5 minutes"
+      ],
+      "root_cause": "missing:dented;missing:missing;missing:5 minutes",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 182,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1638.417,
+      "error": ""
+    },
+    {
+      "task_id": "T04",
+      "category": "summarization",
+      "prompt": "Summarize the following passage in exactly two sentences:\n\n'Machine learning is increasingly deployed in healthcare for diagnosis, treatment planning, and patient monitoring. These systems analyse medical images, predict patient deterioration, and spot patterns in electronic health records that might be missed by human clinicians. However, concerns remain about model interpretability, data privacy, liability when errors occur, and the potential for algorithmic bias to worsen existing healthcare disparities. Regulatory frameworks are still catching up with the pace of deployment, creating uncertainty for healthcare providers and technology developers alike.'",
+      "expected": {
+        "task_id": "T04",
+        "category": "summarization",
+        "required_any_groups": [
+          [
+            "diagnosis",
+            "treatment",
+            "monitoring",
+            "medical"
+          ],
+          [
+            "interpretability",
+            "privacy",
+            "liability",
+            "bias",
+            "regulatory"
+          ]
+        ],
+        "sentence_count": 2,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "format"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "summarization",
+        "obligations": "exactly two sentences",
+        "format": "plain text",
+        "final_answer": "Machine learning is being widely used in healthcare to support diagnosis, treatment planning, and patient monitoring by analysing complex medical data. However, its rapid deployment raises significant concerns about interpretability, privacy, liability, bias, and regulatory uncertainty."
+      },
+      "final_answer": "Machine learning is being widely used in healthcare to support diagnosis, treatment planning, and patient monitoring by analysing complex medical data. However, its rapid deployment raises significant concerns about interpretability, privacy, liability, bias, and regulatory uncertainty.",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 231,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 2336.28,
+      "error": ""
+    },
+    {
+      "task_id": "T04b",
+      "category": "summarization",
+      "prompt": "Summarize the following passage in exactly three bullet points, each no longer than 15 words:\n\n'Remote work has transformed how companies operate globally. Employees gain flexibility and reduced commute times, leading to reported improvements in work-life balance. However, challenges persist around collaboration, company culture, and the blurring of personal and professional boundaries. Organisations are responding by investing in digital collaboration tools and rethinking office space as a hub for social and creative work rather than daily attendance.'",
+      "expected": {
+        "task_id": "T04b",
+        "category": "summarization",
+        "required_any_groups": [
+          [
+            "flexibility",
+            "work-life",
+            "commute"
+          ],
+          [
+            "collaboration",
+            "culture",
+            "boundaries"
+          ],
+          [
+            "tools",
+            "office"
+          ]
+        ],
+        "bullet_count": 3,
+        "max_words_per_bullet": 15,
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "format",
+          "constraint"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "summarization",
+        "obligations": [
+          "exactly three bullet points",
+          "each bullet point no longer than 15 words",
+          "user-facing final answer only in final_answer"
+        ],
+        "format": "JSON with task_type, obligations, format, final_answer",
+        "final_answer": "• Remote work has reshaped global company operations.\n• Employees enjoy flexibility but face collaboration and boundary challenges.\n• Firms invest in digital tools and redesign offices for social, creative work."
+      },
+      "final_answer": "• Remote work has reshaped global company operations.\n• Employees enjoy flexibility but face collaboration and boundary challenges.\n• Firms invest in digital tools and redesign offices for social, creative work.",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 245,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1552.299,
+      "error": ""
+    },
+    {
+      "task_id": "T05",
+      "category": "ner",
+      "prompt": "Extract all named entities from the following text and label each as PERSON, ORGANIZATION, LOCATION, or DATE:\n\n'On March 15 2023, Sundar Pichai announced that Google would open a new AI research lab in Zurich, partnering with ETH Zurich to focus on large language model safety.'",
+      "expected": {
+        "task_id": "T05",
+        "category": "ner",
+        "entities": [
+          [
+            "March 15 2023",
+            "DATE"
+          ],
+          [
+            "Sundar Pichai",
+            "PERSON"
+          ],
+          [
+            "Google",
+            "ORGANIZATION"
+          ],
+          [
+            "Zurich",
+            "LOCATION"
+          ],
+          [
+            "ETH Zurich",
+            "ORGANIZATION"
+          ]
+        ],
+        "dimensions": [
+          "semantic",
+          "completeness",
+          "format",
+          "entity"
+        ],
+        "grader": "organizer_public_rubric"
+      },
+      "candidate_id": "A2-Kimi",
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "selected_runtime_models": [
+        "accounts/fireworks/models/kimi-k2p7-code"
+      ],
+      "parser_output": {
+        "task_type": "Named Entity Recognition (NER)",
+        "obligations": "Extract all named entities from the provided text and label each as PERSON, ORGANIZATION, LOCATION, or DATE.",
+        "format": "A list of entities with their labels.",
+        "final_answer": "March 15 2023 - DATE\nSundar Pichai - PERSON\nGoogle - ORGANIZATION\nZurich - LOCATION\nETH Zurich - ORGANIZATION"
+      },
+      "final_answer": "March 15 2023 - DATE\nSundar Pichai - PERSON\nGoogle - ORGANIZATION\nZurich - LOCATION\nETH Zurich - ORGANIZATION",
+      "correct": true,
+      "grade_reasons": [],
+      "root_cause": "",
+      "route": "semantic_parser_local_executor",
+      "provider_tokens": 203,
+      "provider_calls": 1,
+      "retries": 0,
+      "latency_ms": 1330.331,
+      "error": ""
+    }
+  ],
+  "summary": {
+    "A2-Kimi": {
+      "architecture": "semantic_parser",
+      "roles": {
+        "semantic_parser": "accounts/fireworks/models/kimi-k2p7-code"
+      },
+      "correct": 6,
+      "total": 10,
+      "accuracy": 0.6,
+      "provider_tokens": 2231,
+      "accuracy_per_1k_tokens": 0.2689376961004034,
+      "latency_ms": 19410.913,
+      "failures": 0,
+      "retries": 0
+    }
+  },
+  "ledger": {
+    "calls": 10,
+    "provider_tokens": 2231,
+    "input_tokens": 963,
+    "output_tokens": 1268,
+    "estimated_usd": 0.006035,
+    "estimated_remaining_from_six_usd": 5.993965
+  }
+}

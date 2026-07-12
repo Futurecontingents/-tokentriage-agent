@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import re
 import sys
 import time
 from time import perf_counter
@@ -41,8 +43,8 @@ class TokenEfficientRouter:
         usage: TokenUsageTracker | None = None,
         local_llm: LocalLLMSolver | None = None,
         remote_provider: FireworksProvider | None = None,
-        gemma_judge: object
-        | None = None,  # Kept only for constructor compatibility with old experiments.
+        model_judge: object
+        | None = None,  # Reserved for optional runtime-selected quality-control experiments.
         super_router_local: SuperRouterLocalEngine | None = None,
     ) -> None:
         self.settings = settings
@@ -79,7 +81,14 @@ class TokenEfficientRouter:
             semantic_bypass.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
             self._write_diagnostic(task, semantic_bypass)
             return semantic_bypass
-        if self.settings.accuracy_mode:
+        a2_solver = getattr(self.remote_provider, "solve_a2", None)
+        if (
+            self.settings.production_architecture == "a2"
+            and active_mode != "local_only"
+            and callable(a2_solver)
+        ):
+            result = self._solve_a2(task, active_mode, a2_solver)
+        elif self.settings.accuracy_mode:
             result = self._solve_accuracy(task, active_mode, semantic)
         elif active_mode == "remote_all":
             result = self._remote_with_validation(
@@ -92,6 +101,104 @@ class TokenEfficientRouter:
         result.metadata["latency_ms"] = round((perf_counter() - started) * 1000, 3)
         self._write_diagnostic(task, result)
         return result
+
+    def _solve_a2(self, task: Task, mode: RunMode, solver: object) -> Result:
+        contract = self._answer_contract(task)
+        metadata = self._metadata(task, mode, contract)
+        metadata["production_architecture"] = "a2"
+        metadata["remote_attempts"] = []
+        if not self.settings.allow_remote:
+            return self._a2_failure_result(task, metadata, "remote_disabled")
+        attempt_records: list[dict[str, object]] = []
+        attempt_limit = min(2, self.settings.max_remote_attempts)
+        active_task = task
+        for attempt in range(1, attempt_limit + 1):
+            try:
+                remote = solver(active_task)  # type: ignore[operator]
+            except RemoteFailure as exc:
+                failed_model = str(getattr(exc, "model_id", ""))
+                attempt_records.append(
+                    {
+                        "attempt": attempt,
+                        "model": failed_model,
+                        "error_category": exc.category,
+                        "error": str(exc),
+                        "http_status": exc.status_code,
+                    }
+                )
+                remaining = self._remaining_time()
+                if exc.retryable and attempt < attempt_limit and (
+                    remaining is None or remaining > 1.0
+                ):
+                    active_task = _task_with_a2_exclusions(task, failed_model)
+                    continue
+                metadata["remote_attempts"] = attempt_records
+                return self._a2_failure_result(task, metadata, exc.category)
+            except Exception as exc:  # noqa: BLE001 - preserve one valid row per task
+                attempt_records.append(
+                    {
+                        "attempt": attempt,
+                        "error_category": "unexpected",
+                        "error": type(exc).__name__,
+                    }
+                )
+                metadata["remote_attempts"] = attempt_records
+                return self._a2_failure_result(
+                    task, metadata, "unexpected_provider_failure"
+                )
+
+            _normalize_a2_exact_enum(task, remote, contract)
+            _normalize_a2_sentiment_evidence(task, remote, contract)
+            self.usage.record_remote_call(task.prompt, remote.answer)
+            verification = verify_candidate(task, remote, contract)
+            diagnostics = remote.metadata.get("remote_diagnostics", {})
+            diagnostics = diagnostics if isinstance(diagnostics, dict) else {}
+            metadata.update(
+                {
+                    "model": remote.metadata.get("model", ""),
+                    "selected_model": remote.metadata.get("model", ""),
+                    "remote_usage": remote.metadata.get("usage", {}),
+                    "a2_graph": remote.metadata.get("a2_graph"),
+                    "a2_render_mode": remote.metadata.get("a2_render_mode", ""),
+                    "a2_prompt_version": remote.metadata.get("a2_prompt_version", ""),
+                    "a2_execution": remote.metadata.get("a2_execution"),
+                    "a2_contract_normalization": remote.metadata.get(
+                        "a2_contract_normalization"
+                    ),
+                    "parse_method": diagnostics.get("parse_method", ""),
+                    "output_valid": bool(str(remote.answer).strip()),
+                    "remote_attempts": attempt_records
+                    + [
+                        {
+                            "attempt": attempt,
+                            "model": remote.metadata.get("model", ""),
+                            "usage": remote.metadata.get("usage", {}),
+                            "validation_valid": verification.is_valid,
+                            "validation_reasons": verification.reasons,
+                            "parse_method": diagnostics.get("parse_method", ""),
+                            "finish_reason": diagnostics.get("finish_reason", ""),
+                        }
+                    ],
+                }
+            )
+            # A2 was selected with deterministic rendering, not rejection or a second
+            # model call. Preserve every nonempty rendered answer while retaining the
+            # local verifier verdict as diagnostics.
+            return self._result(task, remote, "remote_a2", verification, metadata)
+        return self._a2_failure_result(task, metadata, "attempts_exhausted")
+
+    def _a2_failure_result(
+        self, task: Task, metadata: dict[str, object], reason: str
+    ) -> Result:
+        contract = self._answer_contract(task)
+        local = solve_safe_deterministic(task, contract)
+        if local is not None:
+            verification = verify_candidate(task, local, contract)
+            if verification.is_valid:
+                metadata["a2_failure_fallback"] = local.source
+                return self._result(task, local, local.source, verification, metadata)
+        metadata["a2_failure_fallback"] = "nonempty_contract_default"
+        return self._empty_result(task, metadata, reason, route="safe_failure")
 
     def _solve_accuracy(
         self, task: Task, mode: RunMode, semantic: SemanticToolResult | None = None
@@ -298,17 +405,12 @@ class TokenEfficientRouter:
                     self._cache_accepted(task, remote, contract)
                     metadata["remote_attempts"] = attempts
                     return self._result(task, remote, remote.source, verification, metadata)
+                current_model = str(remote.metadata.get("model", ""))
+                alternate_model = self._select_alternate_model(task, current_model)
                 can_use_alternate_summary_repair = (
                     self.settings.enable_alternate_model_repair
                     and contract.kind == "constrained_prose"
-                    and bool(self.settings.fireworks_secondary_model)
-                    and (
-                        getattr(self.remote_provider, "production_allowed_models", None) is None
-                        or self.settings.fireworks_secondary_model
-                        in self.remote_provider.production_allowed_models
-                    )
-                    and self.settings.fireworks_secondary_model
-                    != str(remote.metadata.get("model", ""))
+                    and bool(alternate_model)
                 )
                 can_attempt_objective_repair = (
                     attempt < self.settings.max_remote_attempts
@@ -355,9 +457,9 @@ class TokenEfficientRouter:
                 if can_use_alternate_summary_repair:
                     retry_task = _task_with_model_override(
                         retry_task,
-                        self.settings.fireworks_secondary_model,
+                        alternate_model,
                     )
-                    metadata["alternate_model_repair"] = self.settings.fireworks_secondary_model
+                    metadata["alternate_model_repair"] = alternate_model
             except RemoteFailure as exc:
                 attempts.append(
                     {
@@ -368,9 +470,16 @@ class TokenEfficientRouter:
                         "retry_after_s": exc.retry_after_s,
                     }
                 )
-                can_failover_model = exc.model_specific and bool(
-                    self.settings.fireworks_secondary_model
-                )
+                failed_model = str(retry_task.metadata.get("_fireworks_model_override", ""))
+                if not failed_model:
+                    selector = getattr(self.remote_provider, "select_model_for", None)
+                    if callable(selector):
+                        try:
+                            failed_model = str(selector(task.task_type))
+                        except RemoteFailure:
+                            failed_model = ""
+                alternate_model = self._select_alternate_model(task, failed_model)
+                can_failover_model = exc.model_specific and bool(alternate_model)
                 if (
                     attempt >= self.settings.max_remote_attempts
                     or not bool(task.metadata.get("_deadline_optional_allowed", True))
@@ -381,7 +490,7 @@ class TokenEfficientRouter:
                     break
                 if can_failover_model:
                     retry_task = _task_with_model_override(
-                        task, self.settings.fireworks_secondary_model
+                        task, alternate_model
                     )
                 if exc.retry_after_s:
                     remaining = self._remaining_time()
@@ -425,6 +534,15 @@ class TokenEfficientRouter:
                 task, metadata, "remote_unavailable", route="remote_unavailable"
             )
         return self._empty_result(task, metadata, "remote_attempts_exhausted")
+
+    def _select_alternate_model(self, task: Task, current_model: str) -> str:
+        selector = getattr(self.remote_provider, "select_alternate_model_for", None)
+        if not callable(selector) or not current_model:
+            return ""
+        try:
+            return str(selector(task.task_type, current_model))
+        except RemoteFailure:
+            return ""
 
     def _accepted_cache_get(self, task: Task, contract: AnswerContract) -> CandidateAnswer | None:
         if self.settings.disable_cache:
@@ -639,4 +757,94 @@ def _empty_answer(contract: AnswerContract) -> object:
         return []
     if contract.kind == "json_object":
         return {}
-    return ""
+    return "Unable to produce a valid answer."
+
+
+def _normalize_a2_exact_enum(
+    task: Task, candidate: CandidateAnswer, contract: AnswerContract
+) -> None:
+    """Deterministically enforce an explicit one-label-only public contract."""
+
+    if contract.kind != "enum" or not contract.allowed_labels:
+        return
+    if not re.search(
+        r"\b(?:choose|return|output|respond with)\s+exactly\s+one\s+label\b",
+        task.prompt,
+        flags=re.IGNORECASE,
+    ):
+        return
+    raw = candidate.answer
+    if isinstance(raw, dict):
+        value = raw.get("label", "")
+    else:
+        text = str(raw).strip()
+        value: object = text
+        if text.startswith("{"):
+            try:
+                payload = json.loads(text)
+            except json.JSONDecodeError:
+                payload = None
+            if isinstance(payload, dict):
+                value = payload.get("label", text)
+    normalized = str(value).strip().casefold()
+    for allowed in contract.allowed_labels:
+        if re.match(rf"^{re.escape(allowed.casefold())}\b", normalized):
+            candidate.answer = allowed
+            candidate.metadata["a2_contract_normalization"] = {
+                "kind": "exact_enum",
+                "changed": str(raw).strip() != allowed,
+            }
+            return
+
+
+def _normalize_a2_sentiment_evidence(
+    task: Task, candidate: CandidateAnswer, contract: AnswerContract
+) -> None:
+    """Preserve quoted evidence when a sentiment task explicitly requests a reason."""
+
+    if task.task_type != "sentiment" or contract.kind != "enum":
+        return
+    if not re.search(r"\b(?:reason|explain|justify)\b", task.prompt, flags=re.IGNORECASE):
+        return
+    answer = str(candidate.answer).strip()
+    label = next(
+        (
+            allowed
+            for allowed in contract.allowed_labels
+            if re.match(rf"^{re.escape(allowed)}\b", answer, flags=re.IGNORECASE)
+        ),
+        "",
+    )
+    if not label:
+        return
+    quoted = re.findall(r"['\"]([^'\"]{8,})['\"]", task.prompt, flags=re.DOTALL)
+    source = quoted[-1].strip() if quoted else ""
+    if not source:
+        match = re.search(r"\btext\s*:\s*(.+)$", task.prompt, flags=re.IGNORECASE | re.DOTALL)
+        source = match.group(1).strip() if match else ""
+    if not source:
+        return
+    candidate.answer = (
+        f"{label.capitalize()} — the source says “{source}”, supporting this classification."
+    )
+    candidate.metadata["a2_contract_normalization"] = {
+        "kind": "sentiment_exact_evidence",
+        "changed": candidate.answer != answer,
+    }
+
+
+def _task_with_a2_exclusions(task: Task, failed_model: str) -> Task:
+    excluded = tuple(
+        str(item)
+        for item in task.metadata.get("_a2_exclude_models", ())
+        if str(item)
+    )
+    if failed_model and failed_model not in excluded:
+        excluded = (*excluded, failed_model)
+    return Task(
+        id=task.id,
+        prompt=task.prompt,
+        task_type=task.task_type,
+        metadata={**task.metadata, "_a2_exclude_models": excluded},
+        raw=task.raw,
+    )

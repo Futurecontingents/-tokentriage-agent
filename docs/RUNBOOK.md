@@ -1,112 +1,105 @@
-# Runbook
+# Production Runbook
 
-## Stable image
+## Submitted artifact
 
-Use `futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`
-on `linux/amd64`. It is tied to commit `53c4f85` and uses one remote attempt,
-reasoning disabled, plain text, a universal 220-token cap, disabled cache, and
-no repair/resampling/adjudication.
+```text
+futurecontingents/tokentriage-agent:final
+```
+
+OCI index digest:
+
+```text
+sha256:7aa408f8e39d4559ca69ca71b83e75d04f3b4f01ab24ce38e2191004bd8909fc
+```
+
+Pull explicitly for the evaluator platform:
+
+```bash
+docker pull --platform linux/amd64 futurecontingents/tokentriage-agent:final
+```
 
 ## Required runtime inputs
 
-- mount a readable JSON task list at `/input/tasks.json`;
-- mount a writable directory at `/output`;
-- inject `FIREWORKS_API_KEY` and the authoritative competition
-  `ALLOWED_MODELS` at runtime;
-- never bake credentials or a local `.env` into the image.
+- readable task JSON at `/input/tasks.json`;
+- writable `/output` directory;
+- `FIREWORKS_API_KEY` injected at runtime;
+- `FIREWORKS_BASE_URL` injected at runtime; and
+- authoritative runtime `ALLOWED_MODELS` injected by the evaluator.
+
+Never bake `.env`, a default model, a static allowlist, or credentials into the image.
+
+## Evaluator-style run
 
 ```bash
 mkdir -p input output
+
 docker run --rm --platform linux/amd64 \
+  --cpus=2 --memory=4g \
   --env-file .env \
-  -v "$PWD/input:/input:ro" \
+  -v "$PWD/input/tasks.json:/input/tasks.json:ro" \
   -v "$PWD/output:/output" \
-  futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64
+  futurecontingents/tokentriage-agent:final
 ```
 
-Successful public output is an ordered JSON array with exactly `task_id` and a
-string `answer`. Debug and decision records must use separate explicit paths.
+Validate the public output:
 
-## Source checks
+```bash
+python -m json.tool output/results.json
+```
+
+Each row must have exactly:
+
+```json
+{"task_id":"...","answer":"..."}
+```
+
+## Runtime behavior
+
+- `PRODUCTION_ARCHITECTURE=a2` is the image default.
+- The registry is reconstructed from `ALLOWED_MODELS` at process start.
+- The primary model is selected by semantic-parser capability, not by exact name.
+- Normal tasks make one Fireworks call.
+- A retryable provider failure may make one additional A2 parser call.
+- Direct JSON and safe arithmetic are executed locally.
+- Every task starts with a durable non-empty fallback checkpoint.
+- Public answers are atomically rewritten as strings.
+
+## Failure behavior
+
+- Invalid input fails before inference and does not leave corrupt output.
+- Missing authorization produces controlled non-empty fallback rows.
+- Provider exceptions are isolated per task.
+- If another allowed model exists, a retry excludes the failed model ID.
+- If no alternate exists, the same authorized model may be retried once.
+- A double remote failure never removes a task ID or emits an empty answer.
+- Finalization reserves 30 seconds to preserve a valid JSON file.
+
+## Source verification
 
 ```bash
 python -m pip install -r requirements-dev.txt
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider
-ruff check tokentriage tests scripts paper/scripts
+python -m pytest -q
+python -m ruff check tokentriage tests scripts
 python scripts/check_docs_sync.py
-python paper/scripts/validate_claims.py
 git diff --check
 ```
 
-## Local IO smoke
+Unit tests never make live provider calls.
+
+## Security verification
+
+Before rebuilding or republishing:
 
 ```bash
-python -m tokentriage.main \
-  --input examples/tasks.json \
-  --output /tmp/tokentriage-results.json \
-  --debug
+git ls-files | grep -E '(^|/)(\.env|.*\.(pem|key))$' && exit 1 || true
+docker image inspect futurecontingents/tokentriage-agent:final
 ```
 
-Without credentials, remote-required rows remain schema-valid fallbacks; this
-smoke checks IO and failure behavior, not remote accuracy.
+The submitted image excludes tests, benchmark keys, reports, research datasets, generated
+output, model files, local paths, credentials, and Git metadata.
 
-## Failure handling
+## Research boundary
 
-- Missing or malformed input fails before inference.
-- A per-task failure leaves its initialized fallback row and allows later tasks
-  to continue.
-- Atomic checkpoints prevent partial JSON files.
-- Deadline checks reserve 30 seconds for finalization.
-- Provider errors are sanitized; never log authorization headers or credentials.
-
-## Research profiles
-
-A6, A6.1, M9, local GGUF, Gemma probes, dynamic caps, and multi-call candidates
-are research records only. Do not enable or describe them as the stable release.
-
-## Local super-router research workflow
-
-Builds must keep upstream raw data out of Git and Docker:
-
-```bash
-python3 scripts/build_knowledge_base.py --download --verify
-python3 scripts/generate_super_router_benchmarks.py --verify
-python3 scripts/audit_benchmark_integrity.py
-python3 scripts/calibrate_local_acceptance.py
-python3 scripts/evaluate_super_router.py
-```
-
-Runtime flags are:
-
-```text
-SUPER_ROUTER_ENABLED=true
-SUPER_ROUTER_EXACT_ENABLED=true
-SUPER_ROUTER_KNOWLEDGE_ENABLED=true
-SUPER_ROUTER_KNOWLEDGE_PATH=/app/knowledge/normalized/super_router.sqlite
-```
-
-The research Dockerfile includes only the normalized SQLite file, source manifest,
-license notices, attribution, and runtime code. It excludes raw data, benchmarks,
-expected answers, tests, reports, output, Git metadata, and credentials.
-
-Do not run sealed evaluation with `scripts/evaluate_super_router.py`. The sealed bundle
-requires a frozen candidate manifest and the dedicated one-pass runner. If credentials or
-`ALLOWED_MODELS` are absent, record remote candidates as unavailable; never substitute an
-endpoint-visible or hard-coded model.
-
-## Generalization tournament research workflow
-
-This workflow is isolated from production and does not run a consumed seal:
-
-```bash
-python3 scripts/run_generalization_tournament.py audit
-python3 scripts/run_generalization_tournament.py validate-manifest
-python3 scripts/run_generalization_tournament.py local-eval
-python3 -m pytest -q -p no:cacheprovider
-```
-
-External `local-eval` runs must pass runtime-only `task_id`/`prompt` rows to the candidate;
-keys stay in the external controller. Never rerun the consumed corrected 110-task seal.
-Remote role experiments require a nonempty exact runtime `ALLOWED_MODELS` intersection and
-returned usage metadata. See `reports/GENERALIZATION_TOURNAMENT_PLAN.md` for freeze and stop
-rules.
+Do not enable historical A0/A1/A3/A4/A5/A6/M9, local GGUF, model judge, super-router, or
+whole-request tournament profiles when reproducing the submitted image. Their records are
+archived at [`reports/archive/`](../reports/archive/README.md).

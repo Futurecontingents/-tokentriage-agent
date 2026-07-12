@@ -1,0 +1,258 @@
+[
+  {
+    "task_id": "C-00-mixed",
+    "prompt": "Memo 7217: output only the lowercase initials of 'North River Lab', joined by periods."
+  },
+  {
+    "task_id": "C-01-mixed",
+    "prompt": "Memo 9680: JSON only; set total to 11+13 and approved to false."
+  },
+  {
+    "task_id": "C-02-mixed",
+    "prompt": "Memo 9428: remove repeated letters from committee while preserving first occurrence; lowercase only."
+  },
+  {
+    "task_id": "C-03-mixed",
+    "prompt": "Memo 1526: count the words in 'careful systems stay simple' and return one digit."
+  },
+  {
+    "task_id": "C-04-mixed",
+    "prompt": "Memo 3431: write three comma-separated squares for 2, 3, 4, with no spaces."
+  },
+  {
+    "task_id": "C-05-mixed",
+    "prompt": "Memo 8446: from [3,8,1,6], JSON-encode values greater than 4 in original order."
+  },
+  {
+    "task_id": "C-06-mixed",
+    "prompt": "Memo 9024: return only the second word after alphabetizing zebra, ant, moon."
+  },
+  {
+    "task_id": "C-07-mixed",
+    "prompt": "Memo 1053: halve 90, subtract the number of vowels in code, and return the integer."
+  },
+  {
+    "task_id": "C-00-code",
+    "prompt": "Ticket 9028. Code artifact only: implement middle_c(values), returning the middle item or the left-middle item for even lengths; None for empty."
+  },
+  {
+    "task_id": "C-01-code",
+    "prompt": "Ticket 6900. Code artifact only: implement run_lengths_c(text), returning lengths of consecutive equal-character runs."
+  },
+  {
+    "task_id": "C-02-code",
+    "prompt": "Ticket 2038. Code artifact only: implement bounded_sum_c(values, low, high), summing values inclusively between low and high."
+  },
+  {
+    "task_id": "C-03-code",
+    "prompt": "Ticket 6425. Code artifact only: implement title_c(words), joining words with one space after capitalizing each nonempty word."
+  },
+  {
+    "task_id": "C-04-code",
+    "prompt": "Ticket 7070. Code artifact only: implement drop_none_c(values), returning a new list without None values but retaining falsey non-None values."
+  },
+  {
+    "task_id": "C-05-code",
+    "prompt": "Ticket 4643. Code artifact only: implement windows_c(values, size), returning every consecutive window as a list; invalid size yields []."
+  },
+  {
+    "task_id": "C-06-code",
+    "prompt": "Ticket 4774. Code artifact only: implement digit_sum_c(n), summing decimal digits of the absolute integer."
+  },
+  {
+    "task_id": "C-07-code",
+    "prompt": "Ticket 2635. Code artifact only: implement invert_c(mapping), swapping keys and unique values."
+  },
+  {
+    "task_id": "C-00-formatting",
+    "prompt": "Formatting docket 5793. Produce exactly one JSON object: key label maps to 'north', key value maps to 12, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-01-formatting",
+    "prompt": "Formatting docket 6137. Produce exactly one JSON object: key label maps to 'south', key value maps to 17, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-02-formatting",
+    "prompt": "Formatting docket 1029. Produce exactly one JSON object: key label maps to 'east', key value maps to 23, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-03-formatting",
+    "prompt": "Formatting docket 9605. Produce exactly one JSON object: key label maps to 'west', key value maps to 29, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-04-formatting",
+    "prompt": "Formatting docket 9020. Produce exactly one JSON object: key label maps to 'red', key value maps to 34, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-05-formatting",
+    "prompt": "Formatting docket 7969. Produce exactly one JSON object: key label maps to 'blue', key value maps to 41, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-06-formatting",
+    "prompt": "Formatting docket 3064. Produce exactly one JSON object: key label maps to 'gold', key value maps to 46, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-07-formatting",
+    "prompt": "Formatting docket 5560. Produce exactly one JSON object: key label maps to 'gray', key value maps to 53, and key tags maps to ['sealed','v2']. No Markdown."
+  },
+  {
+    "task_id": "C-00-summarization",
+    "prompt": "Briefing 9097: compress to at most 20 words, one sentence. The willow trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-01-summarization",
+    "prompt": "Briefing 9193: compress to at most 20 words, one sentence. The cobalt trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-02-summarization",
+    "prompt": "Briefing 4714: compress to at most 20 words, one sentence. The lantern trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-03-summarization",
+    "prompt": "Briefing 9634: compress to at most 20 words, one sentence. The meadow trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-04-summarization",
+    "prompt": "Briefing 4268: compress to at most 20 words, one sentence. The quartz trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-05-summarization",
+    "prompt": "Briefing 4112: compress to at most 20 words, one sentence. The raven trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-06-summarization",
+    "prompt": "Briefing 2472: compress to at most 20 words, one sentence. The summit trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-07-summarization",
+    "prompt": "Briefing 8315: compress to at most 20 words, one sentence. The tundra trial increased recycling participation across three districts. Costs rose, however, and rural collection remained unreliable. Mention the success and both limitations."
+  },
+  {
+    "task_id": "C-00-ner",
+    "prompt": "Entity docket 1671. Source: Amir Doss represented Silver Arc at a hearing in Lima on 2028-01-09. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-01-ner",
+    "prompt": "Entity docket 1731. Source: Keiko Mori represented Maple Union at a hearing in Sapporo on 2029-02-18. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-02-ner",
+    "prompt": "Entity docket 2772. Source: Lucia Webb represented Nimbus Energy at a hearing in Madrid on 2030-03-27. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-03-ner",
+    "prompt": "Entity docket 8800. Source: Peter Ahn represented Clearwater Museum at a hearing in Boston on 2031-04-05. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-04-ner",
+    "prompt": "Entity docket 1978. Source: Nia Ford represented Aster Group at a hearing in Accra on 2032-05-14. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-05-ner",
+    "prompt": "Entity docket 7408. Source: Ravi Mehta represented Kite Systems at a hearing in Chennai on 2033-06-23. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-06-ner",
+    "prompt": "Entity docket 7287. Source: Eva Lund represented Polar Clinic at a hearing in Oslo on 2034-07-02. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-07-ner",
+    "prompt": "Entity docket 9878. Source: Tom Reyes represented Mosaic Media at a hearing in Monterrey on 2035-08-11. Emit JSON with top-level keys PERSON, ORG, PLACE, WHEN."
+  },
+  {
+    "task_id": "C-00-sentiment",
+    "prompt": "Polarity ticket 8839. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: No complaints: quiet, quick, and exactly as promised."
+  },
+  {
+    "task_id": "C-01-sentiment",
+    "prompt": "Polarity ticket 9075. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: A routine notice says the office opens at nine."
+  },
+  {
+    "task_id": "C-02-sentiment",
+    "prompt": "Polarity ticket 8440. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: It overheats, disconnects, and erased yesterday's work."
+  },
+  {
+    "task_id": "C-03-sentiment",
+    "prompt": "Polarity ticket 4127. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: The meal tasted wonderful, but service was painfully slow."
+  },
+  {
+    "task_id": "C-04-sentiment",
+    "prompt": "Polarity ticket 7035. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: The first unit failed; the replacement has worked perfectly."
+  },
+  {
+    "task_id": "C-05-sentiment",
+    "prompt": "Polarity ticket 2865. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: Nothing fits, the zipper broke, and returns are impossible."
+  },
+  {
+    "task_id": "C-06-sentiment",
+    "prompt": "Polarity ticket 6343. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: The train departed platform four at 18:20."
+  },
+  {
+    "task_id": "C-07-sentiment",
+    "prompt": "Polarity ticket 3574. Respond with POSITIVE, NEGATIVE, or NEUTRAL only: Thoughtful support turned a minor delay into a great experience."
+  },
+  {
+    "task_id": "C-00-math",
+    "prompt": "Case 7405: multiply 315 by 3, subtract 28, and print just the result."
+  },
+  {
+    "task_id": "C-01-math",
+    "prompt": "Case 6366: multiply 472 by 4, subtract 51, and print just the result."
+  },
+  {
+    "task_id": "C-02-math",
+    "prompt": "Case 7530: multiply 680 by 5, subtract 76, and print just the result."
+  },
+  {
+    "task_id": "C-03-math",
+    "prompt": "Case 3189: multiply 925 by 2, subtract 125, and print just the result."
+  },
+  {
+    "task_id": "C-04-math",
+    "prompt": "Case 2285: multiply 256 by 6, subtract 96, and print just the result."
+  },
+  {
+    "task_id": "C-05-math",
+    "prompt": "Case 5708: multiply 744 by 3, subtract 44, and print just the result."
+  },
+  {
+    "task_id": "C-06-math",
+    "prompt": "Case 9086: multiply 510 by 7, subtract 70, and print just the result."
+  },
+  {
+    "task_id": "C-07-math",
+    "prompt": "Case 4414: multiply 888 by 2, subtract 111, and print just the result."
+  },
+  {
+    "task_id": "C-00-factual",
+    "prompt": "Archive card 8758. A museum card asks: which atmospheric layer contains most weather, and why? Reply briefly. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-01-factual",
+    "prompt": "Archive card 3112. For a novice, define an API and name what it lets two programs do. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-02-factual",
+    "prompt": "Archive card 5497. Identify the process that turns liquid water into vapor and the energy source that commonly drives it outdoors. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-03-factual",
+    "prompt": "Archive card 7415. In a single compact answer, distinguish mass from weight. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-04-factual",
+    "prompt": "Archive card 4513. Why can a vaccine help the immune system respond faster later? Do not repeat the card number."
+  },
+  {
+    "task_id": "C-05-factual",
+    "prompt": "Archive card 7739. What is version control primarily used to track? Mention collaboration or rollback too. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-06-factual",
+    "prompt": "Archive card 2317. Name the largest planet in our solar system and the feature responsible for its Great Red Spot. Do not repeat the card number."
+  },
+  {
+    "task_id": "C-07-factual",
+    "prompt": "Archive card 4214. What is binary search's prerequisite on its input collection? Do not repeat the card number."
+  }
+]

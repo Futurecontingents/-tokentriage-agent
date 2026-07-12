@@ -1,0 +1,54 @@
+\appendix
+\section{Reproducibility Appendix}
+
+The frozen production identity is:
+\begin{itemize}
+\item commit \texttt{53c4f850b9137871}\allowbreak
+\texttt{9264cc04c40ee636}\allowbreak
+\texttt{1cf8a3ea};
+\item annotated tag \texttt{track1-gate-}\allowbreak
+\texttt{optimized-53c4f85};
+\item image \texttt{futurecontingents/tokentriage-agent:}\allowbreak
+\texttt{gate-optimized-53c4f85-single-amd64};
+\item digest \texttt{sha256:7a90a20b3194}\allowbreak
+\texttt{04c415fe05d7b6eb}\allowbreak
+\texttt{e52d4131e63cc8bb}\allowbreak
+\texttt{7d08dbc07ca717dfdb16};
+\item platform \texttt{linux/amd64}; certification envelope 4~GB / 2 CPU.
+\end{itemize}
+
+Documentation commits on \texttt{main} do not alter that historical commit,
+move its annotated tag, or change the published binary. Input is a JSON list of
+\texttt{task\_id}/\texttt{prompt} objects. Output is an ordered JSON list of
+\texttt{task\_id}/string-\texttt{answer} objects. Credentials and the
+authoritative model allowlist are runtime environment values and are not stored
+in the image.
+
+\begin{footnotesize}
+\begin{verbatim}
+python -m pytest -q -p no:cacheprovider
+ruff check tokentriage tests scripts \
+  paper/scripts
+python paper/scripts/validate_claims.py
+python paper/scripts/build_figures.py
+python paper/scripts/build_tables.py
+make -C paper clean all
+docker run --rm --platform linux/amd64 \
+  -v ./input:/input:ro -v ./output:/output \
+  --env-file .env <stable-image>
+\end{verbatim}
+\end{footnotesize}
+
+The figure and table generators read public aggregate CSV files. Canonical
+claim and experiment records are mirrored in \texttt{research/data}. Sealed
+prompts, expected-answer keys, private competition tasks, raw provider responses,
+model weights, credentials, and machine-specific paths are excluded.
+
+\section{Evidence Availability}
+
+Every major numeric claim records candidate, date, commit, suite, task/correct
+counts where available, accuracy, provider tokens, evidence class, source, and
+limitations. Some sources use immutable Git-object notation because their safe
+aggregate reports remain in history rather than being copied wholesale. Missing
+inputs include the exact stable leaderboard export and the A6.1 competition
+task-level record. Those gaps are preserved as limitations.

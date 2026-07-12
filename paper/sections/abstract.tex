@@ -1,0 +1,22 @@
+\begin{abstract}
+Token-efficient evaluation is lexicographic: correctness must clear a gate
+before provider-token savings matter, and a container that never writes its
+answer is incorrect regardless of model quality. We present \system, a
+containerized solver for heterogeneous structured tasks and a longitudinal
+record of its deployment and post-release experiments. The final verified
+system at commit \texttt{53c4f85} initializes durable output, accepts only
+proof-backed deterministic answers, and otherwise makes one prompt-routed
+Fireworks call. MiniMax M3 handles general and uncertain work; Kimi K2P7 Code
+handles code debugging and generation. Both use a minimal instruction, no
+reasoning, plain text, and a universal 220-token completion cap. Its recorded
+competition observation is approximately 17/19 (89.5\%) with 6,033 provider
+tokens; because an exact leaderboard export is not archived, we classify this
+as historical competition evidence. A frozen local 96-task evaluation recorded
+86 correct and 19,220 tokens. Later A6 and A6.1 experiments introduced dynamic
+caps and wider specialist routing. A6.1 reached 119/128 (92.97\%) with 24,140
+tokens on an opened local regression, but failed the competition gate and was
+not promoted. This non-transfer is the central result: stronger local evidence
+did not guarantee a stronger hidden-evaluator release. We publish explicit
+evidence classes, negative results, and reproducible claim, table, figure, and
+paper-build scripts without sealed prompts or expected answers.
+\end{abstract}

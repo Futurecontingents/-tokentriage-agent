@@ -8,19 +8,37 @@ from tokentriage.schemas import Result, Task
 def sample_report_inputs():
     tasks = [
         Task(id="m1", prompt="What is 2 + 2?", task_type="math", raw={"expected": "4"}),
-        Task(id="q1", prompt="Who wrote Emma?", task_type="factual_qa", raw={"expected": "Jane Austen"}),
+        Task(
+            id="q1",
+            prompt="Who wrote Emma?",
+            task_type="factual_qa",
+            raw={"expected": "Jane Austen"},
+        ),
     ]
     results = [
-        Result(id="m1", answer="4", route="deterministic_math", confidence=0.98, metadata={"task_type": "math"}),
+        Result(
+            id="m1",
+            answer="4",
+            route="deterministic_math",
+            confidence=0.98,
+            metadata={"task_type": "math"},
+        ),
         Result(
             id="q1",
             answer="",
             route="remote_unavailable",
             confidence=0.0,
-            metadata={"task_type": "factual_qa", "mode": "remote_all", "remote_unavailable": "missing key"},
+            metadata={
+                "task_type": "factual_qa",
+                "mode": "remote_all",
+                "remote_unavailable": "missing key",
+            },
         ),
     ]
-    decisions = [build_route_decision(task, result, "router") for task, result in zip(tasks, results, strict=True)]
+    decisions = [
+        build_route_decision(task, result, "router")
+        for task, result in zip(tasks, results, strict=True)
+    ]
     return tasks, results, decisions
 
 

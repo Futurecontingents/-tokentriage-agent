@@ -1,375 +1,73 @@
 # Architecture
 
-## V3 primary accuracy path
+## Production identity
 
-When `ACCURACY_MODE=true` (the production Docker default), TokenTriage does not
-use the legacy local-GGUF or Gemma paths. Its route is deliberately narrow:
+Production is frozen to commit `53c4f850b91378719264cc04c40ee6361cf8a3ea`
+and image `futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`.
+Later A6/A6.1 code is not part of this architecture.
 
-```text
-normalize -> canonical category + answer contract -> safe deterministic whitelist
--> one ranked allowlisted Fireworks model -> conservative parse -> structural validation
--> at most one retry/format repair -> public serialization
-```
-
-Only candidates with a proof-like deterministic acceptance condition may bypass
-Fireworks. Invalid/rejected candidates are never returned or cached. The cache
-key includes the selected model and contract; `DISABLE_CACHE=true` disables it
-for benchmarks. Diagnostics go only to `DIAGNOSTICS_PATH`, never `results.json`.
-
-The selected Kimi A3 profile keeps the production prompt and default reasoning
-behavior, uses contract-native response mode, and raises caps to `256` simple,
-`1024` default/reasoning, `1536` code, and `512` structured/summarization.
-Prompt, response, and reasoning controls remain explicit environment options;
-the benchmark alone may vary them until a separately measured winner is selected.
-
-## System diagram
+## Runtime flow
 
 ```text
-┌────────────────────┐
-│ /input/tasks.json  │
-└─────────┬──────────┘
-          │
-          ▼
-┌────────────────────┐
-│ IO Contract Layer  │  normalize ids, prompts, task types
-└─────────┬──────────┘
-          │
-          ▼
-┌────────────────────┐
-│ Feature Extractor  │  length, numbers, code, schema, keywords
-└─────────┬──────────┘
-          │
-          ▼
-┌────────────────────┐
-│ Task Classifier    │  math/code/factual/sentiment/NER/etc.
-└─────────┬──────────┘
-          │
-          ▼
-┌────────────────────┐
-│ Risk Classifier    │  safe/medium/high, remote preference, local permissions
-└─────────┬──────────┘
-          │
-          ▼
-┌────────────────────┐
-│ Exact Cache        │  normalized prompt + task type -> accepted answer
-└─────────┬──────────┘
-          │ miss
-          ▼
-┌────────────────────┐
-│ Deterministic Tier │  zero-token solvers
-└─────────┬──────────┘
-          │ candidate
-          ▼
-┌────────────────────┐
-│ Verifier Gate      │  score, reasons, threshold
-└──────┬────────┬─────┘
-       │ accept │ reject
-       ▼        ▼
-   output   ┌────────────────────┐
-            │ Local LLM Tier     │  Gemma/ROCm/quantized backend hook
-            └─────────┬──────────┘
-                      │ candidate
-                      ▼
-            ┌────────────────────┐
-            │ Verifier Gate      │
-            └──────┬────────┬────┘
-                   │ accept │ reject
-                   ▼        ▼
-                output   ┌────────────────────┐
-                         │ Gemma Judge        │  optional verify/repair/arbitrate
-                         └─────────┬──────────┘
-                                   ▼
-                         ┌────────────────────┐
-                         │ Fireworks Fallback │  OpenAI-compatible API
-                         └─────────┬──────────┘
-                                   ▼
-                         ┌────────────────────┐
-                         │ Final verification │
-                         └─────────┬──────────┘
-                                   ▼
-                         ┌────────────────────┐
-                         │ /output/results.json│
-                         └────────────────────┘
+strict input normalization
+  -> early fallback output initialization
+  -> prompt-only task classification
+  -> proof-backed deterministic solver and verifier
+  -> one authorized Fireworks call when unresolved
+  -> string-answer normalization
+  -> atomic per-task checkpoint
+  -> final schema verification
 ```
 
-## Main modules
-
-| Module | Responsibility |
-|---|---|
-| `tokentriage/io_contract.py` | Read official `task_id`/`prompt` tasks from JSON, normalize supported local aliases, write `task_id`/`answer` result JSON. |
-| `tokentriage/features.py` | Extract prompt features and infer task type. |
-| `tokentriage/risk.py` | Assign safe/medium/high risk, reasons, and local/remote preferences. |
-| `tokentriage/router.py` | Own all routing and escalation decisions. |
-| `tokentriage/local_solvers/*` | Return local candidate answers without remote calls. |
-| `tokentriage/models/local_llm.py` | Extension point for actual local model inference. Scaffold starts with a heuristic fallback. |
-| `tokentriage/models/local_gguf.py` | Optional `llama-cpp-python` GGUF backend enabled only when explicitly configured. |
-| `tokentriage/gemma_judge.py` | Optional Gemma-via-Fireworks quality-control layer for verify, repair, and arbitration. |
-| `tokentriage/benchmark_validators.py` | Validator engine for local model strategy benchmarks. |
-| `tokentriage/verifier.py` | Score candidate answers and produce gate reasons. |
-| `tokentriage/providers/fireworks.py` | Remote OpenAI-compatible Fireworks client. |
-| `tokentriage/cache.py` | Exact in-memory cache for repeated normalized prompts. |
-| `tokentriage/token_accounting.py` | Lightweight deterministic token estimates and provider usage parsing. |
-| `tokentriage/decision_log.py` | Structured per-task route decision records and JSONL writer. |
-| `tokentriage/eval/run_eval.py` | Local evaluation and routing/token proxy metrics. |
-
-## Routing policy
-
-The default `router` mode evaluates candidates in this order:
-
-1. Exact cache.
-2. Risk assessment for the classified task.
-3. Deterministic solver matching the task type.
-4. Generic deterministic solvers if task type is uncertain.
-5. Local LLM/heuristic tier when allowed by risk.
-6. Optional Gemma judge for uncertain medium-risk local answers.
-7. Fireworks fallback when local verification fails, no safe local answer exists,
-   or the task is high risk under the active strategy.
-
-The router accepts a candidate only when:
-
-```text
-candidate is valid AND verifier.score >= threshold[task_type]
-```
-
-Thresholds are conservative by default. Lower them only after evaluation.
-
-`ROUTER_STRATEGY=accuracy_first` is the default runtime strategy. Safe tasks use
-deterministic/local tiers first. Medium-risk tasks use deterministic/local tiers
-first and escalate when verification fails. High-risk tasks defer weak local
-acceptance and prefer Fireworks when credentials and route policy allow it. If
-Fireworks is unavailable, the router returns the best local fallback or an empty
-controlled no-answer result without crashing the batch.
-
-`ROUTER_STRATEGY=token_first` keeps local fallbacks more aggressively and is
-intended for experiments after accuracy is known to be above the gate.
-
-Additional eval/runtime modes:
-
-- `local_only`: runs cache, deterministic solvers, and local heuristic/model tier only;
-  it never invokes the remote provider.
-- `remote_all`: classifies task type, skips cache/local tiers, and routes every task
-  directly through `tokentriage/providers/fireworks.py`. Missing Fireworks env vars
-  produce controlled `remote_unavailable` dry-run results without network calls.
-
-## Task type thresholds
-
-| Task type | Default threshold | Reason |
-|---|---:|---|
-| math | 0.92 | Numeric answers are easy to verify, so false confidence should be rare. |
-| code_debug/code_generation | 0.92 | Incorrect code can fail hidden tests. |
-| factual_qa | 0.88 | Local hallucination risk is high. |
-| logic | 0.88 | Short logic tasks can be deceptively hard. |
-| summarization | 0.80 | Extractive summaries can be acceptable for simple cases. |
-| NER | 0.76 | Spans can be checked against source text. |
-| sentiment | 0.70 | Keyword and lightweight heuristics often work. |
-| formatting | 0.78 | Schema validation is usually strong. |
-| unknown | 0.90 | Unknown tasks should route conservatively. |
-
-## Route Policy And Calibration
-
-Route thresholds live in `tokentriage/route_policy.py` as `RoutePolicyEntry` records.
-Each task type can define:
-
-- `min_confidence`
-- `min_verifier_score`
-- `allow_deterministic`
-- `allow_local_llm`
-- `allow_remote_fallback`
-- `max_estimated_remote_tokens`
-
-The router accepts local candidates through this centralized policy instead of
-scattered threshold checks. Eval and runtime can load JSON overrides with
-`--route-policy`; YAML is intentionally not supported yet to avoid a dependency.
-
-Risk assessment is separate from threshold policy. `tokentriage/risk.py` marks
-unknown task types, constraint-heavy logic puzzles, relative multi-step math word
-problems, unsupported code generation, nontrivial debugging, ungrounded factual
-QA, strict-format summaries, and semantic-label NER as high risk. High-risk
-deterministic candidates can still be kept as fallbacks, but in
-`accuracy_first` they should not block a remote attempt when remote is available.
-
-Calibration reports are opt-in eval artifacts. They summarize per-task-type, per-route,
-and per-solver accuracy, estimated tokens per correct answer, unavailable rate, and
-suggested next actions. These suggestions are heuristic and should not be treated as
-proof of remote quality unless a real Fireworks-backed run was performed.
-
-## Why deterministic solvers first
-
-Deterministic solvers have three advantages:
-
-1. zero remote token cost;
-2. predictable behavior;
-3. strong verifiability.
-
-They should stay small and task-specific. Do not turn a deterministic solver into a hidden model client.
-
-Current deterministic coverage:
-
-- math: safe arithmetic expressions, percentages, same-unit addition/subtraction,
-  and short addition/subtraction word problems;
-- formatting: JSON normalization/field extraction, case conversion, and
-  comma-separated list extraction;
-- sentiment: small positive/negative/neutral lexicon with simple negation;
-- NER: source-grounded emails, URLs, dates, and conservative title/mixed-case spans;
-- summarization: extractive first-sentence, first-two-sentence, or explicit key-sentence summaries;
-- code_debug: constrained Python syntax diagnostics and simple `print(<arithmetic>)` output;
-- code_generation: small deterministic Python function templates for constrained specs, otherwise remote fallback;
-- factual_qa: answers explicitly stated in the prompt plus a tiny local known-facts map;
-- logic: simple transitive syllogism, modus ponens, and small either-or patterns.
-
-These solvers must never key behavior by `task_id`; fixtures are used to test
-prompt-feature generalization only.
-
-## Local model extension point
-
-`tokentriage/models/local_llm.py` currently contains a heuristic placeholder. Replace it with a real local model backend when the target hardware/runtime is confirmed. Keep the public interface unchanged:
-
-```python
-class LocalLLMSolver:
-    def solve(self, task: Task) -> CandidateAnswer | None:
-        ...
-```
-
-Possible backends:
-
-- ROCm/PyTorch local Gemma model;
-- llama.cpp or GGUF local model;
-- vLLM-compatible local endpoint;
-- CPU-only tiny model fallback.
-
-Any backend change must update `docs/DECISIONS.md`, `Dockerfile`, `README.md`, and eval notes.
-
-`tokentriage/models/local_gguf.py` is the current optional GGUF adapter. Runtime
-use is disabled unless `ENABLE_LOCAL_GGUF=1` and `LOCAL_MODEL_POLICY` resolves to
-an enabled policy. `LOCAL_MODEL_PROVIDER=gguf` alone is not enough to load a
-model. Policy resolution lives in `tokentriage/local_model_policy.py` and reads
-`LOCAL_POLICY_CONFIG`, defaulting to `configs/local_model_policy.example.json`.
-
-Supported policy names are `disabled`, `phi_strong`, `qwen3_balanced`,
-`qwen15_fast`, and `auto`. The loader chooses a single model path, benchmark
-strategy, allowed task types, and GGUF runtime parameters. GGUF candidates are
-attempted only on allowed medium-risk task types. High-risk tasks prefer
-Fireworks unless a deterministic proof-like answer has already passed
-verification.
-
-The GGUF adapter reads `LOCAL_MODEL_PATH`, `LOCAL_GGUF_N_CTX`,
-`LOCAL_GGUF_THREADS`, `LOCAL_GGUF_MAX_TOKENS`, `LOCAL_GGUF_TIMEOUT_S`,
-`LOCAL_GGUF_TEMPERATURE`, and stop sequences from `LOCAL_GGUF_STOP_SEQUENCES`.
-The v2 defaults are `n_ctx=1024`, `threads=2`, `max_tokens=64`, and
-`timeout_s=20`. Missing model files, missing `llama-cpp-python`, OOM, timeout,
-and generation failures return no candidate instead of crashing a batch.
-
-## Gemma judge layer
-
-`tokentriage/gemma_judge.py` uses Gemma via Fireworks as a quality-control layer,
-not as a naive fallback. Modes:
-
-- `verify`: inspect one local candidate and return `accept`, `repair`, or `escalate`;
-- `arbitrate`: choose among two or three local candidates or escalate;
-- `repair_format`: repair compact output formatting or escalate.
-
-The judge selects only Gemma model IDs present in `ALLOWED_MODELS`. If no Gemma
-model is allowed, if credentials are missing, or if the response is malformed,
-the router skips the judge and continues to the existing safe fallback path.
-Judge metadata is only present in debug/eval metadata and never in public output.
-
-## Remote provider
-
-Remote calls are centralized in `tokentriage/providers/fireworks.py`.
-
-Rules:
-
-- read API key, base URL, and model ids from env;
-- never call remote from solvers;
-- choose only from `ALLOWED_MODELS` when it is present;
-- allow `FIREWORKS_MODEL` only when it is present in `ALLOWED_MODELS`;
-- prefer Kimi/code-reasoning style allowed models for math, logic, and code tasks;
-- prefer Minimax/Gemma style allowed models for factual, summarization, sentiment, and NER tasks;
-- fall back to the first allowed model when no preference matches;
-- require `FIREWORKS_BASE_URL` before making any remote request;
-- use `temperature=0` and task-type-aware `max_tokens`;
-- keep prompts short and task-type bounded;
-- request JSON-only output;
-- track approximate token usage;
-- fail gracefully when credentials are missing.
-
-`tokentriage/providers/fireworks.py` remains the only module with HTTP request
-logic for Fireworks. The Gemma judge calls the provider's chat-completion helper
-so all remote calls continue to use `FIREWORKS_BASE_URL` and `ALLOWED_MODELS`.
-
-## Validator benchmark
-
-The local strategy benchmark lives outside the public harness:
-
-- `benchmarks/local_model_benchmark_tasks.json`: 121 validator-based synthetic tasks;
-- `benchmarks/hard_model_benchmark_tasks.json`: 80 validator-based hard tasks
-  across eight categories, with deterministic `16` and `32` prefix subsets for
-  smoke benchmarking;
-- `tokentriage/benchmark_validators.py`: exact, numeric, JSON, summary, regex,
-  any-of, and constrained Python-function validators;
-- `scripts/benchmark_model_strategies.py`: deterministic and GGUF strategy
-  tournament with latency, timeout, disagreement, category accuracy, hard
-  category score, format-failure rate, and recommendation metrics;
-- `scripts/summarize_benchmark_results.py`: compare multiple benchmark outputs
-  side by side.
-
-Normal tests do not require real GGUF models, Fireworks credentials, or network.
-
-## Evaluation Interpretation
-
-Local fixture results are regression and calibration signals, not hidden
-leaderboard claims. On `examples/tasks_extended.json`, the router currently solves
-45/46 tasks with deterministic local modules and records no successful remote calls
-because the fixture is mostly structured and locally solvable under the current
-route policy. This should be described as routing avoiding unnecessary remote
-inference for locally solvable tasks, not as deterministic solvers being generally
-stronger than LLMs.
-
-The credentialed `remote_all` small-fixture baseline with
-`accounts/fireworks/models/kimi-k2p6` recorded 6 remote calls, 1115 provider tokens,
-and 1/6 exact-match accuracy. This is a useful baseline and output-contract signal,
-not a final conclusion about model quality. Official accuracy must be measured by
-the platform's hidden evaluator.
-
-## Cache
-
-The cache is intentionally exact and conservative:
-
-```text
-hash(normalized_prompt + inferred_task_type) -> answer
-```
-
-Do not add semantic cache unless eval proves it is safe.
-
-## Failure behavior
-
-If local answer fails and remote is unavailable:
-
-1. return the best local candidate if any;
-2. include debug route metadata only when debug output is enabled;
-3. never crash the whole batch because one task is hard.
-
-For final hackathon scoring, ensure `ALLOW_REMOTE=true` and Fireworks credentials/model ids are configured.
-
-## Route Decision Logging
-
-Public `/output/results.json` stays minimal by default: `task_id` and `answer`.
-Eval diagnostics are written only when requested through `--metrics-output` and
-`--decision-log-output`.
-
-Each route decision captures:
-
-- `task_id`, `mode`, `task_type`, selected route, solver, reason, and confidence;
-- whether remote was used and which remote model answered;
-- estimated input/output token counts from the local heuristic;
-- provider-reported remote input/output/total tokens when Fireworks returns usage;
-- controlled unavailable/error fields and latency.
-
-Dry-run `remote_unavailable` decisions record zero remote tokens but keep estimated
-input tokens so local comparisons can still estimate prompt volume.
-
-Risk-aware metrics now include:
-
-- `risk_breakdown` in aggregate metrics;
-- `high_risk_success` in aggregate metrics;
-- `per_risk_accuracy` and `high_risk_task_success` in calibration reports.
+The router owns every escalation. Solvers never call Fireworks. Cache is
+disabled in the release profile, so accepted answers cannot be contaminated by
+prior evaluator tasks.
+
+## Stable routing policy
+
+- Exact deterministic solvers run only when all relevant prompt content is
+  consumed and their verifier accepts the result.
+- Kimi K2P7 Code (`accounts/fireworks/models/kimi-k2p7-code`) handles prompt-
+  classified code debugging and code generation.
+- MiniMax M3 (`accounts/fireworks/models/minimax-m3`) handles general,
+  uncertain, factual, logic, math, NER, sentiment, and summarization work.
+- The desired role is intersected with the runtime `ALLOWED_MODELS`; an unknown
+  or unauthorized ID is never silently substituted.
+- The remote policy is one attempt, temperature zero, minimal P0 instruction,
+  reasoning disabled, plain-text response mode, and a universal 220-token cap.
+- Format repair, alternate-model repair, adaptive resampling, adjudication,
+  semantic NER, local GGUF, and Gemma judging are disabled.
+
+The provider prompt is intentionally short: `Solve the task exactly as
+requested.` The original task prompt is supplied as user content. Public output
+normalization enforces a string `answer` regardless of provider scalar type.
+
+## Output-safe lifecycle
+
+`tokentriage/runtime.py` writes an ordered fallback result for every valid input
+before remote work begins. Each successful task replaces one row through an
+atomic temporary-file rename. Per-task exceptions preserve the prior row, while
+task/global deadlines and a 30-second finalization reserve prevent work from
+consuming the output window. The final writer revalidates the `task_id` +
+string-`answer` contract.
+
+## Container profile
+
+- platform: `linux/amd64`
+- base: `python:3.11-slim`
+- entrypoint: `python -m tokentriage.main`
+- input/output: `/input/tasks.json` and `/output/results.json`
+- evaluation envelope used in certification: 4 GB memory, 2 CPU, 600 seconds
+- task/global/finalization timing: 110 / 570 / 30 seconds
+- Fireworks connect/read timeout: 5 / 25 seconds
+
+Only runtime Python modules and `requirements.txt` are copied into the stable
+image. Tests, reports, benchmark keys, model files, local output, and `.env` are
+excluded by `.dockerignore` and the explicit Dockerfile copy list.
+
+## Research boundary
+
+A6 added dynamic answer-contract caps and expanded Kimi routing; A6.1 added a
+narrow code-generation classifier correction. Their local results remain
+valuable experiments, but A6.1 failed the competition gate. They are documented
+in registries and the paper and are not enabled in production.

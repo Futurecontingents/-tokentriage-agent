@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from tokentriage.features import classify_task
 from tokentriage.local_solvers.code_solver import try_code
 from tokentriage.local_solvers.factual_solver import try_factual
@@ -51,17 +53,39 @@ def test_math_solver_declines_relative_percent_word_problem():
     assert answer is None
 
 
+def test_classifier_recognizes_multi_relation_dependency_ordering():
+    task = Task(
+        id="logic-order",
+        prompt=(
+            "Build happens after Test. Deploy happens after Build. "
+            "Which stage happens second? Return one word only."
+        ),
+    )
+
+    assert classify_task(task) == "logic"
+
+
 def test_sentiment_solver_positive():
     answer = try_sentiment(
-        Task(id="s", prompt="Classify sentiment: I love this excellent model.", task_type="sentiment")
+        Task(
+            id="s", prompt="Classify sentiment: I love this excellent model.", task_type="sentiment"
+        )
     )
     assert answer is not None
     assert answer.answer == "positive"
 
 
 def test_sentiment_solver_handles_negation_and_neutral():
-    negative = try_sentiment(Task(id="n", prompt="Classify sentiment: This is not good.", task_type="sentiment"))
-    neutral = try_sentiment(Task(id="z", prompt="Classify sentiment: The update is okay and average.", task_type="sentiment"))
+    negative = try_sentiment(
+        Task(id="n", prompt="Classify sentiment: This is not good.", task_type="sentiment")
+    )
+    neutral = try_sentiment(
+        Task(
+            id="z",
+            prompt="Classify sentiment: The update is okay and average.",
+            task_type="sentiment",
+        )
+    )
 
     assert negative is not None
     assert negative.answer == "negative"
@@ -70,10 +94,18 @@ def test_sentiment_solver_handles_negation_and_neutral():
 
 
 def test_formatting_solver_handles_case_list_and_json_field():
-    lower = try_formatting(Task(id="lower", prompt="Convert to lowercase: Mixed CASE Text", task_type="formatting"))
-    items = try_formatting(Task(id="items", prompt="Extract comma-separated items: red, blue", task_type="formatting"))
+    lower = try_formatting(
+        Task(id="lower", prompt="Convert to lowercase: Mixed CASE Text", task_type="formatting")
+    )
+    items = try_formatting(
+        Task(id="items", prompt="Extract comma-separated items: red, blue", task_type="formatting")
+    )
     field = try_formatting(
-        Task(id="field", prompt='Extract field name from JSON: {"name": "Ada", "role": "analyst"}', task_type="formatting")
+        Task(
+            id="field",
+            prompt='Extract field name from JSON: {"name": "Ada", "role": "analyst"}',
+            task_type="formatting",
+        )
     )
 
     assert lower is not None
@@ -122,8 +154,16 @@ def test_summarizer_uses_one_sentence_or_key_sentence():
 
 
 def test_code_solver_detects_syntax_and_simple_output():
-    syntax = try_code(Task(id="c1", prompt="Debug Python: if x > 3\n print(x)", task_type="code_debug"))
-    output = try_code(Task(id="c2", prompt="What is the output of this Python code: print(2 + 3 * 4)", task_type="code_debug"))
+    syntax = try_code(
+        Task(id="c1", prompt="Debug Python: if x > 3\n print(x)", task_type="code_debug")
+    )
+    output = try_code(
+        Task(
+            id="c2",
+            prompt="What is the output of this Python code: print(2 + 3 * 4)",
+            task_type="code_debug",
+        )
+    )
 
     assert syntax is not None
     assert syntax.answer == "SyntaxError: missing colon"
@@ -145,8 +185,12 @@ def test_code_solver_generates_simple_python_function():
 
 
 def test_factual_solver_uses_known_facts_and_explicit_prompt_answers():
-    fact = try_factual(Task(id="f1", prompt="What is the capital of France?", task_type="factual_qa"))
-    explicit = try_factual(Task(id="f2", prompt="The answer is Nimbus. What is the codename?", task_type="factual_qa"))
+    fact = try_factual(
+        Task(id="f1", prompt="What is the capital of France?", task_type="factual_qa")
+    )
+    explicit = try_factual(
+        Task(id="f2", prompt="The answer is Nimbus. What is the codename?", task_type="factual_qa")
+    )
 
     assert fact is not None
     assert fact.answer == "Paris"
@@ -170,3 +214,31 @@ def test_logic_solver_handles_simple_patterns():
 def test_classifier_detects_math():
     task = Task(id="x", prompt="Calculate 7 * 6", task_type="unknown")
     assert classify_task(task) == "math"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "expected"),
+    [
+        (
+            "What does this Python code print?\n```python\nvalues=[1,2]\nprint(sum(values))\n```",
+            "code_debug",
+        ),
+        (
+            "A warehouse has 240 boxes. It ships 15% and then 60 more. How many boxes remain?",
+            "math",
+        ),
+        (
+            "An association has 84 members. Three sevenths pay first, then 18 more pay. "
+            "How many members have paid?",
+            "math",
+        ),
+        (
+            "Dana sits immediately right of Eli, Fran sits left of Dana, and Eli is not at "
+            "an end. Who is far left?",
+            "logic",
+        ),
+        ("Who wrote the novel published in 1984?", "factual_qa"),
+    ],
+)
+def test_label_blind_hidden_style_classification(prompt: str, expected: str) -> None:
+    assert classify_task(Task(id="blind", prompt=prompt)) == expected

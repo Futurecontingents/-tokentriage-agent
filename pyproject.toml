@@ -31,3 +31,8 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tokentriage/route_policy.py" = ["SIM103"]
+"scripts/benchmark_local_backend.py" = ["E402"]
+"scripts/benchmark_model_strategies.py" = ["E402"]

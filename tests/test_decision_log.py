@@ -13,7 +13,11 @@ def test_remote_all_dry_run_has_zero_remote_tokens_and_estimated_input_tokens():
         answer="",
         route="remote_unavailable",
         confidence=0.0,
-        metadata={"task_type": "factual_qa", "mode": "remote_all", "remote_unavailable": "missing key"},
+        metadata={
+            "task_type": "factual_qa",
+            "mode": "remote_all",
+            "remote_unavailable": "missing key",
+        },
     )
 
     decision = build_route_decision(task, result, "remote_all")
@@ -55,7 +59,10 @@ def test_decision_log_writes_jsonl(tmp_path):
         answer="4",
         route="deterministic_math",
         confidence=0.98,
-        metadata={"task_type": "math", "verification_reasons": ["deterministic_math", "numeric_answer"]},
+        metadata={
+            "task_type": "math",
+            "verification_reasons": ["deterministic_math", "numeric_answer"],
+        },
     )
     decision = build_route_decision(task, result, "local_only")
     path = tmp_path / "decisions.jsonl"

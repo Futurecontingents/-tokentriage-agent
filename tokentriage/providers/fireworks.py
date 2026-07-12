@@ -8,6 +8,21 @@ import requests
 
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.config import Settings, select_ranked_model
+from tokentriage.model_registry import (
+    classify_runtime_model,
+    load_model_registry,
+    production_intersection,
+    provider_request_model,
+    select_capability_model,
+    select_registry_model,
+)
+from tokentriage.prompts.specialists import (
+    N0_SPECIALIST_PROMPT_VERSION,
+    SpecialistSelection,
+    apply_specialist_contract,
+    classify_specialist_category,
+    specialist_instruction,
+)
 from tokentriage.response_parser import parse_response
 from tokentriage.schemas import CandidateAnswer, Task
 
@@ -35,30 +50,47 @@ class RemoteUnavailable(RemoteFailure):
 class FireworksProvider:
     def __init__(self, settings: Settings, timeout_seconds: int | None = None) -> None:
         self.settings = settings
+        self.registry_records = load_model_registry(settings.model_registry_path)
+        self.production_allowed_models = production_intersection(
+            settings.allowed_models, self.registry_records
+        )
         self.timeout = (
             settings.remote_connect_timeout_s,
             float(timeout_seconds)
             if timeout_seconds is not None
             else settings.remote_read_timeout_s,
         )
+        self.deadline: float | None = None
+
+    def set_deadline(self, deadline: float | None) -> None:
+        self.deadline = deadline
 
     def solve(self, task: Task) -> CandidateAnswer:
         model = self.select_model_for(
             task.task_type, override=str(task.metadata.get("_fireworks_model_override", ""))
         )
+        specialist = classify_specialist_category(task)
+        specialist_applied = self.settings.enable_category_prompts and specialist.specialized
+        response_mode = (
+            "contract_native" if specialist_applied else self.settings.fireworks_response_mode
+        )
         contract = infer_answer_contract(task)
+        if specialist_applied:
+            contract = apply_specialist_contract(specialist, contract)
         messages = build_messages(
             task,
             contract,
+            model=model,
             enable_category_prompts=self.settings.enable_category_prompts,
             prompt_style=self.settings.fireworks_prompt_style,
-            response_mode=self.settings.fireworks_response_mode,
+            response_mode=response_mode,
+            specialist=specialist,
         )
         content, usage, diagnostics = self.chat_completion(
             model=model,
             messages=messages,
             max_tokens=self.max_tokens_for(task.task_type),
-            response_format=self.response_format_for(contract),
+            response_format=self.response_format_for(contract, response_mode=response_mode),
             reasoning_effort=self.reasoning_effort_for_request(),
         )
         parsed = parse_response(content)
@@ -69,6 +101,13 @@ class FireworksProvider:
                 "raw_response": parsed.raw,
                 "answer_type": parsed.answer_type,
                 "answer_contract": contract.kind,
+                "specialist_category": specialist.category,
+                "specialist_confidence": specialist.confidence,
+                "specialist_reason": specialist.reason,
+                "specialist_prompt_applied": specialist_applied,
+                "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
+                if specialist_applied
+                else "generic",
             }
         )
         return CandidateAnswer(
@@ -76,8 +115,64 @@ class FireworksProvider:
             confidence=1.0,
             source="remote_fireworks",
             rationale="single Fireworks attempt",
-            metadata={"model": model, "usage": usage, "remote_diagnostics": diagnostics},
+            metadata={
+                "model": model,
+                "usage": usage,
+                "remote_diagnostics": diagnostics,
+                "specialist_category": specialist.category,
+                "specialist_confidence": specialist.confidence,
+                "specialist_reason": specialist.reason,
+                "specialist_prompt_applied": specialist_applied,
+                "specialist_prompt_version": N0_SPECIALIST_PROMPT_VERSION
+                if specialist_applied
+                else "generic",
+            },
         )
+
+    def list_models(self) -> list[dict[str, Any]]:
+        """Return sanitized endpoint model metadata for explicit research audits."""
+        self._ensure_base_configured()
+        url = self.settings.fireworks_base_url.rstrip("/") + "/models"
+        headers = {"Authorization": f"Bearer {self.settings.fireworks_api_key}"}
+        try:
+            response = requests.get(url, headers=headers, timeout=self._bounded_timeout())
+        except requests.Timeout as exc:
+            raise RemoteFailure("timeout", "Fireworks model listing timed out", True) from exc
+        except requests.ConnectionError as exc:
+            raise RemoteFailure("connection_error", "Fireworks model listing failed", True) from exc
+        except requests.RequestException as exc:
+            raise RemoteFailure(
+                "request_error", f"Fireworks model listing failed: {type(exc).__name__}", True
+            ) from exc
+        status = getattr(response, "status_code", 200)
+        if status >= 400:
+            raise self._http_failure(status, getattr(response, "headers", {}))
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise RemoteFailure("malformed_response", "Model listing was not JSON") from exc
+        rows = payload.get("data", []) if isinstance(payload, dict) else []
+        if not isinstance(rows, list):
+            raise RemoteFailure("malformed_response", "Model listing data was not a list")
+        sanitized: list[dict[str, Any]] = []
+        for row in rows:
+            if not isinstance(row, dict) or not str(row.get("id", "")).strip():
+                continue
+            sanitized.append(
+                {
+                    key: row[key]
+                    for key in (
+                        "id",
+                        "object",
+                        "owned_by",
+                        "display_name",
+                        "context_length",
+                        "status",
+                    )
+                    if key in row
+                }
+            )
+        return sanitized
 
     def chat_completion(
         self,
@@ -87,17 +182,19 @@ class FireworksProvider:
         response_format: bool = True,
         reasoning_effort: str | None = None,
         temperature: float = 0.0,
+        use_compatibility_mapping: bool = True,
     ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         self._ensure_base_configured()
-        if model not in self.settings.allowed_models:
+        if model not in self.production_allowed_models:
             raise RemoteUnavailable(
                 "Fireworks model is not in ALLOWED_MODELS", category="invalid_model"
             )
 
         if not 0.0 <= temperature <= 2.0:
             raise ValueError("temperature must be between 0.0 and 2.0")
+        request_model = provider_request_model(model) if use_compatibility_mapping else model
         payload: dict[str, Any] = {
-            "model": model,
+            "model": request_model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
@@ -112,8 +209,9 @@ class FireworksProvider:
         }
         url = self.settings.fireworks_base_url.rstrip("/") + "/chat/completions"
         started = perf_counter()
+        timeout = self._bounded_timeout()
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=self.timeout)
+            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
         except requests.Timeout as exc:
             raise RemoteFailure("timeout", "Fireworks request timed out", retryable=True) from exc
         except requests.ConnectionError as exc:
@@ -141,6 +239,8 @@ class FireworksProvider:
         raw_content = str(content or "")
         diagnostics = {
             "model": model,
+            "request_model": request_model,
+            "compatibility_mapping_applied": request_model != model,
             "attempt_http_status_class": f"{status // 100}xx",
             "http_status": status,
             "latency_ms": round((perf_counter() - started) * 1000, 3),
@@ -159,11 +259,33 @@ class FireworksProvider:
         }
         return str(content), data.get("usage", {}) if isinstance(data, dict) else {}, diagnostics
 
+    def _bounded_timeout(self) -> tuple[float, float]:
+        if self.deadline is None:
+            return self.timeout
+        remaining = self.deadline - perf_counter()
+        if remaining <= 0:
+            raise RemoteFailure("timeout", "Task deadline reached before provider call")
+        connect = min(self.timeout[0], max(0.1, remaining / 2))
+        read = min(self.timeout[1], max(0.1, remaining - connect))
+        return connect, read
+
     def select_model_for(self, task_type: str, override: str = "") -> str:
         self._ensure_base_configured()
         explicit = override or self.settings.fireworks_model
+        if not explicit and self.registry_records:
+            selected = select_registry_model(
+                task_type,
+                self.production_allowed_models,
+                self.registry_records,
+            )
+            if selected:
+                return selected
+        if not explicit and not self.settings.fireworks_model_ranking:
+            selected = select_capability_model(task_type, self.production_allowed_models)
+            if selected:
+                return selected
         model, error = select_ranked_model(
-            self.settings.allowed_models,
+            self.production_allowed_models,
             self.settings.fireworks_model_ranking,
             explicit,
             self.settings.strict_allowed_models,
@@ -185,10 +307,13 @@ class FireworksProvider:
             return self.settings.fireworks_max_tokens_reasoning
         return self.settings.fireworks_max_tokens_default
 
-    def response_format_for(self, contract: AnswerContract) -> bool:
-        if self.settings.fireworks_response_mode == "plain_text":
+    def response_format_for(
+        self, contract: AnswerContract, *, response_mode: str | None = None
+    ) -> bool:
+        active_mode = response_mode or self.settings.fireworks_response_mode
+        if active_mode == "plain_text":
             return False
-        if self.settings.fireworks_response_mode == "contract_native":
+        if active_mode == "contract_native":
             return contract.kind == "json_object"
         return True
 
@@ -212,6 +337,11 @@ class FireworksProvider:
         if self.settings.remote_configuration_error:
             raise RemoteUnavailable(
                 self.settings.remote_configuration_error, category="invalid_model"
+            )
+        if self.settings.allowed_models and not self.production_allowed_models:
+            raise RemoteUnavailable(
+                "ALLOWED_MODELS contains no chat-eligible model",
+                category="invalid_model",
             )
 
     @staticmethod
@@ -248,11 +378,16 @@ def build_messages(
     task: Task,
     contract: AnswerContract | None = None,
     *,
+    model: str = "",
     enable_category_prompts: bool = False,
     prompt_style: str = "baseline",
     response_mode: str = "json_object",
+    specialist: SpecialistSelection | None = None,
 ) -> list[dict[str, str]]:
+    active_specialist = specialist or classify_specialist_category(task)
     active_contract = contract or infer_answer_contract(task)
+    if enable_category_prompts and active_specialist.specialized:
+        active_contract = apply_specialist_contract(active_specialist, active_contract)
     if response_mode == "json_object":
         output_instruction = (
             'Return only JSON matching exactly: {"answer": <final answer>}. '
@@ -263,7 +398,21 @@ def build_messages(
             "Return only the final answer in the exact requested type and structure. "
             "Do not include reasoning, explanation, commentary, prefixes, or Markdown."
         )
-    if prompt_style == "strict_final":
+    if prompt_style == "track1_actual":
+        family = classify_runtime_model(model).family
+        if family == "kimi":
+            system = (
+                "Solve the task, silently verify the answer against every explicit "
+                "requirement, then return only the final answer with no reasoning or extra text."
+            )
+        else:
+            system = (
+                "Solve the task exactly as requested. Return only the final answer in the "
+                "requested format. Do not include explanations, reasoning, Markdown, or extra fields."
+            )
+    elif prompt_style == "ultimate_p0":
+        system = "Solve the task exactly as requested."
+    elif prompt_style == "strict_final":
         system = (
             "Solve the task carefully and reason internally. " + output_instruction
         )
@@ -274,14 +423,28 @@ def build_messages(
     contract_line = (
         f"Expected output: {active_contract.describe()}." if active_contract.known else ""
     )
-    category_line = task_instruction(task.task_type) if enable_category_prompts else ""
-    user = "\n".join(
-        part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
+    if active_contract.kind == "constrained_prose":
+        contract_line += (
+            " Preserve only claims supported by the source; do not add rankings, "
+            "comparisons, or causal claims."
+        )
+    category_line = (
+        specialist_instruction(active_specialist, active_contract)
+        if enable_category_prompts and active_specialist.specialized
+        else ""
+    )
+    user = (
+        task.prompt
+        if prompt_style in {"track1_actual", "ultimate_p0"}
+        else "\n".join(
+            part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
+        )
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 def task_instruction(task_type: str) -> str:
+    """Compatibility helper for older direct benchmark callers."""
     if task_type in {"code_debug", "code_generation"}:
         return "Return corrected code only when the task requests code."
     if task_type == "ner":

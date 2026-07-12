@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from scripts.summarize_benchmark_results import main
 
@@ -16,7 +15,10 @@ def test_summary_tool_renders_compact_table(tmp_path, capsys):
                 "model_path": "models/mock.gguf",
                 "aggregate": {
                     "total_accuracy": 0.75,
-                    "accuracy_by_category": {"logic_puzzle": {"accuracy": 0.5}, "multi_step_word_problem": {"accuracy": 1.0}},
+                    "accuracy_by_category": {
+                        "logic_puzzle": {"accuracy": 0.5},
+                        "multi_step_word_problem": {"accuracy": 1.0},
+                    },
                     "avg_latency": 1.25,
                     "p95_latency": 2.5,
                     "timeout_rate": 0.125,

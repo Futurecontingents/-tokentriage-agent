@@ -1,0 +1,79 @@
+\section{Results}
+
+\subsection{Stable candidate}
+Table~\ref{tab:primary} begins with the stable release rather than the later
+research branch. Its frozen 96-task local seal recorded 86 correct (89.58\%)
+and 19,220 provider tokens. The historical competition observation is
+approximately 17/19 (89.5\%) and 6,033 tokens. These two rows are different
+evidence strata and are not pooled: one is project-generated sealed local
+evidence, while the other lacks a repository-archived exact leaderboard export.
+
+\input{tables/primary_results}
+
+\subsection{Post-release A6 family}
+A6 gained four tasks over A0 on the 128-task local seal while using 2,164 fewer
+tokens (8.39\%). A6.1 retained 119/128 while using 506 more tokens than A6 and
+1,658 fewer than A0. A6.1 is an opened-seal post-fix regression, not a fresh
+independent seal. It also failed the competition gate and is not production.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/token_composition.pdf}
+\caption{Provider prompt and completion tokens for the post-release 128-task
+local experiments.}
+\label{fig:tokens}
+\end{figure}
+
+\subsection{Per-domain local outcomes}
+A6.1 recorded 16/16 on code debugging, code generation, and summarization;
+15/16 factual and NER; 14/16 logic and math; and 13/16 sentiment. Relative to
+A0, it gained four logic tasks and one code-debugging task but lost one factual
+task. These movements show both complementarity and instability.
+
+\input{tables/per_domain_results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/per_domain_local_results.pdf}
+\caption{A0 sealed and A6.1 opened-regression per-domain results.}
+\label{fig:domains}
+\end{figure*}
+
+\subsection{Accuracy--token trade-offs}
+Figure~\ref{fig:pareto} separates suites by marker. Within validation64, A6
+locally dominated A0 and A4, although it changed both routing and caps. Within
+post895 seal128, A6 dominated A0 and A6.1 tied A6 at slightly higher cost. The
+stable competition observation appears alone because its hidden distribution
+is not comparable with any local suite.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/accuracy_token_pareto.pdf}
+\caption{Accuracy--token measurements separated by evaluation stratum.}
+\label{fig:pareto}
+\end{figure*}
+
+\subsection{Model and reasoning evidence}
+On the same corrected77 diagnostic, Kimi K2P6, DeepSeek V4 Pro, GLM 5.1, and
+GLM 5.2 scored 68, 67, 67, and 66. These rows support bounded role research,
+not universal model ranking. A separate 254-task nonsealed aggregate favored
+Kimi K2P7 Code by one task and far fewer tokens than MiniMax, while a fresh
+136-task seal favored their routed combination. Provider-default reasoning was
+especially costly: Kimi changed from 68/77 and 8,198 tokens to 67/77 and 48,463
+tokens with ten truncations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/model_routing_experiments.pdf}
+\caption{Corrected77 remote-model diagnostics; all bars use the same suite.}
+\label{fig:model-routing}
+\end{figure}
+
+\input{tables/reasoning_ablation}
+
+\subsection{What the numbers do not establish}
+The local results do not reproduce the hidden evaluator, prove statistical
+superiority, or establish model quality outside their named suites. Simulated
+19-task token ranges are estimates rather than measurements. Missing A6.1
+competition accuracy remains ``score unavailable,'' not zero. These boundaries
+are enforced in the claim registry and validator.

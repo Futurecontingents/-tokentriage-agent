@@ -1,0 +1,49 @@
+\section{Threats to Validity}
+
+\textbf{Internal validity.} Remote services may vary despite temperature zero;
+model deployments, wrappers, and tokenizers can drift. Validators may encode
+imperfect equivalence. A6.1 reused an opened seal after a classifier fix, so its
+result is regression evidence rather than an independent confirmation. Several
+historical aggregates lack public per-task outputs, limiting causal analysis.
+
+\textbf{External validity.} The local suites are project-generated and cover
+eight competition-inspired domains. They need not match the hidden evaluator,
+future model access, or future provider behavior. The A6.1 gate failure is
+direct evidence of this limitation. Results should not be generalized to
+multimodal, retrieval-heavy, conversational, or long-horizon agents.
+
+\textbf{Construct validity.} ``Accuracy'' combines exact and task-specific
+validators, while provider token counts reflect model-specific tokenizers.
+Container-smoke pass rates measure reliability, not semantic correctness.
+Selective deterministic precision is measured only among accepted tasks and is
+not overall accuracy. A missing competition score is not evidence of zero.
+
+\textbf{Reproducibility.} Exact remote reruns require credentials, identical
+provider deployments, and an evaluator-compatible allowlist. The historical
+competition observation lacks an immutable leaderboard export. Sealed answers
+and private task data are intentionally excluded from this public artifact.
+The registries retain missing fields instead of inventing values.
+
+\section{Discussion}
+
+RQ1 receives qualified support: complementary routing improved multiple local
+suites, but not every routed candidate transferred. RQ2 also receives qualified
+support: safe dynamic caps improved one local frontier, whereas naive caps lost
+correct answers and the dynamic-cap candidate was not promoted. RQ3 is the
+strongest engineering result because output loss was reproduced before the
+checkpoint repair and durable schema-valid output was observed afterward.
+RQ4 is negative in the observed A6.1 case. RQ5 identifies both reproducible
+engineering faults and unresolved external-distribution failure.
+
+The stable architecture's simplicity is therefore meaningful. One call, one
+universal cap, no reasoning, no repair, and strict authorization reduce the
+number of interacting assumptions. This does not make it globally optimal; it
+makes its release evidence clearer than a locally stronger but untransferred
+candidate.
+
+\subsection{Ethics and transparency}
+Production does not route by benchmark identifier or contain expected answers.
+No unauthorized model is silently substituted. Gemma is described as access-
+constrained rather than weak. Negative experiments remain visible, and local
+metrics are not presented as official competition results. These statements
+describe audited artifacts and are not a legal or security certification.

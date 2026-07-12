@@ -40,7 +40,10 @@ def _numeric(answer: Any) -> VerificationResult:
         return VerificationResult(0.0, False, ["numeric_not_boolean"])
     if isinstance(answer, (int, float)):
         return VerificationResult(1.0, True, ["numeric_json_scalar"])
-    if isinstance(answer, str) and re.fullmatch(r"[-+]?\d+(?:\.\d+)?(?:\s*%)?", answer.strip()):
+    if isinstance(answer, str) and re.fullmatch(
+        r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?(?:\s*%)?",
+        answer.strip(),
+    ):
         return VerificationResult(0.9, True, ["numeric_text_scalar"])
     return VerificationResult(0.0, False, ["numeric_representation_invalid"])
 

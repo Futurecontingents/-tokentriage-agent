@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Compact local GGUF experiments on corrected16.}
+\label{tab:local-models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrl}
+\toprule
+Model & Quant. & Correct & Accuracy & RSS (GB) & Decision \\
+\midrule
+Granite 4.1 3B & Q3\_K\_M & 9/16 & 56.25\% & 2.76 & rejected typed-role quality \\
+Qwen2.5 3B & Q3\_K\_M & 8/16 & 50.00\% & 2.57 & rejected typed-role quality \\
+Qwen3 1.7B & Q4\_K\_M & 7/16 & 43.75\% & 2.53 & rejected typed-role quality \\
+Granite 4.0 1B & Q4\_K\_M & 6/16 & 37.50\% & 2.29 & rejected semantic precision \\
+Qwen2.5 1.5B & Q4\_K\_M & 6/16 & 37.50\% & 2.29 & rejected typed-role quality \\
+SmolLM2 1.7B & Q4\_K\_M & 5/16 & 31.25\% & 2.32 & rejected quality \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

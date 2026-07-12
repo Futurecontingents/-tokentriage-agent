@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Stable production evidence and post-release research (different suites are not pooled).}
+\label{tab:primary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+Candidate & Evidence & Correct & Accuracy & Tokens & Calls & Trunc. & Status \\
+\midrule
+Stable 53c4f85 & HISTORICAL\_COMPETITION\_OBSERVATION & 17/19 & 89.47\% & 6,033 & 19 & -- & HISTORICAL\_ONLY \\
+Stable 53c4f85 & SEALED\_LOCAL\_EVALUATION & 86/96 & 89.58\% & 19,220 & 96 & 9 & PROMOTED\_STABLE \\
+A0 & SEALED\_LOCAL\_EVALUATION & 115/128 & 89.84\% & 25,798 & 128 & 13 & NOT\_EVALUATED \\
+A6 & SEALED\_LOCAL\_EVALUATION & 119/128 & 92.97\% & 23,634 & 128 & 16 & NOT\_PROMOTED \\
+A6.1 & OPENED\_SEAL\_REGRESSION & 119/128 & 92.97\% & 24,140 & 128 & 14 & COMPETITION\_GATE\_FAILED \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize The 17/19 row is a historical competition observation without an archived exact leaderboard export. A6.1 failed the competition gate; its score is unavailable.}
+\end{table*}

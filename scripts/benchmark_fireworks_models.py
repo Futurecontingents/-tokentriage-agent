@@ -225,9 +225,13 @@ def main(argv: list[str] | None = None) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Tiny budget-guarded Fireworks model benchmark")
-    parser.add_argument("--tasks", type=Path, default=Path("benchmarks/hard_model_benchmark_tasks_16.json"))
+    parser.add_argument(
+        "--tasks", type=Path, default=Path("benchmarks/hard_model_benchmark_tasks_16.json")
+    )
     parser.add_argument("--output", type=Path, default=Path("output/fireworks_tiny_benchmark.json"))
-    parser.add_argument("--dry-run", action="store_true", help="Plan calls and budgets without network access")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="Plan calls and budgets without network access"
+    )
     parser.add_argument("--limit", type=positive_int, default=12)
     parser.add_argument("--category", action="append", default=[])
     parser.add_argument("--max-remote-calls", type=positive_int, default=24)
@@ -241,7 +245,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Resume an interrupted real run only when its configuration and completed task IDs match.",
     )
     parser.add_argument("--variant", default="A0", help="Experiment label recorded in artifacts")
-    parser.add_argument("--artifact-dir", type=Path, default=None, help="Directory for metrics, calls, failures, and summary")
+    parser.add_argument(
+        "--artifact-dir",
+        type=Path,
+        default=None,
+        help="Directory for metrics, calls, failures, and summary",
+    )
     parser.add_argument("--max-tokens-simple", type=positive_int, default=64)
     parser.add_argument("--max-tokens-default", type=positive_int, default=256)
     parser.add_argument("--max-tokens-reasoning", type=positive_int, default=256)
@@ -249,7 +258,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-tokens-structured", type=positive_int, default=128)
     parser.add_argument("--max-tokens-summarization", type=positive_int, default=256)
     parser.add_argument("--prompt-style", choices=("baseline", "strict_final"), default="baseline")
-    parser.add_argument("--response-mode", choices=("json_object", "contract_native"), default="json_object")
+    parser.add_argument(
+        "--response-mode", choices=("json_object", "contract_native"), default="json_object"
+    )
     parser.add_argument("--reasoning-mode", choices=("default", "none"), default="default")
     parser.add_argument("--temperature", type=temperature_value, default=0.0)
     return parser
@@ -301,7 +312,8 @@ def build_dry_run_payload(
             "planned_remote_calls": len(calls),
             "planned_estimated_tokens": sum(call["estimated_tokens"] for call in calls),
             "planned_estimated_cost_usd": round(
-                (sum(call["estimated_tokens"] for call in calls) / 1000.0) * ESTIMATED_USD_PER_1K_TOKENS,
+                (sum(call["estimated_tokens"] for call in calls) / 1000.0)
+                * ESTIMATED_USD_PER_1K_TOKENS,
                 6,
             ),
             "network_calls_made": 0,
@@ -370,11 +382,14 @@ def run_real_benchmark(
 ) -> tuple[dict[str, Any], bool]:
     records = list(existing_records or [])
     usage = usage_from_records(records)
-    completed_task_ids = {str(record.get("task_id", "")) for record in records}
+    completed_calls = {
+        (str(record.get("model", "")), str(record.get("task_id", ""))) for record in records
+    }
     budget_stopped = False
     for model in models:
         for raw in tasks:
-            if str(raw.get("task_id", "")) in completed_task_ids:
+            call_key = (model, str(raw.get("task_id", "")))
+            if call_key in completed_calls:
                 continue
             category = task_category(raw)
             canonical_type = normalize_type(category)
@@ -449,13 +464,20 @@ def run_real_benchmark(
                         "parse_method": parsed.parse_method,
                         "parse_error": parsed.parse_error,
                         "parse_success": not bool(parsed.parse_error),
-                        "nonempty": answer is not None and (not isinstance(answer, str) or bool(answer.strip())),
+                        "nonempty": answer is not None
+                        and (not isinstance(answer, str) or bool(answer.strip())),
                         "finish_reason": diagnostics.get("finish_reason", ""),
                         "http_status": diagnostics.get("http_status"),
                         "http_status_class": diagnostics.get("attempt_http_status_class", ""),
-                        "reasoning_content_present": bool(diagnostics.get("reasoning_content_present")),
-                        "reasoning_content_length": int(diagnostics.get("reasoning_content_length", 0)),
-                        "raw_content_length": int(diagnostics.get("raw_content_length", len(content))),
+                        "reasoning_content_present": bool(
+                            diagnostics.get("reasoning_content_present")
+                        ),
+                        "reasoning_content_length": int(
+                            diagnostics.get("reasoning_content_length", 0)
+                        ),
+                        "raw_content_length": int(
+                            diagnostics.get("raw_content_length", len(content))
+                        ),
                         "error": "",
                         "error_category": "",
                     }
@@ -466,7 +488,7 @@ def run_real_benchmark(
             except Exception as exc:  # noqa: BLE001 - one benchmark call should not kill the whole budget run
                 record.update(failure_record(type(exc).__name__, type(exc).__name__))
             records.append(record)
-            completed_task_ids.add(task.id)
+            completed_calls.add(call_key)
             usage.remote_calls += 1
             usage.estimated_tokens += estimated
             if on_record is not None:
@@ -543,7 +565,12 @@ def load_resume_records(
         raise ValueError("cannot resume: existing records are invalid")
     task_ids = [str(raw.get("task_id", "")) for raw in tasks]
     record_ids = [str(record.get("task_id", "")) for record in records]
-    if len(record_ids) != len(set(record_ids)) or any(task_id not in task_ids for task_id in record_ids):
+    record_keys = [
+        (str(record.get("model", "")), str(record.get("task_id", ""))) for record in records
+    ]
+    if len(record_keys) != len(set(record_keys)) or any(
+        task_id not in task_ids for task_id in record_ids
+    ):
         raise ValueError("cannot resume: existing task IDs do not match the frozen benchmark")
     return records
 
@@ -581,13 +608,17 @@ def per_model_summary(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]
             },
         )
         bucket["total"] += 1
-        bucket["successful_calls"] += int(bool(record.get("provider_called")) and not bool(record.get("error")))
+        bucket["successful_calls"] += int(
+            bool(record.get("provider_called")) and not bool(record.get("error"))
+        )
         bucket["strict_correct"] += int(bool(record.get("strict_correct")))
         bucket["contract_valid"] += int(bool(record.get("contract_valid")))
         bucket["nonempty"] += int(bool(record.get("nonempty")))
         bucket["parse_failures"] += int(bool(record.get("parse_error")))
         bucket["failures"] += int(bool(record.get("error")))
-        bucket["truncated"] += int(str(record.get("finish_reason", "")).lower() in {"length", "max_tokens"})
+        bucket["truncated"] += int(
+            str(record.get("finish_reason", "")).lower() in {"length", "max_tokens"}
+        )
         usage = record.get("usage", {})
         if isinstance(usage, dict):
             bucket["prompt_tokens"] += int(usage.get("input", 0) or 0)
@@ -596,13 +627,21 @@ def per_model_summary(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]
         finish_reason = str(record.get("finish_reason", "") or "missing")
         bucket["finish_reasons"][finish_reason] = bucket["finish_reasons"].get(finish_reason, 0) + 1
         error_category = str(record.get("error", "") or "none")
-        bucket["error_categories"][error_category] = bucket["error_categories"].get(error_category, 0) + 1
+        bucket["error_categories"][error_category] = (
+            bucket["error_categories"].get(error_category, 0) + 1
+        )
         if isinstance(record.get("latency_seconds"), (int, float)):
             bucket["latencies"].append(float(record["latency_seconds"]))
         category = str(record.get("category", "unknown"))
         category_bucket = bucket["per_category"].setdefault(
             category,
-            {"total": 0, "strict_correct": 0, "contract_valid": 0, "nonempty": 0, "parse_failures": 0},
+            {
+                "total": 0,
+                "strict_correct": 0,
+                "contract_valid": 0,
+                "nonempty": 0,
+                "parse_failures": 0,
+            },
         )
         category_bucket["total"] += 1
         category_bucket["strict_correct"] += int(bool(record.get("strict_correct")))
@@ -622,10 +661,16 @@ def per_model_summary(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]
         bucket["p95_latency_seconds"] = percentile(latencies, 0.95)
         for category_bucket in bucket["per_category"].values():
             category_total = category_bucket["total"]
-            category_bucket["strict_exact_match_accuracy"] = category_bucket["strict_correct"] / category_total
-            category_bucket["contract_validity_rate"] = category_bucket["contract_valid"] / category_total
+            category_bucket["strict_exact_match_accuracy"] = (
+                category_bucket["strict_correct"] / category_total
+            )
+            category_bucket["contract_validity_rate"] = (
+                category_bucket["contract_valid"] / category_total
+            )
             category_bucket["nonempty_rate"] = category_bucket["nonempty"] / category_total
-            category_bucket["parse_failure_rate"] = category_bucket["parse_failures"] / category_total
+            category_bucket["parse_failure_rate"] = (
+                category_bucket["parse_failures"] / category_total
+            )
     return summary
 
 
@@ -713,7 +758,9 @@ def budget_payload(budget: Budget) -> dict[str, Any]:
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 def write_experiment_artifacts(artifact_dir: Path, payload: dict[str, Any]) -> None:
@@ -744,7 +791,9 @@ def write_experiment_artifacts(artifact_dir: Path, payload: dict[str, Any]) -> N
 
 def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
     path.write_text(
-        "".join(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in records),
+        "".join(
+            json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in records
+        ),
         encoding="utf-8",
     )
 
@@ -766,7 +815,9 @@ def experiment_summary_markdown(metrics: dict[str, Any], failures: list[dict[str
             "",
             f"Mode: `{metrics.get('mode', 'unknown')}`",
             f"Records: {metrics.get('record_count', 0)}",
-            f"Strict correctness: {strict}/{total}" if total else "Strict correctness: not measured",
+            f"Strict correctness: {strict}/{total}"
+            if total
+            else "Strict correctness: not measured",
             f"Contract validity: {valid}/{total}" if total else "Contract validity: not measured",
             f"Truncation: {truncated}/{total}" if total else "Truncation: not measured",
             f"Failure records: {len(failures)}",

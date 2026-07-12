@@ -40,12 +40,16 @@ def summarize_file(path: Path) -> dict[str, Any]:
         "strategy": strategy,
         "model": model,
         "total_accuracy": float(aggregate.get("total_accuracy", 0.0)),
-        "accuracy_by_category": format_accuracy_by_category(aggregate.get("accuracy_by_category", {})),
+        "accuracy_by_category": format_accuracy_by_category(
+            aggregate.get("accuracy_by_category", {})
+        ),
         "avg_latency": float(aggregate.get("avg_latency", 0.0)),
         "p95_latency": float(aggregate.get("p95_latency", 0.0)),
         "timeout_rate": float(aggregate.get("timeout_rate", 0.0)),
         "valid_output_rate": float(aggregate.get("valid_output_rate", 0.0)),
-        "estimated_max_tasks_in_10_minutes": int(aggregate.get("estimated_max_tasks_in_10_minutes", 0)),
+        "estimated_max_tasks_in_10_minutes": int(
+            aggregate.get("estimated_max_tasks_in_10_minutes", 0)
+        ),
         "recommendation": aggregate.get("recommendation", ""),
     }
 

@@ -27,7 +27,11 @@ def test_expected_answer_key_is_scored():
 
 
 def test_metrics_include_high_risk_success_breakdown():
-    tasks = [Task(id="x", prompt="Resolve unknown rubric.", task_type="unknown", raw={"expected": "done"})]
+    tasks = [
+        Task(
+            id="x", prompt="Resolve unknown rubric.", task_type="unknown", raw={"expected": "done"}
+        )
+    ]
     results = [
         Result(
             id="x",

@@ -1,0 +1,6 @@
+candidate,reasoning,suite,total,correct,accuracy,total_tokens,truncations,evidence_type,source_path
+B0 Kimi,disabled,corrected77,77,68,0.883117,8198,0,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+B1 Kimi,provider default,corrected77,77,67,0.870130,48463,10,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+B2 domain-adaptive,mixed,corrected77,77,72,0.935065,26058,,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+matched five-model set,disabled,matched12x5,60,,,4510,0,DIAGNOSTIC_LOCAL_EVALUATION,docs/DECISIONS.md
+matched five-model set,provider default,matched12x5,60,,,16390,32,DIAGNOSTIC_LOCAL_EVALUATION,docs/DECISIONS.md

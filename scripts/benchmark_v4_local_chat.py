@@ -89,24 +89,57 @@ def benchmark(
         model["rss_after_load"] = rss_bytes()
     except Exception as exc:  # noqa: BLE001 - benchmark records backend feasibility
         model["error"] = type(exc).__name__
-        return {"model": model, "tasks": records, "aggregate": aggregate(records), "interrupted": False}
+        return {
+            "model": model,
+            "tasks": records,
+            "aggregate": aggregate(records),
+            "interrupted": False,
+        }
 
     try:
         for raw in tasks:
             record = run_task(llm, raw, timeout_s, default_max_tokens)
             records.append(record)
             if output_path is not None:
-                write_json(output_path, {"model": model, "tasks": records, "aggregate": aggregate(records), "interrupted": False})
+                write_json(
+                    output_path,
+                    {
+                        "model": model,
+                        "tasks": records,
+                        "aggregate": aggregate(records),
+                        "interrupted": False,
+                    },
+                )
     except KeyboardInterrupt:
         if output_path is not None:
-            write_json(output_path, {"model": model, "tasks": records, "aggregate": aggregate(records), "interrupted": True})
-        return {"model": model, "tasks": records, "aggregate": aggregate(records), "interrupted": True}
+            write_json(
+                output_path,
+                {
+                    "model": model,
+                    "tasks": records,
+                    "aggregate": aggregate(records),
+                    "interrupted": True,
+                },
+            )
+        return {
+            "model": model,
+            "tasks": records,
+            "aggregate": aggregate(records),
+            "interrupted": True,
+        }
     return {"model": model, "tasks": records, "aggregate": aggregate(records), "interrupted": False}
 
 
-def run_task(llm: Any, raw: dict[str, Any], timeout_s: float, default_max_tokens: int) -> dict[str, Any]:
+def run_task(
+    llm: Any, raw: dict[str, Any], timeout_s: float, default_max_tokens: int
+) -> dict[str, Any]:
     category = task_category(raw)
-    task = Task(id=str(raw["task_id"]), prompt=str(raw["prompt"]), task_type=normalize_type(category), raw=raw)
+    task = Task(
+        id=str(raw["task_id"]),
+        prompt=str(raw["prompt"]),
+        task_type=normalize_type(category),
+        raw=raw,
+    )
     contract = infer_answer_contract(task)
     max_tokens = max_tokens_for(task.task_type, default_max_tokens)
     record: dict[str, Any] = {
@@ -117,13 +150,21 @@ def run_task(llm: Any, raw: dict[str, Any], timeout_s: float, default_max_tokens
         "chat_template": "gguf_auto",
     }
     messages = [
-        {"role": "system", "content": "Solve carefully. Return only the requested final answer, with no explanation or Markdown."},
-        {"role": "user", "content": f"Expected output: {contract.describe()}.\nTask:\n{task.prompt}"},
+        {
+            "role": "system",
+            "content": "Solve carefully. Return only the requested final answer, with no explanation or Markdown.",
+        },
+        {
+            "role": "user",
+            "content": f"Expected output: {contract.describe()}.\nTask:\n{task.prompt}",
+        },
     ]
     started = perf_counter()
     try:
         with time_limit(timeout_s):
-            response = llm.create_chat_completion(messages=messages, temperature=0, max_tokens=max_tokens)
+            response = llm.create_chat_completion(
+                messages=messages, temperature=0, max_tokens=max_tokens
+            )
         latency = perf_counter() - started
         choice = response["choices"][0]
         message = choice.get("message", {}) if isinstance(choice, dict) else {}
@@ -141,13 +182,18 @@ def run_task(llm: Any, raw: dict[str, Any], timeout_s: float, default_max_tokens
                 "answer": parsed.answer,
                 "strict_correct": strict.passed,
                 "contract_valid": contract_result.is_valid,
-                "nonempty": parsed.answer is not None and (not isinstance(parsed.answer, str) or bool(parsed.answer.strip())),
+                "nonempty": parsed.answer is not None
+                and (not isinstance(parsed.answer, str) or bool(parsed.answer.strip())),
                 "parse_method": parsed.parse_method,
                 "parse_error": parsed.parse_error,
-                "finish_reason": choice.get("finish_reason", "") if isinstance(choice, dict) else "",
+                "finish_reason": choice.get("finish_reason", "")
+                if isinstance(choice, dict)
+                else "",
                 "prompt_tokens": prompt_tokens,
                 "completion_tokens": completion_tokens,
-                "tokens_per_second": round(completion_tokens / latency, 3) if latency and completion_tokens else None,
+                "tokens_per_second": round(completion_tokens / latency, 3)
+                if latency and completion_tokens
+                else None,
                 "latency_seconds": round(latency, 4),
                 "error": "",
             }
@@ -168,14 +214,29 @@ def max_tokens_for(task_type: str, default: int) -> int:
 
 
 def failure(error: str) -> dict[str, Any]:
-    return {"answer": "", "strict_correct": False, "contract_valid": False, "nonempty": False, "parse_method": "", "parse_error": "", "finish_reason": "", "prompt_tokens": 0, "completion_tokens": 0, "tokens_per_second": None, "latency_seconds": None, "error": error}
+    return {
+        "answer": "",
+        "strict_correct": False,
+        "contract_valid": False,
+        "nonempty": False,
+        "parse_method": "",
+        "parse_error": "",
+        "finish_reason": "",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "tokens_per_second": None,
+        "latency_seconds": None,
+        "error": error,
+    }
 
 
 def aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
     total = len(records)
     categories: dict[str, dict[str, int]] = {}
     for record in records:
-        bucket = categories.setdefault(str(record.get("category", "unknown")), {"total": 0, "strict": 0, "contract_valid": 0})
+        bucket = categories.setdefault(
+            str(record.get("category", "unknown")), {"total": 0, "strict": 0, "contract_valid": 0}
+        )
         bucket["total"] += 1
         bucket["strict"] += int(bool(record.get("strict_correct")))
         bucket["contract_valid"] += int(bool(record.get("contract_valid")))
@@ -184,7 +245,10 @@ def aggregate(records: list[dict[str, Any]]) -> dict[str, Any]:
         "strict_correct": sum(bool(record.get("strict_correct")) for record in records),
         "contract_valid": sum(bool(record.get("contract_valid")) for record in records),
         "nonempty": sum(bool(record.get("nonempty")) for record in records),
-        "truncated": sum(str(record.get("finish_reason", "")).lower() in {"length", "max_tokens"} for record in records),
+        "truncated": sum(
+            str(record.get("finish_reason", "")).lower() in {"length", "max_tokens"}
+            for record in records
+        ),
         "parser_failures": sum(bool(record.get("parse_error")) for record in records),
         "timeouts": sum(record.get("error") == "timeout" for record in records),
         "errors": dict(Counter(str(record.get("error", "") or "none") for record in records)),
@@ -207,7 +271,9 @@ def sha256_file(path: Path) -> str:
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

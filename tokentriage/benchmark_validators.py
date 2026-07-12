@@ -130,6 +130,11 @@ def validate_json_contains(answer: Any, validator: dict[str, Any]) -> ValidatorR
 
 
 def value_at_path(payload: Any, path: str) -> Any:
+    # Prompts that request a key literally named ``record.id`` are satisfied by
+    # either {"record.id": ...} or the semantically equivalent nested object.
+    # Prefer the literal key before interpreting dots as traversal separators.
+    if isinstance(payload, dict) and path in payload:
+        return payload[path]
     current = payload
     for part in path.split("."):
         if isinstance(current, dict) and part in current:

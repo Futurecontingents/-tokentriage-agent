@@ -4,6 +4,15 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Reconstructed the verified gate-optimized `53c4f85` runtime on `main`,
+  restored the exact string-answer public contract, and documented the one-call
+  MiniMax/Kimi release policy.
+- Classified A6/A6.1 as post-release research. A6.1 failed the competition gate
+  and was not promoted.
+- Added evidence/experiment registries, stable and research-port audits, and a
+  stable-centered scientific paper.
+- Fixed GitHub Actions test collection by using `python -m pytest`.
+
 - Added V4 benchmark-integrity fixtures, direct chat-template local-GGUF
   telemetry, and opt-in direct Fireworks sampling temperature. The V4 research
   reports record that final-only/no-reasoning removes Kimi truncation, but the

@@ -1,0 +1,4 @@
+check,total,passed,environment,evidence_type,source_path
+Unit tests,330,330,stable release host suite,UNIT_TEST_RESULT,git:53c4f85:reports/ULTIMATE_DOCKER_CERTIFICATION.md
+Output-safety matrix,18,18,linux/amd64 stable container,CONTAINER_SMOKE,git:53c4f85:reports/ULTIMATE_DOCKER_CERTIFICATION.md
+Docker routing profiles,16,16,linux/amd64 stable container,CONTAINER_SMOKE,git:53c4f85:reports/ULTIMATE_DOCKER_CERTIFICATION.md

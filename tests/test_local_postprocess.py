@@ -9,7 +9,7 @@ def test_postprocess_numeric_extracts_first_number():
 
 def test_postprocess_json_returns_compact_sorted_json():
     answer = postprocess_answer(
-        "Here is the object:\n```json\n{\"b\": 2, \"a\": 1}\n```",
+        'Here is the object:\n```json\n{"b": 2, "a": 1}\n```',
         task_type="formatting_json",
         validator={"type": "json_contains", "required": {"a": 1}},
     )

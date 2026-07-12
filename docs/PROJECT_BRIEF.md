@@ -1,5 +1,9 @@
 # Project Brief
 
+> Production note (2026-07-12): the final verified release is the gate-optimized
+> `53c4f85` image. A6 and A6.1 are non-promoted post-release research; A6.1
+> failed the competition evaluation gate.
+
 ## Track
 
 Track 1: Hybrid Token-Efficient Routing Agent.

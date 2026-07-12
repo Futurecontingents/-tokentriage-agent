@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Stable 53c4f85 reliability evidence.}
+\label{tab:reliability}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrll}
+\toprule
+Check & Passed & Total & Environment & Evidence \\
+\midrule
+Unit tests & 330 & 330 & stable release host suite & UNIT\_TEST\_RESULT \\
+Output-safety matrix & 18 & 18 & linux/amd64 stable container & CONTAINER\_SMOKE \\
+Docker routing profiles & 16 & 16 & linux/amd64 stable container & CONTAINER\_SMOKE \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

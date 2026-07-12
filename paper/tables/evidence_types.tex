@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Evidence taxonomy used throughout this paper.}
+\label{tab:evidence-types}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{8.4cm}}
+\toprule
+Evidence type & Interpretation \\
+\midrule
+OFFICIAL\_COMPETITION\_RESULT & Archived official competition record \\
+HISTORICAL\_COMPETITION\_OBSERVATION & Competition observation without a complete archived primary artifact \\
+SEALED\_LOCAL\_EVALUATION & Frozen tasks evaluated after candidate freeze \\
+OPENED\_SEAL\_REGRESSION & A previously sealed suite reused after a change \\
+DIAGNOSTIC\_LOCAL\_EVALUATION & Opened or development-oriented local evaluation \\
+SYNTHETIC\_STRESS\_EVALUATION & Synthetic failure/stress distribution \\
+CONTAINER\_SMOKE & Runtime, schema, resource, or registry check \\
+UNIT\_TEST\_RESULT & Deterministic test-suite result \\
+MODEL\_ACCESS\_PROBE & Endpoint/access result without model-quality inference \\
+ESTIMATE & Derived projection with explicit assumptions \\
+UNVERIFIED\_HISTORICAL\_RECORD & Retained record without sufficient primary artifact \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

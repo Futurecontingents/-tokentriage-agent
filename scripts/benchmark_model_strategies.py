@@ -3,21 +3,21 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from time import perf_counter
-from typing import Any, Callable
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tokentriage.config import DEFAULT_LOCAL_GGUF_STOP_SEQUENCES, parse_stop_sequences
 from tokentriage.benchmark_validators import normalize_text, validate_answer
+from tokentriage.config import DEFAULT_LOCAL_GGUF_STOP_SEQUENCES, parse_stop_sequences
 from tokentriage.local_postprocess import has_continuation_artifact, postprocess_answer
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.models.local_gguf import LocalGGUFConfig, LocalGGUFSolver
-from tokentriage.schemas import CandidateAnswer, Task
-
+from tokentriage.schemas import Task
 
 STRATEGIES: dict[str, tuple[int, tuple[float, ...]]] = {
     "deterministic_only": (1, (0.0,)),
@@ -52,7 +52,9 @@ FORMAT_SENSITIVE_CATEGORIES: tuple[str, ...] = (
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Benchmark local model strategies against validator tasks")
+    parser = argparse.ArgumentParser(
+        description="Benchmark local model strategies against validator tasks"
+    )
     parser.add_argument("--tasks", type=Path, required=True)
     parser.add_argument("--strategy", choices=sorted(STRATEGIES), required=True)
     parser.add_argument("--model-path", type=Path, default=Path(""))
@@ -106,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
         "interrupted": interrupted,
     }
     write_report(args.output, payload)
-    print(json.dumps(payload["aggregate"], ensure_ascii=False, indent=2, sort_keys=True), flush=True)
+    print(
+        json.dumps(payload["aggregate"], ensure_ascii=False, indent=2, sort_keys=True), flush=True
+    )
     return 130 if interrupted else 0
 
 
@@ -179,7 +183,9 @@ def run_strategy(
                 flush=True,
             )
             if not continue_on_error:
-                raise RuntimeError(f"failed to load local GGUF model: {solver.last_error or 'unknown'}")
+                raise RuntimeError(
+                    f"failed to load local GGUF model: {solver.last_error or 'unknown'}"
+                )
 
     records: list[dict[str, Any]] = []
     first_generation_announced = False
@@ -206,7 +212,11 @@ def run_strategy(
                 raw=raw,
             )
             if should_print_progress(index, total, progress_every, verbose):
-                print(format_task_start(index, total, task, strategy, model_path), file=sys.stderr, flush=True)
+                print(
+                    format_task_start(index, total, task, strategy, model_path),
+                    file=sys.stderr,
+                    flush=True,
+                )
             record = run_task(
                 raw,
                 strategy,
@@ -222,12 +232,22 @@ def run_strategy(
             if verbose:
                 print(format_verbose_record(record), file=sys.stderr, flush=True)
             if output_path is not None:
-                write_report(output_path, {"tasks": records, "aggregate": aggregate_records(records), "interrupted": False})
+                write_report(
+                    output_path,
+                    {
+                        "tasks": records,
+                        "aggregate": aggregate_records(records),
+                        "interrupted": False,
+                    },
+                )
     except KeyboardInterrupt:
         interrupted = True
         print("Interrupted; writing partial report.", file=sys.stderr, flush=True)
         if output_path is not None:
-            write_report(output_path, {"tasks": records, "aggregate": aggregate_records(records), "interrupted": True})
+            write_report(
+                output_path,
+                {"tasks": records, "aggregate": aggregate_records(records), "interrupted": True},
+            )
     return records, interrupted
 
 
@@ -362,7 +382,9 @@ def short_value(value: Any, max_length: int = 120) -> str:
 
 def write_report(output: Path, payload: dict[str, Any]) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 def non_negative_int(raw: str) -> int:
@@ -434,7 +456,9 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             stats["correct"] += 1
         else:
             failures_by_category[category] = failures_by_category.get(category, 0) + 1
-        if category in FORMAT_SENSITIVE_CATEGORIES or str(record.get("validator_type", "")).strip() in {
+        if category in FORMAT_SENSITIVE_CATEGORIES or str(
+            record.get("validator_type", "")
+        ).strip() in {
             "json_contains",
             "summary_constraints",
             "code_output_exact",
@@ -461,13 +485,18 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     p95_latency = percentile(latencies, 95)
     accuracy = passed / total if total else 0.0
     timeout_rate = timeouts / total if total else 0.0
-    hard_categories_present = [category for category in HARD_BENCHMARK_CATEGORIES if category in accuracy_by_category]
+    hard_categories_present = [
+        category for category in HARD_BENCHMARK_CATEGORIES if category in accuracy_by_category
+    ]
     hard_category_score = (
-        sum(accuracy_by_category[category]["accuracy"] for category in hard_categories_present) / len(hard_categories_present)
+        sum(accuracy_by_category[category]["accuracy"] for category in hard_categories_present)
+        / len(hard_categories_present)
         if hard_categories_present
         else accuracy
     )
-    format_failure_rate = format_sensitive_failures / format_sensitive_total if format_sensitive_total else 0.0
+    format_failure_rate = (
+        format_sensitive_failures / format_sensitive_total if format_sensitive_total else 0.0
+    )
     disagreement_rate = disagreement_count / total if total else 0.0
     estimated_max_tasks = int(600 / avg_latency) if avg_latency > 0 else 0
     return {
@@ -485,7 +514,9 @@ def aggregate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
         "failures_by_category": failures_by_category,
         "estimated_max_tasks_in_10_minutes": estimated_max_tasks,
         "accuracy_per_second": accuracy / avg_latency if avg_latency > 0 else 0.0,
-        "recommendation": recommendation(accuracy, timeout_rate, p95_latency, format_failure_rate, disagreement_rate),
+        "recommendation": recommendation(
+            accuracy, timeout_rate, p95_latency, format_failure_rate, disagreement_rate
+        ),
     }
 
 

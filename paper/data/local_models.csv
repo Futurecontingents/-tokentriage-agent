@@ -1,0 +1,7 @@
+model,quantization,suite,total,correct,accuracy,peak_rss_gb,load_seconds,status,evidence_type,source_path
+Granite 4.1 3B,Q3_K_M,corrected16,16,9,0.5625,2.76,1.15,rejected typed-role quality,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md
+Qwen2.5 3B,Q3_K_M,corrected16,16,8,0.5000,2.57,0.62,rejected typed-role quality,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md
+Qwen3 1.7B,Q4_K_M,corrected16,16,7,0.4375,2.53,0.63,rejected typed-role quality,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md
+Granite 4.0 1B,Q4_K_M,corrected16,16,6,0.3750,2.29,0.43,rejected semantic precision,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md
+Qwen2.5 1.5B,Q4_K_M,corrected16,16,6,0.3750,2.29,0.81,rejected typed-role quality,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md
+SmolLM2 1.7B,Q4_K_M,corrected16,16,5,0.3125,2.32,0.36,rejected quality,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md

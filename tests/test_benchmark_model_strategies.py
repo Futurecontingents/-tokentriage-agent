@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
-
-from tokentriage.schemas import CandidateAnswer
 
 import scripts.benchmark_model_strategies as benchmark
-from scripts.benchmark_model_strategies import aggregate_records, recommendation, select_answer, task_category, task_validator
+from scripts.benchmark_model_strategies import (
+    aggregate_records,
+    recommendation,
+    select_answer,
+    task_category,
+    task_validator,
+)
+from tokentriage.schemas import CandidateAnswer
 
 
 def test_select_answer_uses_majority_before_shortest():
@@ -94,7 +98,10 @@ def test_recommendation_labels_too_inaccurate():
 
 
 def test_recommendation_labels_format_unstable():
-    assert recommendation(0.9, 0.0, 1.0, format_failure_rate=0.2, disagreement_rate=0.1) == "format_unstable"
+    assert (
+        recommendation(0.9, 0.0, 1.0, format_failure_rate=0.2, disagreement_rate=0.1)
+        == "format_unstable"
+    )
 
 
 def test_main_limit_writes_only_first_n_tasks(tmp_path, monkeypatch):
@@ -103,15 +110,34 @@ def test_main_limit_writes_only_first_n_tasks(tmp_path, monkeypatch):
     tasks_path.write_text(
         json.dumps(
             [
-                {"task_id": "t1", "prompt": "one", "category": "math", "validator": {"type": "exact_string_normalized", "expected": "x"}},
-                {"task_id": "t2", "prompt": "two", "category": "math", "validator": {"type": "exact_string_normalized", "expected": "x"}},
-                {"task_id": "t3", "prompt": "three", "category": "logic", "validator": {"type": "exact_string_normalized", "expected": "x"}},
+                {
+                    "task_id": "t1",
+                    "prompt": "one",
+                    "category": "math",
+                    "validator": {"type": "exact_string_normalized", "expected": "x"},
+                },
+                {
+                    "task_id": "t2",
+                    "prompt": "two",
+                    "category": "math",
+                    "validator": {"type": "exact_string_normalized", "expected": "x"},
+                },
+                {
+                    "task_id": "t3",
+                    "prompt": "three",
+                    "category": "logic",
+                    "validator": {"type": "exact_string_normalized", "expected": "x"},
+                },
             ],
             ensure_ascii=False,
         ),
         encoding="utf-8",
     )
-    monkeypatch.setattr(benchmark, "solve_deterministic", lambda task: CandidateAnswer(answer="x", confidence=1.0, source="fake", rationale=""))
+    monkeypatch.setattr(
+        benchmark,
+        "solve_deterministic",
+        lambda task: CandidateAnswer(answer="x", confidence=1.0, source="fake", rationale=""),
+    )
 
     exit_code = benchmark.main(
         [
@@ -158,7 +184,7 @@ def test_progress_output_uses_mocked_solver(tmp_path, monkeypatch, capsys):
     )
 
     class FakeSolver:
-        instances: list["FakeSolver"] = []
+        instances: list[FakeSolver] = []
 
         def __init__(self, config):
             self.config = config

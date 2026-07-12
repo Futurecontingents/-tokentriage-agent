@@ -1,282 +1,61 @@
 # Evaluation Report
 
-Use this file to record every meaningful router/verifier change.
+## Evidence policy
 
-## V3 accuracy-single implementation check — 2026-07-10
+Numerical results are classified using the taxonomy in
+`research/data/evidence_registry.csv`. Competition observations, sealed local
+evaluations, opened-seal regressions, diagnostics, synthetic stress, container
+smoke, tests, access probes, and estimates are never pooled into one accuracy
+series.
 
-The V3 change was validated with mocked-provider unit tests and Fireworks-disabled
-local evals only; no real Fireworks request was made. `pytest` covered invalid
-remote rejection/no-cache, bounded retry behavior, safe deterministic arithmetic,
-category aliases, parser/validator handling, diagnostics separation, and eval
-remote-mode clarity. The strict local-only extended fixture is intentionally not
-a quality estimate for V3: it scored 8/46 because non-whitelisted tasks are
-left for Fireworks rather than guessed locally.
+## Final stable release
 
-An authorized direct-provider V3 run later made 12 measured calls to the sole
-allowlisted model, `accounts/fireworks/models/kimi-k2p6`: 3/12 strict benchmark
-validator passes, 6/12 `length` terminations, and no HTTP or parser failures.
-The remote Docker smoke made eight actual remote attempts across five
-non-whitelisted example tasks; two were accepted and three exhausted their
-format retry. These are integration/format signals, not hidden-score estimates.
+The production identity is commit `53c4f85`, image
+`futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`, and
+digest `sha256:7a90a20b319404c415fe05d7b6ebe52d4131e63cc8bb7d08dbc07ca717dfdb16`.
 
-The later Kimi A1 cap experiment used the same frozen hard-12 direct-provider
-suite and raised strict correctness from 3/12 to 7/12, structural contract
-validity from 3/12 to 8/12, and reduced `length` terminations from 6/12 to 5/12.
-It used 7,053 provider-reported tokens with 4.63s p50 and 10.45s p95 latency.
-The completed control matrix selected A3: contract-native output with the A1
-budget profile reached 8/12 strict passes, 9/12 structural contract-valid
-answers, and 3/12 `length` terminations. A2 reached 6/12 strict; A4 eliminated
-truncation but fell to 6/12 strict with two parser failures; A5 regressed to
-7/12 strict and p95 24.03s. This is an experiment result, not a hidden-score
-estimate.
+| Evidence | Tasks | Correct | Accuracy | Provider tokens | Classification |
+|---|---:|---:|---:|---:|---|
+| competition observation | 19 | ~17 | ~89.5% | 6,033 | `HISTORICAL_COMPETITION_OBSERVATION` |
+| gate-optimized fresh seal | 96 | 86 | 89.58% | 19,220 | `SEALED_LOCAL_EVALUATION` |
+| frozen control on same seal | 96 | 72 | 75.00% | 19,010 | `SEALED_LOCAL_EVALUATION` |
 
-The selected A3-profile linux/amd64 image completed one remote smoke: six
-ordered public rows had only `task_id` and `answer`; five remote tasks each
-called the allowlisted Kimi model once and stopped normally, and one safe math
-task remained deterministic. Diagnostics were separate, local/Gemma paths were
-disabled, and no rejected fallback became final. This is an integration check,
-not leaderboard evidence.
+The competition row is user-provided historical evidence; no exact leaderboard
+export is archived here. The local seal is project-generated and cannot verify
+the hidden competition distribution.
 
-## V4 benchmark-integrity and direct-provider research — 2026-07-10
+Release-time reliability evidence recorded 330/330 unit tests, 18/18 output-
+safety scenarios, and 16/16 Docker routing profiles. Current reconstruction
+results are recorded in `reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md`.
 
-The V4 research split contains 88 generated development tasks and 44
-template-disjoint generated holdout tasks across 11 categories. It is retained
-as a controlled output-format/truncation diagnostic, not a hidden-score proxy.
-Direct Kimi calls with V3 A3 default reasoning reached 53/88 development and
-39 `length` terminations. Strict-final, contract-native output with
-`reasoning_effort=none` reached 87/88 development and 43/44 holdout with no
-truncations; the two strict misses were accent/finite-decimal representation
-differences. On the existing hard 80-task stress suite, however, that same
-configuration reached 47/80. The V3 production setting therefore remains
-unchanged. See the V4 reports for per-category and artifact details.
+## Post-release research
 
-## Metrics
+| Candidate | Suite | Correct | Accuracy | Provider tokens | Evidence | Promotion |
+|---|---|---:|---:|---:|---|---|
+| A0 | post895 seal128 | 115/128 | 89.84% | 25,798 | sealed local | control |
+| A6 | post895 seal128 | 119/128 | 92.97% | 23,634 | sealed local | research-only |
+| A6.1 | opened post-fix seal128 | 119/128 | 92.97% | 24,140 | opened-seal regression | rejected |
 
-| Metric | Meaning |
-|---|---|
-| `accuracy` | Fraction of tasks matching expected answers in local eval. |
-| `remote_call_rate` | Remote calls / total tasks. |
-| `remote_input_tokens_est` | Approximate input tokens sent to Fireworks. |
-| `remote_output_tokens_est` | Approximate output tokens returned by Fireworks. |
-| `invalid_output_rate` | Outputs rejected by schema/format checks. |
-| `tokens_per_correct_answer` | Remote tokens divided by correct answers. |
-| `estimated_total_tokens` | Local heuristic estimate for prompt + answer volume. |
-| `remote_total_tokens` | Provider-reported remote tokens when available; zero for dry-run unavailable tasks. |
-| `controlled_unavailable_count` | Tasks that returned a controlled unavailable result instead of crashing. |
-| `routes_breakdown` | Count of selected route categories from decision logs. |
-| `risk_breakdown` | Count/correct/remote summaries by `safe`, `medium`, and `high` risk assessment. |
-| `high_risk_success` | Aggregate success summary for tasks assessed as high risk. |
-| `validator_passed` | Benchmark validator pass/fail for local model tournament tasks. |
-| `p50_latency` / `p95_latency` | Local model benchmark latency percentiles in seconds. |
-| `calibration.suggested_next_actions` | Heuristic next action per task type; not proof of remote quality. |
+A6.1's competition gate failed and its score is unavailable. This must not be
+reported as zero accuracy, and its 92.97% local figure is not an official result.
+The central external-validity finding is that a local improvement did not
+transfer reliably enough to justify promotion.
 
-Eval fixtures may use `expected_answer`, `expected`, or `answer` as local-only
-labels. Public output remains `task_id` and `answer`.
+## Other diagnostic evidence
 
-## Baseline table
+- M9 reached 77/77 and 6,143 tokens on a consumed corrected77 diagnostic, then
+  failed production integration because allowlist forms could produce an empty
+  usable-model intersection.
+- MiniMax M3 scored 246/254 and Kimi K2P7 Code 247/254 on the same nonsealed
+  model-screen aggregate, using 42,136 and 17,121 tokens respectively.
+- On corrected77, Kimi K2P6 with reasoning disabled scored 68/77 using 8,198
+  tokens; provider-default reasoning scored 67/77 using 48,463 tokens with ten
+  truncations.
+- Proof-backed quantity and explicit-literal paths were 4/4 and 24/24 on their
+  accepted diagnostic cases. These are selective-precision results, not broad
+  accuracy estimates.
+- Compact local GGUF models did not meet quality/resource promotion gates.
+- Six documented Gemma endpoint variants returned sanitized 404 responses.
+  This is an access probe, not a Gemma quality evaluation.
 
-| Date | Version | Dataset | Accuracy | Remote call rate | Remote tokens est. | Notes |
-|---|---|---|---:|---:|---:|---|
-| 2026-07-07 | 0.1.0 scaffold | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Local-only run: 5/6 correct; factual QA needs Fireworks or real local model. |
-| 2026-07-07 | TASK-002 IO contract | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Re-run after official `task_id` fixture/output alignment; routing metrics unchanged. |
-| 2026-07-07 | TASK-003 `router` mode | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | 5/6 correct; no remote fallback because no Fireworks credentials/model configured. |
-| 2026-07-07 | TASK-003 `local_only` mode | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | 5/6 correct; Fireworks provider is skipped. |
-| 2026-07-07 | TASK-003 `remote_all` dry-run | `examples/tasks.json` | 0.0000 | 0.0000 | 0 | No Fireworks credentials/model used; 6/6 controlled `remote_unavailable`; real remote_all baseline pending API-backed eval. |
-| 2026-07-07 | TASK-004 `router` metrics | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Estimated total tokens 138; routes: deterministic=5, remote_unavailable=1. |
-| 2026-07-07 | TASK-004 `local_only` metrics | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Estimated total tokens 138; routes: deterministic=5, local_unavailable=1. |
-| 2026-07-07 | TASK-004 `remote_all` dry-run metrics | `examples/tasks.json` | 0.0000 | 0.0000 | 0 | Estimated input tokens 103; 6/6 controlled `remote_unavailable`; real remote usage pending credentialed eval. |
-| 2026-07-07 | TASK-005 `router` calibration | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Unavailable rate 0.1667; factual_qa suggested action: force remote fallback; other local-covered types: keep deterministic; all need more fixtures. |
-| 2026-07-07 | TASK-005 `local_only` calibration | `examples/tasks.json` | 0.8333 | 0.0000 | 0 | Same accuracy as router; factual_qa remains local_unavailable and candidate for fallback. |
-| 2026-07-07 | TASK-005 `remote_all` dry-run calibration | `examples/tasks.json` | 0.0000 | 0.0000 | 0 | 6/6 unavailable because Fireworks env was intentionally blank; suggested action is configure Fireworks credentials, not a real quality claim. |
-| 2026-07-07 | TASK-006 `router` local solver pass | `examples/tasks.json` | 1.0000 | 0.0000 | 0 | 6/6 correct; routes: deterministic=6. Jane Austen factual QA now answered by tiny local known-facts fixture. |
-| 2026-07-07 | TASK-006 `local_only` local solver pass | `examples/tasks.json` | 1.0000 | 0.0000 | 0 | 6/6 correct; routes: deterministic=6; no Fireworks call. |
-| 2026-07-07 | TASK-006 `remote_all` dry-run | `examples/tasks.json` | 0.0000 | 0.0000 | 0 | Fireworks env intentionally blank; 6/6 controlled `remote_unavailable`; no real provider quality claim. |
-| 2026-07-07 | TASK-006 `router` extended calibration | `examples/tasks_extended.json` | 0.9778 | 0.0000 | 0 | 44/45 correct; routes: deterministic=43, cache=1, remote_unavailable=1. Unknown mixed task remains remote candidate. |
-| 2026-07-07 | TASK-006 `local_only` extended calibration | `examples/tasks_extended.json` | 0.9778 | 0.0000 | 0 | 44/45 correct; routes: deterministic=43, cache=1, local_unavailable=1. |
-| 2026-07-07 | TASK-006 `remote_all` extended dry-run | `examples/tasks_extended.json` | 0.0000 | 0.0000 | 0 | Fireworks env intentionally blank; 45/45 controlled `remote_unavailable`; no network call. |
-| 2026-07-09 | TASK-007 credentialed `remote_all` | `examples/tasks.json` | 0.1667 | 1.0000 | 1115 provider tokens | Real Fireworks baseline with `accounts/fireworks/models/kimi-k2p6`; 6/6 remote calls; 1/6 exact-match correct. Low exact-match score is treated as a baseline/output-format signal, not a general model-quality conclusion. |
-| 2026-07-09 | Track 1 compliance `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct after adding lightweight code-generation coverage; routes: deterministic=44, cache=1, remote_unavailable=1. |
-| 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks.json` | 1.0000 | 0.0000 | 0 | 6/6 correct; routes: deterministic=6; risk breakdown safe=4, medium=2, high=0. |
-| 2026-07-10 | TASK-019 risk-aware `router` | `examples/tasks_extended.json` | 0.9783 | 0.0000 | 0 | 45/46 correct; routes: deterministic=44, cache=1, local_unavailable=1; high-risk local fallback success 2/3 because remote was not enabled for this local run. |
-| 2026-07-10 | TASK-019 hidden-style dry-run | `examples/tasks_hidden_style.json` | 0.5833 | 0.0000 | 0 | 21/36 correct with Fireworks env blanked and `--allow-remote`; routes: deterministic=21, remote_unavailable=15. This is a risk-routing calibration run, not a hidden leaderboard estimate. |
-| 2026-07-10 | TASK-023 deterministic benchmark | `benchmarks/local_model_benchmark_tasks.json` | 0.3636 validator accuracy | 0.0000 | 0 | Deterministic-only benchmark: 44/121 validator passes, valid output rate 0.4959, p95 latency 0.0001s, recommendation `too_inaccurate`. |
-| 2026-07-10 | TASK-025 old-agent proxy | `benchmarks/hard_model_benchmark_tasks.json` | 0.0000 validator accuracy | 0.0000 | 0 | Deterministic-only proxy scored 0/80; hard suite is too strict to mirror the 21.1% failed-score reference and should be treated as a stress benchmark. |
-| 2026-07-10 | TASK-025 hidden-style proxy | `examples/tasks_hidden_style.json` | 0.5000 validator accuracy | 0.0000 | 0 | Deterministic-only proxy scored 18/36; useful risk-routing fixture but easier than the hard stress suite. |
-| 2026-07-10 | TASK-025 local GGUF hard-16 | `benchmarks/hard_model_benchmark_tasks_16.json` | 0.6250 validator accuracy | 0.0000 | 0 | Best strategies were Phi one-shot and Phi self-consistency at 10/16; Qwen3 self-consistency reached 9/16. |
-| 2026-07-10 | TASK-025 local GGUF hard-32 | `benchmarks/hard_model_benchmark_tasks_32.json` | 0.6562 validator accuracy | 0.0000 | 0 | Phi one-shot and Phi self-consistency both scored 21/32; one-shot had lower p95 latency, 5.48s vs 9.69s. |
-| 2026-07-10 | TASK-026 guarded local policy | `examples/tasks.json` | no default behavior change | 0.0000 | 0 | GGUF policy loader is wired but disabled unless `ENABLE_LOCAL_GGUF=1`; tests cover disabled default and missing model graceful fallback. |
-| 2026-07-10 | TASK-028 Docker mounted-model stress | `benchmarks/hard_model_benchmark_tasks_32.json` | 0.0000 validator accuracy | 0.0000 | 0 | Normal no-model Docker image failed before inference for Phi, Qwen3, and Qwen1.5B due missing `llama-cpp-python`; use dedicated local-model image for real stress. |
-
-## Hard Local Benchmark Suite
-
-`benchmarks/hard_model_benchmark_tasks.json` adds a harder validator-based suite
-with 80 tasks across eight categories. `benchmarks/hard_model_benchmark_tasks_16.json`
-and `benchmarks/hard_model_benchmark_tasks_32.json` are deterministic prefix
-subsets for quick smoke checks and progress verification.
-
-The benchmark runner now records:
-
-- `hard_category_score` for the hard eight-category mix;
-- `format_failure_rate` for format-sensitive tasks;
-- `disagreement_rate` for multi-sample strategy spread;
-- `recommendation=format_unstable` when format-heavy runs degrade.
-
-TASK-025 recorded real local GGUF runs on macOS with no Fireworks calls. The
-hard suite is still calibration infrastructure, not a hidden leaderboard claim.
-
-Old-agent proxy calibration:
-
-| Dataset | Strategy | Correct | Accuracy | Valid output rate | Interpretation |
-|---|---|---:|---:|---:|---|
-| `hard_model_benchmark_tasks_16.json` | `deterministic_only` | 0/16 | 0.0000 | 0.4375 | Too strict for old-agent score proxy. |
-| `hard_model_benchmark_tasks_32.json` | `deterministic_only` | 0/32 | 0.0000 | 0.2812 | Too strict for old-agent score proxy. |
-| `hard_model_benchmark_tasks.json` | `deterministic_only` | 0/80 | 0.0000 | 0.2750 | Keep as stress benchmark. |
-| `examples/tasks_hidden_style.json` | `deterministic_only` | 18/36 | 0.5000 | 0.7778 | Useful risk fixture, not hidden score proxy. |
-
-The hard-suite proxy is below the 10% warning threshold and far below the
-21.1% failed-score reference. Do not add harder tasks now; add calibration
-anchor tasks separately if a hidden-score proxy is needed.
-
-Local GGUF hard-16 quick-suite results:
-
-| Strategy | Model | Correct | Accuracy | Valid output rate | Timeout rate | p95 latency |
-|---|---|---:|---:|---:|---:|---:|
-| `phi_one_shot` | Phi-3.5 Mini | 10/16 | 0.6250 | 1.0000 | 0.0000 | 5.76s |
-| `phi_self_consistency_2` | Phi-3.5 Mini | 10/16 | 0.6250 | 1.0000 | 0.0000 | 9.45s |
-| `qwen3_self_consistency_2` | Qwen2.5 3B | 9/16 | 0.5625 | 1.0000 | 0.0000 | 7.59s |
-| `qwen15_majority_3` | Qwen2.5 1.5B | 8/16 | 0.5000 | 1.0000 | 0.0000 | 3.51s |
-| `qwen3_one_shot` | Qwen2.5 3B | 8/16 | 0.5000 | 1.0000 | 0.0000 | 4.03s |
-| `qwen15_one_shot` | Qwen2.5 1.5B | 6/16 | 0.3750 | 1.0000 | 0.0000 | 1.81s |
-
-Hard-32 top-two follow-up:
-
-| Strategy | Correct | Accuracy | Valid output rate | Timeout rate | Avg latency | p95 latency | Estimated tasks / 10 min |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `phi_one_shot` | 21/32 | 0.6562 | 1.0000 | 0.0000 | 3.48s | 5.48s | 172 |
-| `phi_self_consistency_2` | 21/32 | 0.6562 | 1.0000 | 0.0000 | 5.88s | 9.69s | 101 |
-
-Preliminary policy signal: prefer Phi one-shot for validated logic,
-summarization, formatting/JSON, and simple extractive unknown/mixed tasks. Keep
-multi-step word problems and structured NER on deterministic-or-remote paths
-until stronger local verification or repair exists.
-
-TASK-026 wired this policy behind `ENABLE_LOCAL_GGUF=1` and
-`LOCAL_MODEL_POLICY`. The default remains `disabled`, and `LOCAL_MODEL_PROVIDER=gguf`
-does not load a model unless the explicit enable flag is set.
-
-TASK-028 Docker stress result: the normal no-model image could not load GGUF
-models because `llama-cpp-python` is intentionally absent. Phi, Qwen3, and
-Qwen1.5B all produced 0/32 with empty selected outputs. This is an image-runtime
-finding, not a local model quality finding.
-
-## Remote-all baseline
-
-`remote_all` is the cost/quality comparison mode. It routes every task directly
-to Fireworks when `FIREWORKS_API_KEY`, `FIREWORKS_BASE_URL`, and `ALLOWED_MODELS`
-or `FIREWORKS_MODEL` are configured. Without those env vars, local eval returns
-controlled `remote_unavailable` dry-run results and records zero real remote calls.
-
-The first credentialed small-fixture run used `accounts/fireworks/models/kimi-k2p6`
-and recorded 6 remote calls, 386 provider input tokens, 729 provider output tokens,
-1115 provider total tokens, and 1/6 exact-match accuracy. This should be preserved
-as a baseline. It should not be presented as proof that the remote model is weak:
-several mismatches are likely due to strict fixture output formats versus natural
-model answers. The hidden leaderboard remains the authoritative measurement.
-
-## Failure examples
-
-| Date | Task ID | Type | Route | Expected | Actual | Diagnosis | Follow-up task |
-|---|---|---|---|---|---|---|---|
-| 2026-07-07 | ext-mixed-004 | unknown | remote_unavailable/local_unavailable | requires_remote | empty | Prompt intentionally lacks enough local information; should be handled by real remote fallback or left unavailable in local-only. | TASK-007 |
-| 2026-07-09 | math-1 | math | remote_all | 22 | non-exact remote answer | Credentialed Fireworks answered via remote path, but strict fixture exact-match expected a compact answer. Treat as output-format baseline issue. | TASK-016 |
-| 2026-07-09 | format-1 | formatting | remote_all | {"answer": 42} | non-exact remote answer | Credentialed Fireworks response did not match the exact structured fixture answer. Schema-constrained parsing/retry remains future work. | TASK-016 |
-| 2026-07-10 | hidden-mixed-002 | unknown | remote_unavailable | requires_remote | local fallback unavailable | Hidden-style task intentionally lacks local evidence; accuracy-first selected remote fallback, which was unavailable with blank credentials. | TASK-020 |
-| 2026-07-10 | hidden-codegen-003 | code_generation | remote_unavailable | fibonacci implementation | local fallback not trusted before remote | Unsupported code-generation template is high risk and should use Fireworks when credentials are present. | TASK-020 |
-
-## Threshold changes
-
-| Date | Task type | Old | New | Evidence | Decision |
-|---|---|---:|---:|---|---|
-| 2026-07-07 | all | — | defaults | Conservative initial policy. | accepted |
-
-## Eval commands
-
-```bash
-pytest
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode local_only
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode router --metrics-output output/router_metrics.json --decision-log-output output/router_decisions.jsonl --failure-report-output output/router_failures.json --calibration-output output/router_calibration.json
-python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode router --metrics-output output/router_extended_metrics.json --decision-log-output output/router_extended_decisions.jsonl --failure-report-output output/router_extended_failures.json --calibration-output output/router_extended_calibration.json
-python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode local_only --metrics-output output/local_only_extended_metrics.json --decision-log-output output/local_only_extended_decisions.jsonl --failure-report-output output/local_only_extended_failures.json --calibration-output output/local_only_extended_calibration.json
-python -m tokentriage.eval.run_eval --input examples/tasks_extended.json --mode remote_all --metrics-output output/remote_all_extended_metrics.json --decision-log-output output/remote_all_extended_decisions.jsonl --failure-report-output output/remote_all_extended_failures.json --calibration-output output/remote_all_extended_calibration.json
-FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= python -m tokentriage.eval.run_eval --input examples/tasks_hidden_style.json --mode router --allow-remote --metrics-output output/router_hidden_style_remote_dry_metrics.json --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl --failure-report-output output/router_hidden_style_remote_dry_failures.json --calibration-output output/router_hidden_style_remote_dry_calibration.json
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all --metrics-output output/remote_all_real_metrics.json --decision-log-output output/remote_all_real_decisions.jsonl --failure-report-output output/remote_all_real_failures.json --calibration-output output/remote_all_real_calibration.json
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
-python scripts/benchmark_model_strategies.py --tasks benchmarks/local_model_benchmark_tasks.json --strategy deterministic_only --output output/bench_deterministic_only.json
-```
-
-## Submission Interpretation
-
-TokenTriage is not claiming that deterministic solvers are generally stronger
-than LLMs. On the synthetic/extended fixture suite, the router solved 45/46 tasks
-with deterministic local modules and did not need remote inference for locally
-solvable tasks. This is evidence that routing can avoid unnecessary remote calls
-for structured tasks under the current route policy, not a universal result.
-
-Official hidden leaderboard accuracy must be measured by the platform evaluator.
-
-## Extended fixture distribution
-
-`examples/tasks_extended.json` contains 46 synthetic tasks:
-
-- math: 8
-- formatting: 6
-- sentiment: 5
-- NER: 5
-- factual_qa: 5
-- summarization: 4
-- code_debug: 4
-- code_generation: 1
-- logic: 4
-- unknown/mixed: 4
-
-## Hidden-style fixture distribution
-
-`examples/tasks_hidden_style.json` contains 36 synthetic calibration tasks:
-
-- factual_qa: 4
-- math: 6
-- sentiment: 4
-- summarization: 4
-- NER: 4
-- code_debug: 4
-- code_generation: 4
-- logic: 4
-- unknown/mixed: 2
-
-The companion `examples/expected_hidden_style.json` is an answer key for local
-comparison. This fixture intentionally includes tasks that should prefer remote
-fallback under `accuracy_first`; blank-credential dry-runs should therefore show
-controlled `remote_unavailable` decisions.
-
-## Local model benchmark distribution
-
-`benchmarks/local_model_benchmark_tasks.json` contains 121 validator-based tasks:
-
-- arithmetic: 11
-- multi-step word problems: 11
-- logic puzzles: 11
-- factual QA: 11
-- sentiment: 11
-- NER: 11
-- summarization: 11
-- code debugging: 11
-- code generation: 11
-- formatting / JSON: 11
-- unknown / mixed: 11
-
-The deterministic-only baseline is intentionally not strong enough on this suite.
-Its purpose is to expose where a local GGUF model, Gemma judge, or Fireworks
-fallback should be evaluated next.
+Complete rows, sources, and limitations are in the two append-only registries.

@@ -1,394 +1,148 @@
-# TokenTriage Agent
+# TokenTriage
 
-A router-first AI agent that solves structured tasks locally and escalates to Fireworks only when remote inference is needed.
+An accuracy- and token-aware inference system for heterogeneous structured tasks, developed for AMD Developer Hackathon ACT II Track 1.
 
-TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AMD Developer Hackathon: ACT II. Track 1 ranks token efficiency only after an accuracy gate is passed, so the router now defaults to an accuracy-first policy: preserve safe zero-token deterministic wins, but prefer Fireworks for prompts that look risky and are not locally verifiable.
+## Current production status
 
-## V3 accuracy-single baseline
-
-The production image enables `ACCURACY_MODE=true`. This is intentionally not the
-legacy local-first cascade: it disables local GGUF/Gemma execution, accepts only
-a formal deterministic whitelist, then uses one ranked model from
-`ALLOWED_MODELS`. A response is parsed conservatively and must pass an
-answer-contract validator before it is returned or cached. There is at most one
-retry for transient, truncated, or invalid-format output. Set
-`DIAGNOSTICS_PATH=/output/diagnostics.jsonl` for sanitized diagnostics; public
-`results.json` still contains only `task_id` and `answer`.
-
-License: MIT. See `LICENSE`.
-
-## Problem
-
-Remote LLM calls are powerful, but they can be unnecessary, slow, and costly for structured tasks such as arithmetic, formatting, entity extraction, sentiment labels, and small schema-bound outputs. A benchmark runner that sends every task to a remote model can spend tokens on work that local deterministic modules can already solve safely.
-
-## Solution
-
-TokenTriage adds a routing layer in front of remote inference:
+The final verified production candidate is:
 
 ```text
-user task
-  -> IO normalization
-  -> feature extraction and task classification
-  -> risk assessment
-  -> route policy
-  -> exact cache, deterministic solver, optional local GGUF, Gemma judge, or Fireworks fallback
-  -> final answer
+futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64
 ```
 
-The intended default is local-first:
+It is a single `linux/amd64` OCI image associated with commit
+`53c4f850b91378719264cc04c40ee6361cf8a3ea` and registry digest
+`sha256:7a90a20b319404c415fe05d7b6ebe52d4131e63cc8bb7d08dbc07ca717dfdb16`.
+The recorded competition observation is approximately 17/19 (89.5%) with
+6,033 provider tokens. Because the exact leaderboard export is not archived in
+this repository, this is classified as `HISTORICAL_COMPETITION_OBSERVATION`,
+not a fully reproduced official result.
 
-1. Normalize the task and infer task type.
-2. Check the exact cache.
-3. Try deterministic local solvers when the task is structured and verifiable.
-4. Assess prompt risk (`safe`, `medium`, or `high`) using task type, prompt features, and solver coverage.
-5. Verify candidate answers with task-type-specific checks.
-6. Escalate to Fireworks when local confidence is too low, no safe local answer exists, or a high-risk task should not rely on a weak local guess.
+Post-release A6 and A6.1 candidates improved local evaluations, but A6.1 did
+not pass the competition evaluation gate. They are research-only and did not
+supersede the stable image.
 
-## Modes
+## Stable architecture
 
-`router` is the normal local-first cascade. It uses cache and deterministic solvers first, then falls back to Fireworks when remote inference is enabled and needed.
+The stable system reconstructs the image at `53c4f85`:
 
-```bash
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode router
-```
+1. validate ordered `task_id` / `prompt` input;
+2. initialize an output-safe fallback row for every task;
+3. infer the task category from the prompt only;
+4. accept a deterministic answer only from a proof-backed exact solver;
+5. otherwise make one Fireworks call: MiniMax M3 for general, uncertain, and
+   non-code work, or Kimi K2P7 Code for code debugging and generation;
+6. use the minimal P0 instruction, no reasoning, plain-text response mode, and
+   a universal 220-token completion cap;
+7. perform no repair, resampling, adjudication, or second remote attempt;
+8. normalize every public answer to a string and atomically checkpoint output.
 
-`local_only` disables Fireworks and is useful for zero-remote-token development checks.
+Remote calls remain centralized in `tokentriage/providers/fireworks.py`. The
+runtime uses only models authorized by the evaluator-provided allowlist.
 
-```bash
-python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --mode local_only
-```
+## Reliability and contract
 
-`remote_all` sends every task directly to Fireworks through the centralized provider. This is a cost and quality baseline for comparison with the router, not a token-saving mode.
-
-```bash
-python -m tokentriage.eval.run_eval --input examples/tasks.json --mode remote_all
-```
-
-## Router Strategy
-
-`ROUTER_STRATEGY=accuracy_first` is the default submission strategy. It keeps safe deterministic tasks local, defers uncertain high-risk local candidates until after remote fallback is attempted, and uses the best local fallback only when remote is unavailable or disabled.
-
-`ROUTER_STRATEGY=token_first` is available for more aggressive local fallback experiments. It can save remote tokens, but it is not the recommended default while the hidden accuracy gate is unknown.
-
-## Local Model Benchmarking
-
-The repository includes a validator-based local model benchmark at
-`benchmarks/local_model_benchmark_tasks.json`. It has 121 tasks across arithmetic,
-word problems, logic, factual QA, sentiment, NER, summarization, code debugging,
-code generation, formatting/JSON, and unknown/mixed prompts.
-
-Run deterministic-only calibration:
-
-```bash
-python scripts/benchmark_model_strategies.py \
-  --tasks benchmarks/local_model_benchmark_tasks.json \
-  --strategy deterministic_only \
-  --output output/bench_deterministic_only.json
-```
-
-Run the known local Phi benchmark after placing the model under `models/`:
-
-```bash
-python scripts/benchmark_model_strategies.py \
-  --tasks benchmarks/local_model_benchmark_tasks.json \
-  --strategy phi_one_shot \
-  --model-path models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
-  --output output/bench_phi_one_shot.json \
-  --n-ctx 2048 \
-  --threads 2 \
-  --max-tokens 96 \
-  --timeout-s 18
-```
-
-For longer runs, add `--limit`, `--category`, `--progress-every`, `--verbose`,
-or `--no-continue-on-error` to keep the terminal responsive while you are
-tuning a GGUF model. The runner also accepts `--stop-sequence` overrides, and
-the local prompt is intentionally answer-only with postprocessing for numeric,
-JSON, code, and label outputs.
-
-The hard benchmark suite lives in `benchmarks/hard_model_benchmark_tasks.json`
-with deterministic `16` and `32` task subsets for fast smoke checks. A multi-model
-quick wrapper is available at `scripts/run_local_model_quick_suite.sh`; it checks
-Qwen 1.5B, Qwen 3B, and Phi model paths, skips missing files, and can include
-SmolLM2 with `INCLUDE_SMOLLM2=1`. `scripts/summarize_benchmark_results.py` can
-compare multiple benchmark outputs side by side.
-
-TASK-025 calibration selected Phi-3.5 Mini `phi_one_shot` as the preliminary
-local GGUF candidate: it reached 21/32 on the hard-32 subset with 100% valid
-selected outputs and lower p95 latency than Phi self-consistency. This is a local
-stress-benchmark signal, not a hidden leaderboard claim.
-
-See `docs/LOCAL_MODEL_BENCHMARKING.md` and `docs/LOCAL_LLM_CANDIDATES.md`.
-
-## Official Output Contract
-
-Public output JSON contains only `task_id` and `answer` unless debug/report outputs are explicitly requested:
+Input defaults to `/input/tasks.json`:
 
 ```json
-[
-  {"task_id": "t1", "answer": "4"}
-]
+[{"task_id": "example-1", "prompt": "Return only the requested answer."}]
 ```
 
-Debug metadata is opt-in with `--debug` or `INCLUDE_DEBUG_METADATA=true`. Eval diagnostics are written to separate requested files such as metrics JSON, decision JSONL, failure reports, and calibration reports.
+Output defaults to `/output/results.json` and contains exactly:
 
-## Fireworks Setup
-
-Create a local `.env` if needed, but do not commit it.
-
-```bash
-cp .env.example .env
+```json
+[{"task_id": "example-1", "answer": "..."}]
 ```
 
-Variables for credentialed Fireworks runs:
+The stable release record reports 330/330 unit tests, 18/18 output-safety
+profiles, and 16/16 Docker routing profiles. These are test and container-smoke
+evidence, not semantic competition accuracy. Early initialization, per-task
+exception isolation, atomic replacement, and a finalization reserve protect the
+public file when a task fails or the evaluator terminates the process.
 
-| Variable | Example |
-|---|---|
-| `FIREWORKS_API_KEY` | Set in local environment or runner secret. |
-| `FIREWORKS_BASE_URL` | `https://api.fireworks.ai/inference/v1` |
-| `ALLOWED_MODELS` | Comma-separated model list supplied by the runner. |
-| `FIREWORKS_MODEL` | Optional explicit override. If `ALLOWED_MODELS` is set, the override must be one of those models. |
-| `FIREWORKS_MAX_TOKENS_*` | Per-category completion caps; V3 defaults use the measured A1 Kimi budget profile. |
-| `FIREWORKS_PROMPT_STYLE` | `baseline` by default; `strict_final` remains a direct-benchmark control. |
-| `FIREWORKS_RESPONSE_MODE` | `contract_native` by default; it uses JSON-object mode only when the inferred contract requires an object. |
-| `FIREWORKS_REASONING_MODE` | `default` by default; `none` remains a direct-benchmark control. |
-| `ENABLE_LOCAL_GGUF` | `0` by default; set `1` only for a tested local-model image. |
-| `LOCAL_MODEL_PATH` | Path to the one selected GGUF when local model use is enabled. |
-| `LOCAL_MODEL_POLICY` | `disabled` |
-| `LOCAL_POLICY_CONFIG` | `configs/local_model_policy.example.json` |
-| `LOCAL_GGUF_STOP_SEQUENCES` | Optional JSON array or delimiter-separated list. |
+## Evidence overview
 
-For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
-and `ALLOWED_MODELS` is set, TokenTriage picks a task-appropriate allowed model:
-Kimi/code-reasoning style names for math, logic, and code tasks when present;
-Minimax/Gemma style names for factual, summarization, sentiment, and NER when
-present; otherwise the first allowed model. If remote env vars are absent, the
-router still runs locally and returns controlled unavailable results for tasks
-that need remote fallback. Local-only and zero-Fireworks development remain
-valid.
+### Competition evidence
 
-The selected V3 Kimi completion caps are `256` (simple), `1024` (default and
-reasoning), `1536` (code), and `512` (structured and summarization). They came
-from the A1 hard-suite run; see `reports/V3_KIMI_TRUNCATION_EXPERIMENT.md` for
-its limitations and interrupted comparison variants.
+| Candidate | Result | Provider tokens | Evidence | Production |
+|---|---:|---:|---|---|
+| `gate-optimized-53c4f85` | ~17/19 (~89.5%) | 6,033 | `HISTORICAL_COMPETITION_OBSERVATION` | yes |
+| A6.1 | gate failed; score unavailable | — | `UNVERIFIED_HISTORICAL_RECORD` | no |
 
-## Quick Start
+### Local research evidence
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-.venv/bin/python -m pytest
-```
+| Candidate | Suite | Correct | Tokens | Evidence | Status |
+|---|---|---:|---:|---|---|
+| Gate-optimized P0 | fresh96 | 86/96 | 19,220 | `SEALED_LOCAL_EVALUATION` | promoted stable |
+| A0 | post895 seal128 | 115/128 | 25,798 | `SEALED_LOCAL_EVALUATION` | research control |
+| A6 | post895 seal128 | 119/128 | 23,634 | `SEALED_LOCAL_EVALUATION` | research-only |
+| A6.1 | opened seal128 | 119/128 | 24,140 | `OPENED_SEAL_REGRESSION` | gate failed; not production |
+| M9 | consumed corrected77 | 77/77 | 6,143 | `DIAGNOSTIC_LOCAL_EVALUATION` | rejected |
 
-Run the router locally:
+Rows from different suites are not directly comparable. Full provenance and
+limitations are in [the evidence registry](research/data/evidence_registry.csv)
+and [experiment registry](research/data/experiment_registry.csv).
 
-```bash
-.venv/bin/python -m tokentriage.eval.run_eval \
-  --input examples/tasks_extended.json \
-  --mode router \
-  --metrics-output output/router_final_metrics.json \
-  --decision-log-output output/router_final_decisions.jsonl \
-  --failure-report-output output/router_final_failures.json \
-  --calibration-output output/router_final_calibration.json
-```
+## Scientific paper
 
-Run the Fireworks `remote_all` baseline when credentials are available:
+- [Compiled paper](paper/main.pdf)
+- [LaTeX source](paper/main.tex)
+- [Paper build and evidence guide](paper/README.md)
+- [Experiment registry](research/data/experiment_registry.csv)
+
+The paper is an independent project report, not a peer-reviewed publication.
+Its central negative result is that local benchmark improvement did not
+guarantee improvement at the competition gate.
+
+## Quick start
+
+Create `/input/tasks.json`, an empty writable `/output` directory, and an env
+file containing runtime-provided credentials and the competition allowlist.
 
 ```bash
-.venv/bin/python -m tokentriage.eval.run_eval \
-  --input examples/tasks.json \
-  --mode remote_all \
-  --metrics-output output/remote_all_real_metrics.json \
-  --decision-log-output output/remote_all_real_decisions.jsonl \
-  --failure-report-output output/remote_all_real_failures.json \
-  --calibration-output output/remote_all_real_calibration.json
-```
+docker pull --platform linux/amd64 \
+  futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64
 
-Run the hidden-eval-style local calibration fixture without spending Fireworks credits:
-
-```bash
-FIREWORKS_API_KEY= FIREWORKS_BASE_URL= ALLOWED_MODELS= FIREWORKS_MODEL= \
-.venv/bin/python -m tokentriage.eval.run_eval \
-  --input examples/tasks_hidden_style.json \
-  --mode router \
-  --allow-remote \
-  --metrics-output output/router_hidden_style_remote_dry_metrics.json \
-  --decision-log-output output/router_hidden_style_remote_dry_decisions.jsonl \
-  --failure-report-output output/router_hidden_style_remote_dry_failures.json \
-  --calibration-output output/router_hidden_style_remote_dry_calibration.json
-```
-
-Generate a public submission-shaped output file from the extended fixture:
-
-```bash
-.venv/bin/python -m tokentriage.main \
-  --input examples/tasks_extended.json \
-  --output output/submission_router_extended.json \
-  --mode router
-```
-
-## Results
-
-These are local fixture results, not hidden leaderboard results. Official accuracy must be measured by the platform evaluator.
-
-| Dataset | Mode | Accuracy | Remote calls | Notes |
-|---|---|---:|---:|---|
-| `examples/tasks.json` | `router` / `local_only` | 6/6 = 100.00% | 0 | Small synthetic fixture, all tasks locally solvable after TASK-006. |
-| `examples/tasks_extended.json` | `router` | 45/46 = 97.83% | 0 successful calls | Extended synthetic fixture; one unknown/mixed task remained unresolved when remote inference was unavailable. |
-| `examples/tasks_hidden_style.json` | `router --allow-remote` with blank Fireworks env | 21/36 = 58.33% | 0 successful calls | Hidden-style calibration fixture; 15 tasks intentionally selected the remote path and returned controlled unavailable results without credentials. |
-| `examples/tasks.json` | `remote_all` with Fireworks | 1/6 = 16.67% | 6 | Real baseline with `accounts/fireworks/models/kimi-k2p6`; provider-reported total tokens: 1115. |
-
-The `remote_all` exact-match score should be interpreted carefully. The low local exact-match accuracy in this small fixture is largely an output-contract and formatting mismatch signal, not proof that the remote model is weak. The router's result shows that structured tasks can often avoid unnecessary remote inference when local deterministic answers are safe and verifiable.
-
-Correct positioning:
-
-> On our synthetic/extended fixture suite, the router solved 45/46 tasks with deterministic local modules and did not need remote inference for locally solvable tasks.
-
-TokenTriage is not claiming that deterministic solvers are generally stronger than LLMs. The project demonstrates that routing can avoid unnecessary remote inference for structured tasks while preserving accuracy on the provided fixture suite.
-
-## Repository Artifacts
-
-Eval runs can produce:
-
-- aggregate metrics JSON with accuracy, routes, and token counters;
-- risk breakdowns, including high-risk task success;
-- route decision JSONL records with solver, route, model, and token usage fields;
-- failure analysis JSON with incorrect and unavailable task IDs;
-- calibration JSON with task-type and route-level summaries;
-- public result JSON with only `task_id` and `answer`.
-
-The `output/` directory is ignored by git. Generated eval artifacts and submission-shaped JSON files should be regenerated from commands instead of committed unless the competition explicitly asks for them.
-
-## Docker
-
-Final harness behavior:
-
-- the container reads `/input/tasks.json` on startup;
-- the container writes `/output/results.json`;
-- the output schema is exactly a JSON array of `{"task_id": "...", "answer": "..."}` objects by default;
-- success exits with code 0;
-- no `.env` file is required in the submitted image;
-- Fireworks credentials and model lists are read only from environment variables;
-- local-only / zero-Fireworks-call operation remains valid when credentials are absent.
-
-```bash
-docker build -t tokentriage-agent .
-mkdir -p output
-docker run --rm \
-  -v "$PWD/examples:/input:ro" \
+docker run --rm --platform linux/amd64 \
+  --env-file .env \
+  -v "$PWD/input:/input:ro" \
   -v "$PWD/output:/output" \
-  tokentriage-agent
+  futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64
 ```
 
-By default, the container reads `/input/tasks.json` and writes `/output/results.json`.
-
-To run with Fireworks in an environment that provides credentials:
+Never commit `.env`. For source validation:
 
 ```bash
-docker run --rm \
-  -v "$PWD/examples:/input:ro" \
-  -v "$PWD/output:/output" \
-  -e FIREWORKS_API_KEY \
-  -e FIREWORKS_BASE_URL \
-  -e ALLOWED_MODELS \
-  -e ROUTER_STRATEGY=accuracy_first \
-  tokentriage-agent
+python -m pip install -r requirements-dev.txt
+python -m pytest -q -p no:cacheprovider
+ruff check tokentriage tests scripts paper/scripts
+python paper/scripts/validate_claims.py
+make -C paper all
 ```
 
-## Capability Coverage
+See [the runbook](docs/RUNBOOK.md), [architecture](docs/ARCHITECTURE.md),
+[evaluation report](docs/EVAL_REPORT.md), and
+[stable reconstruction](reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md).
 
-The repository includes local/router coverage for the eight Track 1 categories:
+## Research status and limitations
 
-1. factual knowledge;
-2. math reasoning;
-3. sentiment classification;
-4. summarization;
-5. named entity recognition;
-6. code debugging;
-7. logical reasoning;
-8. code generation.
+- A6 and A6.1 are post-release research candidates, not releases.
+- A6.1 failed the competition gate; no unavailable score is imputed as zero.
+- Hidden evaluator distribution mismatch can invalidate local improvements.
+- Local sealed and opened-seal results can overfit project-generated fixtures.
+- Provider behavior, tokenizers, endpoints, and evaluator allowlists can drift.
+- Gemma was access-constrained under the recorded configuration, was not
+  competition-evaluated, and is not part of production.
+- Some historical aggregates lack immutable per-task or leaderboard archives.
+- The stable image requires evaluator-authorized Fireworks access; offline
+  behavior preserves the output schema but cannot reproduce remote accuracy.
 
-`examples/tasks_hidden_style.json` adds a broader synthetic calibration set with
-36 tasks across those categories plus unknown/mixed prompts. It is designed to
-exercise risk-aware routing, not to estimate hidden leaderboard performance.
+## Security
 
-## Local LLM Extension Point
+The public runtime image and repository must not contain credentials, model
+weights, private task answers, restricted evaluator keys, or raw authorization
+headers. See [the public security audit](reports/FINAL_PUBLIC_SECURITY_AUDIT.md).
 
-The default Docker image does not bundle local model weights. Optional GGUF
-inference is available behind explicit opt-in env and a guarded policy loader:
+## License
 
-```bash
-ENABLE_LOCAL_GGUF=1
-LOCAL_MODEL_PROVIDER=gguf
-LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf
-LOCAL_MODEL_POLICY=phi_strong
-LOCAL_POLICY_CONFIG=configs/local_model_policy.example.json
-```
-
-Supported policies are `disabled`, `phi_strong`, `qwen3_balanced`,
-`qwen15_fast`, and `auto`. Defaults are `LOCAL_GGUF_N_CTX=1024`,
-`LOCAL_GGUF_THREADS=2`, `LOCAL_GGUF_MAX_TOKENS=64`,
-`LOCAL_GGUF_TIMEOUT_S=20`, and
-`LOCAL_GGUF_TEMPERATURE=0`. Tests and Docker builds do not download weights and
-do not require `llama-cpp-python`.
-
-The normal Docker image is still no-model. To build a v2 local-model candidate
-with exactly one GGUF:
-
-```bash
-SELECTED_LOCAL_MODEL_PATH=models/Phi-3.5-mini-instruct-Q4_K_M.gguf \
-IMAGE_TAG=futurecontingents/tokentriage-agent:v2-localmodel \
-scripts/build_local_model_image.sh
-```
-
-Do not commit model weights or generated `output/` artifacts. Local benchmark
-results are proxy evidence, not hidden leaderboard claims.
-
-Gemma-via-Fireworks is used as an optional judge/repair/arbitration layer for
-uncertain medium-risk local answers. It uses only Gemma model IDs present in
-`ALLOWED_MODELS`; if unavailable or malformed, the router skips it and falls back
-safely.
-
-## Development Workflow
-
-Before meaningful code or behavior changes, read:
-
-1. `AGENTS.md`
-2. `docs/PROJECT_BRIEF.md`
-3. `docs/ARCHITECTURE.md`
-4. `docs/TASKS.md`
-5. `docs/DECISIONS.md`
-6. `docs/EVAL_REPORT.md`
-
-Useful commands:
-
-```bash
-make test
-make lint
-make eval
-.venv/bin/python -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
-```
-
-## Submission Notes
-
-The hidden leaderboard is the authoritative measurement. Local fixtures are useful for regression testing and route calibration, but they should not be presented as hidden benchmark performance.
-
-Useful submission docs:
-
-- `docs/SUBMISSION.md`
-- `docs/SUBMISSION_CHECKLIST.md`
-- `docs/SUBMISSION_SECURITY_WORKFLOW.md`
-- `docs/DOCKER_V2_LOCAL_MODEL_IMAGE.md`
-
-Use explicit release tags:
-
-```bash
-git tag submission-v2
-docker tag tokentriage-agent:test futurecontingents/tokentriage-agent:v2
-docker push futurecontingents/tokentriage-agent:v2
-```
-
-For lablab, update the GitHub repository URL, exact Docker image tag, title,
-short description, long description, video, cover image, pitch deck, license,
-and any post-score notes with accuracy and token count.
+MIT. See [LICENSE](LICENSE).

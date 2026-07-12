@@ -5,7 +5,12 @@ from typing import Any
 import pytest
 
 from tokentriage.config import Settings
-from tokentriage.providers.fireworks import FireworksProvider, RemoteFailure, RemoteUnavailable
+from tokentriage.providers.fireworks import (
+    FireworksProvider,
+    RemoteFailure,
+    RemoteUnavailable,
+    build_messages,
+)
 from tokentriage.schemas import Task
 
 
@@ -91,6 +96,47 @@ def test_provider_uses_ranked_allowlisted_model_and_preserves_json_type(monkeypa
     assert "FIREWORKS_API_KEY" not in str(result.metadata)
 
 
+def test_provider_preserves_short_authorization_with_proven_request_compatibility(monkeypatch):
+    settings = configured_settings()
+    settings.allowed_models = ("minimax-m3",)
+    settings.fireworks_model_ranking = ()
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse({"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    FireworksProvider(settings).solve(Task(id="x", prompt="Return ok", task_type="unknown"))
+
+    assert captured["json"]["model"] == "accounts/fireworks/models/minimax-m3"
+
+
+def test_direct_probe_can_disable_compatibility_mapping(monkeypatch):
+    settings = configured_settings()
+    settings.allowed_models = ("minimax-m3",)
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse({"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    FireworksProvider(settings).chat_completion(
+        model="minimax-m3",
+        messages=[{"role": "user", "content": "Return ok"}],
+        max_tokens=16,
+        response_format=False,
+        use_compatibility_mapping=False,
+    )
+
+    assert captured["json"]["model"] == "minimax-m3"
+
+
 def test_provider_contract_native_mode_uses_text_for_scalar_and_keeps_reasoning_telemetry(
     monkeypatch,
 ):
@@ -147,6 +193,67 @@ def test_direct_completion_allows_opt_in_sampling_temperature(monkeypatch):
     )
 
     assert captured["json"]["temperature"] == 0.7
+
+
+def test_provider_solve_uses_zero_temperature_by_default(monkeypatch):
+    settings = configured_settings()
+    captured: dict[str, Any] = {}
+
+    def fake_post(
+        url: str, headers: dict[str, str], json: dict[str, Any], timeout: object
+    ) -> FakeResponse:
+        captured.update({"json": json})
+        return FakeResponse({"choices": [{"message": {"content": "ok"}}], "usage": {}})
+
+    monkeypatch.setattr("tokentriage.providers.fireworks.requests.post", fake_post)
+    FireworksProvider(settings).solve(Task(id="x", prompt="Return ok", task_type="unknown"))
+
+    assert captured["json"]["temperature"] == 0.0
+
+
+def test_track1_actual_prompt_profiles_are_model_family_specific() -> None:
+    task = Task(id="x", prompt="Return ok", task_type="unknown")
+
+    minimax = build_messages(
+        task,
+        model="accounts/fireworks/models/minimax-m3",
+        prompt_style="track1_actual",
+        response_mode="plain_text",
+    )
+    kimi = build_messages(
+        task,
+        model="accounts/fireworks/models/kimi-k2p7-code",
+        prompt_style="track1_actual",
+        response_mode="plain_text",
+    )
+
+    assert "exactly as requested" in minimax[0]["content"]
+    assert "silently verify" in kimi[0]["content"]
+    assert minimax[1]["content"] == task.prompt
+    assert kimi[1]["content"] == task.prompt
+
+
+def test_ultimate_p0_prompt_is_minimal_and_model_independent() -> None:
+    task = Task(id="x", prompt="Explain both requested parts.", task_type="factual_qa")
+
+    minimax = build_messages(
+        task,
+        model="accounts/fireworks/models/minimax-m3",
+        prompt_style="ultimate_p0",
+        response_mode="plain_text",
+    )
+    kimi = build_messages(
+        task,
+        model="accounts/fireworks/models/kimi-k2p7-code",
+        prompt_style="ultimate_p0",
+        response_mode="plain_text",
+    )
+
+    assert minimax == kimi
+    assert minimax == [
+        {"role": "system", "content": "Solve the task exactly as requested."},
+        {"role": "user", "content": task.prompt},
+    ]
 
 
 def test_direct_completion_rejects_invalid_sampling_temperature_without_network(monkeypatch):

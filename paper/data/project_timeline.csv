@@ -1,0 +1,11 @@
+phase,date,commit,architecture,outcome,evidence_type,source_path
+Initial task agent,2026-07-07,666a09e,heuristic local-first plus generic remote,IO and routing baseline,UNIT_TEST_RESULT,CHANGELOG.md
+Remote baseline,2026-07-09,9422bfc,direct Kimi K2P6,1/6 strict and 1115 tokens,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+Output durability,2026-07-11,6ad3f3b,early atomic checkpoints and task isolation,reproduced output-loss path repaired,CONTAINER_SMOKE,git:53c4f85:reports/OUTPUT_SAFE_FAILURE_MATRIX.md
+Deterministic tools,2026-07-11,14b9525,proof quantity then remote,69/77 and 7859 tokens,DIAGNOSTIC_LOCAL_EVALUATION,git:53c4f85:reports/LOCAL_ARCHITECTURE_COMPARISON.md
+M9 research,2026-07-11,188e2f0,multi-model plus exact tools,77/77 consumed diagnostic then integration failure,DIAGNOSTIC_LOCAL_EVALUATION,git:53c4f85:docs/EVAL_REPORT.md
+Stable release,2026-07-12,53c4f85,MiniMax general and Kimi code P0,final verified competition candidate,HISTORICAL_COMPETITION_OBSERVATION,reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md
+A6 research,2026-07-12,7f47138,dynamic caps and Kimi logic,119/128 local sealed and 23634 tokens,SEALED_LOCAL_EVALUATION,research/data/experiment_registry.csv
+A6.1 research,2026-07-12,3ac4e76,narrow code-generation classifier fix,119/128 opened regression and 24140 tokens,OPENED_SEAL_REGRESSION,research/data/experiment_registry.csv
+Competition non-promotion,2026-07-12,3ac4e76,A6.1 gate attempt,gate failed and score unavailable,UNVERIFIED_HISTORICAL_RECORD,reports/POST895_RESEARCH_PORT_AUDIT.md
+Stable rollback target,2026-07-12,53c4f85,verified gate-optimized release,production status retained,HISTORICAL_COMPETITION_OBSERVATION,reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md

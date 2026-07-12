@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Prompt-only output-contract classes and completion caps.}
+\label{tab:contracts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Class & Shape & Min. & Std. & Exp. & Research tier \\
+\midrule
+C0 & one label & 12 & 20 & 28 & standard \\
+C1 & one number & 16 & 30 & 40 & standard \\
+C2 & short phrase & 24 & 40 & 60 & standard \\
+C3 & label plus one sentence & 45 & 70 & 90 & expanded \\
+C4 & concise factual answer & 60 & 100 & 130 & standard \\
+C5 & two-part factual comparison & 90 & 140 & 180 & expanded \\
+C6 & multi-output math & 80 & 140 & 180 & standard \\
+C7 & exact sentence count & dynamic & dynamic & dynamic & standard \\
+C8 & exact bullet count & dynamic & dynamic & dynamic & standard \\
+C9 & structured NER list & 80 & 160 & 200 & standard \\
+C10 & corrected code or debugging & 120 & 220 & 260 & expanded \\
+C11 & generated function or script & 180 & 220 & 320 & expanded \\
+C12 & unknown or complex & 180 & 220 & 260 & expanded \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize C7 and C8 caps scale with requested counts and word limits; values are therefore dynamic.}
+\end{table*}

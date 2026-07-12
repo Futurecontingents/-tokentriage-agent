@@ -1,0 +1,48 @@
+\section{Runtime Reliability and Security}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/output_safe_lifecycle.pdf}
+\caption{Output-safe runtime lifecycle. Each complete task replaces one row in
+an atomically written full-list checkpoint.}
+\label{fig:lifecycle}
+\end{figure*}
+
+The runtime writes ordered, string-normalized fallbacks before model or network
+work. Each task executes within an exception boundary; a completed answer
+replaces only its corresponding row, and the complete list is written through a
+temporary file, flush, file-system synchronization, and atomic replacement.
+This design cannot run cleanup after \texttt{SIGKILL}; its guarantee is instead
+that a valid earlier checkpoint already exists.
+
+The stable 18-case matrix covers no network, missing or invalid credentials, missing
+base URL, unreachable endpoint, minimal official environment, task/parser
+exceptions, provider timeout, empty and malformed input, top-level schema
+errors, missing/duplicate IDs, missing or read-only output paths, reduced
+memory, and forced termination. Expected failures return distinct input or
+filesystem exit codes rather than corrupt output. The forced-termination case
+exited 137 while retaining the latest valid ordered file.
+
+\input{tables/runtime_reliability}
+
+The stable image is a single OCI manifest for \texttt{linux/amd64},
+46,617,881 bytes, with entrypoint \texttt{python -m tokentriage.main}. Registry
+inspection on 2026-07-12 verified digest
+\texttt{sha256:7a90a20b319404c4}\allowbreak
+\texttt{15fe05d7b6ebe52d4131e63c}\allowbreak
+\texttt{c8bb7d08dbc07ca717dfdb16}.
+An anonymous pull and registry-pulled smoke were recorded as passed in the
+release process. The image build context excludes benchmarks, expected answers,
+reports, scripts, tests, model weights, Git metadata, and \texttt{.env} files.
+
+Security boundaries are deliberately modest. Provider calls are centralized;
+solvers cannot call remote services. Credentials are read only from environment
+variables and sanitized errors do not print authorization headers. The Python
+tool uses an isolated bounded child process, not in-router evaluation. The paper
+does not claim formal sandboxing, legal compliance, or protection against every
+host/runtime vulnerability.
+
+These observations answer RQ3 strongly at the engineering level: the old
+batch-final write reproduced an output-loss failure, whereas the repaired
+lifecycle survived forced termination and 18 evaluator-like cases. They do not
+measure how often a particular external evaluator will terminate a container.

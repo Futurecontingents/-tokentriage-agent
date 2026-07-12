@@ -1,0 +1,71 @@
+{
+  "generated_from": "documented Track 1 candidates plus sanitized competition-proxy probes on 2026-07-12",
+  "production_policy": "runtime ALLOWED_MODELS is authoritative; this file is capability evidence only",
+  "models": [
+    {
+      "model_id": "accounts/fireworks/models/minimax-m3",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": true,
+      "roles": ["all"],
+      "reasoning_support": "none",
+      "structured_output_support": true,
+      "prompt_profile": "track1_actual_p0",
+      "token_caps": {"all": 512},
+      "fallback_priority": 10
+    },
+    {
+      "model_id": "accounts/fireworks/models/kimi-k2p7-code",
+      "provider": "fireworks",
+      "endpoint_confirmed": true,
+      "allowed_for_research": true,
+      "allowed_for_production": true,
+      "roles": ["code_debug", "code_generation"],
+      "reasoning_support": "none",
+      "structured_output_support": true,
+      "prompt_profile": "track1_actual_p3",
+      "token_caps": {"all": 512},
+      "fallback_priority": 20
+    },
+    {
+      "model_id": "accounts/fireworks/models/gemma-4-31b-it",
+      "provider": "fireworks",
+      "endpoint_confirmed": false,
+      "allowed_for_research": false,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "unknown",
+      "structured_output_support": false,
+      "prompt_profile": "http_404_probe",
+      "token_caps": {},
+      "fallback_priority": 100
+    },
+    {
+      "model_id": "accounts/fireworks/models/gemma-4-26b-a4b-it",
+      "provider": "fireworks",
+      "endpoint_confirmed": false,
+      "allowed_for_research": false,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "unknown",
+      "structured_output_support": false,
+      "prompt_profile": "http_404_probe",
+      "token_caps": {},
+      "fallback_priority": 100
+    },
+    {
+      "model_id": "accounts/fireworks/models/gemma-4-31b-it-nvfp4",
+      "provider": "fireworks",
+      "endpoint_confirmed": false,
+      "allowed_for_research": false,
+      "allowed_for_production": false,
+      "roles": [],
+      "reasoning_support": "unknown",
+      "structured_output_support": false,
+      "prompt_profile": "http_404_probe",
+      "token_caps": {},
+      "fallback_priority": 100
+    }
+  ]
+}

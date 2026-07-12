@@ -1,0 +1,39 @@
+\section{Introduction}
+
+Language-model routing is attractive when task domains, output shapes, and
+model strengths vary, but a competition deployment adds constraints absent
+from ordinary offline benchmarking. Accuracy is gated before token efficiency
+is rewarded. Model access is controlled by an evaluator. The submitted object
+is a finite-resource container, and its output file is part of the contract.
+An answer that is never durably written is operationally missing.
+
+\system{} began as a generic local-first agent and evolved through an
+\texttt{OUTPUT\_MISSING} incident, exact deterministic tools, several remote
+model tournaments, and a gate-optimized release. The stable release inferred a
+category from prompt text, accepted a local answer only with a complete proof
+and verifier pass, and otherwise selected one of two authorized remote roles.
+Its deliberately simple token policy---one attempt and a universal 220-token
+cap---became the final verified production system.
+
+Post-release work appeared stronger locally. Dynamic answer-shape budgets,
+expanded Kimi routing, and a narrow code-generation classifier fix produced
+A6/A6.1 results above the stable local record on a different suite. Yet A6.1
+did not pass the competition evaluation gate. This is not an inconvenient
+deployment footnote; it is direct evidence about external validity and release
+governance.
+
+We ask five research questions:
+\begin{description}[style=nextline]
+\item[RQ1] Can model- and task-specific routing improve accuracy under a token budget?
+\item[RQ2] Can contract-aware output limits reduce tokens without reducing exact task accuracy?
+\item[RQ3] How much reliability is gained from output-safe checkpointing in external container evaluation?
+\item[RQ4] Do improvements on local sealed evaluations transfer to a hidden competition evaluator?
+\item[RQ5] Which failure modes prevent apparently stronger candidates from becoming reliable releases?
+\end{description}
+
+The contributions are a reconstructed stable architecture, a durable output
+lifecycle, evidence for narrow deterministic abstention, suite-qualified model
+and token experiments, and a promotion record that preserves negative results.
+Most importantly, the study separates production evidence from research
+evidence instead of retroactively presenting every later experiment as a
+successful deployment.

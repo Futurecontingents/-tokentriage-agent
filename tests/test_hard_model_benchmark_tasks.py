@@ -4,7 +4,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-
 BASE = Path("benchmarks/hard_model_benchmark_tasks.json")
 SUBSET_16 = Path("benchmarks/hard_model_benchmark_tasks_16.json")
 SUBSET_32 = Path("benchmarks/hard_model_benchmark_tasks_32.json")
@@ -36,5 +35,9 @@ def test_hard_benchmark_subsets_match_base_prefix():
 
     assert subset_16 == base[:16]
     assert subset_32 == base[:32]
-    assert Counter(row["category"] for row in subset_16) == Counter({category: 2 for category in EXPECTED_CATEGORIES})
-    assert Counter(row["category"] for row in subset_32) == Counter({category: 4 for category in EXPECTED_CATEGORIES})
+    assert Counter(row["category"] for row in subset_16) == Counter(
+        {category: 2 for category in EXPECTED_CATEGORIES}
+    )
+    assert Counter(row["category"] for row in subset_32) == Counter(
+        {category: 4 for category in EXPECTED_CATEGORIES}
+    )

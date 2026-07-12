@@ -1,0 +1,6 @@
+candidate,suite,evidence_type,total,correct,accuracy,prompt_tokens,completion_tokens,total_tokens,calls,truncations,wall_time_seconds,source_path,competition_status
+Stable 53c4f85,competition hidden19,HISTORICAL_COMPETITION_OBSERVATION,19,17,0.894737,,,6033,19,,,reports/FINAL_STABLE_RELEASE_RECONSTRUCTION.md,HISTORICAL_ONLY
+Stable 53c4f85,fresh96 seal,SEALED_LOCAL_EVALUATION,96,86,0.895833,,,19220,96,9,,git:53c4f85:reports/ULTIMATE_SEALED_RESULTS.md,PROMOTED_STABLE
+A0,post895 seal128,SEALED_LOCAL_EVALUATION,128,115,0.8984375,17785,8013,25798,128,13,170.749,git:origin/codex/post-895-pareto-optimization:paper/data/primary_results.csv,NOT_EVALUATED
+A6,post895 seal128,SEALED_LOCAL_EVALUATION,128,119,0.9296875,16290,7344,23634,128,16,140.235,git:origin/codex/post-895-pareto-optimization:paper/data/primary_results.csv,NOT_PROMOTED
+A6.1,post895 opened seal128,OPENED_SEAL_REGRESSION,128,119,0.9296875,16758,7382,24140,128,14,155.392,git:origin/codex/post-895-pareto-optimization:paper/data/primary_results.csv,COMPETITION_GATE_FAILED

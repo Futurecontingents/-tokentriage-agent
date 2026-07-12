@@ -1,0 +1,10 @@
+[
+  {"task_id":"dev-j-01","template":"flat-scalars","prompt":"Return JSON with keys job, owner, and active. job=J-7, owner=Mina, active=true. Return JSON only.","expected_answer":{"job":"J-7","owner":"Mina","active":true},"expected_supported":true},
+  {"task_id":"dev-j-02","template":"nested-scalars","prompt":"Return JSON with keys run.limit, run.mode, and run.valid. limit=12, mode=fast, valid=false. Return JSON only.","expected_answer":{"run":{"limit":12,"mode":"fast","valid":false}},"expected_supported":true},
+  {"task_id":"dev-j-03","template":"include-list","prompt":"Return JSON with keys title and tags. title=Audit, tags should include safe and exact. Return JSON only.","expected_answer":{"title":"Audit","tags":["safe","exact"]},"expected_supported":true},
+  {"task_id":"dev-j-04","template":"mention-string","prompt":"Return JSON with keys report.count and report.note. count=3, note should mention regression check. Return JSON only.","expected_answer":{"report":{"count":3,"note":"regression check"}},"expected_supported":true},
+  {"task_id":"dev-j-05","template":"missing-negative","prompt":"Return JSON with keys job and owner. job=J-7. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"dev-j-06","template":"uncertain-negative","prompt":"Return JSON with keys active. active might be true. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"dev-j-07","template":"duplicate-negative","prompt":"Return JSON with keys value and nested.value. value=1, value=2. Return JSON only.","expected_answer":null,"expected_supported":false},
+  {"task_id":"dev-j-08","template":"extra-instruction-negative","prompt":"Return JSON with keys total. total=1. Add an explanation.","expected_answer":null,"expected_supported":false}
+]

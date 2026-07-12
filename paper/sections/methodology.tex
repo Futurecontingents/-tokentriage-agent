@@ -1,0 +1,56 @@
+\section{Experimental Methodology}
+
+\subsection{Controls, freezing, and leakage prevention}
+Post-release control A0 retained the P0 instruction, MiniMax-general/Kimi-code
+assignment, one-call policy, reasoning disabled, and a universal 220-token cap.
+A6 added safe dynamic caps and routed logic to Kimi. A6.1 changed only the
+prompt-only code-generation classifier boundary. Candidate definitions and the
+fresh-seal manifest were frozen before the A0/A6 seal; A6.1 is explicitly a
+post-fix regression on that opened seal, not a new independent seal.
+
+Runtime inputs contain only \texttt{task\_id} and \texttt{prompt}. Expected
+answers, validators, and task categories remain external to the runtime and are
+applied after output is written. Sealed prompts are not reproduced in this
+paper; examples are synthetic and describe only contract families. Production
+code does not key behavior by task identifier.
+
+All reported A6-family remote calls used temperature zero, reasoning disabled,
+and one primary call per unresolved task. No post-answer repair or resampling
+was enabled. The stopping rule was architectural: failed precision gates or a
+dominating one-call candidate stopped wider local/model searches; no A6.1 tuning
+followed the post-fix task-level outcomes.
+
+\subsection{Evaluation strata}
+Development and diagnostic suites selected prompts, roles, and safe caps.
+Synthetic stress sets tested distribution shifts and failure modes. Fresh sealed
+sets selected a frozen candidate only when generated after finalist freeze.
+Post-fix regression checked that a release blocker was corrected without broad
+architectural change. Container smoke tests measured schema, deadline, resource,
+and failure behavior but not semantic accuracy. Public competition observations
+are reported separately.
+
+\subsection{Paired and uncertainty analysis}
+The primary A0 and A6.1 artifacts retain aligned task-level pass/fail outcomes.
+Their $2\times2$ table contains 113 both-correct, seven both-wrong, six
+A0-wrong/A6.1-correct, and two A0-correct/A6.1-wrong tasks. We report the exact
+two-sided McNemar test \cite{mcnemar1947} and a task-resampling percentile
+bootstrap \cite{efron1979} with 100,000 samples and seed 20260712. The accuracy
+difference is +3.125 percentage points; the exact McNemar $p=0.2891$, and the
+bootstrap 95\% interval is $[-0.781, 7.812]$ points. This interval includes
+zero, so the sample does not establish a population-level significance claim.
+
+A6 to A6.1 has three gains and three losses ($p=1.0$). These paired tests
+describe local regression variability, not competition transfer. Earlier aggregates often
+lack task-level pairs, repeated seeds, or retained latency samples. We do not
+invent means, standard deviations, or hypothesis tests for them. Provider
+nondeterminism remains possible even at temperature zero; matched replays and
+the historical C0 drift are direct evidence of this threat.
+
+\subsection{Promotion criteria}
+Model routes were promoted only after a paired accuracy gain or clear domain
+complementarity without extra calls. Deterministic paths required complete-input
+recognition, proof metadata, verifier acceptance, and zero observed false accepts
+on negative/adversarial tests. Token reductions could not compensate for a
+correct-to-wrong regression unless the resulting architecture still passed the
+predeclared accuracy criterion. Production promotion also required public-schema
+output, clean container contents, deadline durability, and allowlist compliance.

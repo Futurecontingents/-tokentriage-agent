@@ -11,7 +11,9 @@ from tokentriage.schemas import CandidateAnswer, Task
 
 
 class FakeGemmaProvider:
-    def __init__(self, content: str = '{"decision":"accept","answer":"ok","confidence":0.9,"reason":"valid"}') -> None:
+    def __init__(
+        self, content: str = '{"decision":"accept","answer":"ok","confidence":0.9,"reason":"valid"}'
+    ) -> None:
         self.content = content
         self.calls: list[dict[str, Any]] = []
 
@@ -31,7 +33,10 @@ def configured_settings() -> Settings:
     settings.allow_remote = True
     settings.fireworks_api_key = "test-key"
     settings.fireworks_base_url = "https://fireworks.test/v1"
-    settings.allowed_models = ("accounts/fireworks/models/kimi-k2p6", "accounts/fireworks/models/gemma-3-27b")
+    settings.allowed_models = (
+        "accounts/fireworks/models/kimi-k2p6",
+        "accounts/fireworks/models/gemma-3-27b",
+    )
     settings.fireworks_model = ""
     return settings
 
@@ -70,7 +75,9 @@ def test_gemma_judge_malformed_json_falls_back_to_escalate():
 
 def test_gemma_judge_arbitrate_uses_96_tokens():
     settings = configured_settings()
-    provider = FakeGemmaProvider('{"decision":"accept","answer":"B","chosen_index":1,"confidence":0.8,"reason":"best"}')
+    provider = FakeGemmaProvider(
+        '{"decision":"accept","answer":"B","chosen_index":1,"confidence":0.8,"reason":"best"}'
+    )
     judge = GemmaJudge(settings, provider=provider)  # type: ignore[arg-type]
 
     decision = judge.arbitrate(

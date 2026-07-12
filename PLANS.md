@@ -2,6 +2,56 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-stable-public-reconstruction
+
+### Goal
+Rebuild the public research project directly on `main` around the verified
+gate-optimized production commit `53c4f85`, while preserving post-89.5% V5/A6
+work as explicitly non-promoted research evidence and keeping private evaluator
+material out of the public tree.
+
+### Constraints
+- Production runtime files must match the verified stable commit exactly.
+- Do not merge PR #1 or any V5/A6 production implementation into `main`.
+- Public results must remain `task_id` plus string `answer`; diagnostics stay separate.
+- Publish no credentials, model weights, sealed answers, raw provider responses,
+  private task data, temporary outputs, or machine-specific absolute paths.
+- Competition observations and proxy experiments must remain clearly separated.
+
+### Steps
+1. Inventory stable runtime files, image metadata, tags, reports, tests, and post-89.5 research artifacts.
+2. Restore only the stable production snapshot and safe regression tests from `53c4f85`.
+3. Rewrite public docs, evidence registries, research audits, and the scientific paper around the stable architecture.
+4. Fix the CI import-path failure and add reproducible paper claim validation where practical.
+5. Run tests, Ruff, docs/claim checks, paper build and page QA, Docker smoke, security scans, and exact-source comparison.
+6. Commit and push `main`, close PR #1 without merging, verify green CI, and publish an exact-commit stable release.
+
+### Validation commands
+```bash
+python -m pytest
+ruff check tokentriage tests scripts paper/scripts
+python scripts/check_docs_sync.py
+python paper/scripts/validate_claims.py
+make -C paper clean all
+git diff --check
+```
+
+### Risks
+- Historic competition results are observations rather than reproducible local evaluations.
+- Research-branch artifacts may contain private benchmark material and require exclusion.
+- A paper can accidentally blur stable production evidence with failed A6/V5 experiments;
+  the registries and claim validator must fail closed on that classification.
+
+### Result
+Completed on `main`. The Docker-referenced runtime is byte-identical to
+`53c4f85`, the local rebuild reproduced the stable manifest digest, and an
+offline six-task container smoke preserved the public string-answer schema.
+Validation passed with 339 tests, Ruff, docs sync, claim checks, and diff checks.
+The 14-page paper compiled with ten reproducible figures, no missing references
+or citations, and no overfull boxes; every page was visually inspected. PR #1
+was closed without merging and its branch/tags were preserved.
+
+
 ## EP-20260710-v4-maximum-accuracy-research
 
 ### Goal

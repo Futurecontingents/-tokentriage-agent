@@ -1,0 +1,36 @@
+\section{Token-Budget Experiments}
+
+\subsection{Prompt-only semantic routing}
+Runtime fields contain no trusted category. The classifier therefore uses
+lexical and structural evidence, with conservative precedence: explicit code
+creation, code debugging/output prediction, entity extraction, bounded summary
+shapes, quantitative requests, factual comparison, sentiment, and fallback.
+The post-release A6.1 fix recognized imperative creation verbs paired with code-bearing
+artifacts. A fenced code block alone remains insufficient: it may ask for output
+prediction, debugging, explanation, complexity analysis, or extraction.
+
+Focused branch regression coverage was 12/12 positive code-generation cases,
+16/16 negative boundary cases, and 15/15 label-blind routing fixtures. These
+are historical A6.1 tests, not stable-release or answer-accuracy evidence.
+
+\subsection{C0--C12 output contracts}
+The parser predicts requested answer shape, not semantic correctness.
+Table~\ref{tab:contracts} records research minimum, standard, and expanded caps. A6.1
+uses expanded caps for C3, C5, C10, C11, and C12, where a label-plus-reason,
+comparison, code, or complex response is especially vulnerable to truncation.
+C7 and C8 scale with requested sentence, bullet, and word counts.
+
+\input{tables/contract_classes}
+
+A universal cap wastes tokens on labels yet can still truncate code. Naive
+dynamic caps reduced validation64 usage from 12,776 to 12,165 tokens but lost
+two correct tasks. Safety-adjusted caps recovered accuracy; adding Kimi logic
+produced A6 at 62/64 and 11,778 tokens. Because A6 changes both cap policy and
+model routing, it is not a pure cap ablation.
+
+\input{tables/cap_ablation}
+
+This answers RQ2 conditionally: answer shape can guide allocation, but aggressive
+compression can reduce accuracy and local gains may not transfer. The stable
+production system retained the universal 220-token cap; dynamic caps remained
+research-only after the competition non-promotion.

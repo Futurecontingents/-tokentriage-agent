@@ -28,7 +28,10 @@ def test_risk_classifier_marks_constraint_logic_high():
 
 
 def test_risk_classifier_marks_ungrounded_factual_qa_high():
-    assessment = assess_task_risk(Task(id="q", prompt="Who composed the Moonlight Sonata?", task_type="factual_qa"), "factual_qa")
+    assessment = assess_task_risk(
+        Task(id="q", prompt="Who composed the Moonlight Sonata?", task_type="factual_qa"),
+        "factual_qa",
+    )
 
     assert assessment.level == "high"
     assert assessment.allow_local_llm is False
@@ -37,7 +40,11 @@ def test_risk_classifier_marks_ungrounded_factual_qa_high():
 
 def test_risk_classifier_keeps_template_code_generation_medium():
     assessment = assess_task_risk(
-        Task(id="c", prompt="Write a Python function square(x) that returns x squared.", task_type="code_generation"),
+        Task(
+            id="c",
+            prompt="Write a Python function square(x) that returns x squared.",
+            task_type="code_generation",
+        ),
         "code_generation",
     )
 

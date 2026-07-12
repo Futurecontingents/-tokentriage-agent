@@ -1,0 +1,6 @@
+domain,total_errors,confirmed_routing_errors,confirmed_format_errors,confirmed_truncation_errors,unresolved_task_level_causes,evidence_type,source_path
+Factual,1,0,0,0,1,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+Logic,2,0,0,0,2,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+Math,2,0,0,0,2,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+NER,1,0,0,0,1,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+Sentiment,3,0,0,0,3,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json

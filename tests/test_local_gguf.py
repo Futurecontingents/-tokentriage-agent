@@ -14,7 +14,9 @@ def test_local_gguf_disabled_path_returns_none():
 
 
 def test_local_gguf_missing_model_path_graceful_failure(tmp_path):
-    solver = LocalGGUFSolver(LocalGGUFConfig(enabled=True, model_path=str(tmp_path / "missing.gguf")))
+    solver = LocalGGUFSolver(
+        LocalGGUFConfig(enabled=True, model_path=str(tmp_path / "missing.gguf"))
+    )
 
     assert solver.solve(Task(id="t", prompt="Question?", task_type="unknown")) is None
     assert solver.last_error == "local_gguf_model_not_found"
@@ -25,7 +27,9 @@ def test_local_gguf_mocked_answer(tmp_path):
     model.write_text("not a real model", encoding="utf-8")
     solver = LocalGGUFSolver(LocalGGUFConfig(enabled=True, model_path=str(model)))
 
-    def fake_model(prompt: str, max_tokens: int, temperature: float, stop: list[str]) -> dict[str, object]:
+    def fake_model(
+        prompt: str, max_tokens: int, temperature: float, stop: list[str]
+    ) -> dict[str, object]:
         return {"choices": [{"text": "final answer"}]}
 
     solver._load_model = lambda: fake_model  # type: ignore[method-assign]
@@ -42,7 +46,9 @@ def test_local_gguf_timeout_path(tmp_path):
     model.write_text("not a real model", encoding="utf-8")
     solver = LocalGGUFSolver(LocalGGUFConfig(enabled=True, model_path=str(model), timeout_s=0.01))
 
-    def slow_model(prompt: str, max_tokens: int, temperature: float, stop: list[str]) -> dict[str, object]:
+    def slow_model(
+        prompt: str, max_tokens: int, temperature: float, stop: list[str]
+    ) -> dict[str, object]:
         time.sleep(0.1)
         return {"choices": [{"text": "late"}]}
 

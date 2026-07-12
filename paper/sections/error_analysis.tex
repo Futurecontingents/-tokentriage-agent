@@ -1,0 +1,29 @@
+\section{Error Analysis}
+
+The retained A6.1 aggregate contains nine local errors: one factual, two logic,
+two math, one NER, and three sentiment. It does not preserve enough public
+task-level evidence to label them as knowledge, reasoning, routing, format,
+truncation, or validator failures. Table~\ref{tab:errors} therefore stops at
+domain counts and explicitly marks causal fields unresolved.
+
+\input{tables/error_analysis}
+
+Across the project, more reliable mechanism-level evidence exists for six
+families: hidden-distribution transfer, endpoint/allowlist mismatch, output
+loss or deadline pressure, routing/contract errors, provider drift or
+truncation, and incomplete evidence provenance. M9's empty usable-model
+intersection and the historical output-loss reproduction are confirmed
+engineering mechanisms; A6.1's competition miss is not causally decomposable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/failure_taxonomy.pdf}
+\caption{Failure taxonomy from recorded mechanisms. Counts denote distinct
+mechanisms represented in the study, not incident frequency.}
+\label{fig:failures}
+\end{figure*}
+
+RQ5 is therefore answered at two levels. Engineering failures can often be
+reproduced and removed with fail-closed parsing, checkpointing, or validation.
+External transfer failures require stronger provenance and cannot safely be
+explained from local aggregates alone.

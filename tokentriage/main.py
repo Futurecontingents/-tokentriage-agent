@@ -3,11 +3,12 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from time import monotonic
 
 from tokentriage.config import RUN_MODES, Settings
-from tokentriage.io_contract import IOContractError, load_tasks, write_results
+from tokentriage.io_contract import IOContractError, load_tasks
 from tokentriage.route_policy import load_route_policy_file
-from tokentriage.router import TokenEfficientRouter
+from tokentriage.runtime import run_tasks
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -22,32 +23,42 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    settings = Settings()
-    if args.input is not None:
-        settings.input_path = args.input
-    if args.output is not None:
-        settings.output_path = args.output
-    if args.debug:
-        settings.include_debug_metadata = True
-    if args.mode is not None:
-        settings.run_mode = args.mode
-    if args.no_remote:
-        settings.allow_remote = False
-        if args.mode is None:
-            settings.run_mode = "local_only"
-    if args.route_policy is not None:
-        settings.route_policy = load_route_policy_file(args.route_policy, settings.route_policy)
-
+    started = monotonic()
     try:
-        tasks = load_tasks(settings.input_path)
+        args = build_parser().parse_args(argv)
+        settings = Settings()
+        if args.input is not None:
+            settings.input_path = args.input
+        if args.output is not None:
+            settings.output_path = args.output
+        if args.debug:
+            settings.include_debug_metadata = True
+        if args.mode is not None:
+            settings.run_mode = args.mode
+        if args.no_remote:
+            settings.allow_remote = False
+            if args.mode is None:
+                settings.run_mode = "local_only"
+        if args.route_policy is not None:
+            settings.route_policy = load_route_policy_file(
+                args.route_policy, settings.route_policy
+            )
+
+        tasks = load_tasks(
+            settings.input_path,
+            allow_legacy_wrappers=False,
+            require_task_id=True,
+        )
+        run_tasks(tasks, settings, started_at=started)
     except IOContractError as exc:
         print(f"Input error: {exc}", file=sys.stderr)
         return 2
-
-    router = TokenEfficientRouter(settings)
-    results = [router.solve_task(task, mode=settings.run_mode) for task in tasks]
-    write_results(settings.output_path, results, include_debug=settings.include_debug_metadata)
+    except OSError as exc:
+        print(f"Output error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 3
+    except Exception as exc:  # noqa: BLE001 - final production safety boundary
+        print(f"Runtime error: {type(exc).__name__}", file=sys.stderr)
+        return 1
     return 0
 
 

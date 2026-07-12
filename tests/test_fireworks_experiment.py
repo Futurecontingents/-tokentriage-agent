@@ -181,6 +181,34 @@ def test_real_benchmark_resume_skips_completed_tasks():
     assert resumed_payload["records"][-1]["run_attempt"] == 2
 
 
+def test_real_benchmark_runs_each_task_for_each_model():
+    tasks = [
+        {
+            "task_id": "math-1",
+            "category": "arithmetic",
+            "prompt": "What is 2 + 2?",
+            "validator": {"type": "numeric_exact", "expected": 4},
+        }
+    ]
+    provider = FakeProvider()
+
+    payload, stopped = benchmark.run_real_benchmark(
+        provider=provider,  # type: ignore[arg-type]
+        tasks=tasks,
+        models=["model-a", "model-b"],
+        budget=benchmark.Budget(2, 4000, 1.0),
+        fail_on_budget_stop=True,
+        experiment=experiment(),
+    )
+
+    assert stopped is False
+    assert len(provider.calls) == 2
+    assert [(record["model"], record["task_id"]) for record in payload["records"]] == [
+        ("model-a", "math-1"),
+        ("model-b", "math-1"),
+    ]
+
+
 def test_dry_run_writes_artifacts_without_network(tmp_path: Path, monkeypatch):
     def fail_post(*args: Any, **kwargs: Any) -> None:
         raise AssertionError("dry runs must not use the network")

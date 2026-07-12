@@ -1,0 +1,44 @@
+\section{Post-Release A6/A6.1 Research}
+
+A6 combined contract-aware caps with broader Kimi routing and improved the
+post895 local seal from A0's 115/128 and 25,798 tokens to 119/128 and 23,634
+tokens. A6.1 corrected one prompt-only code-generation boundary. On the opened
+post-fix regression it also scored 119/128, with three gains and three losses
+relative to A6, using 24,140 tokens. These experiments answer RQ1 and RQ2 only
+within their local strata.
+
+\section{Competition Transfer Failure}
+
+The A6.1 competition evaluation gate failed; no numeric score was retained in
+the available project record. It is therefore incorrect to report either its
+92.97\% local result as official competition accuracy or the unavailable gate
+score as zero. The candidate remained research-only and the verified stable
+release remained the rollback target.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/local_vs_competition_outcome.pdf}
+\caption{Local improvement, attempted promotion, competition-gate failure, and
+return to the stable release.}
+\label{fig:transfer}
+\end{figure*}
+
+Figure~\ref{fig:transfer} answers RQ4 negatively for this case: a local
+opened-seal gain did not guarantee hidden-evaluator transfer. Plausible
+mechanisms include distribution shift, provider or evaluator configuration,
+model availability, classifier mismatch, and opened-seal overfitting; the
+missing task-level external record prevents causal attribution.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/candidate_promotion_funnel.pdf}
+\caption{Evidence funnel. Only the competition-verified stable candidate is
+promoted; diagnostic maxima and locally stronger post-release candidates are
+retained as research.}
+\label{fig:funnel}
+\end{figure*}
+
+This outcome motivates a stricter promotion rule: local evaluation can reject a
+candidate and prioritize an external attempt, but only a competition-compatible
+gate can supersede a competition release. The rule avoids both success bias and
+the opposite error of discarding useful negative experiments.

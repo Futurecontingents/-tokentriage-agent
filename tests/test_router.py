@@ -7,7 +7,7 @@ from tokentriage.cache import ExactAnswerCache
 from tokentriage.config import Settings
 from tokentriage.io_contract import write_results
 from tokentriage.providers import RemoteFailure, RemoteUnavailable
-from tokentriage.router import TokenEfficientRouter
+from tokentriage.router import TokenEfficientRouter, _repair_task
 from tokentriage.schemas import CandidateAnswer, Task
 
 
@@ -122,7 +122,147 @@ def test_invalid_remote_answer_is_not_returned_or_cached():
     assert remote.calls == 2
     assert result.route == "no_answer"
     assert result.answer == ""
-    assert cache.get(task, identity=router._cache_identity(infer_answer_contract(task))) is None
+    assert (
+        cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
+    )
+
+
+def test_c0_preserves_single_nonempty_remote_candidate_without_caching():
+    settings = Settings()
+    settings.run_mode = "remote_all"
+    settings.accuracy_mode = False
+    settings.max_remote_attempts = 1
+    settings.preserve_remote_candidate = True
+    cache = ExactAnswerCache()
+    remote = SequenceRemote([CandidateAnswer("not-json", 1.0, "remote_fireworks")])
+    task = Task("c0", "Return a JSON object", raw={"answer_contract": "json_object"})
+    router = TokenEfficientRouter(settings, cache=cache, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert result.answer == "not-json"
+    assert result.route == "remote_fireworks_preserved"
+    assert result.metadata["candidate_preserved_after_validation"] is True
+    assert len(result.metadata["remote_attempts"]) == 1
+    assert (
+        cache.get(task, identity=router._cache_identity(infer_answer_contract(task), task)) is None
+    )
+
+
+def test_preserve_mode_allows_objective_repair_before_final_preservation():
+    settings = Settings()
+    settings.run_mode = "router"
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = True
+    settings.preserve_remote_candidate = True
+    remote = SequenceRemote(
+        [
+            CandidateAnswer("too many words for cap", 1.0, "remote_fireworks"),
+            CandidateAnswer("short answer", 1.0, "remote_fireworks"),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: a long source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert remote.calls == 2
+    assert result.answer == "short answer"
+    assert result.route == "remote_fireworks"
+    assert result.metadata["repair_attempted"] is True
+
+
+def test_failed_objective_repair_preserves_original_candidate():
+    settings = Settings()
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = True
+    settings.preserve_remote_candidate = True
+    remote = SequenceRemote(
+        [
+            CandidateAnswer("original has too many words", 1.0, "remote_fireworks"),
+            CandidateAnswer("repair still has far too many words", 1.0, "remote_fireworks"),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: a long source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert remote.calls == 2
+    assert result.answer == "original has too many words"
+    assert result.route == "remote_fireworks_preserved"
+
+
+def test_summary_repair_prompt_uses_one_word_safety_margin():
+    task = Task("summary", "Summarize in at most 8 words: source", "summarization")
+    contract = infer_answer_contract(task)
+
+    repaired = _repair_task(task, contract, "nine words in the prior answer here now", "too_many")
+
+    assert "Use at most 7 whitespace-delimited words" in repaired.prompt
+    assert "hard limit of 8" in repaired.prompt
+
+
+class CapturingSequenceRemote(SequenceRemote):
+    def __init__(self, outcomes: list[CandidateAnswer | Exception]) -> None:
+        super().__init__(outcomes)
+        self.tasks: list[Task] = []
+
+    def solve(self, task: Task) -> CandidateAnswer:
+        self.tasks.append(task)
+        return super().solve(task)
+
+
+def test_constrained_summary_repair_uses_configured_alternate_model():
+    settings = Settings()
+    settings.accuracy_mode = True
+    settings.max_remote_attempts = 2
+    settings.enable_format_repair = False
+    settings.enable_alternate_model_repair = True
+    settings.preserve_remote_candidate = True
+    settings.fireworks_secondary_model = "model-deepseek"
+    remote = CapturingSequenceRemote(
+        [
+            CandidateAnswer(
+                "original summary has too many words",
+                1.0,
+                "remote_fireworks",
+                metadata={"model": "model-kimi"},
+            ),
+            CandidateAnswer(
+                "short summary",
+                1.0,
+                "remote_fireworks",
+                metadata={"model": "model-deepseek"},
+            ),
+        ]
+    )
+    task = Task("summary", "Summarize in at most 2 words: source", "summarization")
+    router = TokenEfficientRouter(settings, remote_provider=remote)  # type: ignore[arg-type]
+
+    result = router.solve_task(task)
+
+    assert result.answer == "short summary"
+    assert remote.tasks[1].metadata["_fireworks_model_override"] == "model-deepseek"
+    assert result.metadata["alternate_model_repair"] == "model-deepseek"
+
+
+def test_cache_identity_includes_c0_behavior_settings():
+    task = Task("cache", "Return one label")
+    contract = infer_answer_contract(task)
+    baseline = Settings()
+    c0 = Settings()
+    c0.run_mode = "remote_all"
+    c0.max_remote_attempts = 1
+    c0.preserve_remote_candidate = True
+    c0.enable_format_repair = False
+    c0.local_model_provider = "disabled"
+
+    assert TokenEfficientRouter(baseline)._cache_identity(contract, task) != TokenEfficientRouter(
+        c0
+    )._cache_identity(contract, task)
 
 
 def test_transient_failure_retries_once_then_accepts_valid_remote():
@@ -175,7 +315,7 @@ def test_remote_all_validates_and_preserves_public_output(tmp_path):
 
     write_results(path, [result])
 
-    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "m", "answer": 4}]
+    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "m", "answer": "4"}]
 
 
 def test_remote_unavailable_does_not_crash():
@@ -196,7 +336,9 @@ def test_diagnostics_are_separate_from_public_output(tmp_path):
     settings.diagnostics_path = tmp_path / "diagnostics.jsonl"
     remote = ValidRemote()
     router = TokenEfficientRouter(settings, remote_provider=remote)
-    result = router.solve_task(Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown"))
+    result = router.solve_task(
+        Task(id="u", prompt="Resolve this benchmark item.", task_type="unknown")
+    )
     public = tmp_path / "results.json"
 
     write_results(public, [result])

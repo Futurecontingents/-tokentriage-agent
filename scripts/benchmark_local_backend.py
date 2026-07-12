@@ -45,7 +45,9 @@ def main(argv: list[str] | None = None) -> int:
         "exception_class": "",
         "llama_cpp_version": llama_version(),
     }
-    config = LocalGGUFConfig(True, str(args.model_path), args.n_ctx, args.threads, args.max_tokens, args.timeout_s)
+    config = LocalGGUFConfig(
+        True, str(args.model_path), args.n_ctx, args.threads, args.max_tokens, args.timeout_s
+    )
     solver = LocalGGUFSolver(config)
     started = perf_counter()
     backend = solver.load_model()
@@ -64,7 +66,9 @@ def main(argv: list[str] | None = None) -> int:
         record["raw_completion"] = extract_llama_text(output)
         if isinstance(output, dict):
             usage = output.get("usage", {})
-            record["completion_tokens"] = usage.get("completion_tokens") or usage.get("tokens_predicted")
+            record["completion_tokens"] = usage.get("completion_tokens") or usage.get(
+                "tokens_predicted"
+            )
             choices = output.get("choices", [])
             if choices and isinstance(choices[0], dict):
                 record["finish_reason"] = choices[0].get("finish_reason", "")
@@ -99,7 +103,9 @@ def llama_version() -> str:
 
 def write_record(path: Path, record: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

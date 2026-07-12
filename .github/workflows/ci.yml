@@ -10,10 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements-dev.txt
-      - run: pytest
+      # `python -m` keeps the repository root on sys.path without relying on
+      # console-script path behavior that changed in newer pytest releases.
+      - run: python -m pytest -q -p no:cacheprovider
       - run: ruff check tokentriage tests scripts
       - run: python scripts/check_docs_sync.py
+      - run: python paper/scripts/validate_claims.py

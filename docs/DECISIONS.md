@@ -1,5 +1,31 @@
 # Architecture Decision Record
 
+## ADR-019 — Stable gate-optimized release remains production
+
+**Status:** accepted
+**Date:** 2026-07-12
+
+The public production source is reconstructed from commit `53c4f85` and the
+published `gate-optimized-53c4f85-single-amd64` image. A6 and A6.1 remain
+post-release research because A6.1 did not pass the competition evaluation gate.
+Local sealed improvement is insufficient evidence for production promotion.
+
+Consequences:
+
+- stable runtime files remain byte-equivalent to `53c4f85`;
+- A6/A6.1 metrics use sealed/opened-seal labels and are not official results;
+- the research branch and tags remain preserved but PR #1 is not merged;
+- future promotion requires a fresh competition-compatible gate.
+
+## ADR-020 — Evidence classes are part of the public contract
+
+**Status:** accepted
+**Date:** 2026-07-12
+
+Every public numerical claim maps to `research/data/evidence_registry.csv`.
+Cross-suite tables show suite and evidence type. Missing competition scores
+remain unavailable rather than being converted to zero.
+
 ## ADR-017 — V3 accuracy-single Fireworks baseline
 
 **Status:** accepted

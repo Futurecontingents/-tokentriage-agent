@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from ast import literal_eval
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
@@ -60,7 +61,42 @@ def env_int(name: str, default: int) -> int:
 
 
 def parse_allowed_models(raw: str) -> tuple[str, ...]:
-    return tuple(item.strip() for item in raw.split(",") if item.strip())
+    """Normalize runner-provided model lists without expanding the allowlist.
+
+    The evaluator/runner owns the allowlist representation.  This adapter only
+    accepts documented scalar and list syntax; registry intersection still
+    removes every unknown or non-production model before a provider call.
+    """
+    text = raw.strip()
+    if not text or text.lower() in {"null", "none", "[]", "\"\"", "''"}:
+        return ()
+
+    values: object = text
+    try:
+        values = json.loads(text)
+    except json.JSONDecodeError:
+        if text[:1] in {"[", "(", "\"", "'"}:
+            try:
+                values = literal_eval(text)
+            except (SyntaxError, ValueError):
+                values = text
+
+    if isinstance(values, str):
+        raw_values = re.split(r"[\s,]+", values.strip())
+    elif isinstance(values, (list, tuple)):
+        raw_values = [item for item in values if isinstance(item, str)]
+    else:
+        return ()
+
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for value in raw_values:
+        model = value.strip()
+        if not model or model.lower() in {"null", "none"} or model in seen:
+            continue
+        seen.add(model)
+        normalized.append(model)
+    return tuple(normalized)
 
 
 def select_ranked_model(
@@ -160,6 +196,11 @@ class Settings:
     allowed_models: tuple[str, ...] = field(
         default_factory=lambda: parse_allowed_models(os.getenv("ALLOWED_MODELS", ""))
     )
+    model_registry_path: Path | None = field(
+        default_factory=lambda: Path(os.environ["MODEL_REGISTRY_PATH"])
+        if os.getenv("MODEL_REGISTRY_PATH", "").strip()
+        else None
+    )
     fireworks_model_ranking: tuple[str, ...] = field(
         default_factory=lambda: parse_allowed_models(os.getenv("FIREWORKS_MODEL_RANKING", ""))
     )
@@ -200,14 +241,25 @@ class Settings:
         default_factory=lambda: min(2, max(1, env_int("MAX_REMOTE_ATTEMPTS", 2)))
     )
     remote_connect_timeout_s: float = field(
-        default_factory=lambda: env_float("REMOTE_CONNECT_TIMEOUT_S", 10.0)
+        default_factory=lambda: max(0.1, env_float("REMOTE_CONNECT_TIMEOUT_S", 5.0))
     )
     remote_read_timeout_s: float = field(
-        default_factory=lambda: env_float("REMOTE_READ_TIMEOUT_S", 60.0)
+        default_factory=lambda: max(0.1, env_float("REMOTE_READ_TIMEOUT_S", 45.0))
     )
-    task_deadline_s: float = field(default_factory=lambda: env_float("TASK_DEADLINE_S", 90.0))
+    task_deadline_s: float = field(
+        default_factory=lambda: max(1.0, env_float("TASK_DEADLINE_S", 110.0))
+    )
+    global_deadline_s: float = field(
+        default_factory=lambda: max(60.0, env_float("GLOBAL_DEADLINE_S", 570.0))
+    )
+    finalization_reserve_s: float = field(
+        default_factory=lambda: max(30.0, env_float("FINALIZATION_RESERVE_S", 30.0))
+    )
     enable_category_prompts: bool = field(
         default_factory=lambda: env_bool("ENABLE_CATEGORY_PROMPTS", False)
+    )
+    enable_semantic_ner: bool = field(
+        default_factory=lambda: env_bool("ENABLE_SEMANTIC_NER", False)
     )
     enable_format_repair: bool = field(
         default_factory=lambda: env_bool("ENABLE_FORMAT_REPAIR", True)
@@ -217,6 +269,12 @@ class Settings:
     )
     enable_adjudication: bool = field(
         default_factory=lambda: env_bool("ENABLE_ADJUDICATION", False)
+    )
+    enable_alternate_model_repair: bool = field(
+        default_factory=lambda: env_bool("ENABLE_ALTERNATE_MODEL_REPAIR", False)
+    )
+    preserve_remote_candidate: bool = field(
+        default_factory=lambda: env_bool("PRESERVE_REMOTE_CANDIDATE", False)
     )
     disable_cache: bool = field(default_factory=lambda: env_bool("DISABLE_CACHE", False))
     diagnostics_path: Path | None = field(

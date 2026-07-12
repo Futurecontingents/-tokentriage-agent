@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "seed": 20260712,
+  "total_tasks": 19000,
+  "domain_counts": {
+    "factual": 3000,
+    "math": 4000,
+    "logic": 2000,
+    "sentiment": 2000,
+    "summarization": 1500,
+    "ner": 2000,
+    "code": 2000,
+    "formatting_JSON": 1500,
+    "mixed_unknown": 1000
+  },
+  "split_counts": {
+    "development": 11416,
+    "validation": 3792,
+    "sealed": 3792
+  },
+  "family_count_per_domain": 40,
+  "family_split_policy": {
+    "development": "0-23",
+    "validation": "24-31",
+    "sealed": "32-39"
+  },
+  "family_counts": {
+    "code:development": 1200,
+    "code:sealed": 400,
+    "code:validation": 400,
+    "factual:development": 1800,
+    "factual:sealed": 600,
+    "factual:validation": 600,
+    "formatting_JSON:development": 908,
+    "formatting_JSON:sealed": 296,
+    "formatting_JSON:validation": 296,
+    "logic:development": 1200,
+    "logic:sealed": 400,
+    "logic:validation": 400,
+    "math:development": 2400,
+    "math:sealed": 800,
+    "math:validation": 800,
+    "mixed_unknown:development": 600,
+    "mixed_unknown:sealed": 200,
+    "mixed_unknown:validation": 200,
+    "ner:development": 1200,
+    "ner:sealed": 400,
+    "ner:validation": 400,
+    "sentiment:development": 1200,
+    "sentiment:sealed": 400,
+    "sentiment:validation": 400,
+    "summarization:development": 908,
+    "summarization:sealed": 296,
+    "summarization:validation": 296
+  },
+  "runtime_visible_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "knowledge_database_sha256": "5d811156d563c6903178541f74cf40b23d570a677d69fe3a7428981e0a899363",
+  "artifacts": {
+    "development": {
+      "runtime": "benchmarks/super_router/runtime/development.json",
+      "runtime_sha256": "ba3aec0a0040259f745fcff766b207124bea6d3b34379c2cd89da38545bd5d5a",
+      "key": "benchmarks/super_router/development/key.json",
+      "key_sha256": "517845fe9deb2d5b5564d850766073a7824152beeade7dacd59ab38c624acc44"
+    },
+    "validation": {
+      "runtime": "benchmarks/super_router/runtime/validation.json",
+      "runtime_sha256": "fbe19b7608967be8b08b6acf43be3958955ef1ad27eddef3afed37040aafb476",
+      "key": "benchmarks/super_router/validation/key.json",
+      "key_sha256": "e2b9a42bb3161f16b5e27b53c2bcfd8be536cb02f22aaa9729c8d7299b88538b"
+    },
+    "sealed": {
+      "runtime": "benchmarks/super_router/runtime/sealed.json",
+      "runtime_sha256": "41afe235fc02c7270d6204367879334d972c2ff49f9d025eb8253d02a235ba4c",
+      "key": "benchmarks/super_router/sealed/key.json",
+      "key_sha256": "b9318fc021756c7fe2100c4b030228752cebc3d8b31a95b439b9fc7a416a8225"
+    }
+  }
+}

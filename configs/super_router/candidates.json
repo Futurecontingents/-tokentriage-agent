@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "development_unfrozen",
+  "candidates": [
+    {"id": "S0", "description": "stable current control", "local_exact": false, "knowledge": false, "remote": true, "verification": "stable"},
+    {"id": "S1", "description": "exact engines only", "local_exact": true, "knowledge": false, "remote": false, "verification": "domain"},
+    {"id": "S2", "description": "knowledge plus exact engines", "local_exact": true, "knowledge": true, "remote": false, "verification": "domain"},
+    {"id": "S3", "description": "exact engines plus remote fallback", "local_exact": true, "knowledge": false, "remote": true, "verification": "domain"},
+    {"id": "S4", "description": "knowledge exact engines plus remote fallback", "local_exact": true, "knowledge": true, "remote": true, "verification": "domain"},
+    {"id": "S5", "description": "S4 plus objective remote verification", "local_exact": true, "knowledge": true, "remote": true, "verification": "objective_remote"},
+    {"id": "S6", "description": "S5 plus one bounded repair", "local_exact": true, "knowledge": true, "remote": true, "verification": "objective_remote", "repair_attempts": 1},
+    {"id": "S7", "description": "S5 plus local model canonicalizer", "local_exact": true, "knowledge": true, "remote": true, "local_model_role": "canonicalizer", "verification": "objective_remote"},
+    {"id": "S8", "description": "S5 plus local model candidate tier", "local_exact": true, "knowledge": true, "remote": true, "local_model_role": "candidate", "verification": "objective_remote"},
+    {"id": "S9", "description": "full local-first super router", "local_exact": true, "knowledge": true, "remote": true, "local_model_role": "measured_only", "verification": "objective_remote", "repair_attempts": 1},
+    {"id": "S10", "description": "accuracy-maximized fallback candidate", "local_exact": true, "knowledge": true, "remote": true, "local_model_role": "disabled", "verification": "objective_remote", "repair_attempts": 1, "accuracy_maximized": true}
+  ]
+}

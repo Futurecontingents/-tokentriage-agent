@@ -1,0 +1,54 @@
+{
+  "ambiguous_tasks": 0,
+  "answer_self_validation_failures": 0,
+  "cross_split_near_duplicate_skeletons": 0,
+  "domain_counts": {
+    "code": 2000,
+    "factual": 3000,
+    "formatting_JSON": 1500,
+    "logic": 2000,
+    "math": 4000,
+    "mixed_unknown": 1000,
+    "ner": 2000,
+    "sentiment": 2000,
+    "summarization": 1500
+  },
+  "duplicate_prompt_groups": 0,
+  "errors": [],
+  "family_counts": {
+    "code": 40,
+    "factual": 40,
+    "formatting_JSON": 40,
+    "logic": 40,
+    "math": 40,
+    "mixed_unknown": 40,
+    "ner": 40,
+    "sentiment": 40,
+    "summarization": 40
+  },
+  "leaked_families": {},
+  "manifest_sha256": "48667ee220713bb9bcd30b02d2a2babae64fbebed01b3b29bd526b032427dc7d",
+  "near_duplicate_policy": "audit-only; exact prompt and family overlap are promotion blockers",
+  "split_summaries": {
+    "development": {
+      "key_sha256": "517845fe9deb2d5b5564d850766073a7824152beeade7dacd59ab38c624acc44",
+      "runtime_sha256": "ba3aec0a0040259f745fcff766b207124bea6d3b34379c2cd89da38545bd5d5a",
+      "tasks": 11416
+    },
+    "sealed": {
+      "key_sha256": "b9318fc021756c7fe2100c4b030228752cebc3d8b31a95b439b9fc7a416a8225",
+      "runtime_sha256": "41afe235fc02c7270d6204367879334d972c2ff49f9d025eb8253d02a235ba4c",
+      "tasks": 3792
+    },
+    "validation": {
+      "key_sha256": "e2b9a42bb3161f16b5e27b53c2bcfd8be536cb02f22aaa9729c8d7299b88538b",
+      "runtime_sha256": "fbe19b7608967be8b08b6acf43be3958955ef1ad27eddef3afed37040aafb476",
+      "tasks": 3792
+    }
+  },
+  "status": "PASS",
+  "task_id_leakage_findings": 0,
+  "total_tasks": 19000,
+  "unreachable_tasks": 0,
+  "validator_production_imports": []
+}

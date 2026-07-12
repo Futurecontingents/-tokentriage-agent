@@ -2,6 +2,108 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-local-super-router
+
+### Goal
+Build and independently validate a staged local-first super router that preserves the
+stable runtime's correctness and output safety while materially reducing Fireworks
+tokens through proof-carrying exact engines, a provenance-tracked factual database,
+calibrated acceptance, objective verification, and bounded allowlisted escalation.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-local-super-router` on
+  `codex/local-super-router`; do not modify or merge `main`.
+- Preserve public output as exactly `task_id` plus string `answer`; diagnostics and
+  evidence stay separate.
+- All remote calls remain centralized in `tokentriage/providers/fireworks.py` and must
+  intersect the exact runtime `ALLOWED_MODELS`.
+- No hidden/public prompt memorization, task-ID routing, answer leakage, arbitrary
+  runtime APIs, credentials, or evaluator keys in runtime or Docker.
+- The final knowledge database must contain at least 25,000 deduplicated, valid,
+  provenance-complete canonical fact records from at least five reusable authoritative
+  or established open-data sources. Aliases, paraphrases, index/FTS rows, fixtures,
+  duplicate language variants, and malformed/unsupported records do not count.
+- Canonical facts, aliases, entities, predicates, sources, and index rows are reported
+  separately. Fewer than 25,000 valid canonical facts blocks `SUPER_ROUTER_RELEASE_READY`.
+- Source licenses and redistribution rights fail closed; competitor code with no license
+  is not copied.
+- Classifier, local engines, calibration, candidate manifests, and benchmark splits use
+  prompt-visible fields only and family-disjoint validation.
+- Freeze every tournament candidate. Sealed inputs expose only `task_id` and `prompt`;
+  expected answers remain external. Run the fresh sealed suite once after freeze and do
+  not tune or rerun candidates after inspecting results.
+- Do not alter, retag, or republish the stable image. Do not submit automatically.
+- Research limits are 3,000 remote calls and 5,000,000 provider tokens; stop at 90% or
+  when a hypothesis cannot meet promotion gates.
+
+### Starting evidence
+- Base: `origin/main` at `2bf24c983b827150cd73a4f5b33dcc4ff464a696`.
+- Stable production source/image: `53c4f85` /
+  `futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64`.
+- Stable source audit: `reports/SUPER_ROUTER_STABLE_BASELINE_AUDIT.md`.
+- External audit: `reports/COMPETITOR_SUPER_ROUTER_AUDIT.md` and
+  `research/data/competitor_architectures.csv`.
+- Fresh base validation: 339 tests passed; credential-free local-only six-task smoke
+  preserved ordered public output and scored 3/6 on its synthetic fixture.
+
+### Steps
+1. Freeze benchmark schemas, generator families, integrity checks, candidate interface,
+   and append-only compute/call ledgers before broad solver work.
+2. Build reproducible source download/normalization pipelines and a compact indexed
+   SQLite knowledge database; validate provenance, licenses, canonical uniqueness,
+   contradictions, per-domain breadth, size, startup, and lookup latency.
+3. Implement prompt-only multi-label domain classification and rich contract inference;
+   generate a family-disjoint adversarial classifier suite and calibrate exact-route
+   precision.
+4. Implement independently authored math/unit/symbolic, finite-logic, code execution and
+   templates, NER, sentiment, extractive summary, literal formatting, and factual
+   retrieval engines behind a unified immutable candidate/proof interface.
+5. Add side-effect-free domain verifiers, acceptance calibration, explicit abstention,
+   and tier feature flags. Integrate them into the router before the optional local-model
+   and allowlisted remote tiers.
+6. Generate the 15,000–25,000-task development/validation/sealed framework with recorded
+   seeds, family manifests, independent validators, duplicate/leakage audits, and frozen
+   hashes. Smaller development suites may guide early work but cannot satisfy promotion.
+7. Evaluate engines independently, then freeze and compare S0–S10 on nonsealed suites;
+   stop candidates that cannot meet accuracy/precision/token gates.
+8. Audit optional local GGUF roles under 4 GB/2 CPU and promote only measured roles with
+   positive paired value and no false-accept regression.
+9. Freeze finalists and sealed hashes, execute the fresh seal exactly once, and report
+   paired McNemar/bootstrap analysis without post-seal tuning.
+10. Build from a clean Git archive and certify linux/amd64 IO durability, 4 GB/2 CPU,
+    deadlines, image contents, licenses, security, and failure matrix.
+11. Update architecture/decision/eval/runbook/task/changelog/evidence docs, create coherent
+    tested staged commits, push only `codex/local-super-router`, and issue one objective
+    final decision plus continuation instructions.
+
+### Validation commands
+```bash
+python3 -m pytest -q -p no:cacheprovider
+ruff check tokentriage tests scripts
+python3 scripts/build_knowledge_base.py --verify
+python3 scripts/generate_super_router_benchmarks.py --verify
+python3 scripts/audit_benchmark_integrity.py
+python3 scripts/evaluate_super_router.py --candidate-manifest configs/super_router/candidates.json
+python3 -m tokentriage.eval.run_eval --input examples/tasks.json
+python3 -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+git diff --check
+```
+
+### Risks
+- Reusable authoritative data may not support every suggested domain breadth target;
+  shortfalls must be reported and compensated only with other licensed relevant facts.
+- Large generated suites can be internally consistent but distributionally unrealistic;
+  independent templates, adversarial negatives, and a one-pass seal reduce but do not
+  eliminate that risk.
+- A structural verifier can reject malformed output without proving semantic truth.
+- A local model may fail quality, memory, startup, or latency gates and remain disabled.
+- Runtime model availability and allowlists can drift between research and competition.
+- The stable competition observation is historical and cannot be freshly reproduced
+  without the hidden evaluator.
+
+### Result
+In progress.
+
 ## EP-20260712-stable-public-reconstruction
 
 ### Goal

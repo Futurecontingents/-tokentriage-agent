@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "current_program": {
+    "provider_calls": 0,
+    "provider_prompt_tokens": 0,
+    "provider_completion_tokens": 0,
+    "provider_total_tokens": 0,
+    "reason": "remote credentials, base URL, and ALLOWED_MODELS unavailable"
+  },
+  "estimates_accepted_for_final_gate": false,
+  "historical_context": [
+    {"candidate": "stable_historical_competition_observation", "tasks": 19, "provider_tokens": 6033, "classification": "HISTORICAL_COMPETITION_OBSERVATION"},
+    {"candidate": "prior_corrected_sealed_bundle_all_finalists", "tasks": 110, "calls": 185, "provider_tokens": 29820, "classification": "HISTORICAL_SEALED_LOCAL_EVALUATION"}
+  ]
+}

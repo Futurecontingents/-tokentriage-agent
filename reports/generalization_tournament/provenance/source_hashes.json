@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "candidate_commit": "bb3a620f19412a8391e57de1dca987a119cda463",
+  "files": {
+    "scripts/run_generalization_tournament.py": "3745e7f6ec61aa38cb6b2cd41fd022951cd7e1b17e0da5543e2e432820818947",
+    "tokentriage/research/__init__.py": "b7e88f3429f04487b61afabc609c499b8f77e6b38a01f750dc99dcb3d0a6a6c5",
+    "tokentriage/research/obligation_parser.py": "3e97ec76c64a7b573cc40ac7a4027eeaf50badf078cb098be027e0065e18e783",
+    "tokentriage/research/request_graph.py": "beb0b33d1a30efc997434c7c2da32981ff7968397878466f544135358b3a65b2",
+    "tokentriage/research/whole_request.py": "3af2e5d89bd58abae53da511bcd476be0636d0c66f658d20507b7de1ca0392f5",
+    "tests/test_whole_request_graph.py": "b12f9476b6c85f669fb4f1d1e9489285afbf00998508fbb0a2a8a3c35cce005c",
+    "runs/final_adversarial_a6/task_traces.jsonl": "91ac0505f201d299d7ea002f8baf6a8aef8adb971e8a412167f4b5c694e9fbeb",
+    "runs/new_independent_a6/task_traces.jsonl": "aefedf4f2e8d65fb9fe6fd17c7cc56aa08e07f2cf56af9c1b6009d4d71e237fd",
+    "runs/local_mechanics/task_traces.jsonl": "6399870b358f6512f1ef6924997c460c8790eabaebf63e695032c617dbfb13a7"
+  }
+}

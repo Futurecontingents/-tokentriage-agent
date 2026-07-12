@@ -1,0 +1,561 @@
+{
+  "authorization": {
+    "allowed_models": [],
+    "fireworks_api_key_present": false,
+    "fireworks_base_url_present": false,
+    "remote_evidence_status": "UNAVAILABLE"
+  },
+  "docker": {
+    "images": {
+      "futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64": {
+        "architecture": "amd64",
+        "id": "sha256:7a90a20b319404c415fe05d7b6ebe52d4131e63cc8bb7d08dbc07ca717dfdb16",
+        "os": "linux",
+        "repo_digests": [
+          "futurecontingents/tokentriage-agent@sha256:7a90a20b319404c415fe05d7b6ebe52d4131e63cc8bb7d08dbc07ca717dfdb16"
+        ],
+        "size_bytes": 46617881
+      },
+      "futurecontingents/tokentriage-agent:local-super-router-c5135b0-single-amd64": {
+        "architecture": "amd64",
+        "id": "sha256:a4ea1427f9d30c8ce36b52737d2694d1b7fd917324c54e176df29964bd6c24bd",
+        "os": "linux",
+        "repo_digests": [
+          "futurecontingents/tokentriage-agent@sha256:a4ea1427f9d30c8ce36b52737d2694d1b7fd917324c54e176df29964bd6c24bd"
+        ],
+        "size_bytes": 57275209
+      }
+    },
+    "version": "{\"Client\":{\"Version\":\"29.6.1\",\"ApiVersion\":\"1.55\",\"DefaultAPIVersion\":\"1.55\",\"GitCommit\":\"8900f1d\",\"GoVersion\":\"go1.26.4\",\"Os\":\"darwin\",\"Arch\":\"arm64\",\"BuildTime\":\"Fri Jun 26 11:39:35 2026\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.81.0 (232925)\"},\"Version\":\"29.6.1\",\"ApiVersion\":\"1.55\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"arm64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.6.1\",\"Details\":{\"ApiVersion\":\"1.55\",\"Arch\":\"arm64\",\"BuildTime\":\"Fri Jun 26 11:39:58 2026\",\"Experimental\":\"false\",\"GitCommit\":\"8ec5ab3\",\"GoVersion\":\"go1.26.4\",\"KernelVersion\":\"6.12.76-linuxkit\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.5\",\"Details\":{\"GitCommit\":\"e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\"}},{\"Name\":\"runc\",\"Version\":\"1.3.6\",\"Details\":{\"GitCommit\":\"v1.3.6-0-g491b69ba\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"8ec5ab3\",\"GoVersion\":\"go1.26.4\",\"KernelVersion\":\"6.12.76-linuxkit\",\"BuildTime\":\"2026-06-26T11:39:58.000000000+00:00\"}}"
+  },
+  "git": {
+    "branch": "codex/generalization-tournament",
+    "head": "a8a3531c3e4a70070e8c41489285063d5d9d0658",
+    "status": "?? reports/generalization_tournament/provenance/environment.json\n?? reports/generalization_tournament/provenance/manifest_validation.json\n?? reports/generalization_tournament/runs/\n?? scripts/run_generalization_tournament.py\n?? tests/test_whole_request_graph.py\n?? tokentriage/research/",
+    "worktrees": "worktree /Users/namem/Documents/tokentriage-agent\nHEAD 2bf24c983b827150cd73a4f5b33dcc4ff464a696\nbranch refs/heads/main\n\nworktree /Users/namem/Documents/tokentriage-agent-c0-output-safe\nHEAD ec3aa3676168ed84995fa11dc40c359b4a5464c7\nbranch refs/heads/codex/c0-output-safe\n\nworktree /Users/namem/Documents/tokentriage-agent-emergency-accuracy\nHEAD 334e5184ec138ce23688864c457d8a91f4867a48\nbranch refs/heads/codex/emergency-accuracy-architecture\n\nworktree /Users/namem/Documents/tokentriage-agent-generalization-lab\nHEAD 43443be489b7894668e6166dba3c163ba16d588f\nbranch refs/heads/codex/generalization-lab\n\nworktree /Users/namem/Documents/tokentriage-agent-generalization-tournament\nHEAD a8a3531c3e4a70070e8c41489285063d5d9d0658\nbranch refs/heads/codex/generalization-tournament\n\nworktree /Users/namem/Documents/tokentriage-agent-local-architecture-lab\nHEAD 76217bc316c3e66f6135beb4a48a9d835811cf52\nbranch refs/heads/codex/local-architecture-lab\n\nworktree /Users/namem/Documents/tokentriage-agent-local-super-router\nHEAD 30b867e657c2d49f51ec82b1fcabdd3c71bf0afc\nbranch refs/heads/codex/local-super-router\n\nworktree /Users/namem/Documents/tokentriage-agent-m9-zero-audit\nHEAD 069fb5fcdd893ca1ff0139693d794346d7466ce5\nbranch refs/heads/codex/m9-zero-score-audit\n\nworktree /Users/namem/Documents/tokentriage-agent-n8-specialist-tools\nHEAD 67cf3ab9d1cdda46c19711773b9b13cf0fc74485\nbranch refs/heads/codex/n8-specialist-tools\n\nworktree /Users/namem/Documents/tokentriage-agent-next-architecture\nHEAD cb78118dfb3be4ea4c6de775bea71acd0860e0d7\nbranch refs/heads/codex/next-architecture\n\nworktree /Users/namem/Documents/tokentriage-agent-output-repair\nHEAD 12e6a5d9431faa751f77053ae67cc0c9f145df40\nbranch refs/heads/codex/output-missing-repair\n\nworktree /Users/namem/Documents/tokentriage-agent-overnight-search\nHEAD b3e7af96f7c688040800f8150bcb2bfb55868421\nbranch refs/heads/codex/overnight-heavy-architecture-search\n\nworktree /Users/namem/Documents/tokentriage-agent-post-895-lab\nHEAD a8453a49c80451f5229068c6e01aec737519e331\nbranch refs/heads/codex/post-895-pareto-optimization\n\nworktree /Users/namem/Documents/tokentriage-agent-track1-rebuild\nHEAD 5c71945d239306f83dfedc22648039ab5afcc42d\nbranch refs/heads/codex/track1-actual-models-rebuild\n\nworktree /Users/namem/Documents/tokentriage-agent-ultimate-token-lab\nHEAD 53c4f850b91378719264cc04c40ee6361cf8a3ea\nbranch refs/heads/codex/ultimate-token-efficiency-lab"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "packages": [
+      {
+        "name": "absl-py",
+        "version": "2.4.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.13.0"
+      },
+      {
+        "name": "appnope",
+        "version": "0.1.4"
+      },
+      {
+        "name": "argon2-cffi",
+        "version": "25.1.0"
+      },
+      {
+        "name": "argon2-cffi-bindings",
+        "version": "25.1.0"
+      },
+      {
+        "name": "arrow",
+        "version": "1.4.0"
+      },
+      {
+        "name": "asttokens",
+        "version": "3.0.1"
+      },
+      {
+        "name": "async-lru",
+        "version": "2.3.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "babel",
+        "version": "2.18.0"
+      },
+      {
+        "name": "beautifulsoup4",
+        "version": "4.14.3"
+      },
+      {
+        "name": "bleach",
+        "version": "6.3.0"
+      },
+      {
+        "name": "blinker",
+        "version": "1.9.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.1.4"
+      },
+      {
+        "name": "cffi",
+        "version": "2.0.0"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.4.4"
+      },
+      {
+        "name": "click",
+        "version": "8.3.1"
+      },
+      {
+        "name": "comm",
+        "version": "0.2.3"
+      },
+      {
+        "name": "contourpy",
+        "version": "1.3.3"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1"
+      },
+      {
+        "name": "debugpy",
+        "version": "1.8.20"
+      },
+      {
+        "name": "decorator",
+        "version": "5.2.1"
+      },
+      {
+        "name": "defusedxml",
+        "version": "0.7.1"
+      },
+      {
+        "name": "executing",
+        "version": "2.2.1"
+      },
+      {
+        "name": "fastjsonschema",
+        "version": "2.21.2"
+      },
+      {
+        "name": "Flask",
+        "version": "3.1.3"
+      },
+      {
+        "name": "flask-cors",
+        "version": "6.0.2"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.62.1"
+      },
+      {
+        "name": "fqdn",
+        "version": "1.5.1"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1"
+      },
+      {
+        "name": "idna",
+        "version": "3.11"
+      },
+      {
+        "name": "immutabledict",
+        "version": "4.3.1"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "ipykernel",
+        "version": "7.2.0"
+      },
+      {
+        "name": "ipython",
+        "version": "9.13.0"
+      },
+      {
+        "name": "ipython_pygments_lexers",
+        "version": "1.1.1"
+      },
+      {
+        "name": "ipywidgets",
+        "version": "8.1.8"
+      },
+      {
+        "name": "isoduration",
+        "version": "20.11.0"
+      },
+      {
+        "name": "itsdangerous",
+        "version": "2.2.0"
+      },
+      {
+        "name": "jedi",
+        "version": "0.20.0"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "joblib",
+        "version": "1.5.3"
+      },
+      {
+        "name": "json5",
+        "version": "0.14.0"
+      },
+      {
+        "name": "jsonpointer",
+        "version": "3.1.1"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "jupyter",
+        "version": "1.1.1"
+      },
+      {
+        "name": "jupyter-console",
+        "version": "6.6.3"
+      },
+      {
+        "name": "jupyter-events",
+        "version": "0.12.1"
+      },
+      {
+        "name": "jupyter-lsp",
+        "version": "2.3.1"
+      },
+      {
+        "name": "jupyter_client",
+        "version": "8.8.0"
+      },
+      {
+        "name": "jupyter_core",
+        "version": "5.9.1"
+      },
+      {
+        "name": "jupyter_server",
+        "version": "2.18.2"
+      },
+      {
+        "name": "jupyter_server_terminals",
+        "version": "0.5.4"
+      },
+      {
+        "name": "jupyterlab",
+        "version": "4.5.7"
+      },
+      {
+        "name": "jupyterlab_pygments",
+        "version": "0.3.0"
+      },
+      {
+        "name": "jupyterlab_server",
+        "version": "2.28.0"
+      },
+      {
+        "name": "jupyterlab_widgets",
+        "version": "3.0.16"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.0"
+      },
+      {
+        "name": "lark",
+        "version": "1.3.1"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.3"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.9"
+      },
+      {
+        "name": "matplotlib-inline",
+        "version": "0.2.2"
+      },
+      {
+        "name": "mistune",
+        "version": "3.2.1"
+      },
+      {
+        "name": "nbclient",
+        "version": "0.10.4"
+      },
+      {
+        "name": "nbconvert",
+        "version": "7.17.1"
+      },
+      {
+        "name": "nbformat",
+        "version": "5.10.4"
+      },
+      {
+        "name": "nest-asyncio",
+        "version": "1.6.0"
+      },
+      {
+        "name": "notebook",
+        "version": "7.5.6"
+      },
+      {
+        "name": "notebook_shim",
+        "version": "0.2.4"
+      },
+      {
+        "name": "numpy",
+        "version": "2.4.4"
+      },
+      {
+        "name": "ortools",
+        "version": "9.15.6755"
+      },
+      {
+        "name": "packaging",
+        "version": "26.2"
+      },
+      {
+        "name": "pandas",
+        "version": "3.0.2"
+      },
+      {
+        "name": "pandocfilters",
+        "version": "1.5.1"
+      },
+      {
+        "name": "parso",
+        "version": "0.8.7"
+      },
+      {
+        "name": "pexpect",
+        "version": "4.9.0"
+      },
+      {
+        "name": "pillow",
+        "version": "12.2.0"
+      },
+      {
+        "name": "pip",
+        "version": "25.1.1"
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.9.6"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "prometheus_client",
+        "version": "0.25.0"
+      },
+      {
+        "name": "prompt_toolkit",
+        "version": "3.0.52"
+      },
+      {
+        "name": "protobuf",
+        "version": "6.33.6"
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2"
+      },
+      {
+        "name": "ptyprocess",
+        "version": "0.7.0"
+      },
+      {
+        "name": "pure_eval",
+        "version": "0.2.3"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.20.0"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.2"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "2.9.0.post0"
+      },
+      {
+        "name": "python-json-logger",
+        "version": "4.1.0"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.3"
+      },
+      {
+        "name": "pyzmq",
+        "version": "27.1.0"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "requests",
+        "version": "2.32.5"
+      },
+      {
+        "name": "rfc3339-validator",
+        "version": "0.1.4"
+      },
+      {
+        "name": "rfc3986-validator",
+        "version": "0.1.1"
+      },
+      {
+        "name": "rfc3987-syntax",
+        "version": "1.1.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "0.30.0"
+      },
+      {
+        "name": "ruff",
+        "version": "0.15.21"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.8.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.1"
+      },
+      {
+        "name": "Send2Trash",
+        "version": "2.1.0"
+      },
+      {
+        "name": "setuptools",
+        "version": "82.0.1"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "name": "soupsieve",
+        "version": "2.8.3"
+      },
+      {
+        "name": "stack-data",
+        "version": "0.6.3"
+      },
+      {
+        "name": "terminado",
+        "version": "0.18.1"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0"
+      },
+      {
+        "name": "tinycss2",
+        "version": "1.4.0"
+      },
+      {
+        "name": "tornado",
+        "version": "6.5.5"
+      },
+      {
+        "name": "traitlets",
+        "version": "5.15.0"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.15.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.2"
+      },
+      {
+        "name": "uri-template",
+        "version": "1.3.0"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.6.3"
+      },
+      {
+        "name": "wcwidth",
+        "version": "0.7.0"
+      },
+      {
+        "name": "webcolors",
+        "version": "25.10.0"
+      },
+      {
+        "name": "webencodings",
+        "version": "0.5.1"
+      },
+      {
+        "name": "websocket-client",
+        "version": "1.9.0"
+      },
+      {
+        "name": "Werkzeug",
+        "version": "3.1.7"
+      },
+      {
+        "name": "widgetsnbextension",
+        "version": "4.0.15"
+      },
+      {
+        "name": "youtube-transcript-api",
+        "version": "1.2.4"
+      }
+    ],
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]"
+  },
+  "schema_version": 1,
+  "tracked_input_sha256": {
+    ".dockerignore": "22342ca0817555eb024c48e0f20ea6fdf601f91034e093c2d8691a6d0a492fd9",
+    "Dockerfile": "86ac845aa83519a028eef4bd42c7bb5aa0b90e9b5b1e40ba6c0abf1504a630ba",
+    "requirements-dev.txt": "942759b67e5863594bbf18126d5bde2b78d2d2d00007db59f2a3bdf8a23bc517",
+    "requirements.txt": "144ef08df9d99fadf318ad5b85ceca1681591d3548879e1412fb621cd78f44bc"
+  }
+}

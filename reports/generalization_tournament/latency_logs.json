@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "docker_measurements": "docker_measurements.json",
+  "stable_reproducibility_measurements": "stable_reproducibility_measurements.json",
+  "remote_latency": "UNAVAILABLE",
+  "external_local_per_task_latency": "NOT_INSTRUMENTED_BEFORE_POST_FREEZE_EXTERNAL_RUN; NOT_RERUN",
+  "reason": "Preserved no-rerun discipline rather than adding instrumentation after observing external results."
+}

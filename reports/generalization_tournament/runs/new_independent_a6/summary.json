@@ -1,0 +1,31 @@
+{
+  "acceptance_decision_accuracy": 0.09228571428571429,
+  "accepted": 0,
+  "accepted_coverage": 0.0,
+  "accepted_precision": null,
+  "accepted_precision_wilson_95": null,
+  "answerable": 3177,
+  "answerable_coverage": 0.0,
+  "candidate": "A6_obligation_led_local_v1",
+  "correct_accepted": 0,
+  "evidence_class": "EXTERNAL_SOURCE_NATIVE_POST_FREEZE",
+  "false_accepts": 0,
+  "false_rejects": 3177,
+  "groups": {
+    "unknown": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 3500
+    }
+  },
+  "key_path": "runtime_embedded_mechanical_oracle",
+  "key_sha256": null,
+  "limitation": "Selective local-tier evidence only; abstentions require an authorized direct-remote fallback for end-to-end accuracy.",
+  "provider_calls": 0,
+  "provider_tokens": 0,
+  "runtime_path": "/Users/namem/Documents/tokentriage-agent-local-super-router/reports/redteam_v2/new_independent_benchmark.jsonl",
+  "runtime_sha256": "41ccc712f2ef3ce8d3e41f1386c9b33bd86ec71f9d38af7619ca9843775286e3",
+  "total": 3500,
+  "unsafe_acceptance_rate": 0.0
+}

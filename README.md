@@ -43,6 +43,20 @@ local 4 GB/2 CPU output/security certification. The final decision remains
 `SUPER_ROUTER_RESEARCH_PROMISING`, not release-ready, because no same-seal stable or
 authorized remote tournament was possible.
 
+## Whole-request generalization tournament
+
+`codex/generalization-tournament` is a second isolated research program rooted at the
+frozen Super Router reference. It adds a typed evidence-linked RequestGraph, 12 mandatory
+whole-request checks, an obligation-led exact arithmetic tier, external grading tooling,
+and repeated Docker/reproducibility measurement. It does not change production routing.
+
+The frozen local tier accepted 100/100 safe arithmetic controls with zero unsafe accepts
+across 1,500 adversarial traps, but accepted 0/3,500 tasks on a separate source-native
+external suite. Current Fireworks credentials and `ALLOWED_MODELS` were unavailable, so
+remote A1-A5/A8 comparisons were not fabricated. The decision is
+`TOKENTRIAGE_NOT_READY`; no image was pushed or submitted. See
+`reports/FINAL_SUBMISSION_DECISION.md`.
+
 ## Stable architecture
 
 The stable system reconstructs the image at `53c4f85`:

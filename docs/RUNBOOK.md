@@ -93,3 +93,20 @@ Do not run sealed evaluation with `scripts/evaluate_super_router.py`. The sealed
 requires a frozen candidate manifest and the dedicated one-pass runner. If credentials or
 `ALLOWED_MODELS` are absent, record remote candidates as unavailable; never substitute an
 endpoint-visible or hard-coded model.
+
+## Generalization tournament research workflow
+
+This workflow is isolated from production and does not run a consumed seal:
+
+```bash
+python3 scripts/run_generalization_tournament.py audit
+python3 scripts/run_generalization_tournament.py validate-manifest
+python3 scripts/run_generalization_tournament.py local-eval
+python3 -m pytest -q -p no:cacheprovider
+```
+
+External `local-eval` runs must pass runtime-only `task_id`/`prompt` rows to the candidate;
+keys stay in the external controller. Never rerun the consumed corrected 110-task seal.
+Remote role experiments require a nonempty exact runtime `ALLOWED_MODELS` intersection and
+returned usage metadata. See `reports/GENERALIZATION_TOURNAMENT_PLAN.md` for freeze and stop
+rules.

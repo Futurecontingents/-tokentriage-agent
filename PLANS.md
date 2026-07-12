@@ -106,7 +106,16 @@ git diff --check
   reduce risk but do not certify model understanding.
 
 ### Result
-In progress.
+Completed without a new seal, push, merge, image publication, or submission. The frozen
+obligation-led local tier solved the requested whole-request example, accepted all 100
+safe arithmetic controls, and rejected all 1,500 unsafe cases in the independent final
+adversarial suite (100% accepted precision; 95% Wilson lower bound 96.30%). It rejected
+all 100 safe knowledge controls and accepted 0/3,500 tasks in the separate source-native
+external suite, so the line was stopped without post-result tuning. Remote A1-A5/A8 model
+roles were unavailable because credentials, base URL, and `ALLOWED_MODELS` were absent.
+Stable and research-control images each produced one output hash across 12 constrained
+linux/amd64 runs; the research-control p95 was 3.955 seconds at 48.57 MiB peak RSS. No
+architecture established an end-to-end gain. Final decision: `TOKENTRIAGE_NOT_READY`.
 
 ## EP-20260712-local-super-router
 

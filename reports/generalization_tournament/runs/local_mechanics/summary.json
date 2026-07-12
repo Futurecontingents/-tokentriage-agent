@@ -1,0 +1,34 @@
+{
+  "acceptance_decision_accuracy": 1.0,
+  "accepted": 1,
+  "accepted_coverage": 1.0,
+  "accepted_precision": 1.0,
+  "accepted_precision_wilson_95": [
+    0.20654931437723745,
+    1.0
+  ],
+  "answerable": 1,
+  "answerable_coverage": 1.0,
+  "candidate": "A6_obligation_led_local_v1",
+  "correct_accepted": 1,
+  "evidence_class": "MECHANICAL_DEVELOPMENT",
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "groups": {
+    "user_specification": {
+      "accepted": 1,
+      "correct_accepted": 1,
+      "false_accepts": 0,
+      "total": 1
+    }
+  },
+  "key_path": "runtime_embedded_mechanical_oracle",
+  "key_sha256": null,
+  "limitation": "Selective local-tier evidence only; abstentions require an authorized direct-remote fallback for end-to-end accuracy.",
+  "provider_calls": 0,
+  "provider_tokens": 0,
+  "runtime_path": "user_specification_builtin",
+  "runtime_sha256": "c715585831aa12be2dcd3ca8a14db11e8015f628be9062c0fcf554605f71f3e0",
+  "total": 1,
+  "unsafe_acceptance_rate": null
+}

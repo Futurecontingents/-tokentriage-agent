@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "UNAVAILABLE",
+  "reason": "No current authorized remote parser or independent critic model was available.",
+  "same_model_independence_claimed": false,
+  "verdicts": []
+}

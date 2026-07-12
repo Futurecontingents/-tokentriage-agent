@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "current_runtime_allowed_models": [],
+  "endpoint_enumeration": "UNAVAILABLE_NO_CREDENTIALS_OR_BASE_URL",
+  "role_results": [
+    {"role": "direct_answer", "model": null, "status": "UNAVAILABLE"},
+    {"role": "semantic_parser", "model": null, "status": "UNAVAILABLE"},
+    {"role": "parser_critic", "model": null, "status": "UNAVAILABLE"},
+    {"role": "decomposition_generator", "model": null, "status": "UNAVAILABLE"},
+    {"role": "final_answer_after_decomposition", "model": null, "status": "UNAVAILABLE"},
+    {"role": "repair_model", "model": null, "status": "UNAVAILABLE"}
+  ],
+  "historical_noncurrent_evidence": {
+    "prior_runtime_allowlist": ["accounts/fireworks/models/kimi-k2p6"],
+    "prior_corrected_seal": "F0=K2=KCR=DF0=77/110 with zero paired differences",
+    "prior_sealed_bundle_calls": 185,
+    "prior_sealed_bundle_provider_tokens": 29820,
+    "use": "binding historical evidence only; not a current model tournament"
+  },
+  "winner": null
+}

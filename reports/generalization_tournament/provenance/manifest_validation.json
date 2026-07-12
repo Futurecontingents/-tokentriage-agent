@@ -1,0 +1,11 @@
+{
+  "acceptance_manifest_sha256": "ad185d407d1360166ca43bb5365cea27b82566237ac5ac2756f17325e487dca2",
+  "candidate_manifest_sha256": "2ad2a5f6047521dfec70b4d22a5b593f4a2f36265950aca97e9dab62577f3645",
+  "consumed_seal_hashes_verified_without_parsing": {
+    "key": "7b8a08c973725a91b515c944de9614a27bf5aa20153cc74a26235f7736c1604b",
+    "runtime": "6a333a55780e7f63d2395a8744724dd9e58bf11c71087f34f01f3453928b3f85"
+  },
+  "errors": [],
+  "sealed_policy": "CONSUMED_DO_NOT_RERUN",
+  "valid": true
+}

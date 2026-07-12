@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "a6_final_adversarial": {
+    "accepted": 100,
+    "correct_accepted": 100,
+    "accepted_precision": 1.0,
+    "accepted_precision_wilson_95": [0.9630065017930143, 1.0],
+    "unsafe_accepts": 0,
+    "unsafe_total": 1500,
+    "answerable_coverage": 0.5
+  },
+  "a6_source_native_external": {
+    "accepted": 0,
+    "total": 3500,
+    "answerable": 3177,
+    "accepted_precision": null,
+    "answerable_coverage": 0.0
+  },
+  "paired_acceptance_decision_vs_v2_on_final_adversarial": {
+    "a6_wins": 1050,
+    "a6_losses": 100,
+    "ties": 550,
+    "paired_point_delta": 0.5588235294117647,
+    "bootstrap_95": [0.53, 0.5870588235294117],
+    "bootstrap_seed": 20260713,
+    "bootstrap_samples": 20000,
+    "exact_mcnemar_p": 2.1575287925383442e-200,
+    "limitation": "Acceptance-decision safety on an intentionally selective suite, not end-to-end hidden accuracy."
+  }
+}

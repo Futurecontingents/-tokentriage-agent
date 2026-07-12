@@ -89,3 +89,21 @@ The frozen one-pass local seal produced S1 3,192/3,792 (84.18%) and S2
 applies, and S0/S3-S10 were unavailable on the seal. The clean-archive linux/amd64 S2
 image passed a representative 19-task 4 GB/2 CPU offline smoke at 19/19 with valid public
 output; this is container smoke evidence, not hidden accuracy.
+
+## Whole-request architecture tournament
+
+The frozen A6 obligation-led local tier was evaluated once on two independently authored
+post-freeze suites. On 1,700 adversarial/control tasks it accepted 100/100 safe arithmetic
+controls correctly, rejected all 1,500 unsafe traps, and rejected 100 safe knowledge
+controls. Accepted precision was 100% at n=100 (95% Wilson 96.30%-100%); answerable-control
+coverage was 50%. On a 3,500-task source-native external suite it accepted zero tasks,
+including zero of 3,177 answerable tasks.
+
+No Fireworks calls were possible because credentials, base URL, and runtime allowlist were
+absent. Actual provider usage for this program is therefore 0 calls/0 tokens due
+unavailability, not a token-efficiency success. A1-A5 and remote A8 remain unavailable.
+
+Twelve 500-task constrained linux/amd64 runs of both stable and research-control images
+had valid minimal outputs and one repeated output hash per image (the same hash across
+both). Research-control p95 was 3.955 seconds with 48.57 MiB peak RSS. This certifies
+offline mechanical determinism only. Final decision: `TOKENTRIAGE_NOT_READY`.

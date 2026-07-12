@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "candidate_source_commit": "bb3a620f19412a8391e57de1dca987a119cda463",
+  "architectures": [
+    {"id": "A0", "status": "HISTORICAL_CONTROL_CURRENT_REMOTE_UNAVAILABLE", "result": "offline repeated-run determinism only"},
+    {"id": "A1", "status": "UNAVAILABLE", "result": "no current authorized model"},
+    {"id": "A2", "status": "UNAVAILABLE", "result": "no current authorized parser model"},
+    {"id": "A3", "status": "UNAVAILABLE", "result": "no independent authorized critic model"},
+    {"id": "A4", "status": "UNAVAILABLE", "result": "no current authorized decomposition/final models"},
+    {"id": "A5", "status": "INCOMPLETE", "result": "strict local tier measured; direct remote fallback unavailable"},
+    {"id": "A6", "status": "REJECTED_FOR_PROMOTION", "result": "100/100 correct safe arithmetic accepts and 0/1500 unsafe accepts on adversarial audit; 0/3500 accepted on source-native external"},
+    {"id": "A7", "status": "REJECTED_BY_EXISTING_RESOURCE_QUALITY_EVIDENCE", "result": "no viable compact local parser demonstrated under all gates"},
+    {"id": "A8", "status": "MECHANICS_ONLY_REMOTE_UNAVAILABLE", "result": "obligation-led user example passed; no source-native external coverage"}
+  ],
+  "winning_candidate": null,
+  "best_supported_control": "A0_stable_production",
+  "decision": "TOKENTRIAGE_NOT_READY"
+}

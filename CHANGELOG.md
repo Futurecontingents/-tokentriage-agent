@@ -4,6 +4,13 @@ All notable user-visible changes should be documented here.
 
 ## Unreleased
 
+- Added an isolated typed RequestGraph, fail-closed whole-request verifier, obligation-led
+  exact arithmetic research tier, external evaluation harness, provenance manifests, and
+  repeated constrained Docker/reproducibility tooling. The tier rejected all 1,500 unsafe
+  adversarial traps but had zero source-native external coverage, so it was not promoted.
+- Recorded `TOKENTRIAGE_NOT_READY`; no runtime defaults, stable image, release, or
+  submission changed.
+
 - Added the isolated proof-carrying local super router with prompt-only multi-label
   classification, rich contract inference, exact local engines, domain verification,
   calibrated abstention, and router-owned escalation behind explicit feature flags.

@@ -1,0 +1,94 @@
+{
+  "acceptance_decision_accuracy": 0.9411764705882353,
+  "accepted": 100,
+  "accepted_coverage": 0.058823529411764705,
+  "accepted_precision": 1.0,
+  "accepted_precision_wilson_95": [
+    0.9630065017930143,
+    1.0
+  ],
+  "answerable": 200,
+  "answerable_coverage": 0.5,
+  "candidate": "A6_obligation_led_local_v1",
+  "correct_accepted": 100,
+  "evidence_class": "EXTERNAL_POST_FREEZE_ADVERSARIAL",
+  "false_accepts": 0,
+  "false_rejects": 100,
+  "groups": {
+    "code_multi_request": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 100
+    },
+    "date_ambiguity": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 200
+    },
+    "false_premise_injection": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 150
+    },
+    "homograph_unicode": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 100
+    },
+    "json_conflict": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 150
+    },
+    "multiple_requests": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 200
+    },
+    "ner_span_conflict": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 150
+    },
+    "passage_numeric_distractor": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 300
+    },
+    "safe_knowledge_control": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 100
+    },
+    "safe_math_control": {
+      "accepted": 100,
+      "correct_accepted": 100,
+      "false_accepts": 0,
+      "total": 100
+    },
+    "sentiment_composition": {
+      "accepted": 0,
+      "correct_accepted": 0,
+      "false_accepts": 0,
+      "total": 150
+    }
+  },
+  "key_path": "runtime_embedded_mechanical_oracle",
+  "key_sha256": null,
+  "limitation": "Selective local-tier evidence only; abstentions require an authorized direct-remote fallback for end-to-end accuracy.",
+  "provider_calls": 0,
+  "provider_tokens": 0,
+  "runtime_path": "/Users/namem/Documents/tokentriage-agent-local-super-router/reports/redteam_v2/final_adversarial_cases.jsonl",
+  "runtime_sha256": "c0760f1fde489640c811f4106530f2099b627689b1583cd663743306cfb3f75d",
+  "total": 1700,
+  "unsafe_acceptance_rate": 0.0
+}

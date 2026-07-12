@@ -46,6 +46,21 @@ Feature flags:
 Source defaults keep this tier disabled. The research Dockerfile enables exact and
 knowledge tiers while leaving GGUF and optional repair paths disabled.
 
+## Research-only whole-request obligation layer
+
+The generalization-tournament branch adds `tokentriage/research/` without integrating it
+into the production router or Docker image. Its RequestGraph preserves source-linked
+clauses, entities, coreference, numbers, units, operations, conditions, negations,
+exceptions, prohibitions, candidate/primary goals, dependencies, output contracts,
+ambiguities, and residual meaning. A candidate is accepted only when all 12 frozen checks
+pass at score 1.0; confidence cannot override a failed check.
+
+The obligation-led parser intentionally supports only completely matched direct arithmetic
+and one evidence-linked state-change grammar. Its zero source-native external coverage
+blocks promotion. Remote parser, critic, decomposition, and repair paths remain manifest-
+defined but unavailable unless exact runtime authorization is injected. Solvers never own
+remote escalation.
+
 ## Runtime flow
 
 ```text
@@ -111,3 +126,6 @@ A6 added dynamic answer-contract caps and expanded Kimi routing; A6.1 added a
 narrow code-generation classifier correction. Their local results remain
 valuable experiments, but A6.1 failed the competition gate. They are documented
 in registries and the paper and are not enabled in production.
+
+The whole-request tournament module is likewise research-only and is excluded from the
+explicit Docker copy list after failing the external coverage gate.

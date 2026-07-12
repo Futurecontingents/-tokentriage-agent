@@ -1,5 +1,29 @@
 # Architecture Decision Record
 
+## ADR-023 — Reject tournament promotion; retain stable control
+
+**Status:** rejected for promotion; research evidence retained
+**Date:** 2026-07-13
+
+The architecture tournament froze an evidence-linked RequestGraph and fail-closed
+whole-request acceptance contract before implementation. Its narrow obligation-led local
+tier accepted 100/100 safe arithmetic controls and 0/1,500 unsafe adversarial tasks, but
+accepted 0/3,500 tasks on a separate source-native external suite. High abstention without
+end-to-end gain is not a promotion result.
+
+Current Fireworks credentials, base URL, and `ALLOWED_MODELS` were absent, so direct remote,
+parser, critic, decomposition, repair, and hybrid end-to-end comparisons were unavailable.
+Historical Kimi-only finalists had already tied 77/110 on the consumed seal, which was not
+rerun.
+
+Consequences:
+
+- final decision is `TOKENTRIAGE_NOT_READY`;
+- stable `53c4f85` remains the best-supported control and is unchanged;
+- the research RequestGraph/verifier stays out of production and the runtime image;
+- no new sealed run, merge, image push, release, or submission is justified;
+- future work requires exact runtime authorization and new untouched external evidence.
+
 ## ADR-021 — Isolate the proof-carrying local super router
 
 **Status:** accepted for research; not production-promoted

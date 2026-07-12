@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "policy": "hash_and_aggregate_only_for_consumed_sealed_data; no task-level sealed inspection",
+  "nonsealed_generalization_runtime": [
+    {"name": "validation", "count": 112, "sha256": "f927f7b2472784fa07889097649d9fdaf8a825d43fb3b067213a95597166f5cd"},
+    {"name": "ood_mixed", "count": 70, "sha256": "f3cc403bbb67d71070f3fafe957d601b49b339a3b1af18b96e80eb6ab8827068"},
+    {"name": "contract_adversarial", "count": 72, "sha256": "72ba732e2c52345d8dfbaa8820bfea3cae1259305c8095a1447ddeda690e9cc5"},
+    {"name": "long_context", "count": 60, "sha256": "7bcfbee1ba0c6bd0b51c039dab02fe2c3a5ce90047654ff63fab6fcf574df64e"}
+  ],
+  "consumed_corrected_seal": {
+    "runtime_count": 110,
+    "runtime_sha256": "6a333a55780e7f63d2395a8744724dd9e58bf11c71087f34f01f3453928b3f85",
+    "key_sha256": "7b8a08c973725a91b515c944de9614a27bf5aa20153cc74a26235f7736c1604b",
+    "status": "CONSUMED_DO_NOT_RERUN",
+    "historical_aggregate": "F0=K2=KCR=DF0=77/110; all paired deltas zero"
+  }
+}

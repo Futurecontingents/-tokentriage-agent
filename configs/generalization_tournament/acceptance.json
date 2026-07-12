@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "all_checks_mandatory": true,
+  "required_score": 1.0,
+  "checks": [
+    "schema_evidence_integrity",
+    "span_accounting",
+    "number_conservation",
+    "negation_conservation",
+    "goal_completeness",
+    "primary_goal_correctness",
+    "dependency_closure",
+    "coreference_consistency",
+    "unit_entity_time_consistency",
+    "output_contract_completeness",
+    "residual_meaning",
+    "final_answer_verification"
+  ],
+  "unresolved_ambiguity_policy": "abstain_unless_all_interpretations_have_same_verified_answer",
+  "minimum_external_accepted_precision": 0.99,
+  "fallback": "router_owned_direct_remote_when_authorized"
+}

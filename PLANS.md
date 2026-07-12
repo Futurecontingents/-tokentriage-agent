@@ -2,6 +2,112 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260713-generalization-architecture-tournament
+
+### Goal
+Determine which architecture has the strongest realistic probability of improving the
+official hidden leaderboard by comparing stable production, direct remote answering,
+typed semantic parsing, independent criticism, decomposition, hybrid routing, local
+semantic components, compact local parsers, and one failure-driven alternative. Preserve
+whole-request semantics, competition integrity, actual provider-token accounting, and
+strict evidence separation; recommend submission only if an independently supported
+candidate clears every material gate.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-generalization-tournament` on
+  `codex/generalization-tournament`, rooted at frozen reference `30b867e657c2d49f51ec82b1fcabdd3c71bf0afc`.
+- Do not modify or merge `main`, alter existing worktrees, replace/push images, submit,
+  expose secrets, infer unavailable remote results, or silently substitute models.
+- Treat V1/V2 fragment-consumption failures and the prior corrected one-pass sealed study
+  as binding evidence. Do not inspect sealed task-level failures or rerun that seal.
+- Freeze the typed RequestGraph, whole-request acceptance contract, candidate manifest,
+  thresholds, prompts, and dataset hashes before any new sealed execution.
+- Runtime candidates receive only `task_id` and `prompt`; keys, validators, failure labels,
+  categories, and expected answers remain external to candidate processes and images.
+- Every remote call must use `tokentriage/providers/fireworks.py`, the registry/runtime
+  allowlist intersection, and returned provider usage metadata. No credentials or
+  allowlist means remote evidence is `UNAVAILABLE`, not estimated.
+- Public results remain exactly `task_id` and string `answer`; diagnostics, traces, graphs,
+  usage, and grading remain separate research artifacts.
+- No local/parser-assisted answer is accepted unless all mandatory whole-request checks
+  pass. Unsupported or ambiguous tasks fall back to direct remote answering when allowed.
+- Do not execute arbitrary user code. Bounded code evaluation requires AST allowlists,
+  isolation, time/resource/output limits, disabled network, and no secret access.
+
+### Frozen hypotheses
+- H0: direct strong remote answering is the accuracy ceiling and complexity may not help.
+- H1: typed parsing improves formalizable tasks only when evidence spans and obligations
+  make incomplete parses fail closed.
+- H2: an independent critic helps only if it detects defects the parser does not reproduce.
+- H3: decomposition may improve multi-clause remote answers but may cost more than it gains.
+- H4: a hybrid is useful only when its exact-local accepted precision remains defensible
+  on independent adversarial data and end-to-end accuracy does not regress.
+- H5: lightweight/local-model components earn promotion only through positive ablation
+  evidence under the 2 CPU/4 GiB/10-minute envelope.
+- H6: the failure-driven A8 candidate will select the primary goal and construct a complete
+  obligation ledger before any solve step, preventing fragment-first reasoning.
+
+### Steps
+1. Record worktree, commit, branch, image digests, host/toolchain/package versions,
+   authorization state, and exact hashes for all reused evidence.
+2. Freeze `REQUEST_GRAPH_SPECIFICATION.md`, `WHOLE_REQUEST_ACCEPTANCE_CONTRACT.md`, the
+   evaluation governance plan, architecture/model manifests, and objective stop rules.
+3. Implement a research-only RequestGraph schema, span/number/negation/goal/dependency/
+   coreference/unit/output/residual validators, provider-role adapter, and append-only
+   task-level telemetry without changing production defaults.
+4. Build A0-A8 adapters. Mark role/model combinations unavailable unless both endpoint
+   visibility and exact runtime authorization are confirmed; do not approximate them.
+5. Use existing independent nonsealed suites and V2 adversarial evidence where provenance
+   and licensing permit; add only independently sourced or independently authored
+   development fixtures, with hashes and no production-generator imports.
+6. Run repeated development/validation/external/adversarial comparisons, Wilson intervals,
+   paired deltas, exact McNemar tests where applicable, bootstrap intervals, instability,
+   actual-token, latency, failure, and selective-risk metrics.
+7. Diagnose serious candidates, perform component ablations, manually inspect all cases
+   when required sample counts are unavailable, and stop weak architecture lines.
+8. Reproduce A0 with identical inputs/configuration where possible; audit task ordering,
+   seeds, concurrency, retries, timeouts, provider/model identity, environment, cache and
+   serialization effects without asserting unsupported causes.
+9. Build a fresh research-only linux/amd64 image tag and run repeated `--cpus 2 --memory 4g`
+   tests with output/schema/security/resource measurements. Never overwrite stable tags.
+10. Complete all required reports and machine-readable evidence, reconcile README/runbook/
+    architecture/decisions/eval/tasks/changelog, verify `main` and prior worktrees remain
+    untouched, and issue exactly one requested final decision token.
+
+### Validation commands
+```bash
+python3 -m pytest -q -p no:cacheprovider
+ruff check tokentriage tests scripts
+python3 scripts/run_generalization_tournament.py audit
+python3 scripts/run_generalization_tournament.py validate-manifest
+python3 scripts/run_generalization_tournament.py local-eval
+python3 -m tokentriage.eval.run_eval --input examples/tasks.json
+python3 -m tokentriage.main --input examples/tasks.json --output /tmp/results.json --debug
+docker build --platform linux/amd64 -t tokentriage-agent:generalization-tournament-local .
+git diff --check
+```
+
+### Stop rules
+- Stop a line after repeated external non-transfer, unsafe accepts, higher cost than direct
+  answering without accuracy gain, Docker failure, or complexity with no ablation value.
+- Do not perform a new sealed run unless finalists are frozen and nonsealed evidence shows
+  a credible positive path. A previously consumed sealed set is never rerun for tuning.
+- If authorization remains absent, complete all credential-free evidence and classify the
+  program no higher than `TOKENTRIAGE_RESEARCH_PROMISING`; if no credible external gain is
+  established, the required result is `TOKENTRIAGE_NOT_READY`.
+
+### Risks
+- Existing project-generated suites can validate mechanics but not hidden generalization.
+- One available remote model cannot provide independent parser/critic evidence even when
+  separately sampled; same-model criticism must be labeled accordingly.
+- The historical 17/19 observation lacks an archived exact evaluator bundle and may be
+  irreproducible; unsupported causes must remain hypotheses.
+- A complete RequestGraph can still be semantically wrong; evidence spans and abstention
+  reduce risk but do not certify model understanding.
+
+### Result
+In progress.
+
 ## EP-20260712-local-super-router
 
 ### Goal

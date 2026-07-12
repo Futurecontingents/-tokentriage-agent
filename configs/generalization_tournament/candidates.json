@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-07-13T00:00:00+09:00",
+  "base_commit": "30b867e657c2d49f51ec82b1fcabdd3c71bf0afc",
+  "authorization_policy": "registry_intersection_runtime_allowed_models",
+  "runtime_allowed_models_at_freeze": [],
+  "remote_evidence_status": "UNAVAILABLE",
+  "candidates": [
+    {"id": "A0", "name": "stable_production_control", "remote_roles": ["stable_router"], "status": "historical_control_remote_unavailable"},
+    {"id": "A1", "name": "direct_strong_remote", "remote_roles": ["direct_answer"], "status": "remote_unavailable"},
+    {"id": "A2", "name": "remote_parser_local_executor", "remote_roles": ["semantic_parser", "direct_answer_fallback"], "status": "remote_unavailable"},
+    {"id": "A3", "name": "parser_independent_critic_local_executor", "remote_roles": ["semantic_parser", "parser_critic", "direct_answer_fallback"], "status": "remote_unavailable"},
+    {"id": "A4", "name": "remote_decomposition_remote_answer", "remote_roles": ["decomposition_generator", "final_answer_after_decomposition"], "status": "remote_unavailable"},
+    {"id": "A5", "name": "hybrid_router", "remote_roles": ["semantic_parser", "direct_answer_fallback"], "status": "local_mechanics_only_remote_unavailable"},
+    {"id": "A6", "name": "lightweight_local_semantic_components", "remote_roles": [], "status": "eligible_for_local_mechanics"},
+    {"id": "A7", "name": "compact_local_model_parser", "remote_roles": [], "status": "resource_and_quality_audit_only"},
+    {"id": "A8", "name": "obligation_led_goal_selection_and_verified_repair", "remote_roles": ["goal_selector", "semantic_parser", "answer_critic", "repair_model", "direct_answer_fallback"], "status": "remote_unavailable"}
+  ],
+  "sealed_policy": "do_not_rerun_consumed_corrected_110; new seal only after committed finalist freeze and positive nonsealed evidence"
+}

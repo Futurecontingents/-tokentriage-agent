@@ -1,0 +1,33 @@
+name: publish-stable-release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-stable-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STABLE_TAG: track1-gate-optimized-53c4f85
+    steps:
+      - name: Verify exact stable tag
+        run: |
+          test "$(git ls-remote https://github.com/${{ github.repository }}.git refs/tags/${STABLE_TAG}^{} | cut -f1)" = "53c4f850b91378719264cc04c40ee6361cf8a3ea"
+      - name: Create stable release if absent
+        run: |
+          if gh release view "${STABLE_TAG}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Release already exists for ${STABLE_TAG}."
+          else
+            gh release create "${STABLE_TAG}" \
+              --repo "${{ github.repository }}" \
+              --verify-tag \
+              --title "TokenTriage Stable Competition Release" \
+              --notes "Final verified production release for commit 53c4f850b91378719264cc04c40ee6361cf8a3ea. Docker image: futurecontingents/tokentriage-agent:gate-optimized-53c4f85-single-amd64 (linux/amd64), digest sha256:7a90a20b319404c415fe05d7b6ebe52d4131e63cc8bb7d08dbc07ca717dfdb16. The recorded approximately 17/19 and 6,033-token competition result is a historical observation because the exact leaderboard export is not archived. Later A6/A6.1 research did not supersede this release; A6.1 failed the competition gate and is not production. Reproduction and evidence limitations are documented on main."
+          fi

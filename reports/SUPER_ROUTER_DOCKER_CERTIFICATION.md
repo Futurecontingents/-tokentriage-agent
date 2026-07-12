@@ -9,7 +9,8 @@ certified.
 | tag | `futurecontingents/tokentriage-agent:local-super-router-c5135b0-single-amd64` |
 | local OCI digest/image ID | `sha256:a4ea1427f9d30c8ce36b52737d2694d1b7fd917324c54e176df29964bd6c24bd` |
 | platform | `linux/amd64` |
-| local reported size | 57,275,209 bytes |
+| local OCI content size (`docker image inspect`) | 57,275,209 bytes |
+| local unpacked/virtual size (`docker images`) | 263 MB |
 | entrypoint | `python -m tokentriage.main` |
 | network during primary smoke | disabled |
 | resource limits | 4 GB RAM, 2 CPU |

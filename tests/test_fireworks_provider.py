@@ -256,6 +256,22 @@ def test_ultimate_p0_prompt_is_minimal_and_model_independent() -> None:
     ]
 
 
+def test_ultimate_p0_uses_prompt_derived_safe_caps() -> None:
+    settings = configured_settings()
+    settings.fireworks_prompt_style = "ultimate_p0"
+    provider = FireworksProvider(settings)
+
+    assert provider.max_tokens_for(
+        "sentiment", "Classify sentiment and give a one-sentence reason."
+    ) == 90
+    assert provider.max_tokens_for(
+        "summarization", "Summarize in exactly two sentences."
+    ) == 108
+    assert provider.max_tokens_for(
+        "code_generation", "Return Python code defining function f(x)."
+    ) == 320
+
+
 def test_direct_completion_rejects_invalid_sampling_temperature_without_network(monkeypatch):
     settings = configured_settings()
 

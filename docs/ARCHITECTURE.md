@@ -1,5 +1,12 @@
 # Architecture
 
+## TASK-049 post-89.5% accuracy candidate
+
+A6 preserves P0, proof gates, one call, and output durability. Kimi handles
+logic/code; MiniMax handles other unresolved tasks. Prompt-only C0-C12 classes
+select conservative caps, with expanded margins for mixed sentiment, factual
+comparisons, code, and unknown work. No local LLM or generic repair is enabled.
+
 ## TASK-047 gate-optimized winner
 
 ```text

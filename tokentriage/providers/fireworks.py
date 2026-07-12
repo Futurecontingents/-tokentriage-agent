@@ -16,6 +16,7 @@ from tokentriage.model_registry import (
     select_capability_model,
     select_registry_model,
 )
+from tokentriage.output_contracts import cap_for, infer_output_contract_class
 from tokentriage.prompts.specialists import (
     N0_SPECIALIST_PROMPT_VERSION,
     SpecialistSelection,
@@ -89,7 +90,7 @@ class FireworksProvider:
         content, usage, diagnostics = self.chat_completion(
             model=model,
             messages=messages,
-            max_tokens=self.max_tokens_for(task.task_type),
+            max_tokens=self.max_tokens_for(task.task_type, task.prompt),
             response_format=self.response_format_for(contract, response_mode=response_mode),
             reasoning_effort=self.reasoning_effort_for_request(),
         )
@@ -294,7 +295,15 @@ class FireworksProvider:
             raise RemoteUnavailable(error, category="invalid_model")
         return model
 
-    def max_tokens_for(self, task_type: str) -> int:
+    def max_tokens_for(self, task_type: str, prompt: str = "") -> int:
+        if self.settings.fireworks_prompt_style == "ultimate_p0" and prompt:
+            contract = infer_output_contract_class(prompt)
+            tier = (
+                "expanded"
+                if contract.code in {"C3", "C5", "C10", "C11", "C12"}
+                else "standard"
+            )
+            return cap_for(prompt, tier)
         if task_type in {"sentiment", "math"}:
             return self.settings.fireworks_max_tokens_simple
         if task_type in {"ner", "formatting"}:

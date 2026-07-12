@@ -179,6 +179,7 @@ def test_dynamic_roles_choose_exact_supplied_ids() -> None:
     )
 
     assert select_capability_model("code_generation", allowed) == allowed[1]
+    assert select_capability_model("logic", allowed) == allowed[1]
     assert select_capability_model("factual_qa", allowed) == allowed[0]
     assert select_capability_model("formatting", allowed) == allowed[2]
 

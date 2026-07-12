@@ -1,5 +1,12 @@
 # Evaluation Report
 
+## TASK-049 post-89.5% Pareto cycle — 2026-07-12
+
+Control reproduction was 58/64 and 12,776 tokens, matching historical 58/64
+and 12,836. On a frozen fresh 128 seal, A0 scored 115/128 with 25,798 tokens;
+A6 scored 119/128 with 23,634 tokens (six wrong-to-correct, two
+correct-to-wrong). This supports an accuracy release, not a 20% Pareto claim.
+
 ## TASK-048 string-only result publication fix — 2026-07-12
 
 The release smoke exposed one NER row whose parsed structured answer reached

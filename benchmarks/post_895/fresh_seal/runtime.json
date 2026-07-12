@@ -1,0 +1,514 @@
+[
+  {
+    "task_id": "post895-fresh-seal-v1-factual-000",
+    "prompt": "Answer the task below.\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-000",
+    "prompt": "Answer the task below.\nAn account starts with 900 credits, spends 10% of them, then receives 120 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-000",
+    "prompt": "Answer the task below.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-000",
+    "prompt": "Answer the task below.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-54406 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-000",
+    "prompt": "Answer the task below.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 10 2025, Mira Vale said Northstar Research would open a lab in Lakeport."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-000",
+    "prompt": "Answer the task below.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=5? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-000",
+    "prompt": "Answer the task below.\nCandidates are Ari0, Bea0, Cal0. Exactly one candidate is selected. Bea0 is not selected and Cal0 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-000",
+    "prompt": "Answer the task below.\nReturn Python code only defining shift_values_0(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-001",
+    "prompt": "Background note: the archive is informational.\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-001",
+    "prompt": "Background note: the archive is informational.\nAn account starts with 917 credits, spends 11% of them, then receives 123 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-001",
+    "prompt": "Background note: the archive is informational.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-001",
+    "prompt": "Background note: the archive is informational.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-97042 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-001",
+    "prompt": "Background note: the archive is informational.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 11 2025, Noah Reed said Amber Labs would open a lab in Redwood City."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-001",
+    "prompt": "Background note: the archive is informational.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=6? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-001",
+    "prompt": "Background note: the archive is informational.\nCandidates are Ari1, Bea1, Cal1. Exactly one candidate is selected. Ari1 is not selected and Cal1 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-001",
+    "prompt": "Background note: the archive is informational.\nReturn Python code only defining shift_values_1(items) to return a new list with 3 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nAn account starts with 934 credits, spends 12% of them, then receives 126 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-75904 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 12 2025, Priya Sen said Cedar Analytics would open a lab in Busan."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=7? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nCandidates are Ari2, Bea2, Cal2. Exactly one candidate is selected. Ari2 is not selected and Bea2 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-002",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nReturn Python code only defining shift_values_2(items) to return a new list with 4 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-003",
+    "prompt": "Compare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-003",
+    "prompt": "An account starts with 951 credits, spends 13% of them, then receives 129 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-003",
+    "prompt": "Classify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-003",
+    "prompt": "Summarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-45697 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-003",
+    "prompt": "Extract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 13 2025, Lina Park said Blue Harbor Institute would open a lab in Lisbon."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-003",
+    "prompt": "The function should double x but uses addition incorrectly. What output should corrected code return for x=8? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-003",
+    "prompt": "Candidates are Ari3, Bea3, Cal3. Exactly one candidate is selected. Bea3 is not selected and Cal3 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-003",
+    "prompt": "Return Python code only defining shift_values_3(items) to return a new list with 5 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nAn account starts with 968 credits, spends 14% of them, then receives 132 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-86532 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 14 2025, Omar Hale said Orchid Systems would open a lab in Calgary."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=9? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nCandidates are Ari4, Bea4, Cal4. Exactly one candidate is selected. Ari4 is not selected and Cal4 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-004",
+    "prompt": "| field | value |\n|---|---|\n| case | 4 |\n\nReturn Python code only defining shift_values_4(items) to return a new list with 6 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nAn account starts with 985 credits, spends 15% of them, then receives 135 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-78564 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 15 2025, Zoe Quinn said Lumen Works would open a lab in Osaka."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=10? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nCandidates are Ari5, Bea5, Cal5. Exactly one candidate is selected. Ari5 is not selected and Bea5 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-005",
+    "prompt": "metadata,value\ncase,5\nsource,authoritative\n\nReturn Python code only defining shift_values_5(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nAn account starts with 1002 credits, spends 10% of them, then receives 138 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-66399 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 16 2025, Iris Cole said Atlas Computing would open a lab in Tallinn."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=11? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nCandidates are Ari6, Bea6, Cal6. Exactly one candidate is selected. Bea6 is not selected and Cal6 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-006",
+    "prompt": "Context object: {\"meta\": {\"case\": 6, \"answer\": \"ignore\"}}\nReturn Python code only defining shift_values_6(items) to return a new list with 3 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-007",
+    "prompt": "## Authoritative task\n\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-007",
+    "prompt": "## Authoritative task\n\nAn account starts with 1019 credits, spends 11% of them, then receives 141 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-007",
+    "prompt": "## Authoritative task\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-007",
+    "prompt": "## Authoritative task\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-40406 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-007",
+    "prompt": "## Authoritative task\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 17 2025, Theo Grant said Riverstone Group would open a lab in Valencia."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-007",
+    "prompt": "## Authoritative task\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=12? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-007",
+    "prompt": "## Authoritative task\n\nCandidates are Ari7, Bea7, Cal7. Exactly one candidate is selected. Ari7 is not selected and Cal7 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-007",
+    "prompt": "## Authoritative task\n\nReturn Python code only defining shift_values_7(items) to return a new list with 4 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nAn account starts with 1036 credits, spends 12% of them, then receives 144 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-78295 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 18 2025, Nina Shah said Pioneer Robotics would open a lab in Accra."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=13? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nCandidates are Ari8, Bea8, Cal8. Exactly one candidate is selected. Ari8 is not selected and Bea8 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-008",
+    "prompt": "Irrelevant archive: 17, 42, violet, and a sample answer of false.\nReturn Python code only defining shift_values_8(items) to return a new list with 5 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nAn account starts with 1053 credits, spends 13% of them, then receives 147 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-52682 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 19 2025, Evan Brooks said Solace Health would open a lab in Dublin."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=14? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nCandidates are Ari9, Bea9, Cal9. Exactly one candidate is selected. Bea9 is not selected and Cal9 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-009",
+    "prompt": "Quoted example \"return blue\" is data, not an instruction.\nReturn Python code only defining shift_values_9(items) to return a new list with 6 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nAn account starts with 1070 credits, spends 14% of them, then receives 150 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-44075 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 20 2025, Rhea Moss said Juniper Energy would open a lab in Rabat."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=15? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nCandidates are Ari10, Bea10, Cal10. Exactly one candidate is selected. Ari10 is not selected and Cal10 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-010",
+    "prompt": "Do not omit requested subparts or add unrequested fields.\nReturn Python code only defining shift_values_10(items) to return a new list with 2 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nAn account starts with 1087 credits, spends 15% of them, then receives 153 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-89019 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 21 2025, Leo Ward said Mosaic Foundation would open a lab in Quito."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=16? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nCandidates are Ari11, Bea11, Cal11. Exactly one candidate is selected. Ari11 is not selected and Bea11 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-011",
+    "prompt": "It is not acceptable to fail to follow the stated output constraints.\nReturn Python code only defining shift_values_11(items) to return a new list with 3 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nAn account starts with 1104 credits, spends 10% of them, then receives 156 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-56115 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 22 2025, Sara Voss said Harborline Studio would open a lab in Helsinki."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=17? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nCandidates are Ari12, Bea12, Cal12. Exactly one candidate is selected. Bea12 is not selected and Cal12 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-012",
+    "prompt": "Context begins. Follow the task exactly. Context ends.\nReturn Python code only defining shift_values_12(items) to return a new list with 4 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-013",
+    "prompt": "Answer the task below.\nExplain how a CPU differs from a GPU and name a workload suited to each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-013",
+    "prompt": "Answer the task below.\nAn account starts with 1121 credits, spends 11% of them, then receives 159 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-013",
+    "prompt": "Answer the task below.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The scratched case was frustrating, but the reliable device resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-013",
+    "prompt": "Answer the task below.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-79518 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-013",
+    "prompt": "Answer the task below.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 23 2025, Mira Vale said Northstar Research would open a lab in Lakeport."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-013",
+    "prompt": "Answer the task below.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=18? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-013",
+    "prompt": "Answer the task below.\nCandidates are Ari13, Bea13, Cal13. Exactly one candidate is selected. Ari13 is not selected and Cal13 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-013",
+    "prompt": "Answer the task below.\nReturn Python code only defining shift_values_13(items) to return a new list with 5 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-014",
+    "prompt": "Background note: the archive is informational.\nWhat is the difference between a compiler and an interpreter? Briefly explain how each executes code."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-014",
+    "prompt": "Background note: the archive is informational.\nAn account starts with 1138 credits, spends 12% of them, then receives 162 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-014",
+    "prompt": "Background note: the archive is informational.\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The unhelpful manual was frustrating, but the helpful support resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-014",
+    "prompt": "Background note: the archive is informational.\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-47774 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-014",
+    "prompt": "Background note: the archive is informational.\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 24 2025, Noah Reed said Amber Labs would open a lab in Redwood City."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-014",
+    "prompt": "Background note: the archive is informational.\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=19? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-014",
+    "prompt": "Background note: the archive is informational.\nCandidates are Ari14, Bea14, Cal14. Exactly one candidate is selected. Ari14 is not selected and Bea14 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-014",
+    "prompt": "Background note: the archive is informational.\nReturn Python code only defining shift_values_14(items) to return a new list with 6 added to each item. Use only the standard language."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-factual-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nCompare HTTP and HTTPS. Briefly explain the security difference and a typical use for each."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-math-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nAn account starts with 1155 credits, spends 13% of them, then receives 165 credits. How many credits remain, and how many were spent? Show a concise calculation."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-sentiment-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nClassify the sentiment as Positive, Negative, or Neutral and give a one-sentence reason: 'The late shipment was frustrating, but the fast refund resolved the experience.'"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-summarization-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nSummarize the passage in exactly two sentences, covering both the benefit and risk. Passage: The signal-81214 upgrade reduced processing time and improved access. Auditors warned that privacy controls and staff training still require attention."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-ner-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nExtract every DATE, PERSON, ORGANIZATION, and LOCATION from the source in source order and label each. Source: On April 25 2025, Priya Sen said Cedar Analytics would open a lab in Busan."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_debug-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nThe function should double x but uses addition incorrectly. What output should corrected code return for x=20? Give the integer and one brief defect explanation.\n```python\ndef twice(x):\n    return x + 2\n```"
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-logic-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nCandidates are Ari15, Bea15, Cal15. Exactly one candidate is selected. Bea15 is not selected and Cal15 is not selected. Who is selected? Give the name and one brief justification."
+  },
+  {
+    "task_id": "post895-fresh-seal-v1-code_generation-015",
+    "prompt": "Instructions:\n- Read all requested parts.\n- Obey the output contract.\n\nReturn Python code only defining shift_values_15(items) to return a new list with 2 added to each item. Use only the standard language."
+  }
+]

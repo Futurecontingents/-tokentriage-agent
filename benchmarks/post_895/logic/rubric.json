@@ -1,0 +1,1906 @@
+[
+  {
+    "task_id": "post895-logic-000",
+    "category": "logic",
+    "required": [
+      "A0"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-001",
+    "category": "logic",
+    "required": [
+      "A1"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-002",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-003",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-004",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-005",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "negative",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-006",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-007",
+    "category": "logic",
+    "required": [
+      "B7"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-008",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-009",
+    "category": "logic",
+    "required": [
+      "B9"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-010",
+    "category": "logic",
+    "required": [
+      "A10"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-011",
+    "category": "logic",
+    "required": [
+      "A11"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-012",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "negative",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-013",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-014",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-015",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-016",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-017",
+    "category": "logic",
+    "required": [
+      "B17"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-018",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-019",
+    "category": "logic",
+    "required": [
+      "B19"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "negative",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-020",
+    "category": "logic",
+    "required": [
+      "A20"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-021",
+    "category": "logic",
+    "required": [
+      "A21"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-022",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-023",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-024",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-025",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-026",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "negative",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-027",
+    "category": "logic",
+    "required": [
+      "B27"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-028",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "prose",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-029",
+    "category": "logic",
+    "required": [
+      "B29"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-030",
+    "category": "logic",
+    "required": [
+      "A30"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-031",
+    "category": "logic",
+    "required": [
+      "A31"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "easy",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-032",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-033",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-034",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-035",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-036",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-037",
+    "category": "logic",
+    "required": [
+      "B37"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-038",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-039",
+    "category": "logic",
+    "required": [
+      "B39"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-040",
+    "category": "logic",
+    "required": [
+      "A40"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-041",
+    "category": "logic",
+    "required": [
+      "A41"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-042",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-043",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-044",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-045",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-046",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-047",
+    "category": "logic",
+    "required": [
+      "B47"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-048",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-049",
+    "category": "logic",
+    "required": [
+      "B49"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-050",
+    "category": "logic",
+    "required": [
+      "A50"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-051",
+    "category": "logic",
+    "required": [
+      "A51"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-052",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-053",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-054",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-055",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-056",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-057",
+    "category": "logic",
+    "required": [
+      "B57"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-058",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-059",
+    "category": "logic",
+    "required": [
+      "B59"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-060",
+    "category": "logic",
+    "required": [
+      "A60"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-061",
+    "category": "logic",
+    "required": [
+      "A61"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-062",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-063",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-064",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-065",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-066",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-067",
+    "category": "logic",
+    "required": [
+      "B67"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-068",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-069",
+    "category": "logic",
+    "required": [
+      "B69"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-070",
+    "category": "logic",
+    "required": [
+      "A70"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-071",
+    "category": "logic",
+    "required": [
+      "A71"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-072",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-073",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-074",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-075",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "negative",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-076",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-077",
+    "category": "logic",
+    "required": [
+      "B77"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "prose",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-078",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-079",
+    "category": "logic",
+    "required": [
+      "B79"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "medium",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-080",
+    "category": "logic",
+    "required": [
+      "A80"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-081",
+    "category": "logic",
+    "required": [
+      "A81"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-082",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "negative",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-083",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-084",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "prose",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-085",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-086",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-087",
+    "category": "logic",
+    "required": [
+      "B87"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-088",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-089",
+    "category": "logic",
+    "required": [
+      "B89"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "negative",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-090",
+    "category": "logic",
+    "required": [
+      "A90"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-091",
+    "category": "logic",
+    "required": [
+      "A91"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "prose",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-092",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-093",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-094",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-095",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-096",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "negative",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-097",
+    "category": "logic",
+    "required": [
+      "B97"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-098",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "prose",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-099",
+    "category": "logic",
+    "required": [
+      "B99"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-100",
+    "category": "logic",
+    "required": [
+      "A100"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-101",
+    "category": "logic",
+    "required": [
+      "A101"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_1"
+    }
+  },
+  {
+    "task_id": "post895-logic-102",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_2"
+    }
+  },
+  {
+    "task_id": "post895-logic-103",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "negative",
+      "generator_family": "post895_logic_3"
+    }
+  },
+  {
+    "task_id": "post895-logic-104",
+    "category": "logic",
+    "required": [
+      "Yes"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_4"
+    }
+  },
+  {
+    "task_id": "post895-logic-105",
+    "category": "logic",
+    "required": [
+      "No"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "prose",
+      "generator_family": "post895_logic_5"
+    }
+  },
+  {
+    "task_id": "post895-logic-106",
+    "category": "logic",
+    "required": [
+      "32"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "bullets",
+      "generator_family": "post895_logic_6"
+    }
+  },
+  {
+    "task_id": "post895-logic-107",
+    "category": "logic",
+    "required": [
+      "B107"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_first",
+      "generator_family": "post895_logic_7"
+    }
+  },
+  {
+    "task_id": "post895-logic-108",
+    "category": "logic",
+    "required": [
+      "one white raven"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "question_last",
+      "generator_family": "post895_logic_8"
+    }
+  },
+  {
+    "task_id": "post895-logic-109",
+    "category": "logic",
+    "required": [
+      "B109"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "symbolic",
+      "generator_family": "post895_logic_9"
+    }
+  },
+  {
+    "task_id": "post895-logic-110",
+    "category": "logic",
+    "required": [
+      "A110"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "negative",
+      "generator_family": "post895_logic_0"
+    }
+  },
+  {
+    "task_id": "post895-logic-111",
+    "category": "logic",
+    "required": [
+      "A111"
+    ],
+    "dimensions": [
+      "semantic",
+      "completeness",
+      "format"
+    ],
+    "benchmark_meta": {
+      "difficulty": "hard",
+      "formulation": "irrelevant",
+      "generator_family": "post895_logic_1"
+    }
+  }
+]

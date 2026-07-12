@@ -1,0 +1,20 @@
+[
+  {
+    "candidate": "A0",
+    "role": "immutable published control",
+    "source_commit": "53c4f850b91378719264cc04c40ee6361cf8a3ea",
+    "routing": "MiniMax general and logic; Kimi code",
+    "prompt": "P0",
+    "caps": "220 universal",
+    "repair": "none"
+  },
+  {
+    "candidate": "A6",
+    "role": "best development Pareto candidate",
+    "source_commit": "53c4f850b91378719264cc04c40ee6361cf8a3ea plus research candidate",
+    "routing": "Kimi logic and code; MiniMax otherwise",
+    "prompt": "P0",
+    "caps": "safe prompt-derived caps",
+    "repair": "none"
+  }
+]

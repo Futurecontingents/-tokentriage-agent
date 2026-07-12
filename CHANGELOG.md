@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added prompt-derived C0-C12 completion caps and routed logic to Kimi K2P7
+  Code while preserving P0, MiniMax general routing, one-call policy, and
+  output safety. Fresh sealed evidence improved four net tasks and reduced
+  provider tokens 8.4% versus the published rollback control.
+
 - Enforced the official string-only `result.answer` contract at the single
   atomic results-file boundary. Structured provider and deterministic answers
   now retain their JSON semantics as compact JSON strings in every checkpoint

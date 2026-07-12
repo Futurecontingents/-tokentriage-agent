@@ -1,5 +1,14 @@
 # Architecture Decision Record
 
+## ADR-031 — Route logic to Kimi and cap by output contract
+
+**Status:** accepted for local release candidate
+**Date:** 2026-07-12
+
+The frozen seal improved from 115/128 to 119/128 and reduced provider tokens
+from 25,798 to 23,634. Keep P0 and one call; use Kimi for logic/code, MiniMax
+otherwise, and expanded caps where naive compression regressed.
+
 ## ADR-030 — Promote minimal P0 as the gate-optimized local candidate
 
 **Status:** accepted for local release candidate

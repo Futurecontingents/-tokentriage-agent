@@ -45,6 +45,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY tokentriage/__init__.py tokentriage/answer_contract.py tokentriage/cache.py \
     tokentriage/code_execution.py tokentriage/config.py tokentriage/diagnostics.py tokentriage/features.py \
     tokentriage/io_contract.py tokentriage/main.py tokentriage/response_parser.py \
+    tokentriage/output_contracts.py \
     tokentriage/model_registry.py \
     tokentriage/risk.py tokentriage/route_policy.py tokentriage/router.py \
     tokentriage/runtime.py tokentriage/schemas.py tokentriage/semantic.py \

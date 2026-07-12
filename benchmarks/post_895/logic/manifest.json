@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-07-12T09:34:24.887233+00:00",
+  "count": 112,
+  "difficulty": {
+    "easy": 32,
+    "medium": 48,
+    "hard": 32
+  },
+  "candidate_outputs_seen": false,
+  "runtime_sha256": "ebb52836755dc53583b26d8f55592c23ab2f601840fa13c2056f59a3b0c26bc8",
+  "rubric_sha256": "aec290718debbc565241055f2aa540a6ef1d1fd7fe1b9a1b02884893f49605ea"
+}

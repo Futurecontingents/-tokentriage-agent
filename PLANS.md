@@ -2,6 +2,54 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-post-895-pareto-optimization
+
+### Goal
+Preserve the hidden-validated `53c4f85` architecture while explaining its
+6,033-token hidden cost, measuring prompt-derived completion caps, recovering
+logic/math failures with proof-backed or one-call routes, and promoting only a
+fresh-seal Pareto improvement. Build and certify locally; never publish or
+submit during this task.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-post-895-lab` on
+  `codex/post-895-pareto-optimization`, based at immutable `53c4f85`.
+- Never expose credentials, hidden prompts, evaluator keys, or raw secret-bearing
+  payloads. Runtime sealed inputs contain only `task_id` and `prompt`.
+- Keep Fireworks research below 700 attempts, 1,500,000 provider tokens,
+  150,000 long-context tokens, and the $8 hard ceiling.
+- Do not rerun exact prior configurations when matching artifacts exist. Do not
+  tune after opening the new seal, push Git/Docker, or alter the rollback image.
+
+### Steps
+1. Reproduce control behavior and audit provider versus local token accounting.
+2. Add prompt-only contract classes and measure compact/standard/expanded caps
+   plus P0-P4 on independent development/validation fixtures.
+3. Measure independent logic, math, factual, and strong-category candidates;
+   promote deterministic paths only at 100% accepted precision.
+4. Run multi-seed 19-task mixtures and estimate hidden-scale token ranges.
+5. Freeze at most four finalists, generate/audit a fresh 128-task seal, run all
+   finalists once, then reveal paired results and choose by strict gates.
+6. Implement only the proven winner, update required docs/tests, certify
+   linux/amd64 under all required profiles, and build one local immutable image.
+7. Complete the append-only ledger and required reports; stop before publication.
+
+### Validation
+```bash
+python3 -m pytest
+python3 -m ruff check <changed Python paths>
+git diff --check && git diff --cached --check
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false ...
+```
+
+### Risks
+- A 19-task batch makes one regression worth about 5.3 points; token savings do
+  not justify uncertain local answers or under-sized completion caps.
+- Historical sealed failures are opened evidence and cannot select the new
+  winner. Provider drift and prompt-length mismatch can distort token forecasts.
+- A parser may classify format correctly while underestimating semantic content;
+  complex/unknown contracts therefore retain conservative caps.
+
 ## EP-20260712-ultimate-token-efficiency-lab
 
 ### Goal

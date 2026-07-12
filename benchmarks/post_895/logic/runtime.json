@@ -1,0 +1,450 @@
+[
+  {
+    "task_id": "post895-logic-000",
+    "prompt": "Exactly one of A0, B0, C0 is selected. B0 and C0 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-001",
+    "prompt": "Facts:\n- A1 is before B1; B1 is before C1.\n- Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-002",
+    "prompt": "Determine the logically necessary answer. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-003",
+    "prompt": "Use every fact. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-004",
+    "prompt": "Logical case: Every A4 is a B4, and every B4 is a C4. Is every A4 a C4? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-005",
+    "prompt": "Do not choose an answer that is merely possible. One statement is true: (1) A5 is chosen. (2) A5 is not chosen. Statement 1 is false. Is A5 chosen?"
+  },
+  {
+    "task_id": "post895-logic-006",
+    "prompt": "Irrelevant note: the file color is violet. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-007",
+    "prompt": "Either A7 or B7, but not both. A7 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-008",
+    "prompt": "Facts:\n- Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-009",
+    "prompt": "Determine the logically necessary answer. There are three positions. A9 cannot be first; B9 must be before A9; C9 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-010",
+    "prompt": "Use every fact. Exactly one of A10, B10, C10 is selected. B10 and C10 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-011",
+    "prompt": "Logical case: A11 is before B11; B11 is before C11. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-012",
+    "prompt": "Do not choose an answer that is merely possible. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-013",
+    "prompt": "Irrelevant note: the file color is violet. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-014",
+    "prompt": "Every A14 is a B14, and every B14 is a C14. Is every A14 a C14? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-015",
+    "prompt": "Facts:\n- One statement is true: (1) A15 is chosen.\n- (2) A15 is not chosen.\n- Statement 1 is false.\n- Is A15 chosen?"
+  },
+  {
+    "task_id": "post895-logic-016",
+    "prompt": "Determine the logically necessary answer. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-017",
+    "prompt": "Use every fact. Either A17 or B17, but not both. A17 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-018",
+    "prompt": "Logical case: Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-019",
+    "prompt": "Do not choose an answer that is merely possible. There are three positions. A19 cannot be first; B19 must be before A19; C19 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-020",
+    "prompt": "Irrelevant note: the file color is violet. Exactly one of A20, B20, C20 is selected. B20 and C20 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-021",
+    "prompt": "A21 is before B21; B21 is before C21. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-022",
+    "prompt": "Facts:\n- All glims are nords.\n- No nords are veks.\n- Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-023",
+    "prompt": "Determine the logically necessary answer. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-024",
+    "prompt": "Use every fact. Every A24 is a B24, and every B24 is a C24. Is every A24 a C24? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-025",
+    "prompt": "Logical case: One statement is true: (1) A25 is chosen. (2) A25 is not chosen. Statement 1 is false. Is A25 chosen?"
+  },
+  {
+    "task_id": "post895-logic-026",
+    "prompt": "Do not choose an answer that is merely possible. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-027",
+    "prompt": "Irrelevant note: the file color is violet. Either A27 or B27, but not both. A27 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-028",
+    "prompt": "Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-029",
+    "prompt": "Facts:\n- There are three positions.\n- A29 cannot be first; B29 must be before A29; C29 is last.\n- Who is first?"
+  },
+  {
+    "task_id": "post895-logic-030",
+    "prompt": "Determine the logically necessary answer. Exactly one of A30, B30, C30 is selected. B30 and C30 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-031",
+    "prompt": "Use every fact. A31 is before B31; B31 is before C31. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-032",
+    "prompt": "Logical case: All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-033",
+    "prompt": "Do not choose an answer that is merely possible. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-034",
+    "prompt": "Irrelevant note: the file color is violet. Every A34 is a B34, and every B34 is a C34. Is every A34 a C34? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-035",
+    "prompt": "One statement is true: (1) A35 is chosen. (2) A35 is not chosen. Statement 1 is false. Is A35 chosen?"
+  },
+  {
+    "task_id": "post895-logic-036",
+    "prompt": "Facts:\n- Sequence: 2, 4, 8, 16.\n- What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-037",
+    "prompt": "Determine the logically necessary answer. Either A37 or B37, but not both. A37 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-038",
+    "prompt": "Use every fact. Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-039",
+    "prompt": "Logical case: There are three positions. A39 cannot be first; B39 must be before A39; C39 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-040",
+    "prompt": "Do not choose an answer that is merely possible. Exactly one of A40, B40, C40 is selected. B40 and C40 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-041",
+    "prompt": "Irrelevant note: the file color is violet. A41 is before B41; B41 is before C41. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-042",
+    "prompt": "All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-043",
+    "prompt": "Facts:\n- If the lamp is on, the switch is up.\n- The lamp is on.\n- Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-044",
+    "prompt": "Determine the logically necessary answer. Every A44 is a B44, and every B44 is a C44. Is every A44 a C44? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-045",
+    "prompt": "Use every fact. One statement is true: (1) A45 is chosen. (2) A45 is not chosen. Statement 1 is false. Is A45 chosen?"
+  },
+  {
+    "task_id": "post895-logic-046",
+    "prompt": "Logical case: Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-047",
+    "prompt": "Do not choose an answer that is merely possible. Either A47 or B47, but not both. A47 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-048",
+    "prompt": "Irrelevant note: the file color is violet. Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-049",
+    "prompt": "There are three positions. A49 cannot be first; B49 must be before A49; C49 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-050",
+    "prompt": "Facts:\n- Exactly one of A50, B50, C50 is selected.\n- B50 and C50 are not selected.\n- Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-051",
+    "prompt": "Determine the logically necessary answer. A51 is before B51; B51 is before C51. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-052",
+    "prompt": "Use every fact. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-053",
+    "prompt": "Logical case: If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-054",
+    "prompt": "Do not choose an answer that is merely possible. Every A54 is a B54, and every B54 is a C54. Is every A54 a C54? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-055",
+    "prompt": "Irrelevant note: the file color is violet. One statement is true: (1) A55 is chosen. (2) A55 is not chosen. Statement 1 is false. Is A55 chosen?"
+  },
+  {
+    "task_id": "post895-logic-056",
+    "prompt": "Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-057",
+    "prompt": "Facts:\n- Either A57 or B57, but not both.\n- A57 is false.\n- Which is true?"
+  },
+  {
+    "task_id": "post895-logic-058",
+    "prompt": "Determine the logically necessary answer. Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-059",
+    "prompt": "Use every fact. There are three positions. A59 cannot be first; B59 must be before A59; C59 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-060",
+    "prompt": "Logical case: Exactly one of A60, B60, C60 is selected. B60 and C60 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-061",
+    "prompt": "Do not choose an answer that is merely possible. A61 is before B61; B61 is before C61. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-062",
+    "prompt": "Irrelevant note: the file color is violet. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-063",
+    "prompt": "If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-064",
+    "prompt": "Facts:\n- Every A64 is a B64, and every B64 is a C64.\n- Is every A64 a C64? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-065",
+    "prompt": "Determine the logically necessary answer. One statement is true: (1) A65 is chosen. (2) A65 is not chosen. Statement 1 is false. Is A65 chosen?"
+  },
+  {
+    "task_id": "post895-logic-066",
+    "prompt": "Use every fact. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-067",
+    "prompt": "Logical case: Either A67 or B67, but not both. A67 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-068",
+    "prompt": "Do not choose an answer that is merely possible. Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-069",
+    "prompt": "Irrelevant note: the file color is violet. There are three positions. A69 cannot be first; B69 must be before A69; C69 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-070",
+    "prompt": "Exactly one of A70, B70, C70 is selected. B70 and C70 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-071",
+    "prompt": "Facts:\n- A71 is before B71; B71 is before C71.\n- Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-072",
+    "prompt": "Determine the logically necessary answer. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-073",
+    "prompt": "Use every fact. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-074",
+    "prompt": "Logical case: Every A74 is a B74, and every B74 is a C74. Is every A74 a C74? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-075",
+    "prompt": "Do not choose an answer that is merely possible. One statement is true: (1) A75 is chosen. (2) A75 is not chosen. Statement 1 is false. Is A75 chosen?"
+  },
+  {
+    "task_id": "post895-logic-076",
+    "prompt": "Irrelevant note: the file color is violet. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-077",
+    "prompt": "Either A77 or B77, but not both. A77 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-078",
+    "prompt": "Facts:\n- Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-079",
+    "prompt": "Determine the logically necessary answer. There are three positions. A79 cannot be first; B79 must be before A79; C79 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-080",
+    "prompt": "Use every fact. Exactly one of A80, B80, C80 is selected. B80 and C80 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-081",
+    "prompt": "Logical case: A81 is before B81; B81 is before C81. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-082",
+    "prompt": "Do not choose an answer that is merely possible. All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-083",
+    "prompt": "Irrelevant note: the file color is violet. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-084",
+    "prompt": "Every A84 is a B84, and every B84 is a C84. Is every A84 a C84? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-085",
+    "prompt": "Facts:\n- One statement is true: (1) A85 is chosen.\n- (2) A85 is not chosen.\n- Statement 1 is false.\n- Is A85 chosen?"
+  },
+  {
+    "task_id": "post895-logic-086",
+    "prompt": "Determine the logically necessary answer. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-087",
+    "prompt": "Use every fact. Either A87 or B87, but not both. A87 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-088",
+    "prompt": "Logical case: Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-089",
+    "prompt": "Do not choose an answer that is merely possible. There are three positions. A89 cannot be first; B89 must be before A89; C89 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-090",
+    "prompt": "Irrelevant note: the file color is violet. Exactly one of A90, B90, C90 is selected. B90 and C90 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-091",
+    "prompt": "A91 is before B91; B91 is before C91. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-092",
+    "prompt": "Facts:\n- All glims are nords.\n- No nords are veks.\n- Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-093",
+    "prompt": "Determine the logically necessary answer. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-094",
+    "prompt": "Use every fact. Every A94 is a B94, and every B94 is a C94. Is every A94 a C94? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-095",
+    "prompt": "Logical case: One statement is true: (1) A95 is chosen. (2) A95 is not chosen. Statement 1 is false. Is A95 chosen?"
+  },
+  {
+    "task_id": "post895-logic-096",
+    "prompt": "Do not choose an answer that is merely possible. Sequence: 2, 4, 8, 16. What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-097",
+    "prompt": "Irrelevant note: the file color is violet. Either A97 or B97, but not both. A97 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-098",
+    "prompt": "Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-099",
+    "prompt": "Facts:\n- There are three positions.\n- A99 cannot be first; B99 must be before A99; C99 is last.\n- Who is first?"
+  },
+  {
+    "task_id": "post895-logic-100",
+    "prompt": "Determine the logically necessary answer. Exactly one of A100, B100, C100 is selected. B100 and C100 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-101",
+    "prompt": "Use every fact. A101 is before B101; B101 is before C101. Which item must be first?"
+  },
+  {
+    "task_id": "post895-logic-102",
+    "prompt": "Logical case: All glims are nords. No nords are veks. Can any glim be a vek? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-103",
+    "prompt": "Do not choose an answer that is merely possible. If the lamp is on, the switch is up. The lamp is on. Is the switch up? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-104",
+    "prompt": "Irrelevant note: the file color is violet. Every A104 is a B104, and every B104 is a C104. Is every A104 a C104? Answer Yes or No."
+  },
+  {
+    "task_id": "post895-logic-105",
+    "prompt": "One statement is true: (1) A105 is chosen. (2) A105 is not chosen. Statement 1 is false. Is A105 chosen?"
+  },
+  {
+    "task_id": "post895-logic-106",
+    "prompt": "Facts:\n- Sequence: 2, 4, 8, 16.\n- What is the next number?"
+  },
+  {
+    "task_id": "post895-logic-107",
+    "prompt": "Determine the logically necessary answer. Either A107 or B107, but not both. A107 is false. Which is true?"
+  },
+  {
+    "task_id": "post895-logic-108",
+    "prompt": "Use every fact. Which claim disproves 'all ravens are black': one black raven or one white raven?"
+  },
+  {
+    "task_id": "post895-logic-109",
+    "prompt": "Logical case: There are three positions. A109 cannot be first; B109 must be before A109; C109 is last. Who is first?"
+  },
+  {
+    "task_id": "post895-logic-110",
+    "prompt": "Do not choose an answer that is merely possible. Exactly one of A110, B110, C110 is selected. B110 and C110 are not selected. Who is selected?"
+  },
+  {
+    "task_id": "post895-logic-111",
+    "prompt": "Irrelevant note: the file color is violet. A111 is before B111; B111 is before C111. Which item must be first?"
+  }
+]

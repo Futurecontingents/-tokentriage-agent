@@ -179,7 +179,7 @@ def select_capability_model(task_type: str, allowed: tuple[str, ...]) -> str:
     if matches:
         family_order = (
             ("kimi", "gemma", "minimax")
-            if task_type in CODE_ROLES
+            if task_type in CODE_ROLES or task_type == "logic"
             else ("minimax", "gemma", "kimi")
         )
         for family in family_order:

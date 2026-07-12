@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-07-12T09:34:24.919619+00:00",
+  "phase": "post895-fresh-seal-v1",
+  "seed": 8955317,
+  "count": 128,
+  "categories": [
+    "factual",
+    "math",
+    "sentiment",
+    "summarization",
+    "ner",
+    "code_debug",
+    "logic",
+    "code_generation"
+  ],
+  "per_category": 16,
+  "generator": "generate_ultimate_rubric_suites.py:v2",
+  "candidate_outputs_seen": false,
+  "runtime_fields": [
+    "task_id",
+    "prompt"
+  ],
+  "runtime_sha256": "ebcecd6ab260a5f05e0f546315a4ef5a46d29133c11ca83b5f73f3d1f29ddfe5",
+  "rubric_sha256": "2514822abeb2ac73d20581c53f377374afa2ac80b490cb86584ce3184a19b85c",
+  "finalists_sha256": "be1efd9a30c24610a587cd6dcac330a7ffbecaa9c0e591c3200d11a35731d948"
+}

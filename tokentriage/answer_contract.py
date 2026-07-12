@@ -71,7 +71,7 @@ def infer_answer_contract(task: Task) -> AnswerContract:
     if re.search(r"\bextract\s+(?:an?\s+)?(?:email|url)\b", lower):
         return AnswerContract("scalar_string", 0.8, "prompt")
     if re.search(
-        r"\b(return|output|respond with|answer with)\s+(?:only\s+)?(?:valid\s+)?json\s+(?:object|dictionary)\b",
+        r"\b(return|output|respond with|answer with)\s+(?:only\s+)?(?:this\s+)?(?:valid\s+)?json\s+(?:object|dictionary|with\s+keys?)\b",
         lower,
     ):
         return AnswerContract("json_object", 0.9, "prompt")

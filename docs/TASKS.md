@@ -40,6 +40,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-032 | done | P0 | Codex | Build V3 accuracy-single baseline | `ACCURACY_MODE=true` uses only the formal deterministic whitelist or a validated Fireworks answer; local/Gemma paths are disabled, retries are bounded to two, diagnostics are separate, and the V3 reports/tests document the uncredentialed validation state. |
 | TASK-033 | done | P0 | Codex | Kimi truncation/contract experiment | Completed A0–A5 matrix selected A3: contract-native output with A1 budgets improved the frozen hard-12 result to 8/12 strict, 9/12 contract-valid, and 3/12 truncated; A4 removed truncation but regressed strict accuracy. |
 | TASK-034 | blocked | P0 | Codex | V4 maximum-accuracy architecture search | Benchmark integrity audit and direct local/Kimi measurements are recorded. The near-perfect generated-suite result falls to 47/80 on hard stress, and the single-model allowlist does not support evidence-backed independent adjudication. A broader independent allowlist or a stronger manually authored holdout is required before a V4 production architecture is selected. |
+| TASK-035 | blocked | P0 | Codex | V5 constrained hybrid accuracy search | H0=9/16 fresh hard-16 Kimi; Qwen 1.5B fits but H3 N=3 reaches only 2/16 under unsafe checked acceptance, and N=5 regresses. All five V5 tags built unpushed; verifier-gated 1.5B image passed 4GB/2vCPU/no-network smoke. Blocked on local/model quality and missing sealed template-disjoint final holdout. |
 
 ## Backlog notes
 

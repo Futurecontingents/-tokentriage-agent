@@ -473,3 +473,23 @@ python scripts/download_qwen25_15b_gguf.py
 python scripts/download_qwen25_3b_gguf.py
 python scripts/download_smollm2_17b_gguf.py
 ```
+
+### V5 constrained hybrid verification
+
+Run an architecture comparison with evaluator truth isolated from the router:
+
+```bash
+python scripts/benchmark_hybrid_architectures.py \
+  --architecture h3 --local-samples 3 \
+  --model-path models/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf \
+  --local-policy qwen15_fast --accept-checked-local \
+  --tasks benchmarks/hard_model_benchmark_tasks_16.json \
+  --output output/v5/hybrid/h3.json
+```
+
+`--accept-checked-local` is an experimental switch and must not be used for a
+production candidate without a held-out accuracy result. For a constrained
+image smoke, use `--platform linux/amd64 --memory=4g --cpus=2 --network=none`.
+Add `--failure-pool-output` to `tokentriage.eval.run_eval` only for evaluator
+artifacts; it includes expected answers and must never be mounted as runtime
+input.

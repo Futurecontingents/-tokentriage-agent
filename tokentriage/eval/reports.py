@@ -93,6 +93,112 @@ def build_calibration_report(tasks: list[Task], results: list[Result], decisions
     }
 
 
+def build_failure_pool(
+    tasks: list[Task], results: list[Result], decisions: list[RouteDecision]
+) -> list[dict[str, Any]]:
+    """Evaluator-only research records; production never imports fixture truth."""
+    by_id = {result.id: result for result in results}
+    decision_by_id = {decision.task_id: decision for decision in decisions}
+    records: list[dict[str, Any]] = []
+    for task in tasks:
+        result = by_id.get(task.id)
+        decision = decision_by_id.get(task.id)
+        expected = expected_answer(task)
+        metadata = result.metadata if result else {}
+        attempts = metadata.get("attempts", metadata.get("remote_attempts", []))
+        candidates = attempts if isinstance(attempts, list) else []
+        final_answer = result.answer if result else None
+        correct = expected is not None and result is not None and answer_matches(final_answer, expected)
+        candidate_outcomes = candidate_outcome_records(candidates, expected)
+        records.append(
+            {
+                "task_id": task.id,
+                "category": task.task_type,
+                "answer_contract": metadata.get("answer_contract"),
+                "expected_answer": expected,
+                "candidate_answers": candidates,
+                "candidate_sources": [item["source"] for item in candidate_outcomes],
+                "correct_candidates": [item for item in candidate_outcomes if item["correct"]],
+                "wrong_candidates": [item for item in candidate_outcomes if not item["correct"]],
+                "final_answer": final_answer,
+                "final_route": result.route if result else "missing_result",
+                "model_hash": metadata.get("model_hash", ""),
+                "prompt_version": metadata.get("prompt_version", ""),
+                "seed": metadata.get("seed", ""),
+                "validator_result": metadata.get("verification_reasons", []),
+                "proof_level": metadata.get("proof_level", "unknown"),
+                "selection_reason": metadata.get("local_rejection_reason", ""),
+                "correct": correct,
+                "failure_class": failure_class(
+                    task, result, expected, correct, candidate_outcomes
+                ),
+                "latency_ms": metadata.get("latency_ms"),
+                "peak_rss": metadata.get("peak_rss", ""),
+                "fireworks_calls": int(bool(result and result.route == "remote_fireworks")),
+                "fireworks_tokens": metadata.get("remote_usage", {}),
+                "risk_level": decision.risk_level if decision else metadata.get("risk_level", ""),
+            }
+        )
+    return records
+
+
+def candidate_outcome_records(candidates: list[object], expected: Any) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for candidate in candidates:
+        if not isinstance(candidate, dict) or "answer" not in candidate:
+            continue
+        answer = candidate.get("answer")
+        records.append(
+            {
+                "source": str(candidate.get("source", "unknown")),
+                "answer": answer,
+                "correct": expected is not None and answer_matches(answer, expected),
+            }
+        )
+    return records
+
+
+def failure_class(
+    task: Task,
+    result: Result | None,
+    expected: Any,
+    correct: bool,
+    candidate_outcomes: list[dict[str, Any]],
+) -> str:
+    if result is None:
+        return "missing_result"
+    if correct:
+        return "correct"
+    local = [item for item in candidate_outcomes if str(item["source"]).startswith("local")]
+    remote = [item for item in candidate_outcomes if "fireworks" in str(item["source"])]
+    if local and all(not bool(item["correct"]) for item in local):
+        if remote and any(bool(item["correct"]) for item in remote):
+            return "fireworks_correct_local_wrong"
+        return "all_local_candidates_wrong"
+    if local and any(bool(item["correct"]) for item in local):
+        if remote and all(not bool(item["correct"]) for item in remote):
+            return "local_correct_fireworks_wrong"
+        return "local_correct_selector_missed"
+    reasons = " ".join(str(item) for item in result.metadata.get("verification_reasons", []))
+    if "truncated" in reasons:
+        return "truncation"
+    if "timeout" in reasons:
+        return "timeout"
+    if result.route == "remote_unavailable":
+        return "remote_unavailable"
+    if task.task_type == "ner":
+        return "ner_coverage_failure"
+    if task.task_type == "summarization":
+        return "summary_constraint_failure"
+    if task.task_type == "logic":
+        return "logic_failure"
+    if task.task_type == "math":
+        return "math_translation_failure"
+    if task.task_type in {"code_debug", "code_generation"}:
+        return "code_execution_failure"
+    return "incorrect_unclassified"
+
+
 def update_breakdown(container: dict[str, dict[str, int]], key: str, is_correct: bool, unavailable: bool) -> None:
     item = container.setdefault(key, {"total": 0, "correct": 0, "incorrect": 0, "unavailable": 0})
     item["total"] += 1

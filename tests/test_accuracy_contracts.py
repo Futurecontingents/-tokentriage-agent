@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
-from tokentriage.features import normalize_type
+from tokentriage.features import classify_task, normalize_type
 from tokentriage.response_parser import parse_response
 from tokentriage.schemas import Task
 from tokentriage.validators import validate_answer
@@ -33,6 +33,48 @@ def test_known_category_aliases_are_canonical(raw, expected):
 def test_explicit_answer_contract_beats_prompt_inference():
     task = Task(id="x", prompt="Return a JSON object", raw={"answer_type": "list_of_strings"})
     assert infer_answer_contract(task).kind == "list_of_strings"
+
+
+def test_return_this_json_object_infers_object_contract():
+    task = Task(id="json", prompt='Return this JSON object as valid JSON: {"answer": 42}')
+
+    assert infer_answer_contract(task).kind == "json_object"
+
+
+def test_prompt_only_classifier_does_not_treat_return_json_as_code():
+    task = Task(
+        id="format",
+        prompt="Return JSON with keys ticket and owner. Return JSON only.",
+        task_type="unknown",
+    )
+
+    assert classify_task(task) == "formatting"
+
+
+def test_prompt_only_classifier_does_not_find_ner_inside_runner():
+    task = Task(
+        id="summary",
+        prompt="Summarize the benchmark runner in 8 words or fewer.",
+        task_type="unknown",
+    )
+
+    assert classify_task(task) == "summarization"
+
+
+def test_prompt_only_classifier_identifies_ner_schema_request():
+    task = Task(
+        id="ner",
+        prompt="Extract people, organizations, dates, and locations into JSON.",
+        task_type="unknown",
+    )
+
+    assert classify_task(task) == "ner"
+
+
+def test_json_with_keys_infers_object_contract():
+    task = Task(id="json", prompt="Return JSON with keys ticket and owner. Return JSON only.")
+
+    assert infer_answer_contract(task).kind == "json_object"
 
 
 def test_conservative_parser_only_unwraps_exact_envelope():

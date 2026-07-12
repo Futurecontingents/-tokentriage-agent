@@ -218,6 +218,24 @@ class Settings:
     enable_adjudication: bool = field(
         default_factory=lambda: env_bool("ENABLE_ADJUDICATION", False)
     )
+    hybrid_mode: str = field(
+        default_factory=lambda: os.getenv("HYBRID_MODE", "off").strip().lower()
+    )
+    hybrid_local_samples: int = field(
+        default_factory=lambda: min(5, max(1, env_int("HYBRID_LOCAL_SAMPLES", 1)))
+    )
+    hybrid_enable_local_repair: bool = field(
+        default_factory=lambda: env_bool("HYBRID_ENABLE_LOCAL_REPAIR", False)
+    )
+    hybrid_accept_checked_local: bool = field(
+        default_factory=lambda: env_bool("HYBRID_ACCEPT_CHECKED_LOCAL", False)
+    )
+    hybrid_enable_remote_review: bool = field(
+        default_factory=lambda: env_bool("HYBRID_ENABLE_REMOTE_REVIEW", False)
+    )
+    enable_task_compression: bool = field(
+        default_factory=lambda: env_bool("ENABLE_TASK_COMPRESSION", False)
+    )
     disable_cache: bool = field(default_factory=lambda: env_bool("DISABLE_CACHE", False))
     diagnostics_path: Path | None = field(
         default_factory=lambda: (
@@ -284,3 +302,13 @@ class Settings:
             and bool(self.fireworks_base_url)
             and bool(self.remote_model_name)
         )
+
+    @property
+    def hybrid_enabled(self) -> bool:
+        return self.hybrid_mode in {
+            "local_first",
+            "multi_role",
+            "self_consistency",
+            "verifier_gate",
+            "adaptive",
+        }

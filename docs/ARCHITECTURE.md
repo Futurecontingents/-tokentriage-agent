@@ -259,6 +259,18 @@ The v2 defaults are `n_ctx=1024`, `threads=2`, `max_tokens=64`, and
 `timeout_s=20`. Missing model files, missing `llama-cpp-python`, OOM, timeout,
 and generation failures return no candidate instead of crashing a batch.
 
+## V5 constrained hybrid gate
+
+When `ACCURACY_MODE=true` and `HYBRID_MODE` is one of the enabled hybrid
+strategies, the router uses a separate accuracy gate: cache, proof-backed safe
+deterministic solver, bounded local GGUF proposal(s), then Fireworks fallback.
+Only `proof_level=proven` may bypass Fireworks by default. A `checked` result is
+available for isolated experiments behind `HYBRID_ACCEPT_CHECKED_LOCAL=true`,
+but it is never semantic correctness evidence. Multi-role revision is accepted
+only when verification rank increases; the critic must request `REVISE:` with a
+concrete defect. Benchmark truth stays in evaluator-only records and is not
+imported by the router.
+
 ## Gemma judge layer
 
 `tokentriage/gemma_judge.py` uses Gemma via Fireworks as a quality-control layer,

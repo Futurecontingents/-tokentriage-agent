@@ -71,6 +71,24 @@ def test_accuracy_mode_uses_safe_pure_arithmetic_without_remote():
     assert remote.calls == []
 
 
+def test_accuracy_mode_preserves_supplied_json_without_remote():
+    settings = accuracy_settings()
+    remote = ValidRemote()
+    router = TokenEfficientRouter(settings, remote_provider=remote)
+
+    result = router.solve_task(
+        Task(
+            id="json",
+            prompt='Return this JSON object as valid JSON: {"answer": 42}',
+            task_type="formatting",
+        )
+    )
+
+    assert result.answer == {"answer": 42}
+    assert result.route == "deterministic_safe_json"
+    assert remote.calls == []
+
+
 def test_rejected_deterministic_candidate_never_becomes_final(monkeypatch):
     settings = accuracy_settings()
     settings.allow_remote = False

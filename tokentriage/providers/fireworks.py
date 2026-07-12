@@ -10,6 +10,7 @@ from tokentriage.answer_contract import AnswerContract, infer_answer_contract
 from tokentriage.config import Settings, select_ranked_model
 from tokentriage.response_parser import parse_response
 from tokentriage.schemas import CandidateAnswer, Task
+from tokentriage.task_compression import compress_task
 
 
 @dataclass(slots=True)
@@ -53,6 +54,7 @@ class FireworksProvider:
             enable_category_prompts=self.settings.enable_category_prompts,
             prompt_style=self.settings.fireworks_prompt_style,
             response_mode=self.settings.fireworks_response_mode,
+            enable_task_compression=self.settings.enable_task_compression,
         )
         content, usage, diagnostics = self.chat_completion(
             model=model,
@@ -251,6 +253,7 @@ def build_messages(
     enable_category_prompts: bool = False,
     prompt_style: str = "baseline",
     response_mode: str = "json_object",
+    enable_task_compression: bool = False,
 ) -> list[dict[str, str]]:
     active_contract = contract or infer_answer_contract(task)
     if response_mode == "json_object":
@@ -275,8 +278,9 @@ def build_messages(
         f"Expected output: {active_contract.describe()}." if active_contract.known else ""
     )
     category_line = task_instruction(task.task_type) if enable_category_prompts else ""
+    rendered_task = compress_task(task).text if enable_task_compression else task.prompt
     user = "\n".join(
-        part for part in (contract_line, category_line, f"Task:\n{task.prompt}") if part
+        part for part in (contract_line, category_line, f"Task:\n{rendered_task}") if part
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 

@@ -56,23 +56,18 @@ def extract_features(prompt: str) -> TaskFeatures:
     return TaskFeatures(
         length_chars=len(prompt),
         has_code="```" in prompt
-        or bool(re.search(r"\b(def|class|import|return|console\.log|function|print\()\b", lower)),
+        or bool(re.search(r"\b(def|class|import|console\.log|function|print\()\b", lower)),
         has_numbers=bool(re.search(r"\d", prompt)),
         has_equation_operator=bool(re.search(r"[+\-*/=]", prompt)),
         asks_for_summary=any(word in lower for word in ("summarize", "summary", "tl;dr")),
         asks_for_sentiment=any(
             word in lower for word in ("sentiment", "positive", "negative", "neutral")
         ),
-        asks_for_entities=any(
-            word in lower
-            for word in (
-                "ner",
-                "entities",
-                "entity",
-                "extract names",
-                "extract emails",
-                "extract urls",
-                "named entities",
+        asks_for_entities=bool(
+            re.search(
+                r"\b(?:ner|entities|entity|named entities|extract names|extract emails|extract urls)\b"
+                r"|\bpeople\b.*\b(?:organizations?|dates?|locations?)\b",
+                lower,
             )
         ),
         asks_for_json=any(
@@ -115,10 +110,10 @@ def classify_task(task: Task) -> str:
         return "code_generation"
     if features.asks_for_sentiment:
         return "sentiment"
-    if features.asks_for_entities:
-        return "ner"
     if features.asks_for_summary:
         return "summarization"
+    if features.asks_for_entities:
+        return "ner"
     if features.asks_for_json:
         return "formatting"
     if features.has_numbers and (

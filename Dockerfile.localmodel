@@ -1,25 +1,35 @@
 FROM python:3.11-slim
 
 ARG LOCAL_MODEL_FILE
+ARG LOCAL_MODEL_POLICY=qwen15_fast
+ARG HYBRID_MODE=verifier_gate
+ARG HYBRID_LOCAL_SAMPLES=1
+ARG HYBRID_ENABLE_LOCAL_REPAIR=false
+ARG HYBRID_ACCEPT_CHECKED_LOCAL=false
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     INPUT_PATH=/input/tasks.json \
     OUTPUT_PATH=/output/results.json \
+    ACCURACY_MODE=true \
     ENABLE_LOCAL_GGUF=1 \
     LOCAL_MODEL_PROVIDER=gguf \
-    LOCAL_MODEL_POLICY=phi_strong \
     LOCAL_POLICY_CONFIG=/app/configs/local_model_policy.example.json \
     LOCAL_GGUF_N_CTX=1024 \
     LOCAL_GGUF_THREADS=2 \
     LOCAL_GGUF_MAX_TOKENS=64 \
-    LOCAL_GGUF_TIMEOUT_S=20
+    LOCAL_GGUF_TIMEOUT_S=20 \
+    DIAGNOSTICS_PATH=/output/diagnostics.jsonl
 
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir "llama-cpp-python>=0.2.90"
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential libgomp1 \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir "llama-cpp-python==0.3.33" \
+    && apt-get purge -y --auto-remove build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY tokentriage ./tokentriage
 COPY scripts ./scripts
@@ -29,7 +39,12 @@ COPY README.md AGENTS.md CHANGELOG.md ./
 COPY docs ./docs
 COPY models/${LOCAL_MODEL_FILE} /app/models/${LOCAL_MODEL_FILE}
 
-ENV LOCAL_MODEL_PATH=/app/models/${LOCAL_MODEL_FILE}
+ENV LOCAL_MODEL_PATH=/app/models/${LOCAL_MODEL_FILE} \
+    LOCAL_MODEL_POLICY=${LOCAL_MODEL_POLICY} \
+    HYBRID_MODE=${HYBRID_MODE} \
+    HYBRID_LOCAL_SAMPLES=${HYBRID_LOCAL_SAMPLES} \
+    HYBRID_ENABLE_LOCAL_REPAIR=${HYBRID_ENABLE_LOCAL_REPAIR} \
+    HYBRID_ACCEPT_CHECKED_LOCAL=${HYBRID_ACCEPT_CHECKED_LOCAL}
 
 RUN mkdir -p /input /output
 

@@ -147,6 +147,8 @@ def _supplied_json(task: Task, contract: AnswerContract) -> CandidateAnswer | No
         task.prompt,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    if match is None and re.search(r"\breturn\s+(?:this\s+)?json\b", task.prompt, re.I):
+        match = re.search(r"(\{.*\}|\[.*\])\s*$", task.prompt, flags=re.DOTALL)
     if not match:
         return None
     try:

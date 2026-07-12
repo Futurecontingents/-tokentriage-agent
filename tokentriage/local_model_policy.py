@@ -62,8 +62,10 @@ class LocalModelPolicySelection:
     def allows_task(self, task_type: str, risk_level: str) -> tuple[bool, str]:
         if not self.enabled:
             return False, self.reason or "local_model_policy_disabled"
-        if risk_level != "medium":
-            return False, f"local_gguf_requires_medium_risk:{risk_level}"
+        if risk_level == "high":
+            return False, f"local_gguf_disallows_high_risk:{risk_level}"
+        if risk_level not in {"safe", "medium"}:
+            return False, f"local_gguf_unknown_risk:{risk_level}"
         canonical = canonical_task_type(task_type)
         if canonical not in self.allowed_task_types:
             return False, f"local_gguf_task_type_disallowed:{canonical}"

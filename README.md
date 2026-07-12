@@ -15,6 +15,17 @@ retry for transient, truncated, or invalid-format output. Set
 `DIAGNOSTICS_PATH=/output/diagnostics.jsonl` for sanitized diagnostics; public
 `results.json` still contains only `task_id` and `answer`.
 
+## V5 constrained hybrid status
+
+The optional V5 hybrid route is designed for the 4 GB / 2 vCPU Linux target.
+Set `ENABLE_LOCAL_GGUF=1`, choose one configured `LOCAL_MODEL_POLICY`, and set
+`HYBRID_MODE=verifier_gate` to load a single local GGUF once, collect a bounded
+candidate set, and fall back through the existing allowlisted Fireworks provider
+when no proof-backed answer exists. `HYBRID_ACCEPT_CHECKED_LOCAL` remains false
+in production: JSON shape and source spans are useful checks, not a proof that
+the requested values are correct. See `reports/V5_FINAL_CANDIDATE.md` for the
+measured limits and non-submission decision.
+
 License: MIT. See `LICENSE`.
 
 ## Problem
@@ -157,6 +168,9 @@ Variables for credentialed Fireworks runs:
 | `LOCAL_MODEL_POLICY` | `disabled` |
 | `LOCAL_POLICY_CONFIG` | `configs/local_model_policy.example.json` |
 | `LOCAL_GGUF_STOP_SEQUENCES` | Optional JSON array or delimiter-separated list. |
+| `HYBRID_MODE` | `off`, `local_first`, `multi_role`, `self_consistency`, `verifier_gate`, or `adaptive`; use `verifier_gate` for the constrained image. |
+| `HYBRID_ACCEPT_CHECKED_LOCAL` | Keep `false` in production; `true` is an experiment only. |
+| `ENABLE_TASK_COMPRESSION` | Keep `false` unless a validation report establishes a safe saving. |
 
 For final scoring, no hardcoded model is required. If `FIREWORKS_MODEL` is empty
 and `ALLOWED_MODELS` is set, TokenTriage picks a task-appropriate allowed model:

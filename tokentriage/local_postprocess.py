@@ -26,7 +26,12 @@ def postprocess_answer(answer: Any, task_type: str = "", validator: Mapping[str,
         return postprocess_numeric(text)
     if validator_type == "label_exact" or normalized_task in {"sentiment", "logic", "logic_puzzle"}:
         return postprocess_label(text, validator)
-    if validator_type == "json_contains" or normalized_task in {"structured_ner", "formatting_json", "ner"}:
+    if validator_type == "json_contains" or normalized_task in {
+        "formatting",
+        "structured_ner",
+        "formatting_json",
+        "ner",
+    }:
         return postprocess_json(text)
     if validator_type == "code_output_exact":
         return postprocess_code_output(text)

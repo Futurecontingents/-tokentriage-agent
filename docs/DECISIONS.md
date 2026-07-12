@@ -1,5 +1,19 @@
 # Architecture Decision Record
 
+## ADR-018 — V5 proof-first local GGUF gate under 4 GB
+
+**Status:** accepted for experiment; not selected as a leaderboard candidate
+**Date:** 2026-07-11
+
+Use at most one resident GGUF in a constrained image. The router may sample or
+revise local proposals, but defaults to Fireworks unless a deterministic proof
+is complete. Structural JSON and source-span checks are classified as
+`checked`, not proven, and remain disabled for production acceptance. This
+keeps accuracy ahead of Fireworks-token savings while retaining a bounded,
+diagnosable local research path. The Qwen 1.5B image is resource-feasible; the
+Qwen 3B constrained run has insufficient 4 GB headroom. See V5 reports for
+measurements and the absence of a valid sealed hidden-style holdout.
+
 ## ADR-017 — V3 accuracy-single Fireworks baseline
 
 **Status:** accepted

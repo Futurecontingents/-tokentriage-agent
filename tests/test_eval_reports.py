@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 from tokentriage.decision_log import build_route_decision
-from tokentriage.eval.reports import build_calibration_report, build_failure_report
+from tokentriage.eval.reports import (
+    build_calibration_report,
+    build_failure_pool,
+    build_failure_report,
+)
 from tokentriage.schemas import Result, Task
 
 
@@ -47,3 +51,30 @@ def test_calibration_report_includes_route_and_task_type_summaries():
     assert report["per_solver_accuracy"]["deterministic_math"]["accuracy"] == 1.0
     assert report["estimated_tokens_per_correct_answer"] is not None
     assert "factual_qa" in report["suggested_next_actions"]
+
+
+def test_failure_pool_is_evaluator_only_and_records_candidate_metadata():
+    task = Task(
+        id="x",
+        prompt="What is 2 + 2?",
+        task_type="math",
+        raw={"expected_answer": 4},
+    )
+    result = Result(
+        id="x",
+        answer=4,
+        route="deterministic_safe_arithmetic",
+        confidence=1.0,
+        metadata={"proof_level": "proven", "attempts": [{"answer": "4"}]},
+    )
+    decision = build_route_decision(task, result, "local_only")
+
+    records = build_failure_pool([task], [result], [decision])
+
+    assert records[0]["expected_answer"] == 4
+    assert records[0]["correct_candidates"] == [
+        {"source": "unknown", "answer": "4", "correct": True}
+    ]
+    assert records[0]["candidate_answers"] == [{"answer": "4"}]
+    assert records[0]["correct"] is True
+    assert records[0]["proof_level"] == "proven"

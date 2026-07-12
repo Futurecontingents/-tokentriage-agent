@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Added V5 proof-level verification, bounded local GGUF sampling, critic-gated
+  revision, evaluator-only failure-pool records, and opt-in preservation-checked
+  task compression.
+- Fixed prompt-only type inference so JSON requests are not treated as code and
+  ordinary words such as `runner` cannot trigger NER routing.
+- Added constrained Docker build arguments for the measured hybrid modes; no
+  image was pushed or leaderboard submission made.
+
 All notable user-visible changes should be documented here.
 
 ## Unreleased

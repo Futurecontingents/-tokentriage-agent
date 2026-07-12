@@ -20,6 +20,11 @@ if [[ "$MODEL_PATH" != *.gguf ]]; then
 fi
 
 IMAGE_TAG="${IMAGE_TAG:-futurecontingents/tokentriage-agent:v2-localmodel}"
+LOCAL_MODEL_POLICY="${LOCAL_MODEL_POLICY:-auto}"
+HYBRID_MODE="${HYBRID_MODE:-verifier_gate}"
+HYBRID_LOCAL_SAMPLES="${HYBRID_LOCAL_SAMPLES:-1}"
+HYBRID_ENABLE_LOCAL_REPAIR="${HYBRID_ENABLE_LOCAL_REPAIR:-false}"
+HYBRID_ACCEPT_CHECKED_LOCAL="${HYBRID_ACCEPT_CHECKED_LOCAL:-false}"
 DOCKER_BIN="${DOCKER_BIN:-docker}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 BUILD_CONTEXT="${LOCAL_MODEL_BUILD_CONTEXT:-$ROOT/.docker_build_localmodel_tmp}"
@@ -46,7 +51,7 @@ from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
 target = Path(sys.argv[2]).resolve()
-excluded_dirs = {
+excluded_root_dirs = {
     ".git",
     ".venv",
     ".pytest_cache",
@@ -60,8 +65,9 @@ excluded_suffixes = {".gguf", ".safetensors", ".pt", ".bin", ".pyc"}
 
 for path in root.rglob("*"):
     relative = path.relative_to(root)
-    parts = set(relative.parts)
-    if parts & excluded_dirs:
+    if relative.parts and relative.parts[0] in excluded_root_dirs:
+        continue
+    if "__pycache__" in relative.parts:
         continue
     if path.is_dir():
         continue
@@ -94,6 +100,8 @@ EOF
 
 echo "Prepared local-model build context: $BUILD_CONTEXT" >&2
 echo "Selected model: $MODEL_BASENAME" >&2
+echo "Local policy: $LOCAL_MODEL_POLICY" >&2
+echo "Hybrid mode: $HYBRID_MODE (samples=$HYBRID_LOCAL_SAMPLES, repair=$HYBRID_ENABLE_LOCAL_REPAIR, checked=$HYBRID_ACCEPT_CHECKED_LOCAL)" >&2
 
 if [[ "$PREPARE_ONLY" == "1" ]]; then
   echo "PREPARE_ONLY=1 set; skipping docker build." >&2
@@ -104,5 +112,10 @@ fi
   --platform linux/amd64 \
   -f "$BUILD_CONTEXT/Dockerfile.localmodel" \
   --build-arg "LOCAL_MODEL_FILE=$MODEL_BASENAME" \
+  --build-arg "LOCAL_MODEL_POLICY=$LOCAL_MODEL_POLICY" \
+  --build-arg "HYBRID_MODE=$HYBRID_MODE" \
+  --build-arg "HYBRID_LOCAL_SAMPLES=$HYBRID_LOCAL_SAMPLES" \
+  --build-arg "HYBRID_ENABLE_LOCAL_REPAIR=$HYBRID_ENABLE_LOCAL_REPAIR" \
+  --build-arg "HYBRID_ACCEPT_CHECKED_LOCAL=$HYBRID_ACCEPT_CHECKED_LOCAL" \
   -t "$IMAGE_TAG" \
   "$BUILD_CONTEXT"

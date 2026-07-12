@@ -10,6 +10,7 @@ from tokentriage.decision_log import build_route_decision, write_decision_log
 from tokentriage.eval.metrics import summarize_results
 from tokentriage.eval.reports import (
     build_calibration_report,
+    build_failure_pool,
     build_failure_report,
     write_json_report,
 )
@@ -50,6 +51,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         help="Optional calibration JSON output path",
+    )
+    parser.add_argument(
+        "--failure-pool-output",
+        type=Path,
+        default=None,
+        help="Optional evaluator-only candidate/failure research JSON output path",
     )
     parser.add_argument(
         "--route-policy", type=Path, default=None, help="Optional route policy JSON override"
@@ -122,6 +129,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.calibration_output is not None:
         write_json_report(
             args.calibration_output, build_calibration_report(tasks, results, decisions)
+        )
+    if args.failure_pool_output is not None:
+        write_json_report(
+            args.failure_pool_output, {"records": build_failure_pool(tasks, results, decisions)}
         )
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import time
+from collections import Counter
 from time import perf_counter
 
 from tokentriage.answer_contract import AnswerContract, infer_answer_contract
@@ -8,6 +10,7 @@ from tokentriage.cache import ExactAnswerCache, TokenUsageTracker
 from tokentriage.config import RunMode, Settings
 from tokentriage.diagnostics import write_diagnostic
 from tokentriage.features import classify_task
+from tokentriage.local_model_policy import resolve_local_model_policy
 from tokentriage.local_solvers import solve_deterministic
 from tokentriage.local_solvers.deterministic import solve_safe_deterministic
 from tokentriage.models import LocalGGUFSolver, LocalLLMSolver
@@ -32,9 +35,15 @@ class TokenEfficientRouter:
         self.settings = settings
         self.cache = cache or ExactAnswerCache()
         self.usage = usage or TokenUsageTracker()
-        self.local_llm = local_llm or LocalLLMSolver(
-            provider="disabled" if settings.accuracy_mode else settings.local_model_provider
-        )
+        self.local_policy = resolve_local_model_policy(settings)
+        if local_llm is not None:
+            self.local_llm = local_llm
+        elif self.local_policy.enabled:
+            self.local_llm = LocalGGUFSolver(self.local_policy.to_gguf_config())
+        else:
+            self.local_llm = LocalLLMSolver(
+                provider="disabled" if settings.accuracy_mode else settings.local_model_provider
+            )
         self.remote_provider = remote_provider or FireworksProvider(settings)
 
     def solve_task(self, task: Task, mode: RunMode | None = None) -> Result:
@@ -54,6 +63,8 @@ class TokenEfficientRouter:
         return result
 
     def _solve_accuracy(self, task: Task, mode: RunMode) -> Result:
+        if self.settings.hybrid_enabled and mode != "remote_all":
+            return self._solve_hybrid_accuracy(task, mode)
         contract = infer_answer_contract(task)
         metadata = self._metadata(task, mode, contract)
         if mode == "remote_all":
@@ -83,6 +94,174 @@ class TokenEfficientRouter:
         if mode == "local_only":
             return self._empty_result(task, metadata, "no_valid_safe_deterministic_answer")
         return self._remote_with_validation(task, mode, contract, metadata)
+
+    def _solve_hybrid_accuracy(self, task: Task, mode: RunMode) -> Result:
+        """Accuracy-first local gate with proof-level acceptance.
+
+        The local model may propose, sample, and revise, but an answer only
+        bypasses Fireworks when an independent check establishes the configured
+        evidence level. This keeps candidate diversity separate from selection.
+        """
+        contract = infer_answer_contract(task)
+        risk = assess_task_risk(task, task.task_type)
+        metadata = self._metadata(task, mode, contract, risk)
+        metadata["hybrid_mode"] = self.settings.hybrid_mode
+        metadata["local_policy"] = self.local_policy.name
+        cached = self._accepted_cache_get(task, contract)
+        if cached:
+            verification = verify_candidate(task, cached)
+            return self._result(task, cached, "cache", verification, metadata)
+
+        deterministic = solve_safe_deterministic(task, contract)
+        metadata["deterministic_solver_attempted"] = deterministic is not None
+        if deterministic:
+            verification = self._record_attempt(task, deterministic, metadata)
+            if verification.proof_level == "proven" and verification.is_valid:
+                self._cache_accepted(task, deterministic, contract)
+                return self._result(task, deterministic, deterministic.source, verification, metadata)
+
+        local_candidate, local_verification = self._local_attempt(task, risk, metadata)
+        if local_candidate is not None and local_verification is not None:
+            if self._accept_local(local_verification, risk):
+                self._cache_accepted(task, local_candidate, contract)
+                return self._result(
+                    task, local_candidate, "local_gguf_verified", local_verification, metadata
+                )
+            metadata["local_rejection_reason"] = (
+                f"proof_level={local_verification.proof_level};risk={risk.level}"
+            )
+
+        if mode == "local_only":
+            return self._empty_result(task, metadata, "no_locally_proven_answer")
+        remote_result = self._remote_with_validation(task, mode, contract, metadata)
+        if self.settings.hybrid_enable_remote_review:
+            self._record_nonmutating_remote_review(task, risk, remote_result)
+        return remote_result
+
+    def _record_nonmutating_remote_review(
+        self, task: Task, risk: RiskAssessment, result: Result
+    ) -> None:
+        """Record an H7 critic opinion without letting it rewrite a valid remote answer.
+
+        A same-model local critic has no independent semantic proof.  It may
+        identify a concrete issue for diagnostics, but a structurally accepted
+        Fireworks answer is never replaced on that opinion alone.
+        """
+        if result.route != "remote_fireworks":
+            result.metadata["remote_review"] = "skipped_nonremote_result"
+            return
+        allowed, reason = self.local_policy.allows_task(task.task_type, risk.level)
+        if not allowed:
+            result.metadata["remote_review"] = f"skipped:{reason}"
+            return
+        critic = self._call_local(task, role="critic", draft=result.answer, temperature=0.0)
+        review = str(critic.answer).strip()[:800] if critic is not None else ""
+        requested, feedback = _concrete_revision_request(review)
+        result.metadata.update(
+            {
+                "remote_review": review or "critic_unavailable",
+                "remote_review_requested_repair": requested,
+                "remote_review_repair_not_applied": bool(requested),
+                "remote_review_reason": (
+                    "same_model_critic_has_no_independent_semantic_proof" if requested else feedback
+                ),
+            }
+        )
+
+    def _local_attempt(
+        self, task: Task, risk: RiskAssessment, metadata: dict[str, object]
+    ) -> tuple[CandidateAnswer | None, VerificationResult | None]:
+        if not self.settings.enable_local_gguf:
+            metadata["local_skip_reason"] = "ENABLE_LOCAL_GGUF_not_enabled"
+            return None, None
+        allowed, reason = self.local_policy.allows_task(task.task_type, risk.level)
+        if not allowed:
+            metadata["local_skip_reason"] = reason
+            return None, None
+
+        samples = self.settings.hybrid_local_samples
+        candidates: list[tuple[CandidateAnswer, VerificationResult]] = []
+        base_temperature = self.settings.local_gguf_temperature
+        temperatures = [base_temperature]
+        if samples > 1:
+            temperatures.extend((0.35, 0.65, 0.8, 0.95)[: samples - 1])
+
+        for index, temperature in enumerate(temperatures, start=1):
+            candidate = self._call_local(task, role="solver", temperature=temperature)
+            if candidate is None:
+                continue
+            candidate.metadata["sample_index"] = index
+            verification = self._record_attempt(task, candidate, metadata)
+            candidates.append((candidate, verification))
+
+        if not candidates:
+            metadata["local_skip_reason"] = getattr(self.local_llm, "last_error", "local_no_candidate")
+            return None, None
+
+        selected_candidate, selected_verification = _select_local_candidate(candidates)
+        metadata["local_candidate_count"] = len(candidates)
+        metadata["local_sample_count"] = samples
+
+        feedback = "; ".join(selected_verification.reasons[-4:])
+        revise_requested = self.settings.hybrid_mode == "adaptive"
+        if self.settings.hybrid_mode == "multi_role":
+            critique = self._call_local(
+                task,
+                role="critic",
+                draft=selected_candidate.answer,
+                temperature=0.0,
+            )
+            critique_text = str(critique.answer).strip() if critique is not None else ""
+            metadata["local_critic"] = critique_text[:800]
+            revise_requested, feedback = _concrete_revision_request(critique_text)
+            metadata["local_critic_requested_revision"] = revise_requested
+
+        if self.settings.hybrid_enable_local_repair and revise_requested:
+            revised = self._call_local(
+                task,
+                role="reviser",
+                draft=selected_candidate.answer,
+                feedback=feedback,
+                temperature=0.0,
+            )
+            if revised is not None:
+                revised_verification = self._record_attempt(task, revised, metadata)
+                if _verification_rank(revised_verification) > _verification_rank(selected_verification):
+                    metadata["local_repair_accepted"] = True
+                    selected_candidate, selected_verification = revised, revised_verification
+                else:
+                    metadata["local_repair_accepted"] = False
+
+        return selected_candidate, selected_verification
+
+    def _call_local(
+        self,
+        task: Task,
+        *,
+        role: str,
+        draft: object | None = None,
+        feedback: str = "",
+        temperature: float = 0.0,
+    ) -> CandidateAnswer | None:
+        try:
+            if isinstance(self.local_llm, LocalGGUFSolver):
+                return self.local_llm.solve(
+                    task, role=role, draft=draft, feedback=feedback, temperature=temperature
+                )
+            return self.local_llm.solve(task)
+        except Exception:  # noqa: BLE001 - local failures must gate to remote, never crash output
+            return None
+
+    def _accept_local(self, verification: VerificationResult, risk: RiskAssessment) -> bool:
+        if not verification.is_valid:
+            return False
+        if verification.proof_level == "proven":
+            return True
+        return (
+            self.settings.hybrid_accept_checked_local
+            and verification.proof_level == "checked"
+            and risk.level != "high"
+        )
 
     def _solve_legacy_without_rejected_fallback(self, task: Task, mode: RunMode) -> Result:
         risk = assess_task_risk(task, task.task_type)
@@ -257,13 +436,19 @@ class TokenEfficientRouter:
         task: Task, candidate: CandidateAnswer, metadata: dict[str, object]
     ) -> VerificationResult:
         verification = verify_candidate(task, candidate)
+        model_hash = candidate.metadata.get("model_hash", "")
+        if model_hash:
+            metadata["model_hash"] = model_hash
         attempts = metadata.setdefault("attempts", [])
         if isinstance(attempts, list):
             attempts.append(
                 {
                     "source": candidate.source,
+                    "answer": candidate.answer,
+                    "model_hash": model_hash,
                     "score": round(verification.score, 4),
                     "valid": verification.is_valid,
+                    "proof_level": verification.proof_level,
                     "reasons": verification.reasons,
                 }
             )
@@ -278,6 +463,7 @@ class TokenEfficientRouter:
         metadata: dict[str, object],
     ) -> Result:
         metadata["verification_reasons"] = verification.reasons
+        metadata["proof_level"] = verification.proof_level
         return Result(task.id, candidate.answer, route, verification.score, metadata)
 
     def _empty_result(
@@ -318,3 +504,36 @@ def _empty_answer(contract: AnswerContract) -> object:
     if contract.kind == "json_object":
         return {}
     return ""
+
+
+def _candidate_key(candidate: CandidateAnswer) -> str:
+    if isinstance(candidate.answer, (dict, list)):
+        return json.dumps(candidate.answer, ensure_ascii=False, sort_keys=True)
+    return " ".join(str(candidate.answer).strip().lower().split())
+
+
+def _verification_rank(verification: VerificationResult) -> tuple[int, float]:
+    order = {"proven": 4, "checked": 3, "structural": 2, "unknown": 1, "rejected": 0}
+    return order.get(verification.proof_level, 0), verification.score
+
+
+def _select_local_candidate(
+    candidates: list[tuple[CandidateAnswer, VerificationResult]],
+) -> tuple[CandidateAnswer, VerificationResult]:
+    counts = Counter(_candidate_key(candidate) for candidate, _ in candidates)
+    majority_key, majority_count = counts.most_common(1)[0]
+    if majority_count > len(candidates) / 2:
+        matching = [item for item in candidates if _candidate_key(item[0]) == majority_key]
+        return max(matching, key=lambda item: _verification_rank(item[1]))
+    return max(candidates, key=lambda item: _verification_rank(item[1]))
+
+
+def _concrete_revision_request(critique: str) -> tuple[bool, str]:
+    """Accept only an explicit, bounded critic request; never free-form rewrite."""
+    normalized = critique.strip()
+    if not normalized.upper().startswith("REVISE:"):
+        return False, ""
+    feedback = normalized.split(":", 1)[1].strip()
+    if not feedback or len(feedback) > 800:
+        return False, ""
+    return True, feedback

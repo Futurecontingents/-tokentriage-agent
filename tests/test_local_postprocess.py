@@ -17,6 +17,10 @@ def test_postprocess_json_returns_compact_sorted_json():
     assert answer == '{"a": 1, "b": 2}'
 
 
+def test_postprocess_json_accepts_a_single_trailing_sentence_mark():
+    assert postprocess_answer('{"answer":"ok"}.', task_type="formatting") == '{"answer": "ok"}'
+
+
 def test_postprocess_code_returns_code_block_without_commentary():
     answer = postprocess_answer(
         "Here is the code:\n```python\n# ignore this\n\ndef add(a, b):\n    return a + b\n```",

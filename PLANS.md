@@ -2,6 +2,71 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260710-v5-4gb-hybrid-accuracy
+
+### Goal
+Build, measure, and package the strongest legitimate Track 1 hybrid under the
+participant-provided `linux/amd64`, 4 GB RAM, and two-vCPU constraints. Accuracy
+must be selected before token reduction: keep only deterministic, local GGUF,
+verification, repair, and Fireworks stages that improve realized strict accuracy
+or preserve it while reducing metered usage.
+
+### Constraints
+- Do not access hidden inputs, hardcode answers/task IDs, import benchmark truth
+  into production, print credentials, call non-allowlisted models, commit, push,
+  publish images, overwrite tags, or submit to the leaderboard.
+- Every local production candidate must complete a full `linux/amd64`,
+  `--memory=4g`, `--cpus=2` Docker smoke. Host RSS is only screening evidence.
+- Keep `/output/results.json` to public `task_id`/`answer` rows. Diagnostics and
+  research failure pools remain separate and ignored.
+- Preserve the existing V3 behavior outside explicit V5/experimental settings.
+- Use real Fireworks calls only through the centralized provider and only to
+  establish measured accuracy/token evidence.
+
+### Steps
+1. Audit current benchmark integrity, production/runtime paths, allowed model
+   configuration, GGUF hashes, and existing Docker/resource evidence.
+2. Establish reproducible H0 Fireworks control measurements and a truth-isolated
+   development/validation protocol; record known fixture limitations.
+3. Wire one local GGUF model into an explicit hybrid path with remote-call traps,
+   proof levels, bounded calls/retries, and safe output checkpoints.
+4. Implement category-specific semantic checks and targeted repair acceptance;
+   test local-first, multi-role, self-consistency, and local-as-Fireworks-gate
+   variants in that order.
+5. Measure Fireworks solve/review/orchestration variants only after the local
+   control is stable, then select the strongest realized-accuracy architecture.
+6. Reduce Fireworks use only where validation evidence preserves the selected
+   accuracy margin.
+7. Build unpushed, distinct V5 linux/amd64 tags and run constrained Docker
+   smokes. Update reports, tasks, decisions, evaluation evidence, and changelog.
+
+### Evidence gates
+- A local model is production eligible only after a full constrained image run
+  with headroom below 4 GB and no timeout.
+- A selector/repair/committee is retained only if template-disjoint validation
+  improves realized strict accuracy or preserves it while reducing Fireworks
+  usage; oracle coverage alone is insufficient.
+- Stop expansion after three evidence-based non-improvements or any credible
+  resource breach.
+
+### Risks
+- Existing hard and generated suites are not hidden-evaluation estimates; their
+  labels and validators must remain evaluator-only.
+- The sole observed allowlisted model may make independent remote adjudication
+  impossible.
+- A compact local model may fit but remain too weak to reduce remote usage safely.
+
+### Result
+
+Completed the bounded V5 search and stopped by evidence. The fresh real H0 Kimi
+control is 9/16 strict hard-16 with 7,599 provider tokens. Qwen 1.5B is the
+only resource-feasible candidate (1.76 GB RSS after load); Qwen 3B reached
+9/16 but has only about 0.61 GB 4 GB headroom. Experimental checked-local H1,
+H2, H3-N3, and H3-N5 reached 1/16, 1/16, 2/16, and 1/16, respectively; checked
+acceptance remains disabled. All requested V5 tags were built locally without a
+push and constrained public-schema smokes passed. No sealed template-disjoint
+final holdout exists, so gate readiness is blocked rather than claimed.
+
 ## EP-20260710-v4-maximum-accuracy-research
 
 ### Goal

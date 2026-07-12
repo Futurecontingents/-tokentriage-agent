@@ -280,3 +280,19 @@ controlled `remote_unavailable` decisions.
 The deterministic-only baseline is intentionally not strong enough on this suite.
 Its purpose is to expose where a local GGUF model, Gemma judge, or Fireworks
 fallback should be evaluated next.
+
+## V5 constrained hybrid evidence — 2026-07-11
+
+All V5 hard-16 benchmarks keep category and expected-answer fields outside the
+runtime task object. They are exploratory stress measurements, not a sealed
+holdout or hidden-score estimate. H0 used the sole allowlisted Kimi model and
+made 16 real calls: 9/16 strict, 13/16 contract-valid, 3 truncations, and 7,599
+provider tokens. Direct Qwen 1.5B was 5/16 at 1.755 GB RSS after load; Qwen 3B
+was 9/16 at 3.388 GB RSS after load and is rejected for inadequate 4 GB headroom.
+
+On the label-free production-shaped H1/H2/H3 local-only harness, experimental
+`checked` JSON acceptance produced 1/16, 1/16, and 2/16 respectively; H3 at
+three samples is the best local-only result but its acceptance evidence is
+structural rather than semantic. V5 production keeps checked acceptance off and
+therefore preserves remote fallback. The N=5 stopping check and complete record
+locations are in `reports/V5_LOCAL_AGENT_ABLATIONS.md`.

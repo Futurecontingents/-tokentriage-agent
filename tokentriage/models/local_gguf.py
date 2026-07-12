@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import signal
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
 from tokentriage.config import DEFAULT_LOCAL_GGUF_STOP_SEQUENCES, Settings
 from tokentriage.local_postprocess import postprocess_answer
+from tokentriage.response_parser import parse_response
 from tokentriage.schemas import CandidateAnswer, Task
 
 
@@ -39,13 +41,22 @@ class LocalGGUFSolver:
     def __init__(self, config: LocalGGUFConfig) -> None:
         self.config = config
         self._llm: Any | None = None
+        self._model_hash: str = ""
         self.last_error: str = ""
 
     @classmethod
     def from_settings(cls, settings: Settings) -> LocalGGUFSolver:
         return cls(LocalGGUFConfig.from_settings(settings))
 
-    def solve(self, task: Task) -> CandidateAnswer | None:
+    def solve(
+        self,
+        task: Task,
+        *,
+        role: str = "solver",
+        draft: object | None = None,
+        feedback: str = "",
+        temperature: float | None = None,
+    ) -> CandidateAnswer | None:
         self.last_error = ""
         llm = self.load_model()
         if llm is None:
@@ -54,9 +65,9 @@ class LocalGGUFSolver:
         try:
             with time_limit(self.config.timeout_s):
                 output = llm(
-                    build_local_prompt(task),
+                    build_local_prompt(task, role=role, draft=draft, feedback=feedback),
                     max_tokens=self.config.max_tokens,
-                    temperature=self.config.temperature,
+                    temperature=self.config.temperature if temperature is None else temperature,
                     stop=list(self.config.stop_sequences),
                 )
         except TimeoutError:
@@ -71,19 +82,22 @@ class LocalGGUFSolver:
 
         answer = extract_llama_text(output)
         answer = postprocess_answer(answer, task_type=task.task_type)
+        answer = parse_response(answer).answer
         if not answer:
             self.last_error = "local_gguf_empty_output"
             return None
         return CandidateAnswer(
             answer=answer,
             confidence=0.74,
-            source="local_gguf",
-            rationale="optional local GGUF generation",
+            source="local_gguf" if role == "solver" else f"local_gguf_{role}",
+            rationale=f"local GGUF {role} generation",
             metadata={
                 "model_path": Path(self.config.model_path).name,
+                "model_hash": self.model_hash(),
                 "max_tokens": self.config.max_tokens,
-                "temperature": self.config.temperature,
+                "temperature": self.config.temperature if temperature is None else temperature,
                 "stop_sequences": list(self.config.stop_sequences),
+                "role": role,
             },
         )
 
@@ -117,6 +131,26 @@ class LocalGGUFSolver:
 
         return self._llm
 
+    def release(self) -> None:
+        """Drop the Python reference after a batch; worker-process exit is stronger."""
+        self._llm = None
+
+    def model_hash(self) -> str:
+        if self._model_hash:
+            return self._model_hash
+        path = Path(self.config.model_path)
+        if not path.is_file():
+            return ""
+        digest = sha256()
+        try:
+            with path.open("rb") as handle:
+                for block in iter(lambda: handle.read(1024 * 1024), b""):
+                    digest.update(block)
+        except OSError:
+            return ""
+        self._model_hash = digest.hexdigest()
+        return self._model_hash
+
     def _load_model(self) -> Any:
         if self._llm is not None:
             return self._llm
@@ -133,7 +167,13 @@ class LocalGGUFSolver:
         return self._llm
 
 
-def build_local_prompt(task: Task) -> str:
+def build_local_prompt(
+    task: Task,
+    *,
+    role: str = "solver",
+    draft: object | None = None,
+    feedback: str = "",
+) -> str:
     task_type = task.task_type or "unknown"
     lines = [
         "You are a strict answer-only engine.",
@@ -152,11 +192,29 @@ def build_local_prompt(task: Task) -> str:
         lines.append("Return only one label.")
     if task_type in {"summarization", "summarization_constraints"}:
         lines.append("Obey the requested word/sentence limit exactly.")
+    if role == "reviser":
+        lines.extend(
+            [
+                "A previous candidate may violate the task contract.",
+                "Return a replacement only when you can correct the concrete issue.",
+                f"Previous candidate: {str(draft)[:800]}",
+                f"Verifier feedback: {feedback[:800]}",
+            ]
+        )
+    elif role == "critic":
+        lines.extend(
+            [
+                "Inspect the previous candidate against the task and output exactly one verdict.",
+                "Output KEEP when no concrete contract or source-grounded defect exists.",
+                "Otherwise output REVISE: followed by one concrete defect. Do not rewrite the answer.",
+                f"Previous candidate: {str(draft)[:800]}",
+            ]
+        )
     lines.extend(
         [
             f"Task type: {task_type}",
             f"Task: {task.prompt}",
-            "Final answer:",
+            "Critic verdict:" if role == "critic" else "Final answer:",
         ]
     )
     return "\n".join(lines)

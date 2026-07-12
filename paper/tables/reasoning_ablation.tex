@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Reasoning-mode ablations.}
+\label{tab:reasoning}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrr}
+\toprule
+Candidate & Reasoning & Suite & Correct & Accuracy & Tokens & Trunc. \\
+\midrule
+B0 Kimi & disabled & corrected77 & 68/77 & 88.31\% & 8,198 & 0 \\
+B1 Kimi & provider default & corrected77 & 67/77 & 87.01\% & 48,463 & 10 \\
+B2 domain-adaptive & mixed & corrected77 & 72/77 & 93.51\% & 26,058 & -- \\
+matched five-model set & disabled & matched12x5 & -- & -- & 4,510 & 0 \\
+matched five-model set & provider default & matched12x5 & -- & -- & 16,390 & 32 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize The matched five-model rows aggregate 60 calls and report no accuracy because retained evidence is token/truncation-only.}
+\end{table*}

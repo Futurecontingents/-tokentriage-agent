@@ -1,0 +1,23 @@
+\begin{abstract}
+Token-efficient evaluation changes the objective of language-model inference:
+tokens matter only after an accuracy requirement is met, and an evaluator may
+terminate a container before a batch-level write completes. We present
+\system, a containerized structured-task solver that infers task type and output
+contract from prompt text, uses proof-backed deterministic tools when their
+preconditions are fully consumed, and otherwise makes one remote call to one of
+two complementary models. MiniMax M3 handles factual, mathematical, sentiment,
+summarization, named-entity, and fallback tasks; Kimi K2P7 Code handles logic,
+code debugging, and code generation. A C0--C12 contract parser allocates
+completion budgets by requested answer shape, while an early, atomic checkpoint
+lifecycle preserves schema-valid output under task failure or forced
+termination. On a frozen 128-task \emph{local sealed evaluation}, the A0
+control scored 115/128 (89.84\%) using 25,798 provider tokens; the released
+A6.1 system scored 119/128 (92.97\%) using 24,140 tokens. This is a four-task
+net gain and a 6.43\% token reduction, not an official competition score.
+A6.1 also passed 371 tests, a 19/19 output-safety matrix, and 16/16 Docker
+routing profiles. The evidence is limited by a small, project-generated seal,
+provider nondeterminism, changing endpoint access, and incomplete independent
+provenance for the historical public observation. We therefore publish a
+claim-level evidence registry, negative experiments, and reproducible figure,
+table, and validation scripts alongside the paper.
+\end{abstract}

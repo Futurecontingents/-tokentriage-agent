@@ -1,0 +1,37 @@
+\section{Competition and System Setting}
+
+The AMD Developer Hackathon: ACT II described Track 1 as a hybrid
+token-efficient routing task and required containerized submissions
+\cite{amdactii2026}. The repository's stored participant contract represents
+input as an ordered JSON array of \texttt{task\_id}/\texttt{prompt} objects and
+output as an ordered array of \texttt{task\_id}/\texttt{answer} objects. A6.1
+normalizes every answer to a string at the final persistence boundary. The
+container uses an OpenAI-compatible Fireworks chat-completions endpoint
+\cite{fireworkscompat2026,fireworkschat2026}; provider usage fields supply the
+token counts reported here.
+
+The operational environment imposed a ten-minute batch horizon, a target
+\texttt{linux/amd64} platform, and evaluator-like checks at 4~GB RAM and two
+CPUs. Credentials, endpoint URL, and model authorization arrive through
+environment variables. Endpoint callability is capability evidence, not policy:
+the runtime fails closed when no suitable chat model is present in
+\texttt{ALLOWED\_MODELS}. This distinction became material when a stale local
+allowlist and an overly narrow parser were initially interpreted as competition
+truth.
+
+Let $q_i$ be correctness for task $i$ and $t_i$ the provider-reported token
+usage. The practical objective is lexicographic rather than a single unconstrained
+sum:
+The practical order is $\max \sum_i q_i$ subject to the accuracy gate, then
+$\min \sum_i t_i$ among passing candidates.
+This favors conservative abstention and remote fallback until accuracy is
+supported. It does not reward a zero-token local model that misses the gate.
+
+\input{tables/evidence_types}
+
+Table~\ref{tab:evidence-types} defines the epistemic labels used throughout.
+The historical 17/19 (89.47\%, displayed publicly as 89.5\%) and 6,033-token
+observation is retained as \texttt{OFFICIAL\_PUBLIC\_RESULT}, but the repository
+does not contain an independent archived leaderboard export. We therefore mark
+its verification status as user-provided and do not use it to claim A6.1's
+hidden performance.

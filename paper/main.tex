@@ -1,0 +1,50 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.68in,columnsep=0.23in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{balance}
+
+\definecolor{linkblue}{HTML}{2457A7}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={Mikhail Breikin},pdftitle={TokenTriage: Accuracy- and Token-Aware Multi-Model Routing for Resource-Constrained Structured Task Solving}}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\system}{TokenTriage}
+\newcommand{\localSeal}{local sealed evaluation}
+
+\title{\textbf{TokenTriage: Accuracy- and Token-Aware Multi-Model Routing\\for Resource-Constrained Structured Task Solving}\\[3pt]
+\large A Systems Study of Prompt-Only Classification, Dynamic Completion Budgets, and Output-Safe Inference}
+\author{Mikhail Breikin\\\small Independent Research Project}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/setting}
+\input{sections/evolution}
+\input{sections/architecture}
+\input{sections/classification_contracts}
+\input{sections/models_tools}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/reliability}
+\input{sections/discussion}
+\input{sections/related_work}
+\input{sections/conclusion}
+\input{sections/appendix}
+
+\balance
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

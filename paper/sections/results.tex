@@ -1,0 +1,87 @@
+\section{Results}
+
+\subsection{Primary local sealed comparison}
+Table~\ref{tab:primary} is the canonical 128-task comparison. A6 gained four
+net tasks over A0 while reducing tokens by 2,164 (8.39\%). A6.1 retained
+119/128 while using 506 more tokens than A6, but still used 1,658 fewer than A0
+(6.43\%). Calls remained exactly one per task. Truncation count alone did not
+predict accuracy: A6 had 16 truncations and A6.1 had 14, yet both scored 119.
+
+\input{tables/primary_results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/token_composition.pdf}
+\caption{Provider prompt and completion-token composition on the 128-task local
+seal.}
+\label{fig:tokens}
+\end{figure}
+
+\subsection{Per-domain outcomes}
+A6.1 was perfect on code debugging, code generation, and summarization; it
+missed one factual, two logic, two math, one NER, and three sentiment tasks.
+Relative to A0, the largest gain was logic (+4); code debugging gained one,
+while factual lost one. Other domains were unchanged. This pattern supports the
+Kimi logic role but also shows provider variability: A6 had scored logic 16/16,
+whereas A6.1 scored 14/16 on the same opened regression set.
+
+\input{tables/per_domain_results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/per_domain_performance.pdf}
+\caption{A0 and A6.1 per-domain correct counts on the same 128-task local seal.}
+\label{fig:domains}
+\end{figure*}
+
+\subsection{Paired changes}
+The A0-to-A6.1 gain consists of six wrong-to-correct and two correct-to-wrong
+changes (Figure~\ref{fig:paired}), not four uniformly improved domains. The
+McNemar and bootstrap results in Section~8 caution against interpreting this
+small project seal as conclusive population evidence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/paired_changes.pdf}
+\caption{Paired A0 to A6.1 changes; net gain is four tasks.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Accuracy--token trade-off}
+Figure~\ref{fig:pareto} uses separate marker shapes for incomparable suites.
+Within validation64, A6 dominates A0 and A4 in both accuracy and tokens, but A6
+also changes model routing. Within the post895 seal, A6 dominates A0; A6.1 is an
+accuracy tie with slightly higher usage than A6. The historical public control
+is displayed alone because its 19-task hidden distribution and accounting are
+not directly comparable with local seals.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/accuracy_token_pareto.pdf}
+\caption{Accuracy--token measurements. Shape denotes suite; points from
+different suites are deliberately not connected.}
+\label{fig:pareto}
+\end{figure*}
+
+Simulated 19-task A6.1 mixtures used 1,839--4,399 tokens. These are estimates
+from representative mixtures, not independent real-world samples or a guarantee
+for hidden inputs. A separate scaling analysis estimated a broad 4,900--6,400
+range under hidden-length and tokenizer uncertainty; it is not plotted as
+measured accuracy.
+
+\subsection{Ablations and error analysis}
+The available ablations support three findings. First, MiniMax/Kimi routing can
+outperform either aggregate single-model choice on a fresh seal. Second, naive
+dynamic caps can save tokens while reducing correctness. Third, reasoning mode
+can amplify completion length and truncation without improving accuracy. Broad
+repair, committees, and deterministic-disabled A6.1 were not evaluated on the
+same primary seal; their cells remain ``not evaluated'' rather than inferred.
+
+\input{tables/error_analysis}
+
+Table~\ref{tab:errors} intentionally stops at domain-level counts. The retained
+artifact does not justify assigning the nine failures to knowledge, ambiguous
+interpretation, insufficient reasoning, truncation, format, routing, provider
+variability, or validator artifacts. Truncation is observable at the response
+level, but a truncated response can still pass; it is not a confirmed error
+cause without task-level adjudication.

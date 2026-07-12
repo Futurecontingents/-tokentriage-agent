@@ -1,0 +1,59 @@
+\section{Models and Deterministic Tools}
+
+\subsection{Remote model selection}
+The remote tournament contains suite-specific evidence, so Table~\ref{tab:models}
+does not pool every row into one leaderboard. On the matched 254-task
+validation/OOD/contract aggregate, Kimi K2P7 Code scored 247/254 with 17,121
+tokens; MiniMax M3 scored 246/254 with 42,136. The fresh 136-task architecture
+seal nevertheless favored their routed combination at 119/136 over direct Kimi
+at 113/136. Complementarity, rather than the strongest aggregate single model,
+determined the production assignment.
+
+Kimi K2P6, DeepSeek V4 Pro, GLM~5.1, and GLM~5.2 were compared on corrected77.
+DeepSeek received only an objective constrained-summary repair role, while GLM
+5.1's logic role belonged to the historical M9 experiment. Neither appears in
+A6.1. GPT-OSS 120B reached 8/12 only under its required default-reasoning
+profile and was not selected. Gemma candidates returned endpoint errors and
+therefore have availability records but no fabricated scores.
+
+\input{tables/model_tournament}
+
+\subsection{Local model experiments}
+Compact GGUF models were considered for direct answering, classification,
+tool selection, formalization, and sentiment. Table~\ref{tab:local-models}
+shows the comparable corrected16 direct screen requested for the final paper.
+The best listed result was Granite 4.1 3B at 9/16; smaller candidates remained
+between 5/16 and 8/16. Granite 4.0 1B fit the resource envelope but produced
+only 5/9 category, 3/5 contract, and 3/8 tool-selection validation in role tests,
+including a semantic false accept at the tested confidence threshold.
+
+Zero Fireworks tokens was therefore insufficient for promotion. The relevant
+constraint was selective precision under a four-gigabyte container budget, not
+whether a model could emit plausible text. Larger Qwen2.5 Coder and Phi variants
+also exceeded the experimental memory ceiling in reconstructed runs.
+
+\input{tables/local_models}
+
+\subsection{Proof-backed deterministic paths}
+The quantity solver recognizes six fully consumed families and otherwise
+abstains. On corrected77 it accepted 4/4 tasks correctly, saved four calls, and
+recorded zero observed false accepts. A later full-input literal grammar accepted
+24/24 contract-adversarial tasks and none elsewhere. The isolated Python-output
+executor accepts a bounded AST subset in a sanitized child process and rejects
+imports, file/network access, dynamic evaluation, private attributes, classes,
+unbounded loops, stderr, timeout, and oversized output. Explicit JSON handling
+is limited to structurally proven literal requests.
+
+These tools do not constitute general mathematical or program reasoning. Broad
+symbolic solving, semantic NER without a completeness proof, and generative local
+acceptance were rejected. The measured evidence supports RQ3 only for narrow
+grammars with complete-input proofs and adversarial abstention tests.
+
+\subsection{Reasoning-mode ablation}
+Provider-default reasoning increased corrected77 usage from 8,198 to 48,463
+tokens, added ten truncations, and reduced Kimi accuracy from 68/77 to 67/77.
+A domain-adaptive counterfactual scored 72/77 but remained dominated at 26,058
+tokens. A separate matched five-model experiment increased aggregate usage from
+4,510 to 16,390 tokens and produced 32 truncations under default reasoning.
+
+\input{tables/reasoning_ablation}

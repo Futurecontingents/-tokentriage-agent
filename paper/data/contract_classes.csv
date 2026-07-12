@@ -1,0 +1,14 @@
+contract_class,output_shape,minimum_cap,standard_cap,expanded_cap,expanded_in_a61,risk
+C0,one label,12,20,28,no,low
+C1,one number,16,30,40,no,low
+C2,short phrase,24,40,60,no,low
+C3,label plus one sentence,45,70,90,yes,moderate
+C4,concise factual answer,60,100,130,no,moderate
+C5,two-part factual comparison,90,140,180,yes,high
+C6,multi-output math,80,140,180,no,high
+C7,exact sentence count,dynamic,dynamic,dynamic,no,moderate
+C8,exact bullet count,dynamic,dynamic,dynamic,no,moderate
+C9,structured NER list,80,160,200,no,high
+C10,corrected code or debugging,120,220,260,yes,high
+C11,generated function or script,180,220,320,yes,high
+C12,unknown or complex,180,220,260,yes,high

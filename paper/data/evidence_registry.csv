@@ -1,0 +1,23 @@
+claim_id,claim,value,evidence_type,source_file,source_commit,verification_status
+C001,A0 sealed result,115/128; 89.84%; 25798 tokens,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json,7f47138,VERIFIED
+C002,A6 sealed result,119/128; 92.97%; 23634 tokens,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A6.json,7f47138,VERIFIED
+C003,A6.1 sealed result,119/128; 92.97%; 24140 tokens; 14 truncations,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json,3ac4e76,VERIFIED
+C004,A0 to A6.1 paired changes,6 wrong-to-correct; 2 correct-to-wrong,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json;output/post_895_a61/sealed128_A61.json,3ac4e76,RECOMPUTED
+C005,A6 to A6.1 paired changes,3 wrong-to-correct; 3 correct-to-wrong,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A6.json;output/post_895_a61/sealed128_A61.json,3ac4e76,RECOMPUTED
+C006,A6.1 domain totals,16/16 code debug; 16/16 code generation; 15/16 factual; 14/16 logic; 14/16 math; 15/16 NER; 13/16 sentiment; 16/16 summarization,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json,3ac4e76,VERIFIED
+C007,Unit test suite,371/371,UNIT_TEST_RESULT,reports/POST895_A61_RELEASE_HANDOFF.md,3ac4e76,VERIFIED
+C008,Output safety matrix,19/19,CONTAINER_SMOKE,output/post_895_a61/final_output_safe_matrix.json,3ac4e76,VERIFIED
+C009,Docker routing profiles,16/16,CONTAINER_SMOKE,output/post_895_a61/final_docker_profiles.json,3ac4e76,VERIFIED
+C010,A6.1 code-generation classifier boundaries,12 positive; 16 negative; 15 label-blind,UNIT_TEST_RESULT,reports/POST895_A61_RELEASE_HANDOFF.md,3ac4e76,VERIFIED
+C011,Published image identity,post895-a61-3ac4e76-single-amd64; sha256:6aa901304775ff86aaa692c0e5ea532d52d88afb879050248a124b88881fca08,CONTAINER_SMOKE,Docker registry inspection,3ac4e76,VERIFIED_LIVE_2026_07_12
+C012,Published image platform,linux/amd64 single OCI manifest; 46619772 bytes,CONTAINER_SMOKE,Docker registry inspection,3ac4e76,VERIFIED_LIVE_2026_07_12
+C013,Competition observation,17/19; 89.47% rounded to 89.5%; 6033 tokens,OFFICIAL_PUBLIC_RESULT,reports/POST895_TOKEN_ACCOUNTING_AUDIT.md,53c4f85,USER_PROVIDED_NOT_INDEPENDENTLY_ARCHIVED
+C014,Contract cap tournament,A0 58/64; A1 56/64; A4 59/64; A6 62/64,DIAGNOSTIC_LOCAL_EVALUATION,reports/POST895_ARCHITECTURE_TOURNAMENT.md,7f47138,VERIFIED
+C015,Reasoning ablation,Kimi no reasoning 68/77 and 8198 tokens; default 67/77 and 48463 tokens,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md,334e518,VERIFIED
+C016,Local compact models not promoted,best listed corrected16 result 9/16; all rejected,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_MODEL_RESOURCE_PREFLIGHT.md,14b9525,VERIFIED
+C017,Proof-backed quantity solver,4/4 accepted correct; zero observed false accepts,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_ARCHITECTURE_COMPARISON.md,14b9525,VERIFIED
+C018,Explicit literal solver,24/24 accepted correct; zero false accepts,DIAGNOSTIC_LOCAL_EVALUATION,reports/TRACK1_DETERMINISTIC_TOOLS.md,b43833c,VERIFIED
+C019,Gate-optimized seal,86/96 and 19220 tokens versus 72/96 and 19010,SEALED_LOCAL_EVALUATION,reports/ULTIMATE_SEALED_RESULTS.md,959e1af,VERIFIED
+C020,Model tournament,MiniMax 246/254 and 42136 tokens; Kimi 247/254 and 17121,DIAGNOSTIC_LOCAL_EVALUATION,reports/TRACK1_MODEL_TOURNAMENT.md,b43833c,VERIFIED
+C021,Release immutability,tag post895-a61-3ac4e76 dereferences to 3ac4e76bf503c09506c319ec07d9762d7c3394ef,UNIT_TEST_RESULT,Git tag inspection,3ac4e76,VERIFIED_LIVE_2026_07_12
+C022,Mixture token range,1839-4399 provider tokens for 19 tasks,ESTIMATE,reports/POST895_A61_RELEASE_HANDOFF.md,3ac4e76,VERIFIED_SIMULATION

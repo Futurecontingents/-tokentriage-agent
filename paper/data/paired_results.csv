@@ -1,0 +1,3 @@
+comparison,unchanged_wrong,wrong_to_correct,correct_to_wrong,unchanged_correct,net_correct,mcnemar_exact_p,bootstrap_diff_low,bootstrap_diff_high,bootstrap_seed,bootstrap_samples,source_path
+A0_to_A6.1,7,6,2,113,4,0.2890625,-0.0078125,0.078125,20260712,100000,output/post_895/sealed128_A0.json;output/post_895_a61/sealed128_A61.json
+A6_to_A6.1,6,3,3,113,0,1.0,,,,,output/post_895/sealed128_A6.json;output/post_895_a61/sealed128_A61.json

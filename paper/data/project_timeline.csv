@@ -1,0 +1,11 @@
+phase,date,commit,architecture,outcome,evidence_type,source_path
+Generic baseline,2026-07-07,666a09e,local-first scaffold plus generic remote fallback,established IO and routing skeleton,UNIT_TEST_RESULT,CHANGELOG.md
+Remote baseline,2026-07-09,9422bfc,direct Kimi remote_all,1/6 exact match and 1115 tokens,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+Accuracy-first V3,2026-07-10,d55cfa1,proof whitelist then ranked Kimi with bounded retry,selected A3 cap profile,DIAGNOSTIC_LOCAL_EVALUATION,docs/DECISIONS.md
+Output-safe repair,2026-07-11,6ad3f3b,early atomic checkpoints and per-task isolation,removed reproduced OUTPUT_MISSING paths,CONTAINER_SMOKE,reports/OUTPUT_SAFE_FAILURE_MATRIX.md
+C0 control,2026-07-11,d2fa608,one Kimi call with reasoning disabled,68/77 and 8245 tokens,DIAGNOSTIC_LOCAL_EVALUATION,reports/C0_OUTPUT_SAFE_EVALUATION.md
+Deterministic tools,2026-07-11,14b9525,quantity proof before C0,69/77 and 7859 tokens,DIAGNOSTIC_LOCAL_EVALUATION,reports/LOCAL_ARCHITECTURE_COMPARISON.md
+M9 experiment,2026-07-11,188e2f0,exact tools plus Kimi GLM DeepSeek,77/77 diagnostic and 6143 tokens,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+Gate optimized,2026-07-12,959e1af,MiniMax general plus Kimi code P0,86/96 sealed and 19220 tokens,SEALED_LOCAL_EVALUATION,reports/ULTIMATE_SEALED_RESULTS.md
+A6,2026-07-12,7f47138,contract caps and Kimi logic,119/128 sealed and 23634 tokens,SEALED_LOCAL_EVALUATION,reports/POST895_SEALED_RESULTS.md
+A6.1,2026-07-12,3ac4e76,narrow code-generation classifier fix,119/128 sealed and 24140 tokens,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json

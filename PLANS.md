@@ -2,6 +2,78 @@
 
 Use this file for multi-step changes that touch multiple modules. Keep each plan concrete and executable.
 
+## EP-20260712-scientific-paper
+
+### Goal
+Create a self-contained scientific LaTeX paper and reproducible experimental
+record for the frozen A6.1 release. Trace every quantitative claim to classified
+evidence, report negative results and validity threats, compile and visually
+inspect `paper/main.pdf`, and publish only research/documentation commits after
+the immutable production release.
+
+### Constraints
+- Work only in `/Users/namem/Documents/tokentriage-agent-post-895-lab` on
+  `codex/post-895-pareto-optimization` after frozen commit `3ac4e76`.
+- Do not alter production routing, prompts, caps, models, solvers, provider
+  behavior, Docker runtime, release tag, image, or benchmark answers.
+- Keep sealed prompts and expected answers out of the paper; use aggregate or
+  anonymized evidence only.
+- Separate official/public, sealed local, diagnostic local, synthetic stress,
+  container smoke, unit-test, estimated, and historically unverified claims.
+- Use only verified primary research papers and official documentation in the
+  bibliography. Do not submit externally or create a DOI.
+
+### Affected artifacts
+- New `paper/` source, data registries, reproducible plot/table scripts,
+  generated figures/tables, bibliography, build system, and compiled PDF.
+- New `reports/SCIENTIFIC_PAPER_SOURCE_AUDIT.md` and
+  `reports/SCIENTIFIC_PAPER_QA.md`.
+- Documentation-only links/status in `README.md`, `CHANGELOG.md`, and
+  `docs/TASKS.md`.
+
+### Steps
+1. Audit the frozen branch, tags, Git history, reports, outputs, test records,
+   release evidence, and public-result provenance across relevant worktrees.
+2. Build canonical experiment/evidence registries and derived aggregate data;
+   classify unresolved or incomplete records explicitly.
+3. Implement deterministic figure, table, and claim-validation scripts and
+   generate all paper assets from canonical CSV files.
+4. Draft the required paper sections, appendix, bibliography, claim map, and
+   repository integration without exposing sealed prompts.
+5. Compile the PDF, inspect every rendered page, repair layout/references, and
+   run tests, claim checks, path/secret scans, and `git diff --check`.
+6. Commit the research artifacts after A6.1 and push the current branch without
+   moving `post895-a61-3ac4e76`.
+
+### Validation
+```bash
+PYTHONDONTWRITEBYTECODE=1 /Users/namem/Documents/tokentriage-agent/.venv/bin/python -m pytest -q -p no:cacheprovider
+python paper/scripts/validate_claims.py
+python paper/scripts/build_figures.py
+python paper/scripts/build_tables.py
+make -C paper clean
+make -C paper all
+git diff --check
+```
+
+### Risks
+- Some historical experiments retain only aggregates, so paired or uncertainty
+  analysis may be unavailable and must be labeled `HISTORICAL_UNVERIFIED`.
+- Provider nondeterminism and model-version drift limit exact reruns even at
+  temperature zero.
+- The 89.5% / 6,033-token competition observation has weaker repository
+  provenance than the local sealed artifacts and must not be conflated with
+  A6.1's 92.97% local sealed result.
+
+### Result
+
+Completed. The repository now contains a 12-page two-column paper, 29-record
+experiment registry, 22-record evidence registry, eight reproducible figures,
+11 generated tables, exact paired analysis, primary-source bibliography, claim
+validator, source audit, and page-level QA report. The final build has no
+overfull boxes or broken references; 371 tests and all publication checks pass.
+Only research/documentation artifacts changed after the frozen A6.1 release.
+
 ## EP-20260712-post-895-pareto-optimization
 
 ### Goal

@@ -1,0 +1,8 @@
+check,total,passed,environment,evidence_type,source_path
+Unit tests,371,371,host Python suite,UNIT_TEST_RESULT,reports/POST895_A61_RELEASE_HANDOFF.md
+Output-safety matrix,19,19,linux/amd64 container,CONTAINER_SMOKE,output/post_895_a61/final_output_safe_matrix.json
+Docker routing profiles,16,16,linux/amd64 container,CONTAINER_SMOKE,output/post_895_a61/final_docker_profiles.json
+Focused code-generation positives,12,12,host unit tests,UNIT_TEST_RESULT,reports/A61_CODE_GENERATION_ROUTING_ROOT_CAUSE.md
+Focused code-generation negatives,16,16,host unit tests,UNIT_TEST_RESULT,reports/POST895_A61_RELEASE_HANDOFF.md
+Label-blind routing fixture,15,15,host integration tests,UNIT_TEST_RESULT,reports/POST895_A61_RELEASE_HANDOFF.md
+Registry two-model smoke,8,8,4 GB RAM and 2 CPU,CONTAINER_SMOKE,reports/POST895_A61_RELEASE_HANDOFF.md

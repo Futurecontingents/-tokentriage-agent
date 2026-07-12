@@ -1,0 +1,8 @@
+model,profile,suite,total,correct,accuracy,total_tokens,truncations,status,evidence_type,source_path
+MiniMax M3,P0,validation+OOD+contracts,254,246,0.968504,42136,0,promoted general role,DIAGNOSTIC_LOCAL_EVALUATION,reports/TRACK1_MODEL_TOURNAMENT.md
+Kimi K2P7 Code,P3,validation+OOD+contracts,254,247,0.972441,17121,0,promoted code and logic role,DIAGNOSTIC_LOCAL_EVALUATION,reports/TRACK1_MODEL_TOURNAMENT.md
+Kimi K2P6,strict final no reasoning,corrected77,77,68,0.883117,8198,0,historical control,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+DeepSeek V4 Pro,no reasoning,corrected77,77,67,0.870130,8021,0,narrow summary repair only,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+GLM 5.1,no reasoning,corrected77,77,67,0.870130,7677,0,narrow logic role in M9,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+GLM 5.2,no reasoning,corrected77,77,66,0.857143,7803,0,rejected after tool interception,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md
+GPT-OSS 120B,required default reasoning,matched12,12,8,0.666667,,,not production-selected,DIAGNOSTIC_LOCAL_EVALUATION,docs/EVAL_REPORT.md

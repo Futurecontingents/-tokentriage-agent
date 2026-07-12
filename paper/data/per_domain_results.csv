@@ -1,0 +1,17 @@
+candidate,domain,total,correct,evidence_type,source_path
+A0,Code debugging,16,15,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Code generation,16,16,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Factual,16,16,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Logic,16,10,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Math,16,14,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,NER,16,15,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Sentiment,16,13,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A0,Summarization,16,16,SEALED_LOCAL_EVALUATION,output/post_895/sealed128_A0.json
+A6.1,Code debugging,16,16,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Code generation,16,16,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Factual,16,15,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Logic,16,14,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Math,16,14,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,NER,16,15,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Sentiment,16,13,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json
+A6.1,Summarization,16,16,SEALED_LOCAL_EVALUATION,output/post_895_a61/sealed128_A61.json

@@ -1,0 +1,16 @@
+\section{Conclusion}
+
+TokenTriage demonstrates a conservative route to accuracy- and token-aware
+structured inference: infer domain and answer shape from the prompt, accept
+only proof-backed local work, route complementary remote models once, allocate
+completion budget by contract, and treat durable output as part of correctness.
+Relative to A0 on a 128-task local seal, A6.1 improved from 115 to 119 correct
+while reducing provider usage from 25,798 to 24,140 tokens and preserving
+one-call inference. The paired sample is too small for a statistical-significance
+claim, and 92.97\% is not an official competition score.
+
+Future work should add independently sealed factual verification, sentiment
+calibration, stronger logic formalization, provider/model-version tracking,
+evaluator-authorized dynamic registries, and broader multi-seed evaluation.
+The central lesson is not that routing always wins, but that complementarity,
+abstention, token budgeting, and output durability must be evaluated together.

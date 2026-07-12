@@ -1,0 +1,51 @@
+\section{Project Evolution}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/project_timeline.pdf}
+\caption{Selected project evolution. Each milestone is tied to a Git commit and
+evidence record; development and sealed results are not treated as one series.}
+\label{fig:timeline}
+\end{figure*}
+
+Figure~\ref{fig:timeline} and Table~\ref{tab:timeline} summarize six phases.
+The initial scaffold combined heuristic classification, deterministic solvers,
+and a generic remote fallback. A direct Kimi baseline established real provider
+accounting but scored only 1/6 under strict fixture matching, exposing output
+alignment rather than establishing broad model quality.
+
+The second phase prioritized output safety after an external
+\texttt{OUTPUT\_MISSING} result. The pre-repair runner wrote only after the full
+batch. A reproduced forced stop after one completed task left diagnostics but
+no public file. Early fallback initialization, per-task exception isolation,
+and atomic replacement converted the output into a durable checkpoint.
+
+The third phase evaluated compact GGUF models and deterministic tools. Local
+models reduced provider tokens to zero but did not meet selective-precision or
+resource criteria. In contrast, a quantity grammar accepted four corrected-77
+tasks and was correct on all four. An isolated Python-output executor and an
+explicit literal/JSON path later expanded exact coverage without allowing
+imports, I/O, dynamic evaluation, unbounded loops, or partial prompt matches.
+
+The fourth phase explored heterogeneous remote roles. Kimi K2P6, DeepSeek V4
+Pro, GLM~5.1, and GLM~5.2 scored 68, 67, 67, and 66 of 77 on one diagnostic
+suite. An M9 assembly reached 77/77 on that consumed diagnostic, but its public
+path exposed an allowlist parsing failure: valid whitespace or JSON-array forms
+could yield an empty model intersection. The score was therefore not a
+deployable result.
+
+The fifth phase rebuilt around runtime-authorized MiniMax M3 and Kimi K2P7
+Code. A fresh 136-task seal favored MiniMax for general prompts and Kimi for
+classifier-selected code, 119/136 versus 113/136 for direct Kimi. Subsequent
+contract-cap experiments routed logic to Kimi and selected A6 at 119/128 using
+23,634 tokens versus A0 at 115/128 using 25,798.
+
+Finally, a production smoke found one narrow prompt-only classification gap:
+an explicit request to define and return code was labeled unknown. A6.1 changed
+only this boundary, then reran the frozen 128-task post-fix regression. The
+aggregate remained 119/128, with three gains and three losses relative to A6.
+Negative results---including invalid generated logic screens, destructive broad
+repair, reasoning-induced truncation, and unavailable Gemma endpoints---remain
+in the registry.
+
+\input{tables/project_timeline}

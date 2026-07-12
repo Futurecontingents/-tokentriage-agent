@@ -1,0 +1,39 @@
+\section{Introduction}
+
+No single language model was uniformly strongest across the eight structured
+task domains evaluated in this project. A model that was efficient and reliable
+for code could be less accurate on sentiment or factual comparison; a model
+that produced compact general answers could mishandle an explicit code-only
+contract. This heterogeneity motivates routing, but the hackathon objective
+adds two constraints that ordinary benchmark maximization does not capture.
+First, token use is optimized only after an accuracy gate. Second, the evaluated
+artifact is a finite-resource container whose output file is itself part of the
+contract. A high-quality answer that is never durably written is operationally
+equivalent to no answer.
+
+\system{} studies this coupled quality--cost--reliability problem. Runtime input
+contains only a task identifier and prompt; category labels and validators are
+not available to the solver. The system must infer a semantic route and an
+answer-shape contract from text, then allocate enough completion tokens for the
+requested object without applying a universal cap. It must also distinguish
+endpoint visibility from evaluator authorization: only the intersection with
+the injected \texttt{ALLOWED\_MODELS} policy is usable.
+
+We ask four research questions:
+
+\begin{description}[style=nextline]
+\item[RQ1] Can domain-specific model routing improve accuracy without increasing calls?
+\item[RQ2] Can contract-aware completion caps reduce token use without sacrificing accuracy?
+\item[RQ3] Can narrow deterministic tools improve reliability without unsafe false accepts?
+\item[RQ4] How much does output-safe runtime design matter in external evaluation?
+\end{description}
+
+The contributions are: (1) a prompt-only two-model router selected through
+paired experiments; (2) a C0--C12 answer-shape parser and conservative dynamic
+completion caps; (3) proof-backed deterministic tools with explicit abstention
+boundaries; (4) an output lifecycle that initializes and atomically checkpoints
+public results; and (5) an evidence-classified experimental registry that keeps
+sealed local, diagnostic, synthetic, smoke, estimated, and public observations
+separate. The final contribution is methodological: failed routes, inaccessible
+models, invalid generated screens, and output-loss incidents are treated as
+results rather than omitted implementation details.

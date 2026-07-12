@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Completion-cap and routing ablation on validation64.}
+\label{tab:caps}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+ID & Policy & Correct & Accuracy & Tokens & Trunc. \\
+\midrule
+A0 & universal 220 & 58/64 & 90.62\% & 12,776 & 6 \\
+A1 & naive standard & 56/64 & 87.50\% & 12,165 & 8 \\
+A4 & safety-adjusted dynamic & 59/64 & 92.19\% & 12,525 & 8 \\
+A6 & safe dynamic plus Kimi logic & 62/64 & 96.88\% & 11,778 & 8 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize A6 also changes logic routing, so it is not a cap-only ablation.}
+\end{table}

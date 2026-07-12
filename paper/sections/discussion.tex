@@ -1,0 +1,64 @@
+\section{Discussion and Threats to Validity}
+
+\subsection{Answers to the research questions}
+\textbf{RQ1.} Domain-specific routing improved the fresh-seal outcome without
+increasing calls. On the 136-task actual-model seal, MiniMax-general/Kimi-code
+scored 119 versus 113 for direct Kimi. On the post895 seal, adding Kimi logic
+contributed the largest domain gain over A0. Complementarity mattered more than
+selecting the best aggregate single model.
+
+\textbf{RQ2.} Contract-aware caps improved the measured frontier only after
+safety expansion. Naive standard caps saved 611 tokens on validation64 but lost
+two correct answers. Answer shape is useful for allocation, but semantic content
+can exceed a structurally short class.
+
+\textbf{RQ3.} Narrow tools produced safe savings within observed tests: 4/4
+quantity accepts and 24/24 explicit-literal accepts were correct. Their
+contribution depends on abstention. The evidence does not support broad
+symbolic reasoning or generative local acceptance.
+
+\textbf{RQ4.} Output-safe design materially changed failure behavior. Early and
+per-task checkpoints converted a reproduced missing-output path into durable
+schema-valid output under forced termination. Reliability is therefore part of
+measured system quality, not merely deployment polish.
+
+\subsection{Why the release remains conservative}
+Reasoning mode often increased provider tokens and length terminations because
+reasoning and final text share completion budgets or model-specific accounting.
+Different model tokenizers also assigned different prompt-token totals to the
+same text; Fireworks documentation explicitly notes tokenizer variation across
+families \cite{fireworkstext2026}. Local models were not promoted because
+selective precision and memory headroom, not nominal zero-token operation,
+determined safety. A narrow release-time classifier fix mattered because one
+misclassified code request changes the specialist model while leaving every
+other runtime component intact.
+
+\subsection{Threats to validity}
+\textbf{Internal validity.} Provider nondeterminism, backend/model drift,
+imperfect validators, and post-fix reuse of an opened seal can change outcomes.
+Some completion truncations still passed, so finish reason is not a causal error
+label. A6.1's paired changes may reflect model variation as well as the code fix.
+
+\textbf{External validity.} The study covers eight hackathon task domains,
+project-generated fixtures, Fireworks-specific model IDs, and a small number of
+fresh seals. The hidden distribution and future endpoint/model availability are
+unknown. Results need not transfer to conversation, retrieval, multimodal, or
+long-horizon agent tasks.
+
+\textbf{Construct validity.} Accuracy combines exact and task-specific
+validators, while provider-reported tokens depend on each model's tokenizer and
+wrapper. A sealed local suite is not an official hidden score. Nineteen-task
+mixture projections are scenario estimates, not independent samples.
+
+\textbf{Reproducibility.} Exact reruns require competition credentials, the
+same provider deployments, and evaluator authorization. Remote model versions
+may drift or disappear. Sealed expected answers are intentionally excluded from
+the runtime image, and some historical aggregates omit per-task outputs. The
+registries mark these limitations rather than reconstructing missing cells.
+
+\subsection{Ethics and transparency}
+No hidden answer is used in production routing; expected answers remain outside
+the runtime container. No unauthorized provider is used. Negative experiments
+and inaccessible models are reported, and local diagnostic results are not
+presented as official competition outcomes. This statement describes the
+audited project artifacts; it is not a legal or compliance certification.

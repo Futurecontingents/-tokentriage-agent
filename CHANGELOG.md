@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added a 12-page scientific LaTeX paper, compiled PDF, claim/evidence and
+  experiment registries, reproducible figures/tables, paired statistical
+  analysis, source audit, and publication QA record for the frozen A6.1
+  release. This documentation-only work does not alter production behavior or
+  move the `post895-a61-3ac4e76` tag.
+
 - Fixed prompt-only recognition of explicit code-generation requests so A6.1
   routes genuine implementation tasks to Kimi without broadening code-block,
   debugging, explanation, math, logic, NER, summary, or JSON classifications.

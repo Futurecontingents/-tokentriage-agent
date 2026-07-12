@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Remote-model evidence; suites are not pooled.}
+\label{tab:models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrl}
+\toprule
+Model & Suite & Correct & Accuracy & Tokens & Decision \\
+\midrule
+MiniMax M3 & validation+OOD+contracts & 246/254 & 96.85\% & 42,136 & promoted general role \\
+Kimi K2P7 Code & validation+OOD+contracts & 247/254 & 97.24\% & 17,121 & promoted code and logic role \\
+Kimi K2P6 & corrected77 & 68/77 & 88.31\% & 8,198 & historical control \\
+DeepSeek V4 Pro & corrected77 & 67/77 & 87.01\% & 8,021 & narrow summary repair only \\
+GLM 5.1 & corrected77 & 67/77 & 87.01\% & 7,677 & narrow logic role in M9 \\
+GLM 5.2 & corrected77 & 66/77 & 85.71\% & 7,803 & rejected after tool interception \\
+GPT-OSS 120B & matched12 & 8/12 & 66.67\% & -- & not production-selected \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Rows from different suites support role selection but are not direct rank comparisons.}
+\end{table*}

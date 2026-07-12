@@ -1,0 +1,40 @@
+\appendix
+\section{Reproducibility Record}
+
+The frozen production identity is:
+\begin{itemize}
+\item commit \texttt{3ac4e76bf503c09506c3}\\
+\texttt{19ec07d9762d7c3394ef};
+\item tag \nolinkurl{post895-a61-3ac4e76};
+\item image \nolinkurl{futurecontingents/tokentriage-agent:post895-a61-3ac4e76-single-amd64};
+\item digest \texttt{sha256:6aa901304775ff86}\\
+\texttt{aaa692c0e5ea532d52d88afb}\\
+\texttt{879050248a124b88881fca08};
+\item platform \texttt{linux/amd64}; resource smoke 4~GB RAM / 2 CPU.
+\end{itemize}
+Later paper commits do not alter that release or move its annotated tag.
+
+Input is a JSON list of \texttt{task\_id}/\texttt{prompt} objects. Output is an
+ordered JSON list of \texttt{task\_id}/string-\texttt{answer} objects. Runtime
+variables are \texttt{FIREWORKS\_API\_KEY}, \texttt{FIREWORKS\_BASE\_URL}, and
+\texttt{ALLOWED\_MODELS}; no secret is stored in the image.
+
+Core commands are:
+\begin{verbatim}
+python -m pytest -q -p no:cacheprovider
+python paper/scripts/build_figures.py
+python paper/scripts/build_tables.py
+python paper/scripts/validate_claims.py
+make -C paper all
+docker run --rm --platform linux/amd64 \
+  -v ./input:/input:ro -v ./output:/output \
+  --env-file .env <image>
+\end{verbatim}
+
+The figure/table generators read only \texttt{paper/data/*.csv}. The canonical
+experiment and claim files are \texttt{experiment\_registry.csv} and
+\texttt{evidence\_registry.csv}. The bootstrap seed is 20260712. Remote calls
+do not expose a project-controlled sampling seed; temperature was zero. Missing
+inputs include external evaluator logs, a repository-archived leaderboard
+export for the historical 89.5\% observation, and immutable future access to
+the same provider deployments.

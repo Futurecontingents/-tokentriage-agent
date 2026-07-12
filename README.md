@@ -9,12 +9,39 @@ TokenTriage Agent is a Track 1 hybrid token-efficient routing project for the AM
 The post-89.5% local candidate keeps P0 and the one-call architecture, routes
 logic as well as code to Kimi K2P7 Code, and uses conservative prompt-derived
 completion caps. A frozen 128-task seal scored 119/128 versus 115/128 for
-`53c4f85`, using 23,634 versus 25,798 provider tokens. It remains local.
+`53c4f85`, using 23,634 versus 25,798 provider tokens. These are local sealed
+results, not official hidden scores.
 
 A6.1 fixes one production-only classifier gap for explicit code-generation
 requests such as `Return Python code only defining ...`. The new 128-task run
 retained 119/128, used 24,140 provider tokens, and routed all 16 generation
 tasks plus all 16 debugging tasks to Kimi.
+
+## Research Paper
+
+The scientific-style project paper documents A6.1's architecture, experimental
+history, negative results, accuracy--token trade-off, paired analysis, runtime
+reliability, and threats to validity:
+
+- [Compiled paper](paper/main.pdf)
+- [LaTeX entry point](paper/main.tex)
+- [Build and evidence guide](paper/README.md)
+- [Experiment registry](paper/data/experiment_registry.csv)
+
+The paper is a project research artifact, not a peer-reviewed publication. The
+92.97% A6.1 result is a 128-task local sealed evaluation and is not presented as
+an official competition score.
+
+Project citation:
+
+```bibtex
+@misc{breikin2026tokentriage,
+  title={TokenTriage: Accuracy- and Token-Aware Multi-Model Routing for Resource-Constrained Structured Task Solving},
+  author={Breikin, Mikhail},
+  year={2026},
+  howpublished={GitHub repository}
+}
+```
 
 The TASK-047 research branch selects `HYBRID_P0_GATE_V1`: keep the existing
 proof-backed deterministic whitelist, use MiniMax M3 for general/uncertain

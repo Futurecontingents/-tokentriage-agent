@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{A6.1 reliability evidence.}
+\label{tab:reliability}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrll}
+\toprule
+Check & Passed & Total & Environment & Evidence \\
+\midrule
+Unit tests & 371 & 371 & host Python suite & UNIT\_TEST\_RESULT \\
+Output-safety matrix & 19 & 19 & linux/amd64 container & CONTAINER\_SMOKE \\
+Docker routing profiles & 16 & 16 & linux/amd64 container & CONTAINER\_SMOKE \\
+Focused code-generation positives & 12 & 12 & host unit tests & UNIT\_TEST\_RESULT \\
+Focused code-generation negatives & 16 & 16 & host unit tests & UNIT\_TEST\_RESULT \\
+Label-blind routing fixture & 15 & 15 & host integration tests & UNIT\_TEST\_RESULT \\
+Registry two-model smoke & 8 & 8 & 4 GB RAM and 2 CPU & CONTAINER\_SMOKE \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

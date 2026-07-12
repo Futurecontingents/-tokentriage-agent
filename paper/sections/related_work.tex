@@ -1,0 +1,34 @@
+\section{Related Work}
+
+Learned LLM routers optimize quality--cost trade-offs. FrugalGPT studies prompt
+adaptation, approximation, and cascades \cite{chen2023frugalgpt}; RouteLLM
+learns strong/weak model routing from preference data \cite{ong2024routellm}.
+\system{} differs by using a small prompt-only ruleset, proof routes, answer
+contracts, and evaluator authorization rather than a trained router. Its
+two-model assignment is closer to an application-level mixture than token-level
+Mixture-of-Experts routing \cite{zhou2022expertchoice}.
+
+Selective classification formalizes abstention as a risk--coverage trade-off
+\cite{geifman2017selective,geifman2019selectivenet}. TokenTriage applies the same
+principle operationally: deterministic tools accept only within narrow proven
+coverage and defer the rest. Toolformer demonstrates that language models can
+learn when and how to invoke external tools \cite{schick2023toolformer}; here,
+the router invokes deterministic tools directly so their safety predicates are
+inspectable.
+
+Structured and constrained generation can prevent invalid outputs.
+Synchromesh constrains code generation using partial-program semantics
+\cite{poesia2022synchromesh}, while JSONSchemaBench studies compliance,
+coverage, and quality across constrained-decoding frameworks
+\cite{geng2025jsonschema}. TokenTriage's contract parser is lighter: it predicts
+answer shape and budget, then normalizes persisted strings. It does not claim
+grammar-constrained semantic correctness.
+
+Chain-of-thought prompting can improve multi-step reasoning
+\cite{wei2022chainofthought}, yet this project observed that provider-default
+reasoning increased tokens and truncations on its bounded tasks. The result is
+not a contradiction: completion budgets and exact output contracts change the
+cost of exposed or retained reasoning. Finally, reliable containerized
+evaluation resembles tail-tolerant service design, where rare stalls dominate
+end-to-end behavior \cite{dean2013tail}; TokenTriage addresses the persistence
+boundary with early durable state rather than assuming graceful cleanup.

@@ -1,0 +1,50 @@
+\section{Frozen A6.1 Architecture}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/system_architecture.pdf}
+\caption{A6.1 architecture. A proof route may terminate locally only after
+full-input and verifier checks; otherwise exactly one authorized remote model is
+selected by the inferred domain.}
+\label{fig:architecture}
+\end{figure*}
+
+The frozen pipeline is:
+\begin{quote}\small
+prompt-only classifier $\rightarrow$ contract parser C0--C12 $\rightarrow$
+proof-backed deterministic whitelist $\rightarrow$ Kimi K2P7 Code for logic,
+code debugging, and code generation; MiniMax M3 otherwise $\rightarrow$
+contract-aware cap $\rightarrow$ one remote call $\rightarrow$ answer
+normalization $\rightarrow$ atomic checkpoint.
+\end{quote}
+No generative local model, generic repair, committee, or second remote call is
+enabled. Both remote profiles use temperature zero, reasoning disabled, and
+plain-text output. Temperature zero reduces sampling variation but does not
+eliminate provider-side nondeterminism or model-version drift.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/routing_decision_tree.pdf}
+\caption{Prompt-only routing decision tree.}
+\label{fig:routing}
+\end{figure}
+
+The runtime loop can be expressed as:
+\begin{enumerate}
+\item Strictly validate the ordered input and unique identifiers.
+\item Write one normalized fallback row for every task.
+\item Infer semantic category and output contract from the prompt.
+\item Attempt only matching deterministic tools; accept only complete,
+proof-tagged candidates that pass structural verification.
+\item Intersect the desired role with runtime authorization, choose MiniMax or
+Kimi, and make one bounded request.
+\item Normalize the answer to a string, replace the row atomically, and continue.
+\end{enumerate}
+
+Model authorization is an intersection rather than discovery:
+\begin{equation}
+  M_{usable}=M_{runtime\ allowlist}\cap M_{chat\ eligible}\cap M_{role}.
+\end{equation}
+The only compatibility mappings are directly probed short/full pairs for
+MiniMax M3 and Kimi K2P7 Code. Unknown IDs are never promoted, and failed Gemma
+probes are recorded as inaccessible rather than aliased to another model.

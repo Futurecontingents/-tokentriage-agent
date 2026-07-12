@@ -56,6 +56,7 @@ Status values: `todo`, `doing`, `blocked`, `done`.
 | TASK-048 | done | P0 | Codex | Enforce string-only published answers | Atomic checkpoints and final result writes preserve strings and compact-serialize other JSON values; focused and full regression tests pass, with six-category container and public-registry certification required for release publication. |
 | TASK-049 | done | P0 | Codex | Post-89.5% Pareto optimization | Reproduced `53c4f85`, explained token scale, measured caps/prompts/math/logic, froze A0/A6, and selected A6 after 119/128 versus 115/128 with 8.4% fewer fresh-seal tokens. |
 | TASK-050 | done | P0 | Codex | Fix prompt-only code-generation routing for A6.1 | Narrow classifier fix, 12 positive/16 negative cases, 15-task label-blind routing, 371 tests, 119/128 revalidation, explicit two-model smoke, and Docker matrices pass. |
+| TASK-051 | done | P1 | Codex | Publish scientific paper and reproducible experiment record | LaTeX source/PDF, evidence registries, generated figures/tables, claim validator, source audit, page-level QA, README citation, and clean research-only commit are complete without changing A6.1. |
 
 ## Backlog notes
 

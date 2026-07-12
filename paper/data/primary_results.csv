@@ -1,0 +1,4 @@
+candidate,suite,evidence_type,total,correct,accuracy,prompt_tokens,completion_tokens,total_tokens,calls,truncations,wall_time_seconds,source_path
+A0,post895_fresh_seal_128,SEALED_LOCAL_EVALUATION,128,115,0.8984375,17785,8013,25798,128,13,170.749,output/post_895/sealed128_A0.json
+A6,post895_fresh_seal_128,SEALED_LOCAL_EVALUATION,128,119,0.9296875,16290,7344,23634,128,16,140.235,output/post_895/sealed128_A6.json
+A6.1,post895_fresh_seal_128_post_fix,SEALED_LOCAL_EVALUATION,128,119,0.9296875,16758,7382,24140,128,14,155.392,output/post_895_a61/sealed128_A61.json

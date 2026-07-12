@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Evidence taxonomy used throughout this paper.}
+\label{tab:evidence-types}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{8.4cm}}
+\toprule
+Evidence type & Interpretation \\
+\midrule
+OFFICIAL\_PUBLIC\_RESULT & Externally scored observation; provenance caveat retained \\
+SEALED\_LOCAL\_EVALUATION & Frozen tasks evaluated after candidate freeze \\
+DIAGNOSTIC\_LOCAL\_EVALUATION & Opened or development-oriented local evaluation \\
+SYNTHETIC\_STRESS\_EVALUATION & Synthetic failure/stress distribution \\
+CONTAINER\_SMOKE & Runtime, schema, resource, or registry check \\
+UNIT\_TEST\_RESULT & Deterministic test-suite result \\
+ESTIMATE & Derived projection with explicit assumptions \\
+HISTORICAL\_UNVERIFIED & Retained record without sufficient primary artifact \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

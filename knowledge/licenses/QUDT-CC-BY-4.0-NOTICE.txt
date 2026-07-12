@@ -1,0 +1,4 @@
+QUDT Ontologies are issued under the Creative Commons Attribution 4.0 International
+License. Attribution should be made to QUDT.org.
+Source: https://qudt.org/
+Terms: https://creativecommons.org/licenses/by/4.0/

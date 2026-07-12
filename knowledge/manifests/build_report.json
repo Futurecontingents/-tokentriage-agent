@@ -1,0 +1,74 @@
+{
+  "build_stats": {
+    "aliases": 74859,
+    "contradictions": 314,
+    "duplicates": 692,
+    "emitted": 98309,
+    "malformed": 0
+  },
+  "built_at": "2026-07-12T14:06:32+00:00",
+  "database_bytes": 60715008,
+  "database_path": "knowledge/normalized/super_router.sqlite",
+  "database_sha256": "5d811156d563c6903178541f74cf40b23d570a677d69fe3a7428981e0a899363",
+  "schema_version": 1,
+  "source_asset_hashes": {
+    "GeoNames": {
+      "cities15000.zip": "5f1f2a1d98404209706e645d43495bddadbb830bd1297787ee1b3aaed3cabb08",
+      "countryInfo.txt": "93bafc525813f22e4711ff9ed6d626343094ce48c26388dc7c49189b3d7d5512"
+    },
+    "IANA Service Name and Transport Protocol Port Number Registry": {
+      "service-names-port-numbers.csv": "d4d4cfcbd336505f6bca417fdfe64c105e3e79979cb10e3a2a61cd3f7ea31359"
+    },
+    "Integrated Taxonomic Information System": {
+      "itisSqlite.zip": "77ff8144bd93f6b248c5cee541d3a1bbab0eb408a94ffdae72a88ee8d5ad101b"
+    },
+    "NIST CODATA Fundamental Physical Constants": {
+      "allascii.txt": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67"
+    },
+    "QUDT Units Vocabulary": {
+      "qudt-unit.ttl": "ad9b76adb7e1b106f7a74c699ebeea17c2479c20fc67f6de9363bb2538134ba8"
+    },
+    "Unicode CLDR": {
+      "currencies.json": "a6c41b28f4035f65ae698b53a66866982b4ff49bc0de7e840f91d2c6e6bdc23b",
+      "currencyData.json": "e50315091b1f34428480f82970be64159ad207af0bdcebe7faa6260d3e34c8a6",
+      "languages.json": "a5960d2371bc7d982da7fcfd9a0e237429d3467a5cc76f680bc3af5bcef9fb4e",
+      "territories.json": "158c1d575308f7e46912edbeda435c8fe2ef5dad280798231f3a432e406b1807",
+      "territoryInfo.json": "b50369a0e1f5434c942dfe45064b39f488604ca0cedac5117e993248c19f2c0a"
+    },
+    "Wikidata": {
+      "wikidata-elements.json": "7d6f08f2814ba44ddc440d602c2e8487d0559fd9b630063b6cb4d865ea388e85",
+      "wikidata-institutions.json": "8867e917e3f3058e311e80ec1d69e38ace59b06010b72ba2800f390bd4fe1538",
+      "wikidata-math.json": "b1485792ded76d7e4249b7d73b56df853e5635a8c09b69250a2d8733fbf3b5c4"
+    }
+  },
+  "verification": {
+    "aliases": 60210,
+    "canonical_facts": 98309,
+    "contradictory_subject_predicates": 0,
+    "domain_counts": {
+      "biology_and_taxonomy": 14793,
+      "computer_science_and_technology": 10144,
+      "geography_and_geopolitics": 42861,
+      "history_and_major_institutions": 6851,
+      "languages_currencies_and_aliases": 6691,
+      "mathematics_and_statistics": 4404,
+      "other_verified_general_knowledge": 543,
+      "science_and_physical_constants": 972,
+      "units_and_conversions": 11050
+    },
+    "duplicate_records": 0,
+    "entities": 20873,
+    "index_rows": 98309,
+    "integrity_check": "ok",
+    "malformed_records": 0,
+    "minimum_fact_gate": true,
+    "minimum_source_gate": true,
+    "predicates": 51,
+    "source_datasets": 7
+  },
+  "wikidata_query_sha256": {
+    "elements": "d51974bf06915b512879c29c47ea2489891362147fc5154fae2b8dd202311ef4",
+    "institutions": "4adbd76184584e8865d65d3737ea13127b9d9a69a08230df930d84d4305ff164",
+    "math": "0db6f53a840421feb83ca26c8cc6e899ba8a36699e1eadca4e0a73dd443c40b9"
+  }
+}

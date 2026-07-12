@@ -1,0 +1,5 @@
+Unicode data files are used under the Unicode License v3. The authoritative license is:
+https://www.unicode.org/license.txt
+
+Copyright Unicode, Inc. Unicode and the Unicode Logo are registered trademarks of
+Unicode, Inc. in the United States and other countries.

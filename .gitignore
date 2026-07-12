@@ -41,3 +41,9 @@ input/
 benchmarks/tmp/
 .docker_build_localmodel_tmp/
 .docker_*_tmp/
+
+# Reproducible knowledge builds keep upstream dumps and scratch databases local.
+knowledge/raw/*
+knowledge/build/*
+!knowledge/raw/.gitkeep
+!knowledge/build/.gitkeep

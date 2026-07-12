@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "GeoNames",
+      "domain": "geography_and_geopolitics",
+      "version": "daily-2026-07-12",
+      "license": "CC-BY-4.0",
+      "license_url": "https://www.geonames.org/export/",
+      "retrieval_method": "official bulk download",
+      "redistribution_status": "allowed with attribution",
+      "assets": [
+        "https://download.geonames.org/export/dump/cities15000.zip",
+        "https://download.geonames.org/export/dump/countryInfo.txt"
+      ]
+    },
+    {
+      "name": "IANA Service Name and Transport Protocol Port Number Registry",
+      "domain": "computer_science_and_technology",
+      "version": "2026-06-17",
+      "license": "IANA-IETF-PROTOCOL-REGISTRY-PUBLIC-DOMAIN",
+      "license_url": "https://www.iana.org/help/licensing-terms",
+      "retrieval_method": "official registry CSV",
+      "redistribution_status": "public-domain dedication and broad license",
+      "assets": [
+        "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv"
+      ]
+    },
+    {
+      "name": "Unicode CLDR",
+      "domain": "languages_currencies_and_aliases",
+      "version": "48.2.0",
+      "license": "Unicode-3.0",
+      "license_url": "https://www.unicode.org/copyright.html",
+      "retrieval_method": "versioned official CLDR JSON repository",
+      "redistribution_status": "allowed under Unicode License v3",
+      "assets": [
+        "https://raw.githubusercontent.com/unicode-org/cldr-json/48.2.0/cldr-json/cldr-localenames-full/main/en/languages.json",
+        "https://raw.githubusercontent.com/unicode-org/cldr-json/48.2.0/cldr-json/cldr-localenames-full/main/en/territories.json",
+        "https://raw.githubusercontent.com/unicode-org/cldr-json/48.2.0/cldr-json/cldr-numbers-full/main/en/currencies.json",
+        "https://raw.githubusercontent.com/unicode-org/cldr-json/48.2.0/cldr-json/cldr-core/supplemental/territoryInfo.json",
+        "https://raw.githubusercontent.com/unicode-org/cldr-json/48.2.0/cldr-json/cldr-core/supplemental/currencyData.json"
+      ]
+    },
+    {
+      "name": "Integrated Taxonomic Information System",
+      "domain": "biology_and_taxonomy",
+      "version": "2026-06-26-export",
+      "license": "CC0-1.0",
+      "license_url": "https://www.itis.gov/privacy.html",
+      "retrieval_method": "official full SQLite database download",
+      "redistribution_status": "CC0 public domain",
+      "assets": [
+        "https://www.itis.gov/downloads/itisSqlite.zip"
+      ]
+    },
+    {
+      "name": "NIST CODATA Fundamental Physical Constants",
+      "domain": "science_and_physical_constants",
+      "version": "2022-CODATA-file-2024-05-07",
+      "license": "NIST-PUBLIC-DATA",
+      "license_url": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+      "retrieval_method": "official NIST ASCII table",
+      "redistribution_status": "redistributable with NIST acknowledgment",
+      "assets": [
+        "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+      ]
+    },
+    {
+      "name": "Wikidata",
+      "domain": "other_verified_general_knowledge",
+      "version": "SPARQL-snapshot-2026-07-12",
+      "license": "CC0-1.0",
+      "license_url": "https://www.wikidata.org/wiki/Wikidata:Copyright",
+      "retrieval_method": "versioned query text plus SPARQL JSON snapshot",
+      "redistribution_status": "CC0 public domain dedication",
+      "assets": [
+        "https://query.wikidata.org/sparql"
+      ]
+    },
+    {
+      "name": "QUDT Units Vocabulary",
+      "domain": "units_and_conversions",
+      "version": "3.4.0",
+      "license": "CC-BY-4.0",
+      "license_url": "https://www.qudt.org/",
+      "retrieval_method": "official versioned Turtle vocabulary",
+      "redistribution_status": "allowed with attribution to QUDT.org",
+      "assets": [
+        "https://qudt.org/3.4.0/vocab/unit"
+      ]
+    }
+  ]
+}

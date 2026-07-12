@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
-  "status": "development_unfrozen",
+  "status": "frozen_for_one_pass_local_seal",
+  "frozen_at_source_commit": "c4778e8",
+  "sealed_finalists": ["S1", "S2"],
+  "sealed_runtime_sha256": "41afe235fc02c7270d6204367879334d972c2ff49f9d025eb8253d02a235ba4c",
+  "sealed_key_sha256": "b9318fc021756c7fe2100c4b030228752cebc3d8b31a95b439b9fc7a416a8225",
+  "remote_availability": "unavailable_missing_injected_credentials_base_url_and_allowed_models",
   "candidates": [
     {"id": "S0", "description": "stable current control", "local_exact": false, "knowledge": false, "remote": true, "verification": "stable"},
     {"id": "S1", "description": "exact engines only", "local_exact": true, "knowledge": false, "remote": false, "verification": "domain"},

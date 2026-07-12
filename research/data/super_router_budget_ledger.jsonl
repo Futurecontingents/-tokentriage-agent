@@ -1,3 +1,4 @@
 {"event":"study_initialized","max_remote_calls":3000,"max_provider_tokens":5000000,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12","note":"No credential or runtime allowlist injected into isolated worktree."}
 {"event":"local_development_evaluation","candidate":"S2","tasks":11416,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}
 {"event":"local_validation_evaluation","candidate":"S2","tasks":3792,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}
+{"event":"local_nonsealed_evaluation","candidate":"S1","tasks":15208,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}

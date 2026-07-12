@@ -70,7 +70,12 @@ def classifier_metrics(targets: list[str], predictions: list[str]) -> dict[str, 
     }
 
 
-def evaluate(runtime_path: Path, key_path: Path, knowledge_db: Path, limit: int | None) -> tuple[dict[str, Any], list[dict[str, str]]]:
+def evaluate(
+    runtime_path: Path,
+    key_path: Path,
+    knowledge_db: Path | None,
+    limit: int | None,
+) -> tuple[dict[str, Any], list[dict[str, str]]]:
     runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
     keys = json.loads(key_path.read_text(encoding="utf-8"))
     if limit is not None:
@@ -149,7 +154,7 @@ def evaluate(runtime_path: Path, key_path: Path, knowledge_db: Path, limit: int 
         "p50_latency_ms": percentile(latencies, 0.50),
         "p95_latency_ms": percentile(latencies, 0.95),
         "wall_time_ms": sum(latencies),
-        "knowledge_database_bytes": knowledge_db.stat().st_size,
+        "knowledge_database_bytes": knowledge_db.stat().st_size if knowledge_db else 0,
     }
     return report, public_results
 
@@ -159,13 +164,19 @@ def main() -> int:
     parser.add_argument("--runtime", type=Path, default=ROOT / "benchmarks/super_router/runtime/validation.json")
     parser.add_argument("--key", type=Path, default=ROOT / "benchmarks/super_router/validation/key.json")
     parser.add_argument("--knowledge-db", type=Path, default=ROOT / "knowledge/normalized/super_router.sqlite")
+    parser.add_argument("--no-knowledge", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "output/super_router_validation_report.json")
     parser.add_argument("--results", type=Path, default=ROOT / "output/super_router_validation_results.json")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if "sealed" in {part.casefold() for part in args.runtime.parts + args.key.parts}:
         raise ValueError("sealed evaluation requires the frozen one-pass tournament runner")
-    report, results = evaluate(args.runtime, args.key, args.knowledge_db, args.limit)
+    report, results = evaluate(
+        args.runtime,
+        args.key,
+        None if args.no_knowledge else args.knowledge_db,
+        args.limit,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     args.results.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Enforced the official string-only `result.answer` contract at the single
+  atomic results-file boundary. Structured provider and deterministic answers
+  now retain their JSON semantics as compact JSON strings in every checkpoint
+  and final `results.json` output.
+
 - Selected the frozen `HYBRID_P0_GATE_V1` candidate after a new 96-task sealed
   comparison: 86/96 rubric passes versus 72/96 for the immutable control, with
   21 wrong-to-correct and seven correct-to-wrong changes. The candidate uses a

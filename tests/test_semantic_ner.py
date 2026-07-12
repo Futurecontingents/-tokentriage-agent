@@ -205,7 +205,9 @@ def test_diagnostics_and_public_schema_remain_separate(tmp_path: Path):
     public = tmp_path / "results.json"
     write_results(public, [result])
 
-    assert json.loads(public.read_text()) == [{"task_id": "ner", "answer": ["diag@example.com"]}]
+    assert json.loads(public.read_text()) == [
+        {"task_id": "ner", "answer": '["diag@example.com"]'}
+    ]
     diagnostic = json.loads(active.diagnostics_path.read_text())
     assert diagnostic["semantic_ner"]["route_name"] == "semantic_ner_exact"
     assert "diag@example.com" not in active.diagnostics_path.read_text()

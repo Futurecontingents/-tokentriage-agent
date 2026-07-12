@@ -360,6 +360,24 @@ multiple identifier keys are present.
 - Existing local fixtures that used `id` still load.
 - Downstream consumers should read `task_id` from public result files.
 
+## ADR-018 — Persist every Track 1 answer as a string
+
+**Status:** accepted
+**Date:** 2026-07-12
+
+### Decision
+
+The final atomic results-file boundary preserves existing string answers and
+serializes every other JSON-compatible value with compact Unicode-preserving
+JSON. This applies to initial fallbacks, successful routes, errors, and final
+checkpoint recovery.
+
+### Consequences
+
+- `/output/results.json` always satisfies the required string `answer` schema.
+- Structured answer semantics remain available to consumers as a JSON string.
+- Routing, parsing, verification, prompts, and model policy are unchanged.
+
 ## ADR-006 — Add `remote_all` as explicit baseline mode
 
 **Status:** accepted

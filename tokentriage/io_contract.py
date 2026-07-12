@@ -126,7 +126,10 @@ def fallback_answer(task: Task) -> object:
 
 
 def write_results(path: Path, results: list[Result], include_debug: bool = False) -> None:
-    payload = [result.to_public_dict(include_debug=include_debug) for result in results]
+    payload = [
+        _normalize_public_result(result.to_public_dict(include_debug=include_debug))
+        for result in results
+    ]
     _validate_result_payload(payload, include_debug=include_debug)
     serialized = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,10 +156,29 @@ def _validate_result_payload(payload: list[dict[str, Any]], *, include_debug: bo
             raise IOContractError(f"Result #{index} has an invalid task_id")
         if "answer" not in row:
             raise IOContractError(f"Result #{index} is missing answer")
+        if not isinstance(row["answer"], str):
+            raise IOContractError(f"Result #{index} answer must be a string")
         try:
             json.dumps(row["answer"], ensure_ascii=False, allow_nan=False)
         except (TypeError, ValueError) as exc:
             raise IOContractError(f"Result #{index} answer is not JSON-serializable") from exc
+
+
+def _normalize_public_result(row: dict[str, Any]) -> dict[str, Any]:
+    """Project every persisted answer onto the official string-only boundary."""
+    normalized = dict(row)
+    answer = normalized.get("answer")
+    if not isinstance(answer, str):
+        try:
+            normalized["answer"] = json.dumps(
+                answer,
+                ensure_ascii=False,
+                separators=(",", ":"),
+                allow_nan=False,
+            )
+        except (TypeError, ValueError) as exc:
+            raise IOContractError("Result answer is not JSON-serializable") from exc
+    return normalized
 
 
 def _fsync_directory(path: Path) -> None:

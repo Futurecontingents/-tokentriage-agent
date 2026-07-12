@@ -110,4 +110,8 @@ def test_m9_provider_response_parsing_keeps_json_answer_types(monkeypatch, tmp_p
     answer = FireworksProvider(settings).solve(Task("typed", "Return a JSON answer.")).answer
     write_results(output, [Result("typed", answer, "remote_fireworks", 1.0)])
 
-    assert json.loads(output.read_text(encoding="utf-8"))[0]["answer"] == expected
+    assert json.loads(output.read_text(encoding="utf-8"))[0]["answer"] == (
+        expected
+        if isinstance(expected, str)
+        else json.dumps(expected, ensure_ascii=False, separators=(",", ":"))
+    )

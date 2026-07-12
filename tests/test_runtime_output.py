@@ -117,6 +117,29 @@ def test_initial_results_preserve_order_and_contract_shaped_non_null_fallbacks()
     assert all(set(row) == {"task_id", "answer"} for row in rows)
 
 
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ("already a string", "already a string"),
+        (["Ada", "서울"], '["Ada","서울"]'),
+        ({"name": "Ada"}, '{"name":"Ada"}'),
+        (42, "42"),
+        (2.5, "2.5"),
+        (True, "true"),
+        (None, "null"),
+        ('[{"text":"Google"}]', '[{"text":"Google"}]'),
+    ],
+)
+def test_atomic_checkpoints_normalize_every_answer_to_a_string(tmp_path, answer, expected):
+    output = tmp_path / "results.json"
+
+    write_results(output, [Result("typed", answer, "test", 1.0)])
+
+    assert json.loads(output.read_text(encoding="utf-8")) == [
+        {"task_id": "typed", "answer": expected}
+    ]
+
+
 def test_atomic_write_preserves_existing_file_on_serialization_failure(tmp_path):
     output = tmp_path / "results.json"
     previous = [Result("previous", "valid", "test", 1.0)]
@@ -138,7 +161,7 @@ def test_stale_temporary_file_cannot_corrupt_replacement(tmp_path):
     write_results(output, [Result("typed", [1, True, {"x": 2}], "test", 1.0)])
 
     assert json.loads(output.read_text(encoding="utf-8")) == [
-        {"task_id": "typed", "answer": [1, True, {"x": 2}]}
+        {"task_id": "typed", "answer": '[1,true,{"x":2}]'}
     ]
     assert not stale.exists()
 
@@ -151,9 +174,48 @@ def test_one_task_exception_keeps_fallback_and_later_task_completes(tmp_path, ca
 
     assert json.loads(output.read_text(encoding="utf-8")) == [
         {"task_id": "fails", "answer": ""},
-        {"task_id": "typed", "answer": {"ok": True}},
+        {"task_id": "typed", "answer": '{"ok":true}'},
     ]
     assert "RuntimeError" in capsys.readouterr().err
+
+
+def test_six_category_runtime_output_keeps_order_and_string_answers(tmp_path):
+    class SixCategoryRouter(RecordingRouter):
+        def solve_task(self, task: Task, mode: str | None = None) -> Result:
+            answers: dict[str, object] = {
+                "factual": "Jane Austen",
+                "math": 22,
+                "sentiment": "positive",
+                "summary": "A concise summary.",
+                "ner": [
+                    {"text": "Sundar Pichai", "label": "PERSON"},
+                    {"text": "Google", "label": "ORGANIZATION"},
+                ],
+                "code": "print('ok')",
+            }
+            return Result(task.id, answers[task.id], "test", 1.0)
+
+    output = tmp_path / "results.json"
+    tasks = [
+        Task("factual", "Who wrote Pride and Prejudice?", "factual_qa"),
+        Task("math", "What is 12 + 30 / 3?", "math"),
+        Task("sentiment", "Classify: excellent", "sentiment"),
+        Task("summary", "Summarize this text.", "summarization"),
+        Task("ner", "Extract named entities.", "ner"),
+        Task("code", "Fix this function.", "code_debug"),
+    ]
+
+    run_tasks(tasks, _settings(output), router_factory=SixCategoryRouter)  # type: ignore[arg-type]
+
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert [row["task_id"] for row in payload] == [task.id for task in tasks]
+    assert all(set(row) == {"task_id", "answer"} for row in payload)
+    assert all(isinstance(row["task_id"], str) for row in payload)
+    assert all(isinstance(row["answer"], str) for row in payload)
+    assert payload[4]["answer"] == (
+        '[{"text":"Sundar Pichai","label":"PERSON"},'
+        '{"text":"Google","label":"ORGANIZATION"}]'
+    )
 
 
 def test_top_level_router_initialization_failure_preserves_initial_checkpoint(tmp_path):

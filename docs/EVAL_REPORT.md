@@ -1,5 +1,15 @@
 # Evaluation Report
 
+## TASK-048 string-only result publication fix — 2026-07-12
+
+The release smoke exposed one NER row whose parsed structured answer reached
+the public file as a JSON array rather than the required string. The fix is a
+single final-write normalization boundary: strings remain unchanged and all
+other JSON-compatible values are compact JSON strings with Unicode preserved.
+Focused regression coverage includes lists, objects, numeric values, booleans,
+null, already-serialized strings, checkpoints, and ordered public rows. The
+fix does not change routing, prompts, model selection, or answer semantics.
+
 Use this file to record every meaningful router/verifier change.
 
 ## TASK-047 ultimate token-efficiency lab — 2026-07-12

@@ -13,6 +13,12 @@ official prompt-only input
 -> conservative parse and atomic task_id/answer checkpoint
 ```
 
+The atomic results-file boundary enforces the participant contract: every
+persisted `answer` is a string. Existing strings are preserved unchanged;
+structured, numeric, boolean, and null candidates are compact JSON-serialized
+once with Unicode preserved. This is a serialization-only safeguard and does
+not alter route selection or answer semantics.
+
 No generative local model is enabled: fresh easy-task accuracy peaked at 11/16,
 far below the 99% selective-precision gate. Python accepted none of the 200 new
 rubric tasks, preserving zero false accepts but saving no calls on that suite.

@@ -311,7 +311,7 @@ def test_remote_all_validates_and_preserves_public_output(tmp_path):
 
     write_results(path, [result])
 
-    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "m", "answer": 4}]
+    assert json.loads(path.read_text(encoding="utf-8")) == [{"task_id": "m", "answer": "4"}]
 
 
 def test_remote_unavailable_does_not_crash():

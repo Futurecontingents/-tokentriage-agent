@@ -43,6 +43,24 @@ def main() -> int:
             fail(f"paper and research copies differ: {name}")
 
     experiments = {row["experiment_id"]: row for row in load(RESEARCH / "experiment_registry.csv")}
+    allowed_evidence = {
+        "OFFICIAL_COMPETITION_RESULT",
+        "HISTORICAL_COMPETITION_OBSERVATION",
+        "SEALED_LOCAL_EVALUATION",
+        "OPENED_SEAL_REGRESSION",
+        "DIAGNOSTIC_LOCAL_EVALUATION",
+        "SYNTHETIC_STRESS_EVALUATION",
+        "CONTAINER_SMOKE",
+        "UNIT_TEST_RESULT",
+        "MODEL_ACCESS_PROBE",
+        "ESTIMATE",
+        "UNVERIFIED_HISTORICAL_RECORD",
+    }
+    for row in experiments.values():
+        if None in row:
+            fail(f"experiment row has excess fields: {row['experiment_id']}")
+        if row["evidence_type"] not in allowed_evidence:
+            fail(f"unknown evidence type for {row['experiment_id']}: {row['evidence_type']}")
     stable = experiments.get("E014") or fail("missing stable experiment E014")
     if stable["commit"] != STABLE_COMMIT or stable["promotion_status"] != "PROMOTED_STABLE":
         fail("stable experiment identity or promotion status drifted")

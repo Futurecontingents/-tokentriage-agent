@@ -2,3 +2,5 @@
 {"event":"local_development_evaluation","candidate":"S2","tasks":11416,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}
 {"event":"local_validation_evaluation","candidate":"S2","tasks":3792,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}
 {"event":"local_nonsealed_evaluation","candidate":"S1","tasks":15208,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12"}
+{"event":"one_pass_local_sealed_bundle","candidates":["S1","S2"],"tasks_per_candidate":3792,"remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12","rerun_forbidden":true}
+{"event":"clean_archive_docker_certification","candidate":"S2","remote_calls_used":0,"provider_tokens_used":0,"date":"2026-07-12","image":"futurecontingents/tokentriage-agent:local-super-router-c5135b0-single-amd64"}

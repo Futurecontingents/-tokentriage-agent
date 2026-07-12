@@ -1,0 +1,169 @@
+{
+  "candidate_manifest_sha256": "1490c46a3288a04a144a01de71f9099e3a4e9b4a9b1907b9d4f1de0374236f46",
+  "candidates": {
+    "S1": {
+      "accepted_precision": 1.0,
+      "accuracy": 0.8417721518987342,
+      "correct": 3192,
+      "false_accepts": 0,
+      "local_accepted": 3192,
+      "local_coverage": 0.8417721518987342,
+      "per_domain": {
+        "code": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "factual": {
+          "accepted": 0,
+          "correct": 0,
+          "false_accepts": 0,
+          "total": 600
+        },
+        "formatting_JSON": {
+          "accepted": 296,
+          "correct": 296,
+          "false_accepts": 0,
+          "total": 296
+        },
+        "logic": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "math": {
+          "accepted": 800,
+          "correct": 800,
+          "false_accepts": 0,
+          "total": 800
+        },
+        "mixed_unknown": {
+          "accepted": 200,
+          "correct": 200,
+          "false_accepts": 0,
+          "total": 200
+        },
+        "ner": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "sentiment": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "summarization": {
+          "accepted": 296,
+          "correct": 296,
+          "false_accepts": 0,
+          "total": 296
+        }
+      },
+      "provider_tokens": 0,
+      "remote_calls": 0,
+      "tasks": 3792
+    },
+    "S2": {
+      "accepted_precision": 1.0,
+      "accuracy": 0.9926160337552743,
+      "correct": 3764,
+      "false_accepts": 0,
+      "local_accepted": 3764,
+      "local_coverage": 0.9926160337552743,
+      "per_domain": {
+        "code": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "factual": {
+          "accepted": 572,
+          "correct": 572,
+          "false_accepts": 0,
+          "total": 600
+        },
+        "formatting_JSON": {
+          "accepted": 296,
+          "correct": 296,
+          "false_accepts": 0,
+          "total": 296
+        },
+        "logic": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "math": {
+          "accepted": 800,
+          "correct": 800,
+          "false_accepts": 0,
+          "total": 800
+        },
+        "mixed_unknown": {
+          "accepted": 200,
+          "correct": 200,
+          "false_accepts": 0,
+          "total": 200
+        },
+        "ner": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "sentiment": {
+          "accepted": 400,
+          "correct": 400,
+          "false_accepts": 0,
+          "total": 400
+        },
+        "summarization": {
+          "accepted": 296,
+          "correct": 296,
+          "false_accepts": 0,
+          "total": 296
+        }
+      },
+      "provider_tokens": 0,
+      "remote_calls": 0,
+      "tasks": 3792
+    }
+  },
+  "key_sha256": "b9318fc021756c7fe2100c4b030228752cebc3d8b31a95b439b9fc7a416a8225",
+  "knowledge_sha256": "5d811156d563c6903178541f74cf40b23d570a677d69fe3a7428981e0a899363",
+  "paired_S1_to_S2": {
+    "correct_to_wrong": 0,
+    "exact_mcnemar_p": 1.2938158758247024e-172,
+    "family_bootstrap_accuracy_delta_95ci": [
+      0.040740740740740744,
+      0.17629629629629628
+    ],
+    "net_gain": 572,
+    "paired_bootstrap_accuracy_delta_95ci": [
+      0.13924050632911392,
+      0.16244725738396623
+    ],
+    "unchanged": 3220,
+    "wrong_to_correct": 572
+  },
+  "runtime_sha256": "41afe235fc02c7270d6204367879334d972c2ff49f9d025eb8253d02a235ba4c",
+  "status": "SEALED_RUN_COMPLETE",
+  "unavailable_candidates": {
+    "S0": "missing injected remote authorization/configuration",
+    "S10": "missing injected remote authorization/configuration",
+    "S3": "missing injected remote authorization/configuration",
+    "S4": "missing injected remote authorization/configuration",
+    "S5": "missing injected remote authorization/configuration",
+    "S6": "missing injected remote authorization/configuration",
+    "S7": "missing injected remote authorization/configuration",
+    "S8": "missing injected remote authorization/configuration",
+    "S9": "missing injected remote authorization/configuration"
+  }
+}

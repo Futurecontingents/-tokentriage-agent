@@ -31,3 +31,10 @@ No Fireworks credential, base URL, or evaluator `ALLOWED_MODELS` was injected in
 isolated worktree. Endpoint-visible or historically available models are not a substitute
 for runtime authorization. S3-S10 therefore remain measured as unavailable, not assigned
 fabricated accuracy or token values.
+
+## One-pass sealed local finalists
+
+S1 scored 3,192/3,792 (84.18%). S2 scored 3,764/3,792 (99.26%) with 572
+wrong-to-correct changes, zero regressions, 100% accepted precision, and zero provider
+tokens. S2 is the local winner. Because S0 and remote candidates were unavailable on the
+same seal, this does not satisfy final promotion.

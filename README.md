@@ -37,6 +37,12 @@ tournament candidates cannot be measured without an injected credential and runt
 `ALLOWED_MODELS`; the branch must not replace the stable image unless the full sealed,
 remote, Docker, licensing, and security gates pass.
 
+The frozen one-pass local seal later reached 3,764/3,792 (99.26%) for S2 with 100%
+accepted precision and zero provider tokens. A clean-archive linux/amd64 image passed
+local 4 GB/2 CPU output/security certification. The final decision remains
+`SUPER_ROUTER_RESEARCH_PROMISING`, not release-ready, because no same-seal stable or
+authorized remote tournament was possible.
+
 ## Stable architecture
 
 The stable system reconstructs the image at `53c4f85`:

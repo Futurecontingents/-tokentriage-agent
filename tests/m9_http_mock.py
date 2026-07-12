@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
+        delay = float(os.getenv("MOCK_DELAY_S", "0"))
+        if delay > 0:
+            time.sleep(delay)
         length = int(self.headers.get("Content-Length", "0"))
         request = json.loads(self.rfile.read(length))
         if self.path != "/v1/chat/completions" or request.get("model") != (

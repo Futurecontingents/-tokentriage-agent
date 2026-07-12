@@ -102,7 +102,15 @@ git diff --check
   without the hidden evaluator.
 
 ### Result
-In progress.
+Local research completed with outcome `SUPER_ROUTER_RESEARCH_PROMISING`. The branch built
+98,309 canonical facts from seven sources, a 19,000-task family-disjoint benchmark,
+proof-carrying exact engines, and calibrated router integration. Validation was
+3,654/3,792 at 100% accepted precision. The one-pass local seal produced S1
+3,192/3,792 and S2 3,764/3,792 with 572 gains, zero regressions, and zero provider
+tokens. Clean-archive linux/amd64 Docker certification passed under 4 GB/2 CPU, including
+forced-kill durability and leakage checks. Promotion is blocked by absent runtime remote
+authorization/same-seal S0-S10 evidence and remaining science/chemistry breadth gaps; no
+image was pushed or submitted and `main` remains unchanged.
 
 ## EP-20260712-stable-public-reconstruction
 

@@ -82,3 +82,10 @@ These figures are generator-specific and not directly comparable to the stable f
 seal or competition observation. No Fireworks credential or runtime allowlist was
 injected into the isolated worktree, so remote S3-S10 experiments are not reported as
 executed.
+
+The frozen one-pass local seal produced S1 3,192/3,792 (84.18%) and S2
+3,764/3,792 (99.26%), both at 100% accepted precision and zero provider tokens. S2 had
+572 paired gains and zero regressions versus S1. The same generated-suite limitation
+applies, and S0/S3-S10 were unavailable on the seal. The clean-archive linux/amd64 S2
+image passed a representative 19-task 4 GB/2 CPU offline smoke at 19/19 with valid public
+output; this is container smoke evidence, not hidden accuracy.

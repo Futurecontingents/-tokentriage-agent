@@ -1,5 +1,14 @@
 # Architecture Decision Record
 
+## ADR-032 — Recognize explicit code-generation imperatives
+
+**Status:** accepted for A6.1 release
+**Date:** 2026-07-12
+
+Route clear prompt-only code creation/implementation requests to the existing
+`code_generation` role and Kimi model. Preserve conservative negative boundaries
+and every other A6 model, prompt, cap, solver, and one-call decision.
+
 ## ADR-031 — Route logic to Kimi and cap by output contract
 
 **Status:** accepted for local release candidate

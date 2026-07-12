@@ -98,9 +98,7 @@ def extract_features(prompt: str) -> TaskFeatures:
         asks_for_logic=any(
             word in lower for word in ("logic", "logical", "if and only if", "truth", "deduce")
         ),
-        asks_for_generation=any(
-            word in lower for word in ("write code", "generate code", "implement")
-        ),
+        asks_for_generation=_asks_for_code_generation(lower),
     )
 
 
@@ -221,5 +219,23 @@ def _looks_like_logic_question(lower: str) -> bool:
         or (
             len(re.findall(r"\b(?:before|after|depends?\s+on)\b", lower)) >= 2
             and bool(re.search(r"\b(?:who|which|what)\b", lower))
+        )
+    )
+
+
+def _asks_for_code_generation(lower: str) -> bool:
+    """Recognize explicit implementation requests without treating code discussion as generation."""
+    return bool(
+        re.search(
+            r"\b(?:write|create|generate|produce|return)\s+"
+            r"(?:(?:a|an|the)\s+)?(?:(?:python|java|javascript|typescript|c\+\+|sql)\s+)?"
+            r"(?:code|program|script|solution|function|method|class|query|regex)\b|"
+            r"\b(?:complete|implement)\s+(?:(?:the|this|following|a)\s+)?"
+            r"(?:function|method|class|algorithm|program|code|stub)\b|"
+            r"\bfill\s+in\s+(?:the\s+)?missing\s+(?:code|function|method|body)\b|"
+            r"\b(?:define|defining)\s+(?:a\s+)?(?:function|method|class)\b|"
+            r"(?:^|[.!?]\s+)(?:please\s+)?implement\b",
+            lower,
+            flags=re.DOTALL,
         )
     )

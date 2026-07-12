@@ -11,6 +11,11 @@ logic as well as code to Kimi K2P7 Code, and uses conservative prompt-derived
 completion caps. A frozen 128-task seal scored 119/128 versus 115/128 for
 `53c4f85`, using 23,634 versus 25,798 provider tokens. It remains local.
 
+A6.1 fixes one production-only classifier gap for explicit code-generation
+requests such as `Return Python code only defining ...`. The new 128-task run
+retained 119/128, used 24,140 provider tokens, and routed all 16 generation
+tasks plus all 16 debugging tasks to Kimi.
+
 The TASK-047 research branch selects `HYBRID_P0_GATE_V1`: keep the existing
 proof-backed deterministic whitelist, use MiniMax M3 for general/uncertain
 prompts and Kimi K2P7 Code for prompt-classified code, and give both models the

@@ -7,6 +7,14 @@ logic/code; MiniMax handles other unresolved tasks. Prompt-only C0-C12 classes
 select conservative caps, with expanded margins for mixed sentiment, factual
 comparisons, code, and unknown work. No local LLM or generic repair is enabled.
 
+## TASK-050 A6.1 code-generation routing fix
+
+Prompt-only classification recognizes explicit imperative code creation and
+implementation requests before model selection. Output prediction and debugging
+remain `code_debug`; explanations, complexity questions, JSON extraction, math,
+logic, NER, and summaries are not promoted to generation. No other A6 behavior
+changes.
+
 ## TASK-047 gate-optimized winner
 
 ```text

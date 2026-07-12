@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed prompt-only recognition of explicit code-generation requests so A6.1
+  routes genuine implementation tasks to Kimi without broadening code-block,
+  debugging, explanation, math, logic, NER, summary, or JSON classifications.
+
 - Added prompt-derived C0-C12 completion caps and routed logic to Kimi K2P7
   Code while preserving P0, MiniMax general routing, one-call policy, and
   output safety. Fresh sealed evidence improved four net tasks and reduced

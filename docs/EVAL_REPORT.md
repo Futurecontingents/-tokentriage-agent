@@ -1,5 +1,14 @@
 # Evaluation Report
 
+## TASK-050 A6.1 routing revalidation — 2026-07-12
+
+A6.1 scored 119/128 (92.97%) with 24,140 provider tokens and 14 truncations,
+versus recorded A6 119/128, 23,634 tokens, and 16 truncations. Paired changes
+were three wrong-to-correct and three correct-to-wrong. All 16 code-generation
+and 16 code-debugging tasks routed to Kimi and scored 16/16 in each domain.
+Validation64 was 60/64. Docker routing profiles passed 16/16 and the output-safe
+matrix passed 19/19.
+
 ## TASK-049 post-89.5% Pareto cycle — 2026-07-12
 
 Control reproduction was 58/64 and 12,776 tokens, matching historical 58/64
